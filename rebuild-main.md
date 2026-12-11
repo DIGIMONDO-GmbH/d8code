@@ -37,6 +37,7 @@ In stack order. Each branch is rebased onto the branch before it (the first onto
 | 5   | `feat/no-telemetry`        | -                   | active | Tracking-free fork: no product analytics, relay tracing or mobile crash reports, and builds without T3 Connect (relay, Clerk sign-in, hosted tracing). Machines connect over Tailscale. |
 | 6   | `feat/j4-releases`         | -                   | active | J4 Code releases and this weekly run: `.github/workflows/fork-release.yml`, `.github/workflows/fork-update.yml` and `fork/` (rebrand, macOS re-signing, icons). Adds files only. |
 | 7   | `feat/html-fullscreen`     | -                   | active | HTML full screen: a chat link to an `.html` file opens in the inline HTML render's full screen dialog (`HtmlFileDialog`), and the render's "Open full screen" button is sticky so it stays on screen on long pages. Web only. |
+| 8   | `feat/jira-data-center`  | -                   | active | Jira Data Center: a Jira site that is not on a Cloud hostname is read over REST v2 with a bearer personal access token, usernames, offset paging and wiki markup (`wiki.ts`). All in `packages/issue-tracker-jira`, on upstream's Jira tracker. |
 
 "Needs" lists the branches whose code it builds on. Every active branch is rebased onto the one
 before it in this order anyway, so the whole stack stands or falls together.
@@ -86,7 +87,7 @@ text. The fork adds MCP tools, so after a rebase it is often wrong; when
       If a conflict is beyond a confident fix, or the conflicts are so large that resolving them
       means rewriting the feature, `git rebase --abort` and fail the run (3.6).
    4. Run the checks on `B`. Fix failures caused by `B`'s code on `B`, matching the surrounding
-      code, and commit them as `fix(<pipelines|linear|host-capacity|multi-repo|no-telemetry|j4-releases|html-fullscreen>): build on latest
+      code, and commit them as `fix(<pipelines|linear|host-capacity|multi-repo|no-telemetry|j4-releases|html-fullscreen|jira-data-center>): build on latest
       upstream main`. Failures in an earlier branch's code mean that branch's fix is missing: fix
       it there, then rebase `B` again. If `B` cannot be made green, fail the run (3.6).
    5. `B` is done: `git update-ref refs/fork-base/B <tip of base>` (the commit you rebased onto),
