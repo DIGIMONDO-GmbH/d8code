@@ -213,7 +213,7 @@ export interface ThreadManagementWaitInput {
    */
   readonly untilOutput?: boolean;
   /**
-   * With `untilDelegatedWorkSettled`: a run that failed on a usage limit T3 Code will
+   * With `untilDelegatedWorkSettled`: a run that failed on a usage limit J4 Code will
    * auto-resume is not the answer yet; the resumed run's is.
    */
   readonly throughUsageLimitResume?: boolean;
