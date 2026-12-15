@@ -114,7 +114,7 @@ export const makePipelineWorkspace = Effect.fn("PipelineWorkspace.make")(functio
       // Never the project's own checkout: it can hold work that is not the pipeline's.
       if (!(yield* isManagedWorktreePath(start.cwd))) {
         return yield* failure(
-          "This step did not run in a T3 Code worktree, so its files cannot be restored. Retry with the current files instead.",
+          "This step did not run in a J4 Code worktree, so its files cannot be restored. Retry with the current files instead.",
         );
       }
       const backupRef = beforeRestoreRef(runId, input.stepIndex, input.attempt);
