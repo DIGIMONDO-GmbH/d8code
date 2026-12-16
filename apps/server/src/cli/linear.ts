@@ -349,7 +349,7 @@ const withLinearServer = Effect.fn("cli.linear.withLinearServer")(function* <A, 
     const runtimeState = yield* readLiveServerRuntimeState(config.serverRuntimeStatePath);
     if (Option.isNone(runtimeState)) {
       return yield* new LinearCliError({
-        detail: `No running T3 Code server uses ${config.baseDir}. Start it, then retry. The Linear agent runs inside the server.`,
+        detail: `No running J4 Code server uses ${config.baseDir}. Start it, then retry. The Linear agent runs inside the server.`,
       });
     }
     const origin = runtimeState.value.origin;
