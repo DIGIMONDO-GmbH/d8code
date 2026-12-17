@@ -372,7 +372,7 @@ internal object T3AndroidAppShortcutsStore {
           ?: return@mapNotNull null
         launchIntent.action = Intent.ACTION_VIEW
         val cleanHref = if (item.href.startsWith("/")) item.href else "/${item.href}"
-        launchIntent.data = Uri.parse("t3nitro:/$cleanHref")
+        launchIntent.data = Uri.parse("j4nitro:/$cleanHref")
         launchIntent.putExtra(EXTRA_SHORTCUT_HREF, cleanHref)
         launchIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
@@ -382,8 +382,8 @@ internal object T3AndroidAppShortcutsStore {
         }
         val iconResId = appContext.resources.getIdentifier(iconResName, "drawable", appContext.packageName)
         val builder = ShortcutInfoCompat.Builder(appContext, item.id)
-          .setShortLabel(item.title.take(25).ifBlank { "T3 Code" })
-          .setLongLabel(item.title.take(60).ifBlank { "T3 Code" })
+          .setShortLabel(item.title.take(25).ifBlank { "J4 Code" })
+          .setLongLabel(item.title.take(60).ifBlank { "J4 Code" })
           .setIntent(launchIntent)
         if (iconResId != 0) {
           builder.setIcon(IconCompat.createWithResource(appContext, iconResId))
