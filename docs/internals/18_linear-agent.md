@@ -27,6 +27,24 @@ session maps to either a thread or a pipeline run.
 - **Coalescing.** Ephemeral thoughts go out at most once per 3 seconds. A newer ephemeral or plan
   activity replaces one that is not sent yet. Nothing else is dropped.
 
+## Linked machines
+
+Chats may run on linked environments (peer links) the user picked. The host stays the only holder of
+Linear tokens: Linear rotates the refresh token, so two holders would revoke each other.
+
+- **The session row pins the machine.** `environment_id` is written before the remote launch, so a
+  redelivered webhook resumes on the same machine with the same `clientRequestId`. A failed launch
+  clears it.
+- **Only what links already serve.** The remote host calls the MCP tools a linked agent can call
+  (`t3_thread_launch`, `t3_thread_send`, `t3_thread_interrupt`, `t3_pending_request`,
+  `t3_project_clone`) and reads the thread over `PeerThreadRelay`. No new peer route, so a worker
+  needs no newer version than linking does. `t3_pending_request` cannot approve a permission
+  request, so a remote approval fails in Linear with a pointer to that machine.
+- **The remote thread is not issue-linked.** Linking there would need the tracker there. Its
+  snapshot reports `issueLinked`, so the mirror does not end the session.
+- **Following costs a stream per active remote chat.** Events are batched for two seconds, and each
+  batch costs one snapshot read.
+
 ## Trust
 
 Every prompt is checked, not only the one that created the session: the master switch, the team

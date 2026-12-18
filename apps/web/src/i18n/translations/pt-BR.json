@@ -24698,5 +24698,22 @@
   "df8a1f86c43a54a2": "Pipeline ausente",
   "2fbaf386b1d597c8": "Nenhum projeto do Linear encontrado.",
   "86eed957246f2147": "Espelhar conversas vinculadas",
-  "3b2d876ab0bc8151": "Uma thread que você vincular a uma issue desta equipe também aparece como sessão no Linear."
+  "3b2d876ab0bc8151": "Uma thread que você vincular a uma issue desta equipe também aparece como sessão no Linear.",
+  "4155ae235c0f260c": "Não foi possível salvar as máquinas.",
+  "56a8b83b2459ddac": "Não foi possível listar as máquinas vinculadas.",
+  "0f8bf9c96f5dc5c4": [["count"], " ativos"],
+  "555d1a273761137c": "Esta máquina recebe chats",
+  "7ea08e617fed49ff": [["machine"], " recebe chats"],
+  "d7c3de96c1f32ed9": "Cada novo chat do Linear roda na máquina menos ocupada abaixo. Pipelines sempre rodam nesta máquina. Uma máquina vinculada precisa de acesso total e clona os projetos que ainda não tem.",
+  "bbc0885624c59376": [
+    "Nenhuma máquina vinculada ainda.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Vincule uma em Conexões" },
+    " ",
+    "com acesso total para dividir o trabalho."
+  ],
+  "ead00aa0bc3f8185": "Precisa de acesso total",
+  "58646490b29e62cf": "Acessível",
+  "a6088c8333eb8684": "Vínculo expirado",
+  "3181c731a74fd44b": "Inacessível"
 }

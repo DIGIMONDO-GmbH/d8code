@@ -526,6 +526,8 @@ import {
   LinearAgentSaveRouteInput,
   LinearAgentSessionLink,
   LinearAgentSetEnabledInput,
+  LinearAgentListMachinesResult,
+  LinearAgentSetMachinesInput,
   LinearAgentStartInstallInput,
   LinearAgentStartInstallResult,
   LinearAgentStartTestInput,
@@ -791,6 +793,8 @@ export const WS_METHODS = {
   linearAgentDisconnectWorkspace: "linearAgent.disconnectWorkspace",
   linearAgentRemove: "linearAgent.remove",
   linearAgentSetEnabled: "linearAgent.setEnabled",
+  linearAgentListMachines: "linearAgent.listMachines",
+  linearAgentSetMachines: "linearAgent.setMachines",
   linearAgentListTeams: "linearAgent.listTeams",
   linearAgentSaveRoute: "linearAgent.saveRoute",
   linearAgentStartTest: "linearAgent.startTest",
@@ -2780,6 +2784,18 @@ const WsLinearAgentSetEnabledRpc = Rpc.make(WS_METHODS.linearAgentSetEnabled, {
   error: LinearAgentRpcError,
 });
 
+const WsLinearAgentListMachinesRpc = Rpc.make(WS_METHODS.linearAgentListMachines, {
+  payload: LinearAgentStatusInput,
+  success: LinearAgentListMachinesResult,
+  error: LinearAgentRpcError,
+});
+
+const WsLinearAgentSetMachinesRpc = Rpc.make(WS_METHODS.linearAgentSetMachines, {
+  payload: LinearAgentSetMachinesInput,
+  success: LinearAgentStatus,
+  error: LinearAgentRpcError,
+});
+
 const WsLinearAgentListTeamsRpc = Rpc.make(WS_METHODS.linearAgentListTeams, {
   payload: LinearAgentOrganizationInput,
   success: LinearAgentListTeamsResult,
@@ -3238,6 +3254,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsLinearAgentMirrorThreadRpc,
   WsLinearAgentListProjectsRpc,
   WsLinearAgentSaveProjectDefaultRpc,
+  WsLinearAgentListMachinesRpc,
+  WsLinearAgentSetMachinesRpc,
   WsPipelinesSubscribeRpc,
   WsPipelinesUpsertRpc,
   WsPipelinesDeleteRpc,

@@ -45,6 +45,7 @@ const base = {
   installs: [],
   routes: [],
   projectDefaults: [],
+  machineIds: [],
   resumeStep: "test",
   lastDeliveryAt: null,
   webhookMaybeDisabled: false,

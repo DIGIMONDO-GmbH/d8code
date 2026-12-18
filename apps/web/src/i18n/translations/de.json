@@ -24750,5 +24750,22 @@
   "df8a1f86c43a54a2": "Pipeline fehlt",
   "2fbaf386b1d597c8": "Keine Linear-Projekte gefunden.",
   "86eed957246f2147": "Verknüpfte Threads spiegeln",
-  "3b2d876ab0bc8151": "Ein Thread, den du mit einem Issue dieses Teams verknüpfst, erscheint auch als Session in Linear."
+  "3b2d876ab0bc8151": "Ein Thread, den du mit einem Issue dieses Teams verknüpfst, erscheint auch als Session in Linear.",
+  "4155ae235c0f260c": "Die Rechner konnten nicht gespeichert werden.",
+  "56a8b83b2459ddac": "Die verknüpften Rechner konnten nicht aufgelistet werden.",
+  "0f8bf9c96f5dc5c4": [["count"], " aktiv"],
+  "555d1a273761137c": "Dieser Rechner übernimmt Chats",
+  "7ea08e617fed49ff": [["machine"], " übernimmt Chats"],
+  "d7c3de96c1f32ed9": "Jeder neue Chat aus Linear läuft auf dem am wenigsten ausgelasteten Rechner unten. Pipelines laufen immer auf diesem Rechner. Ein verknüpfter Rechner braucht Vollzugriff und klont ein Projekt, das er noch nicht hat.",
+  "bbc0885624c59376": [
+    "Noch keine verknüpften Rechner.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Verknüpfe einen unter Verbindungen" },
+    " ",
+    "mit Vollzugriff, um die Arbeit zu verteilen."
+  ],
+  "ead00aa0bc3f8185": "Braucht Vollzugriff",
+  "58646490b29e62cf": "Erreichbar",
+  "a6088c8333eb8684": "Verknüpfung abgelaufen",
+  "3181c731a74fd44b": "Nicht erreichbar"
 }

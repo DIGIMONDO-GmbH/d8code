@@ -15003,5 +15003,13 @@
   "c75072179cc91384": ["Speglat till ", ["identifier"]],
   "8257d584347b0e28": "Det gick inte att spegla till Linear",
   "e72ec8d2f83c42ef": "Läser in projekt …",
-  "59ef708803b96dda": "Välj en pipeline"
+  "59ef708803b96dda": "Välj en pipeline",
+  "4155ae235c0f260c": "Det gick inte att spara datorerna.",
+  "56a8b83b2459ddac": "Det gick inte att lista de länkade datorerna.",
+  "5862294e91bd183a": "Inga länkade datorer än. Länka en med full åtkomst för att dela upp arbetet.",
+  "7e41a5807f25325d": "Varje ny chatt från Linear körs på den minst belastade datorn nedan. Pipelines körs alltid på den här datorn. En länkad dator behöver full åtkomst och klonar projekt som den inte har än.",
+  "26ae99e654c28a70": "Den här datorn",
+  "0f8bf9c96f5dc5c4": [["count"], " aktiva"],
+  "9008405c2f945dbf": "Behöver full åtkomst",
+  "f5597a1137d32a3f": "Länken har gått ut"
 }

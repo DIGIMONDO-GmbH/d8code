@@ -13,6 +13,7 @@ import type { PublicAccessStatus, ServerPublicAccess } from "@t3tools/contracts"
 import { LinearAgentApi } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import * as PeerLinks from "../peer/PeerLinks.ts";
 import * as ManagedLimits from "../policy/managedLimits.ts";
 import * as PublicAccess from "../publicAccess/PublicAccess.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -45,6 +46,22 @@ export const memorySecrets = Layer.sync(ServerSecretStore.ServerSecretStore, () 
       }),
   });
 });
+
+/** No linked environments. */
+export const noPeerLinks = Layer.succeed(
+  PeerLinks.PeerLinks,
+  PeerLinks.PeerLinks.of({
+    link: () => Effect.die("not linked"),
+    linkUnlessLinked: () => Effect.die("not linked"),
+    list: Effect.succeed([]),
+    names: Effect.succeed([]),
+    get: () => Effect.succeedNone,
+    unlink: () => Effect.succeed({ removed: false, endedThere: false }),
+    resolve: () => Effect.die("not linked"),
+    recordOutcome: () => Effect.void,
+    recordExpiry: () => Effect.void,
+  }),
+);
 
 export const memoryStore = LinearAgentStore.layer.pipe(
   Layer.provideMerge(SqlitePersistence.layerMemory),

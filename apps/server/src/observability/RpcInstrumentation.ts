@@ -210,6 +210,8 @@ const RPC_AGGREGATES = {
   [WS_METHODS.linearAgentDisconnectWorkspace]: "issues",
   [WS_METHODS.linearAgentRemove]: "issues",
   [WS_METHODS.linearAgentSetEnabled]: "issues",
+  [WS_METHODS.linearAgentListMachines]: "issues",
+  [WS_METHODS.linearAgentSetMachines]: "issues",
   [WS_METHODS.linearAgentListTeams]: "issues",
   [WS_METHODS.linearAgentSaveRoute]: "issues",
   [WS_METHODS.linearAgentStartTest]: "issues",

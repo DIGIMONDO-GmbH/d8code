@@ -24374,5 +24374,22 @@
   "df8a1f86c43a54a2": "Pipeline missing",
   "2fbaf386b1d597c8": "No Linear projects found.",
   "86eed957246f2147": "Mirror linked threads",
-  "3b2d876ab0bc8151": "A thread you link to an issue of this team also shows up as a session in Linear."
+  "3b2d876ab0bc8151": "A thread you link to an issue of this team also shows up as a session in Linear.",
+  "4155ae235c0f260c": "Could not save the machines.",
+  "56a8b83b2459ddac": "Could not list the linked machines.",
+  "0f8bf9c96f5dc5c4": [["count"], " active"],
+  "555d1a273761137c": "This machine takes chats",
+  "7ea08e617fed49ff": [["machine"], " takes chats"],
+  "d7c3de96c1f32ed9": "Each new chat from Linear runs on the least busy machine below. Pipelines always run on this machine. A linked machine needs full access, and clones a project it does not have yet.",
+  "bbc0885624c59376": [
+    "No linked machines yet.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Link one in Connections" },
+    " ",
+    "with full access to share the work."
+  ],
+  "ead00aa0bc3f8185": "Needs full access",
+  "58646490b29e62cf": "Reachable",
+  "a6088c8333eb8684": "Link expired",
+  "3181c731a74fd44b": "Unreachable"
 }

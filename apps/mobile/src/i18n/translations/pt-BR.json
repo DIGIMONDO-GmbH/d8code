@@ -15125,5 +15125,13 @@
   "c75072179cc91384": ["Espelhado em ", ["identifier"]],
   "8257d584347b0e28": "Não foi possível espelhar no Linear",
   "e72ec8d2f83c42ef": "Carregando projetos…",
-  "59ef708803b96dda": "Escolher um pipeline"
+  "59ef708803b96dda": "Escolher um pipeline",
+  "4155ae235c0f260c": "Não foi possível salvar as máquinas.",
+  "56a8b83b2459ddac": "Não foi possível listar as máquinas vinculadas.",
+  "5862294e91bd183a": "Nenhuma máquina vinculada ainda. Vincule uma com acesso total para dividir o trabalho.",
+  "7e41a5807f25325d": "Cada novo chat do Linear roda na máquina menos ocupada abaixo. Pipelines sempre rodam nesta máquina. Uma máquina vinculada precisa de acesso total e clona os projetos que ainda não tem.",
+  "26ae99e654c28a70": "Esta máquina",
+  "0f8bf9c96f5dc5c4": [["count"], " ativos"],
+  "9008405c2f945dbf": "Precisa de acesso total",
+  "f5597a1137d32a3f": "Vínculo expirado"
 }

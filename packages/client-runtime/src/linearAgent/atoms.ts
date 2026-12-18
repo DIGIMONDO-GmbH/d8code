@@ -88,6 +88,8 @@ export function createLinearAgentEnvironmentAtoms<R, E>(
     disconnectWorkspace: command("disconnect-workspace", WS_METHODS.linearAgentDisconnectWorkspace),
     remove: command("remove", WS_METHODS.linearAgentRemove),
     setEnabled: command("set-enabled", WS_METHODS.linearAgentSetEnabled),
+    listMachines: command("list-machines", WS_METHODS.linearAgentListMachines),
+    setMachines: command("set-machines", WS_METHODS.linearAgentSetMachines),
     listTeams: command("list-teams", WS_METHODS.linearAgentListTeams),
     saveRoute: command("save-route", WS_METHODS.linearAgentSaveRoute),
     startTest: command("start-test", WS_METHODS.linearAgentStartTest),
@@ -104,6 +106,8 @@ type LinearAgentCommandTag =
   | typeof WS_METHODS.linearAgentDisconnectWorkspace
   | typeof WS_METHODS.linearAgentRemove
   | typeof WS_METHODS.linearAgentSetEnabled
+  | typeof WS_METHODS.linearAgentListMachines
+  | typeof WS_METHODS.linearAgentSetMachines
   | typeof WS_METHODS.linearAgentListTeams
   | typeof WS_METHODS.linearAgentSaveRoute
   | typeof WS_METHODS.linearAgentStartTest

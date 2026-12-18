@@ -8,6 +8,7 @@ import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtim
 import type {
   EnvironmentId,
   LinearAgentInstall,
+  LinearAgentListMachinesResult,
   LinearAgentProjectOption,
   LinearAgentStatus,
   LinearAgentTeamOption,
@@ -170,6 +171,9 @@ function LinearAgentBlock(props: {
         ))}
       </GroupedSection>
       {failure === null ? null : <Note tone="danger">{failure}</Note>}
+      {status.installs.length === 0 ? null : (
+        <Machines environmentId={environmentId} status={status} locked={locked} />
+      )}
       {status.installs
         .filter((install) => install.status === "connected")
         .map((install) => (
@@ -181,6 +185,110 @@ function LinearAgentBlock(props: {
             locked={locked}
           />
         ))}
+    </>
+  );
+}
+
+type MachinesState =
+  | { readonly kind: "loading" }
+  | { readonly kind: "ready"; readonly value: LinearAgentListMachinesResult }
+  | { readonly kind: "failed"; readonly message: string };
+
+/** Which linked machines take chats from Linear; the least busy one gets each new chat. */
+function Machines(props: {
+  readonly environmentId: EnvironmentId;
+  readonly status: LinearAgentStatus;
+  readonly locked: boolean;
+}) {
+  const m = useMessages();
+  const { environmentId, status } = props;
+  const [machines, setMachines] = useState<MachinesState>({ kind: "loading" });
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void runAtomCommand(
+      appAtomRegistry,
+      linearAgentEnvironment.listMachines,
+      { environmentId, input: {} },
+      { reportFailure: false },
+    ).then((result) => {
+      if (cancelled) return;
+      setMachines(
+        result._tag === "Success"
+          ? { kind: "ready", value: result.value }
+          : { kind: "failed", message: failureText(result, "") },
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [environmentId]);
+
+  const toggle = async (machineId: EnvironmentId, on: boolean) => {
+    setBusy(true);
+    setFailure(null);
+    const next = on
+      ? [...status.machineIds, machineId]
+      : status.machineIds.filter((id) => id !== machineId);
+    const result = await runAtomCommand(
+      appAtomRegistry,
+      linearAgentEnvironment.setMachines,
+      { environmentId, input: { environmentIds: next } },
+      { reportFailure: false },
+    );
+    setBusy(false);
+    if (result._tag !== "Success")
+      setFailure(failureText(result, m(msg("Could not save the machines."))));
+  };
+
+  const footer =
+    machines.kind === "failed"
+      ? machines.message || m(msg("Could not list the linked machines."))
+      : machines.kind === "ready" && machines.value.machines.length === 0
+        ? m(msg("No linked machines yet. Link one with full access to share the work."))
+        : m(
+            msg(
+              "Each new chat from Linear runs on the least busy machine below. Pipelines always run on this machine. A linked machine needs full access, and clones a project it does not have yet.",
+            ),
+          );
+  return (
+    <>
+      <GroupedSection title={m(msg("Machines"))} footer={footer}>
+        <ToggleRow
+          title={m(msg("This machine"))}
+          {...(machines.kind === "ready"
+            ? { description: m(msg`${{ count: machines.value.hereActiveSessions }} active`) }
+            : {})}
+          value
+          disabled
+          onChange={() => undefined}
+        />
+        {machines.kind === "ready"
+          ? machines.value.machines.map((machine) => {
+              const selected = status.machineIds.includes(machine.environmentId);
+              const state = !machine.fullAccess
+                ? m(msg("Needs full access"))
+                : machine.status === "reachable"
+                  ? m(msg("Reachable"))
+                  : machine.status === "expired"
+                    ? m(msg("Link expired"))
+                    : m(msg("Unreachable"));
+              return (
+                <ToggleRow
+                  key={machine.environmentId}
+                  title={machine.label}
+                  description={`${state} · ${m(msg`${{ count: machine.activeSessions }} active`)}`}
+                  value={selected}
+                  disabled={props.locked || busy || (!selected && !machine.fullAccess)}
+                  onChange={(value) => void toggle(machine.environmentId, value)}
+                />
+              );
+            })
+          : null}
+      </GroupedSection>
+      {failure === null ? null : <Note tone="danger">{failure}</Note>}
     </>
   );
 }

@@ -16,6 +16,7 @@ import {
   IssueTrackerKind,
   issueTrackerBindingScopes,
   type IssueDetail,
+  type OrchestrationV2DomainEvent,
   type ThreadIssueLinkSource,
   type OrchestrationV2Run,
   type OrchestrationV2RuntimeRequest,
@@ -212,7 +213,44 @@ export interface IssueAgentHostApi {
   readonly runChanges: (runId: string) => Stream.Stream<void>;
 }
 
-const hostError = (message: string) => new IssueAgentHostError({ message });
+export const hostError = (message: string) => new IssueAgentHostError({ message });
+
+export const toHostLinks = (issues: ReadonlyArray<HostIssueLink>): ReadonlyArray<HostIssueLink> =>
+  issues.map(({ tracker, key, url, title, source, linkedAt }) => ({
+    tracker,
+    key,
+    url,
+    title,
+    source,
+    linkedAt,
+  }));
+
+/** What an agent's mirror and attach reactors need to hear of a domain event, here or linked. */
+export const toHostEvent = (event: OrchestrationV2DomainEvent): HostEvent | null => {
+  switch (event.type) {
+    case "thread.pull-request-link-updated":
+      return { kind: "pull-request", threadId: event.threadId, url: event.payload.url };
+    case "run.created":
+      return {
+        kind: "run-created",
+        threadId: event.threadId,
+        runId: event.payload.id,
+        ordinal: event.payload.ordinal,
+      };
+    case "thread.issue-synced":
+      return {
+        kind: "issue-synced",
+        threadId: event.threadId,
+        links: toHostLinks(event.payload.issues ?? []),
+      };
+    case "run.updated":
+    case "turn-item.updated":
+    case "runtime-request.updated":
+      return { kind: "thread", threadId: event.threadId };
+    default:
+      return null;
+  }
+};
 
 const failed =
   (what: string) =>
@@ -639,16 +677,6 @@ export const makeIssueAgentHost = Effect.fn("IssueAgentHost.make")(function* (
     Effect.mapError(failed("Could not read the thread")),
   );
 
-  const toHostLinks = (issues: ReadonlyArray<HostIssueLink>): ReadonlyArray<HostIssueLink> =>
-    issues.map(({ tracker, key, url, title, source, linkedAt }) => ({
-      tracker,
-      key,
-      url,
-      title,
-      source,
-      linkedAt,
-    }));
-
   const threadLinks: IssueAgentHostApi["threadLinks"] = Effect.fn("IssueAgentHost.threadLinks")(
     function* (id) {
       const shell = yield* orchestrator
@@ -664,31 +692,7 @@ export const makeIssueAgentHost = Effect.fn("IssueAgentHost.make")(function* (
       .pipe(Effect.mapError(failed("Could not read the run")));
 
   const events: IssueAgentHostApi["events"] = orchestrator.streamDomainEvents.pipe(
-    Stream.map((event): HostEvent | null => {
-      switch (event.type) {
-        case "thread.pull-request-link-updated":
-          return { kind: "pull-request", threadId: event.threadId, url: event.payload.url };
-        case "run.created":
-          return {
-            kind: "run-created",
-            threadId: event.threadId,
-            runId: event.payload.id,
-            ordinal: event.payload.ordinal,
-          };
-        case "thread.issue-synced":
-          return {
-            kind: "issue-synced",
-            threadId: event.threadId,
-            links: toHostLinks(event.payload.issues ?? []),
-          };
-        case "run.updated":
-        case "turn-item.updated":
-        case "runtime-request.updated":
-          return { kind: "thread", threadId: event.threadId };
-        default:
-          return null;
-      }
-    }),
+    Stream.map(toHostEvent),
     Stream.filter((event): event is HostEvent => event !== null),
     Stream.catchCause(() => Stream.empty),
   );

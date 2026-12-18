@@ -3327,6 +3327,9 @@ export const layerWsRpc = (
           linearAgent.disconnectWorkspace(input.organizationId),
         [WS_METHODS.linearAgentRemove]: (_input) => linearAgent.remove,
         [WS_METHODS.linearAgentSetEnabled]: (input) => linearAgent.setEnabled(input.enabled),
+        [WS_METHODS.linearAgentListMachines]: () => linearAgent.listMachines,
+        [WS_METHODS.linearAgentSetMachines]: (input) =>
+          linearAgent.setMachines(input.environmentIds),
         [WS_METHODS.linearAgentListTeams]: (input) => linearAgent.listTeams(input.organizationId),
         [WS_METHODS.linearAgentSaveRoute]: (input) => linearAgent.saveRoute(input),
         [WS_METHODS.linearAgentListProjects]: (input) => linearAgent.listProjects(input),

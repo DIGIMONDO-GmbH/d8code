@@ -13,6 +13,8 @@ import {
   LinearAgentStatus,
   type LinearAgentCheckPublicUrlInput,
   type LinearAgentInstall,
+  type EnvironmentId,
+  type LinearAgentListMachinesResult,
   type LinearAgentListProjectsInput,
   type LinearAgentListProjectsResult,
   type LinearAgentListTeamsResult,
@@ -48,11 +50,13 @@ import { HttpClient } from "effect/http";
 import * as PublicUrlCheck from "../issueAgent/publicUrlCheck.ts";
 import * as IssueAgentPolicy from "../issueAgent/policyBlock.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import * as PeerLinks from "../peer/PeerLinks.ts";
 import * as PublicAccess from "../publicAccess/PublicAccess.ts";
 import { response as responseActivity, thought as thoughtActivity } from "./activityMapping.ts";
 import * as LinearAgentOAuth from "./LinearAgentOAuth.ts";
 import * as LinearAgentOutbox from "./LinearAgentOutbox.ts";
 import * as LinearAgentStore from "./LinearAgentStore.ts";
+import { readMachineIds, writeMachineIds } from "./machines.ts";
 import { armTestProgress, patchTestProgress, readTestProgress } from "./testProgress.ts";
 
 const DEFAULT_APP_NAME = "J4 Code";
@@ -106,6 +110,7 @@ export const toLink = (row: LinearAgentStore.SessionRow): LinearAgentSessionLink
   kind: row.kind,
   threadId: row.threadId as LinearAgentSessionLink["threadId"],
   pipelineRunId: row.pipelineRunId as LinearAgentSessionLink["pipelineRunId"],
+  environmentId: (row.environmentId ?? null) as LinearAgentSessionLink["environmentId"],
   state: row.state,
   updatedAt: row.updatedAt as LinearAgentSessionLink["updatedAt"],
 });
@@ -132,6 +137,11 @@ export class LinearAgentService extends Context.Service<
     ) => Effect.Effect<LinearAgentStatus, LinearAgentError>;
     readonly remove: Effect.Effect<LinearAgentStatus, LinearAgentError>;
     readonly setEnabled: (enabled: boolean) => Effect.Effect<LinearAgentStatus, LinearAgentError>;
+    /** This host's and each linked environment's load, and which ones take chats. */
+    readonly listMachines: Effect.Effect<LinearAgentListMachinesResult, LinearAgentError>;
+    readonly setMachines: (
+      environmentIds: ReadonlyArray<EnvironmentId>,
+    ) => Effect.Effect<LinearAgentStatus, LinearAgentError>;
     readonly listTeams: (
       organizationId: string,
     ) => Effect.Effect<LinearAgentListTeamsResult, LinearAgentError>;
@@ -183,6 +193,7 @@ const make = Effect.gen(function* () {
   const httpClient = yield* HttpClient.HttpClient;
   const policy = yield* ManagedPolicy.ManagedPolicy;
   const publicAccess = yield* PublicAccess.PublicAccess;
+  const peerLinks = yield* PeerLinks.PeerLinks;
   const resolveBase = publicAccess.resolveUrl;
 
   const notifyChanged = store.notifyChanged;
@@ -241,6 +252,7 @@ const make = Effect.gen(function* () {
     const installs = yield* store.listInstalls;
     const routes = yield* store.listRoutes;
     const projectDefaults = yield* store.listProjectDefaults;
+    const machineIds = yield* readMachineIds(store);
     const test = yield* readTestProgress(store);
     const lastDeliveryAt = yield* store.getConfig(CONFIG.lastDeliveryAt);
     const testStartedAt = Number(yield* store.getConfig(CONFIG.testStartedAt));
@@ -327,6 +339,7 @@ const make = Effect.gen(function* () {
       installs,
       routes,
       projectDefaults,
+      machineIds,
       resumeStep,
       lastDeliveryAt: lastDeliveryAt as LinearAgentStatus["lastDeliveryAt"],
       webhookMaybeDisabled,
@@ -556,6 +569,29 @@ const make = Effect.gen(function* () {
     return yield* mutateStatus(store.setConfig(CONFIG.enabled, enabled ? "1" : "0"));
   });
 
+  const listMachines: LinearAgentService["Service"]["listMachines"] = Effect.gen(function* () {
+    const links = yield* peerLinks.list.pipe(
+      Effect.mapError((error) => fail("unavailable", error.message)),
+    );
+    const counts = yield* store.activeCounts;
+    return {
+      hereActiveSessions: counts.get(null) ?? 0,
+      machines: links.map((link) => ({
+        environmentId: link.environmentId,
+        label: link.label,
+        status: link.status,
+        fullAccess: link.access === "full-access",
+        activeSessions: counts.get(link.environmentId) ?? 0,
+      })),
+    };
+  }).pipe(Effect.withSpan("LinearAgentService.listMachines"));
+
+  const setMachines: LinearAgentService["Service"]["setMachines"] = Effect.fn(
+    "LinearAgentService.setMachines",
+  )(function* (environmentIds) {
+    return yield* mutateStatus(writeMachineIds(store, environmentIds));
+  });
+
   const apiFailure = (error: LinearAgentApiError | LinearAgentError) =>
     error._tag === "LinearAgentError"
       ? error
@@ -749,6 +785,8 @@ const make = Effect.gen(function* () {
     disconnectWorkspace,
     remove,
     setEnabled,
+    listMachines,
+    setMachines,
     listTeams,
     saveRoute,
     listProjects,
@@ -783,6 +821,8 @@ export const layerDisabled = Layer.succeed(
     disconnectWorkspace: refuse,
     remove: refuse(),
     setEnabled: refuse,
+    listMachines: refuse(),
+    setMachines: refuse,
     listTeams: refuse,
     saveRoute: refuse,
     listProjects: refuse,

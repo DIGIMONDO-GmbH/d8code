@@ -151,6 +151,24 @@ meant. Plain `run <text>` that matches no pipeline is just part of the request.
 If the host is busy, a session waits and says so in Linear until capacity frees up. See
 [Host capacity](host-capacity.md).
 
+## Share the work with other machines
+
+Set up the Linear agent on one machine. Other machines you have linked can take chats from it, so
+you never set up Linear twice:
+
+1. Install J4 Code on the other machine and sign in to the providers you use there.
+2. Link it from this machine in **Connections** with **Full access**.
+3. Turn it on under **Machines** in the Linear agent settings.
+
+Each new chat goes to the least busy machine that is reachable, including this one. If that machine
+doesn't have the project yet, J4 clones its repository there, in the same folder under the home
+folder as here. Follow-ups, answers and stop always go to the machine the chat started on.
+
+Pipelines always run on this machine. This machine also still receives every webhook from Linear,
+so Linear work stops while it is off, even when the other machines are on. A chat on another machine
+can't take an approval from Linear: approve it in J4 Code on that machine, or route the team to a
+mode that needs no approval.
+
 ## 7. Test
 
 The last step starts a session on an issue you name, or waits for your next mention. It ticks off

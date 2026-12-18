@@ -26364,5 +26364,22 @@
   "df8a1f86c43a54a2": "Brak potoku",
   "2fbaf386b1d597c8": "Nie znaleziono projektów Linear.",
   "86eed957246f2147": "Odbijaj powiązane wątki",
-  "3b2d876ab0bc8151": "Wątek, który połączysz ze zgłoszeniem tego zespołu, pojawi się też jako sesja w Linear."
+  "3b2d876ab0bc8151": "Wątek, który połączysz ze zgłoszeniem tego zespołu, pojawi się też jako sesja w Linear.",
+  "4155ae235c0f260c": "Nie udało się zapisać maszyn.",
+  "56a8b83b2459ddac": "Nie udało się wyświetlić połączonych maszyn.",
+  "0f8bf9c96f5dc5c4": [["count"], " aktywnych"],
+  "555d1a273761137c": "Ta maszyna przyjmuje czaty",
+  "7ea08e617fed49ff": [["machine"], " przyjmuje czaty"],
+  "d7c3de96c1f32ed9": "Każdy nowy czat z Linear działa na najmniej obciążonej maszynie poniżej. Potoki zawsze działają na tej maszynie. Połączona maszyna potrzebuje pełnego dostępu i klonuje projekty, których jeszcze nie ma.",
+  "bbc0885624c59376": [
+    "Brak połączonych maszyn.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Połącz jedną w Połączeniach" },
+    " ",
+    "z pełnym dostępem, aby podzielić pracę."
+  ],
+  "ead00aa0bc3f8185": "Wymaga pełnego dostępu",
+  "58646490b29e62cf": "Osiągalna",
+  "a6088c8333eb8684": "Połączenie wygasło",
+  "3181c731a74fd44b": "Nieosiągalna"
 }

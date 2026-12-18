@@ -24689,5 +24689,22 @@
   "df8a1f86c43a54a2": "Falta el pipeline",
   "2fbaf386b1d597c8": "No se encontraron proyectos de Linear.",
   "86eed957246f2147": "Reflejar hilos vinculados",
-  "3b2d876ab0bc8151": "Un hilo que vincules a una incidencia de este equipo también aparece como sesión en Linear."
+  "3b2d876ab0bc8151": "Un hilo que vincules a una incidencia de este equipo también aparece como sesión en Linear.",
+  "4155ae235c0f260c": "No se pudieron guardar las máquinas.",
+  "56a8b83b2459ddac": "No se pudieron listar las máquinas vinculadas.",
+  "0f8bf9c96f5dc5c4": [["count"], " activos"],
+  "555d1a273761137c": "Esta máquina acepta chats",
+  "7ea08e617fed49ff": [["machine"], " acepta chats"],
+  "d7c3de96c1f32ed9": "Cada chat nuevo de Linear se ejecuta en la máquina menos ocupada de abajo. Las pipelines siempre se ejecutan en esta máquina. Una máquina vinculada necesita acceso total y clona los proyectos que aún no tiene.",
+  "bbc0885624c59376": [
+    "Aún no hay máquinas vinculadas.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Vincula una en Conexiones" },
+    " ",
+    "con acceso total para repartir el trabajo."
+  ],
+  "ead00aa0bc3f8185": "Necesita acceso total",
+  "58646490b29e62cf": "Accesible",
+  "a6088c8333eb8684": "Vínculo caducado",
+  "3181c731a74fd44b": "Inaccesible"
 }

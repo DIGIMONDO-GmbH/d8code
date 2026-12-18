@@ -8,6 +8,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import {
+  EnvironmentId,
   IsoDateTime,
   NonNegativeInt,
   PipelineId,
@@ -16,6 +17,7 @@ import {
   ThreadId,
   TrimmedNonEmptyString,
 } from "./baseSchemas.ts";
+import { PeerLinkStatus } from "./peerLink.ts";
 import { RuntimeMode } from "./providerPolicy.ts";
 
 /** Path (under the public base URL) a Linear webhook is delivered to; a secret token follows. */
@@ -144,6 +146,10 @@ export const LinearAgentSessionLink = Schema.Struct({
   kind: Schema.Literals(["thread", "pipeline"]),
   threadId: Schema.NullOr(ThreadId),
   pipelineRunId: Schema.NullOr(PipelineRunId),
+  /** The linked environment the thread runs in; null on this host. */
+  environmentId: Schema.NullOr(EnvironmentId).pipe(
+    Schema.withDecodingDefault(Effect.succeed(null)),
+  ),
   state: LinearAgentSessionState,
   updatedAt: IsoDateTime,
 });
@@ -201,6 +207,8 @@ export const LinearAgentStatus = Schema.Struct({
   projectDefaults: Schema.Array(LinearAgentProjectDefault).pipe(
     Schema.withDecodingDefault(Effect.succeed([])),
   ),
+  /** Linked environments that also take chats; this host always does. */
+  machineIds: Schema.Array(EnvironmentId).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   resumeStep: LinearAgentWizardStep,
   lastDeliveryAt: Schema.NullOr(IsoDateTime),
   /** No delivery arrived after a test; Linear may have disabled the webhook. */
@@ -301,6 +309,29 @@ export const LinearAgentSaveProjectDefaultInput = Schema.Struct({
   defaultPipelineId: Schema.NullOr(PipelineId),
 });
 export type LinearAgentSaveProjectDefaultInput = typeof LinearAgentSaveProjectDefaultInput.Type;
+
+/** A linked environment, as the machine picker shows it. */
+export const LinearAgentMachine = Schema.Struct({
+  environmentId: EnvironmentId,
+  label: Schema.String,
+  status: PeerLinkStatus,
+  /** Only a full-access link can clone projects and run work there unfenced. */
+  fullAccess: Schema.Boolean,
+  activeSessions: NonNegativeInt,
+});
+export type LinearAgentMachine = typeof LinearAgentMachine.Type;
+
+export const LinearAgentListMachinesResult = Schema.Struct({
+  /** Sessions running on this host. */
+  hereActiveSessions: NonNegativeInt,
+  machines: Schema.Array(LinearAgentMachine),
+});
+export type LinearAgentListMachinesResult = typeof LinearAgentListMachinesResult.Type;
+
+export const LinearAgentSetMachinesInput = Schema.Struct({
+  environmentIds: Schema.Array(EnvironmentId),
+});
+export type LinearAgentSetMachinesInput = typeof LinearAgentSetMachinesInput.Type;
 
 export const LinearAgentMirrorThreadInput = Schema.Struct({
   threadId: ThreadId,

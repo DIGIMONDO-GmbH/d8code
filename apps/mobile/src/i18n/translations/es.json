@@ -15141,5 +15141,13 @@
   "c75072179cc91384": ["Reflejado en ", ["identifier"]],
   "8257d584347b0e28": "No se pudo reflejar en Linear",
   "e72ec8d2f83c42ef": "Cargando proyectos…",
-  "59ef708803b96dda": "Elige un pipeline"
+  "59ef708803b96dda": "Elige un pipeline",
+  "4155ae235c0f260c": "No se pudieron guardar las máquinas.",
+  "56a8b83b2459ddac": "No se pudieron listar las máquinas vinculadas.",
+  "5862294e91bd183a": "Aún no hay máquinas vinculadas. Vincula una con acceso total para repartir el trabajo.",
+  "7e41a5807f25325d": "Cada chat nuevo de Linear se ejecuta en la máquina menos ocupada de abajo. Las pipelines siempre se ejecutan en esta máquina. Una máquina vinculada necesita acceso total y clona los proyectos que aún no tiene.",
+  "26ae99e654c28a70": "Esta máquina",
+  "0f8bf9c96f5dc5c4": [["count"], " activos"],
+  "9008405c2f945dbf": "Necesita acceso total",
+  "f5597a1137d32a3f": "Vínculo caducado"
 }

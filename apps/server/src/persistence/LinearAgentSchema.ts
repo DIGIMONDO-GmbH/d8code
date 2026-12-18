@@ -137,6 +137,13 @@ export const ensureLinearAgentSchema = Effect.gen(function* () {
   if (!routeColumns.some((column) => column.name === "mirror_linked_threads")) {
     yield* sql`ALTER TABLE linear_agent_team_routes ADD COLUMN mirror_linked_threads INTEGER NOT NULL DEFAULT 1`;
   }
+  const sessionColumns = yield* sql<{
+    readonly name: string;
+  }>`PRAGMA table_info(linear_agent_sessions)`;
+  // The linked environment a chat runs in; null on this host.
+  if (!sessionColumns.some((column) => column.name === "environment_id")) {
+    yield* sql`ALTER TABLE linear_agent_sessions ADD COLUMN environment_id TEXT`;
+  }
 
   // One row per issue while J4 creates a session there for a thread: the `created` webhook of that
   // session adopts the thread instead of launching work.

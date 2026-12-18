@@ -24521,5 +24521,22 @@
   "df8a1f86c43a54a2": "Pipeline saknas",
   "2fbaf386b1d597c8": "Inga Linear-projekt hittades.",
   "86eed957246f2147": "Spegla länkade trådar",
-  "3b2d876ab0bc8151": "En tråd som du länkar till ett ärende i det här teamet visas också som en session i Linear."
+  "3b2d876ab0bc8151": "En tråd som du länkar till ett ärende i det här teamet visas också som en session i Linear.",
+  "4155ae235c0f260c": "Det gick inte att spara datorerna.",
+  "56a8b83b2459ddac": "Det gick inte att lista de länkade datorerna.",
+  "0f8bf9c96f5dc5c4": [["count"], " aktiva"],
+  "555d1a273761137c": "Den här datorn tar emot chattar",
+  "7ea08e617fed49ff": [["machine"], " tar emot chattar"],
+  "d7c3de96c1f32ed9": "Varje ny chatt från Linear körs på den minst belastade datorn nedan. Pipelines körs alltid på den här datorn. En länkad dator behöver full åtkomst och klonar projekt som den inte har än.",
+  "bbc0885624c59376": [
+    "Inga länkade datorer än.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Länka en under Anslutningar" },
+    " ",
+    "med full åtkomst för att dela upp arbetet."
+  ],
+  "ead00aa0bc3f8185": "Behöver full åtkomst",
+  "58646490b29e62cf": "Nåbar",
+  "a6088c8333eb8684": "Länken har gått ut",
+  "3181c731a74fd44b": "Inte nåbar"
 }

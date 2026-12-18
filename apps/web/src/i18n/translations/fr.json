@@ -24801,5 +24801,22 @@
   "df8a1f86c43a54a2": "Pipeline manquant",
   "2fbaf386b1d597c8": "Aucun projet Linear trouvé.",
   "86eed957246f2147": "Refléter les fils liés",
-  "3b2d876ab0bc8151": "Un fil que vous liez à un ticket de cette équipe apparaît aussi comme session dans Linear."
+  "3b2d876ab0bc8151": "Un fil que vous liez à un ticket de cette équipe apparaît aussi comme session dans Linear.",
+  "4155ae235c0f260c": "Impossible d’enregistrer les machines.",
+  "56a8b83b2459ddac": "Impossible de lister les machines liées.",
+  "0f8bf9c96f5dc5c4": [["count"], " actives"],
+  "555d1a273761137c": "Cette machine prend des chats",
+  "7ea08e617fed49ff": [["machine"], " prend des chats"],
+  "d7c3de96c1f32ed9": "Chaque nouveau chat venant de Linear s’exécute sur la machine la moins occupée ci-dessous. Les pipelines s’exécutent toujours sur cette machine. Une machine liée doit avoir un accès complet et clone les projets qu’elle n’a pas encore.",
+  "bbc0885624c59376": [
+    "Aucune machine liée pour l’instant.",
+    " ",
+    { "t": "Link", "i": 1, "c": "Liez-en une dans Connexions" },
+    " ",
+    "avec un accès complet pour répartir le travail."
+  ],
+  "ead00aa0bc3f8185": "Accès complet requis",
+  "58646490b29e62cf": "Joignable",
+  "a6088c8333eb8684": "Lien expiré",
+  "3181c731a74fd44b": "Injoignable"
 }

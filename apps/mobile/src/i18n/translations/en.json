@@ -14908,5 +14908,13 @@
   "c75072179cc91384": ["Mirrored to ", ["identifier"]],
   "8257d584347b0e28": "Could not mirror to Linear",
   "e72ec8d2f83c42ef": "Loading projects…",
-  "59ef708803b96dda": "Choose a pipeline"
+  "59ef708803b96dda": "Choose a pipeline",
+  "4155ae235c0f260c": "Could not save the machines.",
+  "56a8b83b2459ddac": "Could not list the linked machines.",
+  "5862294e91bd183a": "No linked machines yet. Link one with full access to share the work.",
+  "7e41a5807f25325d": "Each new chat from Linear runs on the least busy machine below. Pipelines always run on this machine. A linked machine needs full access, and clones a project it does not have yet.",
+  "26ae99e654c28a70": "This machine",
+  "0f8bf9c96f5dc5c4": [["count"], " active"],
+  "9008405c2f945dbf": "Needs full access",
+  "f5597a1137d32a3f": "Link expired"
 }

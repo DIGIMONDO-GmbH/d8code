@@ -11,7 +11,14 @@ import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
 import * as LinearAgentOutbox from "./LinearAgentOutbox.ts";
 import * as LinearAgentService from "./LinearAgentService.ts";
 import { LinearAgentStore } from "./LinearAgentStore.ts";
-import { fakeApi, fakeHttp, fakeOAuth, memoryStore, fakePublicAccess } from "./testKit.ts";
+import {
+  fakeApi,
+  fakeHttp,
+  fakeOAuth,
+  memoryStore,
+  fakePublicAccess,
+  noPeerLinks,
+} from "./testKit.ts";
 
 const harness = (
   policy?: ManagedPolicyDocument,
@@ -26,6 +33,7 @@ const harness = (
   );
   return LinearAgentService.layer.pipe(
     Layer.provide(LinearAgentOutbox.layer),
+    Layer.provide(noPeerLinks),
     Layer.provideMerge(memoryStore),
     Layer.provide(http.layer),
     Layer.provide(fakeApi()),

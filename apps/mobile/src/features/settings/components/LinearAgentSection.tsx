@@ -7,6 +7,7 @@ import {
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type {
   EnvironmentId,
+  LinearAgentListMachinesResult,
   LinearAgentStatus,
   LinearAgentTeamOption,
   LinearAgentInstall,
@@ -195,6 +196,9 @@ function LinearAgentBlock(props: {
           />
         ))}
       </SettingsSection>
+      {status.installs.length === 0 ? null : (
+        <Machines environmentId={environmentId} status={status} locked={locked} />
+      )}
       {status.installs
         .filter((install) => install.status === "connected")
         .map((install) => (
@@ -207,6 +211,107 @@ function LinearAgentBlock(props: {
           />
         ))}
     </>
+  );
+}
+
+type MachinesState =
+  | { readonly kind: "loading" }
+  | { readonly kind: "ready"; readonly value: LinearAgentListMachinesResult }
+  | { readonly kind: "failed"; readonly message: string };
+
+/** Which linked machines take chats from Linear; the least busy one gets each new chat. */
+function Machines(props: {
+  readonly environmentId: EnvironmentId;
+  readonly status: LinearAgentStatus;
+  readonly locked: boolean;
+}) {
+  const gt = useGT();
+  const { environmentId, status } = props;
+  const listMachines = useAtomCommand(linearAgentEnvironment.listMachines, {
+    reportFailure: false,
+  });
+  const setMachines = useAtomCommand(linearAgentEnvironment.setMachines, {
+    reportFailure: false,
+  });
+  const [machines, setMachinesState] = useState<MachinesState>({ kind: "loading" });
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- asks the host to probe its linked machines, an external fetch.
+  useEffect(() => {
+    let cancelled = false;
+    void listMachines({ environmentId, input: {} }).then((result) => {
+      if (cancelled) return;
+      setMachinesState(
+        result._tag === "Success"
+          ? { kind: "ready", value: result.value }
+          : { kind: "failed", message: failureText(result, "") },
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `listMachines` is a new closure each render; the host is the real input.
+  }, [environmentId]);
+
+  const toggle = async (machineId: EnvironmentId, on: boolean) => {
+    setBusy(true);
+    setFailure(null);
+    const next = on
+      ? [...status.machineIds, machineId]
+      : status.machineIds.filter((id) => id !== machineId);
+    const result = await setMachines({ environmentId, input: { environmentIds: next } });
+    setBusy(false);
+    if (result._tag !== "Success")
+      setFailure(failureText(result, gt`Could not save the machines.`));
+  };
+
+  const footer = [
+    machines.kind === "failed"
+      ? machines.message || gt`Could not list the linked machines.`
+      : machines.kind === "ready" && machines.value.machines.length === 0
+        ? gt`No linked machines yet. Link one with full access to share the work.`
+        : gt`Each new chat from Linear runs on the least busy machine below. Pipelines always run on this machine. A linked machine needs full access, and clones a project it does not have yet.`,
+    failure,
+  ]
+    .filter((line): line is string => line !== null)
+    .join("\n\n");
+  return (
+    <SettingsSection title={gt`Machines`} footer={footer}>
+      <SettingsSwitchRow
+        icon="desktopcomputer"
+        label={gt`This machine`}
+        {...(machines.kind === "ready"
+          ? { subtitle: gt`${{ count: machines.value.hereActiveSessions }} active` }
+          : {})}
+        value
+        disabled
+        onValueChange={() => undefined}
+      />
+      {machines.kind === "ready"
+        ? machines.value.machines.map((machine) => {
+            const selected = status.machineIds.includes(machine.environmentId);
+            const state = !machine.fullAccess
+              ? gt`Needs full access`
+              : machine.status === "reachable"
+                ? gt`Reachable`
+                : machine.status === "expired"
+                  ? gt`Link expired`
+                  : gt`Unreachable`;
+            return (
+              <SettingsSwitchRow
+                key={machine.environmentId}
+                icon="desktopcomputer"
+                label={machine.label}
+                subtitle={`${state} · ${gt`${{ count: machine.activeSessions }} active`}`}
+                value={selected}
+                disabled={props.locked || busy || (!selected && !machine.fullAccess)}
+                onValueChange={(value) => void toggle(machine.environmentId, value)}
+              />
+            );
+          })
+        : null}
+    </SettingsSection>
   );
 }
 

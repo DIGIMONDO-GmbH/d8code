@@ -41,6 +41,8 @@ export interface SessionRow {
   readonly kind: "thread" | "pipeline";
   readonly threadId: string | null;
   readonly pipelineRunId: string | null;
+  /** The linked environment the thread runs in; null or absent on this host. */
+  readonly environmentId?: string | null;
   readonly state: LinearAgentSessionState;
   readonly origin: "mention" | "test" | "attached";
   readonly pending: ReadonlyArray<PendingElicitation>;
@@ -108,6 +110,7 @@ interface SessionSqlRow {
   readonly kind: string;
   readonly thread_id: string | null;
   readonly pipeline_run_id: string | null;
+  readonly environment_id?: string | null;
   readonly state: string;
   readonly origin: string;
   readonly pending_elicitation_json: string | null;
@@ -127,6 +130,7 @@ const toSession = (row: SessionSqlRow): SessionRow => ({
   kind: row.kind === "pipeline" ? "pipeline" : "thread",
   threadId: row.thread_id,
   pipelineRunId: row.pipeline_run_id,
+  environmentId: row.environment_id ?? null,
   state: row.state as LinearAgentSessionState,
   origin: row.origin === "test" ? "test" : row.origin === "attached" ? "attached" : "mention",
   pending: parseJson<ReadonlyArray<PendingElicitation>>(row.pending_elicitation_json, []),
@@ -298,12 +302,15 @@ export class LinearAgentStore extends Context.Service<
       readonly organizationId?: string;
       readonly limit?: number;
     }) => Effect.Effect<ReadonlyArray<SessionRow>>;
+    /** Working and waiting sessions per environment; the key `null` is this host. */
+    readonly activeCounts: Effect.Effect<ReadonlyMap<string | null, number>>;
     readonly updateSession: (
       sessionId: string,
       patch: {
         readonly state?: LinearAgentSessionState;
         readonly threadId?: string | null;
         readonly pipelineRunId?: string | null;
+        readonly environmentId?: string | null;
         readonly kind?: "thread" | "pipeline";
         readonly teamId?: string;
         readonly pending?: ReadonlyArray<PendingElicitation>;
@@ -689,6 +696,12 @@ const make = Effect.gen(function* () {
     `);
     return rows.map(toSession);
   });
+  const activeCounts: LinearAgentStore["Service"]["activeCounts"] = run(
+    sql<{ readonly environment_id: string | null; readonly count: number }>`
+      SELECT environment_id, COUNT(*) AS count FROM linear_agent_sessions
+      WHERE state IN ('working', 'awaiting-input') GROUP BY environment_id
+    `,
+  ).pipe(Effect.map((rows) => new Map(rows.map((row) => [row.environment_id, Number(row.count)]))));
   const updateSession: LinearAgentStore["Service"]["updateSession"] = Effect.fn(
     "LinearAgentStore.updateSession",
   )(function* (sessionId, patch, now) {
@@ -699,7 +712,8 @@ const make = Effect.gen(function* () {
       patch.state !== undefined ||
       patch.kind !== undefined ||
       patch.threadId !== undefined ||
-      patch.pipelineRunId !== undefined;
+      patch.pipelineRunId !== undefined ||
+      patch.environmentId !== undefined;
     yield* run(sql`
       UPDATE linear_agent_sessions SET
         state = COALESCE(${patch.state ?? null}, state),
@@ -709,6 +723,8 @@ const make = Effect.gen(function* () {
           THEN ${patch.threadId ?? null} ELSE thread_id END,
         pipeline_run_id = CASE WHEN ${patch.pipelineRunId === undefined ? 0 : 1} = 1
           THEN ${patch.pipelineRunId ?? null} ELSE pipeline_run_id END,
+        environment_id = CASE WHEN ${patch.environmentId === undefined ? 0 : 1} = 1
+          THEN ${patch.environmentId ?? null} ELSE environment_id END,
         pending_elicitation_json = CASE WHEN ${patch.pending === undefined ? 0 : 1} = 1
           THEN ${patch.pending === undefined || patch.pending.length === 0 ? null : stringify(patch.pending)}
           ELSE pending_elicitation_json END,
@@ -984,6 +1000,7 @@ const make = Effect.gen(function* () {
     findByThread,
     findByRun,
     listSessions,
+    activeCounts,
     updateSession,
     markMirrored,
     isMirrored,
