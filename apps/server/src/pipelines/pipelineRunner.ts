@@ -903,14 +903,23 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
           return null;
         }
         // The check that the attempt is still current also marks the message as sent.
+        let takenOver = false;
         const current = yield* withGuard(run.id, expect, () =>
-          store.updateStep(run.id, step.index, { resumeToken: null }),
+          Effect.gen(function* () {
+            if ((yield* store.getStepResumeToken(run.id, step.index)) !== token) {
+              takenOver = true;
+              return;
+            }
+            yield* store.updateStep(run.id, step.index, { resumeToken: null });
+          }),
         );
         if (!current) {
           // Paused again while the message was in flight: its turn missed that pause's stop.
           yield* stopThread(run, step, childThreadId, "superseded", token);
           return null;
         }
+        // Paused and resumed again meanwhile: that resume's driver sends its message and settles.
+        if (takenOver) return null;
         return sent.success.run.id;
       }),
     );
@@ -1707,8 +1716,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     readonly threadId: ThreadId;
     readonly output: string;
   }) {
-    const userPausedHandoffs: Array<{ run: PipelineRun; step: PipelineRunStep }> = [];
-    yield* section(
+    const heldByPause = yield* section(
       Effect.gen(function* () {
         const run = yield* readRun(input.runId);
         const step = run.steps.find((candidate) => candidate.childThreadId === input.threadId);
@@ -1740,6 +1748,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
           );
         }
         yield* requireNoBackgroundWork(run, input.threadId);
+        let held: { readonly run: PipelineRun; readonly step: PipelineRunStep } | null = null;
         if (reopen && run.pausedByUser) {
           // The user's pause holds: the step is done, but the run waits for them before the next one.
           yield* store.updateRunWithSteps(run.id, pausedAdvancePatch(run, now), [
@@ -1754,7 +1763,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
               },
             },
           ]);
-          userPausedHandoffs.push({ run, step });
+          held = { run, step };
         } else if (resume) {
           yield* store.updateRunWithSteps(
             run.id,
@@ -1777,9 +1786,13 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
         }
         yield* store.updateRun(run.id, { updatedAt: now });
         yield* notifyRunChanged(run.id);
+        return held;
       }),
     );
-    for (const { run, step } of userPausedHandoffs) {
+    if (heldByPause !== null) {
+      const { run, step } = heldByPause;
+      // No driver settles this step, so its end-of-step work happens here.
+      yield* Effect.uninterruptible(unwatchStepPullRequests(run, input.threadId));
       yield* syncParentWorkspace(run, step.index, input.threadId, step.attempt, "done");
       yield* compactLastStep(run.id);
     }

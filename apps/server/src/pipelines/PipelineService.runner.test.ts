@@ -977,6 +977,43 @@ it.effect("a handoff while the user has paused completes the step but holds the 
   ),
 );
 
+it.effect("a pause while the resume message is sent stops its turn, and nothing resends it", () =>
+  withService(
+    Effect.fn(function* (harness, service) {
+      const { run } = yield* service.start(startInput("cmd-pause-race"));
+      const first = yield* Queue.take(harness.launches);
+      assert.strictEqual(yield* Queue.take(harness.waitsStarted), first.threadId);
+      yield* service.pause({ runId: run.id, stepIndex: 0 });
+      assert.strictEqual(yield* Queue.take(harness.stopStarted), first.threadId);
+
+      harness.behavior.holdSends = true;
+      yield* service.continueRun({ runId: run.id, stepIndex: 0 });
+      assert.strictEqual(
+        (yield* Queue.take(harness.sentMessages)).input.text,
+        PIPELINE_RESUME_MESSAGE,
+      );
+      yield* service.pause({ runId: run.id, stepIndex: 0 });
+      assert.strictEqual(yield* Queue.take(harness.stopStarted), first.threadId);
+      yield* Deferred.succeed(harness.sendGate, undefined);
+      // The resumed turn began after the pause's stop, so it is stopped again.
+      assert.strictEqual(yield* Queue.take(harness.stopStarted), first.threadId);
+      harness.behavior.holdSends = false;
+      const held = yield* service.getRun(run.id);
+      assert.deepStrictEqual([held.status, held.pausedByUser], ["paused", true]);
+
+      // A later attempt that the driver re-waits must not get the abandoned resume message.
+      yield* service.retryStep({ runId: run.id, stepIndex: 0 });
+      const second = yield* Queue.take(harness.launches);
+      assert.strictEqual(yield* Queue.take(harness.waitsStarted), second.threadId);
+      yield* harness.settle(second.threadId, "interrupted");
+      yield* awaitRun(service, run.id, (current) => current.status === "paused");
+      yield* service.continueRun({ runId: run.id, stepIndex: 0 });
+      assert.strictEqual(yield* Queue.take(harness.waitsStarted), second.threadId);
+      assert.strictEqual(yield* Queue.size(harness.sentMessages), 0);
+    }),
+  ),
+);
+
 it.effect(
   "a pause while a step is still launching stops that launch's thread and launches nothing",
   () =>
@@ -1046,7 +1083,7 @@ it.effect("startup recovery re-waits running steps and relaunches unlaunched one
   return withService(
     Effect.fn(function* (harness) {
       // Run "a" waits on its existing child; "b" never launched; "c" stopped between write and launch;
-      // "d" was revising into its existing child.
+      // "d" was revising into its existing child; "e" was resuming after a user pause.
       const launched = [yield* Queue.take(harness.launches), yield* Queue.take(harness.launches)];
       assert.sameMembers(
         launched.map((entry) => entry.input.commandId),
@@ -1064,20 +1101,32 @@ it.effect("startup recovery re-waits running steps and relaunches unlaunched one
         yield* Queue.take(harness.waitsStarted),
         yield* Queue.take(harness.waitsStarted),
         yield* Queue.take(harness.waitsStarted),
+        yield* Queue.take(harness.waitsStarted),
       ];
       assert.include(waiting, decodeThreadId("child-a"));
       assert.include(waiting, decodeThreadId("child-d"));
-      // The revision goes out once, with the ids a replay would reuse.
-      const sent = yield* Queue.take(harness.sentMessages);
-      assert.deepStrictEqual(
-        [sent.input.threadId, sent.input.messageId, sent.input.commandId, sent.input.text],
+      assert.include(waiting, decodeThreadId("child-e"));
+      // The revision and the resume go out once each, with the ids a replay would reuse.
+      const sent = [
+        yield* Queue.take(harness.sentMessages),
+        yield* Queue.take(harness.sentMessages),
+      ]
+        .map(({ input }) => [input.threadId, input.messageId, input.commandId, input.text])
+        .toSorted(([a], [b]) => String(a).localeCompare(String(b)));
+      assert.deepStrictEqual(sent, [
         [
           "child-d",
           "pipeline-run-message:run-d:plan:2",
           "pipeline-run:run-d:revise-message:plan:2",
           "saved revision",
         ],
-      );
+        [
+          "child-e",
+          "pipeline-run-resume:run-e:plan:1:token-e",
+          "pipeline-run:run-e:resume-message:plan:1:token-e",
+          PIPELINE_RESUME_MESSAGE,
+        ],
+      ]);
       assert.strictEqual(yield* Queue.size(harness.sentMessages), 0);
       assert.strictEqual(yield* Queue.size(harness.launches), 0);
     }),
@@ -1104,6 +1153,14 @@ it.effect("startup recovery re-waits running steps and relaunches unlaunched one
             prompt: "saved revision",
             workspaceStrategy: { type: "root" },
             revising: true,
+          }),
+        ),
+        Effect.andThen(
+          seedRun(store, "run-e", "parent-e", {
+            status: "running",
+            attempt: 1,
+            childThreadId: decodeThreadId("child-e"),
+            resumeToken: "token-e",
           }),
         ),
       ),

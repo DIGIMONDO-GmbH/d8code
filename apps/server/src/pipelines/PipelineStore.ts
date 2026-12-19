@@ -78,7 +78,8 @@ export interface PipelineStepPatch {
   readonly revising?: boolean;
   /**
    * Set when the user resumes a paused step: the resume message is still to be sent into its
-   * thread. The token keeps that message's ids unique per resume; cleared once it is sent.
+   * thread. The token keeps that message's ids unique per resume; cleared once it is sent, and by
+   * any patch that sets `status` without saying otherwise, so a later attempt never sends it.
    */
   readonly resumeToken?: string | null;
 }
@@ -318,7 +319,8 @@ const decodeRunRow = Effect.fnUntraced(function* (
     workspaceStrategy,
     status: row.status,
     pauseReason: row.pause_reason,
-    pausedByUser: row.paused_by_user === 1,
+    // An older build clears no flag it does not know, so it only counts while the run is paused.
+    pausedByUser: row.status === "paused" && row.paused_by_user === 1,
     error: row.error,
     currentStepIndex: row.current_step_index,
     revisions,
@@ -344,6 +346,9 @@ const decodeRunRow = Effect.fnUntraced(function* (
   });
 });
 
+const booleanColumn = (value: boolean | undefined) =>
+  value === undefined ? undefined : value ? 1 : 0;
+
 const definedColumns = (columns: Record<string, unknown>): Record<string, unknown> =>
   Object.fromEntries(Object.entries(columns).filter(([, value]) => value !== undefined));
 
@@ -351,14 +356,9 @@ const runColumns = (patch: PipelineRunPatch) =>
   definedColumns({
     status: patch.status,
     pause_reason: patch.pauseReason,
-    paused_by_user:
-      patch.pausedByUser === undefined
-        ? patch.status === undefined
-          ? undefined
-          : 0
-        : patch.pausedByUser
-          ? 1
-          : 0,
+    paused_by_user: booleanColumn(
+      patch.pausedByUser ?? (patch.status === undefined ? undefined : false),
+    ),
     error: patch.error,
     current_step_index: patch.currentStepIndex,
     updated_at: patch.updatedAt,
@@ -390,7 +390,8 @@ const stepColumns = (patch: PipelineStepPatch) =>
     started_at: patch.startedAt,
     completed_at: patch.completedAt,
     revising: patch.revising === undefined ? undefined : patch.revising ? 1 : 0,
-    resume_token: patch.resumeToken,
+    resume_token:
+      patch.resumeToken !== undefined || patch.status === undefined ? patch.resumeToken : null,
   });
 
 export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Layer.effect(

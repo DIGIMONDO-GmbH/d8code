@@ -94,14 +94,18 @@ describe("Pipeline schema", () => {
       `;
       yield* runMigrations();
       yield* runMigrations();
-      const steps = yield* sql<{ readonly handed_off: number; readonly revising: number }>`
-        SELECT handed_off, revising FROM pipeline_run_steps
+      const steps = yield* sql<{
+        readonly handed_off: number;
+        readonly revising: number;
+        readonly resume_token: string | null;
+      }>`
+        SELECT handed_off, revising, resume_token FROM pipeline_run_steps
       `;
-      assert.deepStrictEqual(steps, [{ handed_off: 0, revising: 0 }]);
-      const runs = yield* sql<{ readonly revisions_json: string }>`
-        SELECT revisions_json FROM pipeline_runs
+      assert.deepStrictEqual(steps, [{ handed_off: 0, revising: 0, resume_token: null }]);
+      const runs = yield* sql<{ readonly revisions_json: string; readonly paused_by_user: number }>`
+        SELECT revisions_json, paused_by_user FROM pipeline_runs
       `;
-      assert.deepStrictEqual(runs, [{ revisions_json: "[]" }]);
+      assert.deepStrictEqual(runs, [{ revisions_json: "[]", paused_by_user: 0 }]);
     }).pipe(Effect.provide(NodeSqliteClient.layer({ filename: ":memory:" }))),
   );
 
