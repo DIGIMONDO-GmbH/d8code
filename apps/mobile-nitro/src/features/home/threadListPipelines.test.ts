@@ -318,6 +318,43 @@ describe("buildPipelineThreadListItems", () => {
     expect(build("running").pausedCount).toBe(0);
   });
 
+  it("leaves a paused run's Pinned, Snoozed and Settled placement alone", () => {
+    const pausedCount = (flowPatch: Partial<EnvironmentThreadShell>) =>
+      buildPipelineThreadListItems({
+        threads: [
+          makeThread({
+            id: ThreadId.make("flow"),
+            title: "Flow: x",
+            pipeline: { ...run, stepId: null },
+            ...flowPatch,
+          }),
+        ],
+        environmentId: null,
+        searchQuery: "",
+        now: NOW,
+        pipelineRuns: indexPipelineLiveRuns([
+          {
+            environmentId,
+            runs: [
+              {
+                id: "run-1" as never,
+                status: "paused",
+                currentStepIndex: 0,
+                steps: [],
+                pausedByUser: true,
+                pauseReason: "step_stopped",
+              } as never,
+            ],
+          },
+        ]),
+      }).pausedCount;
+
+    expect(pausedCount({})).toBe(1);
+    expect(pausedCount({ pinnedAt: "2026-06-01T00:00:00.000Z" })).toBe(0);
+    expect(pausedCount({ snoozedUntil: "2026-06-03T00:00:00.000Z" })).toBe(0);
+    expect(pausedCount({ settledOverride: "settled" })).toBe(0);
+  });
+
   it("lists a thread whose background work outlived the threshold on the Possibly stuck shelf", () => {
     const withWork = (id: string, endedAt: string, taskId = "dev-server") =>
       makeThread({
