@@ -1219,7 +1219,10 @@ export function resolveSidebarPipelineStepStatus<
   T extends ThreadListStatusInput & PipelineNestable,
 >(
   steps: ReadonlyArray<T>,
-  run?: Pick<PipelineRunSummary, "status" | "currentStepIndex" | "steps" | "pauseReason"> | null,
+  run?: Pick<
+    PipelineRunSummary,
+    "status" | "currentStepIndex" | "steps" | "pauseReason" | "pausedByUser"
+  > | null,
   waitOf?: PipelineStepWaitOf<T>,
 ): PipelineStepStatus | null {
   return aggregatePipelineStepStatus(steps, resolveThreadListStatus, run, waitOf);

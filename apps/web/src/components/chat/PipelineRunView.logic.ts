@@ -80,6 +80,8 @@ export function pipelineStepStatusDisplay(
   wait: PipelineStepWait | null = null,
   /** The run is paused at this step: a failed or stopped one waits on the user. */
   pausedAtStep = false,
+  /** The user paused the run, so the step it paused at reads as paused and does not call for them. */
+  pausedByUser = false,
   resolve: MessageResolver = m,
 ): PipelineStepStatusDisplay {
   if (step.status === "running" && awaitingHandoff && wait === "possibly_stuck") {
@@ -100,10 +102,12 @@ export function pipelineStepStatusDisplay(
       tone: "attention",
     };
   }
+  const userPaused = pausedAtStep && pausedByUser;
   return {
-    label: pipelineStepStatusLabel(step, resolve),
+    label: pipelineStepStatusLabel(step, resolve, userPaused),
     tone:
       pausedAtStep &&
+      !userPaused &&
       (step.status === "failed" || step.status === "stopped" || step.status === "cancelled")
         ? "attention"
         : "default",

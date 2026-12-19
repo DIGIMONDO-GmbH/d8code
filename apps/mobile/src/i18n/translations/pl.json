@@ -16304,5 +16304,35 @@
     " blokuje dźwięk do czasu interakcji ze stroną"
   ],
   "dfbb83681f23e0da": ["Nie odtworzono: urządzenie ", ["device"], " nie mogło odtworzyć dźwięku"],
-  "3c4c1cc52031f91f": "Tylko ktoś, kto może uruchamiać agentów na tym komputerze, może na nią odpowiedzieć."
+  "3c4c1cc52031f91f": "Tylko ktoś, kto może uruchamiać agentów na tym komputerze, może na nią odpowiedzieć.",
+  "57201693c42ebea7": ["Wstrzymano na kroku ", ["name"]],
+  "d638abe41cb99027": "Wstrzymane",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Wstrzymano ", ["count"], " uruchomienia potoku"],
+        "many": ["Wstrzymano ", ["count"], " uruchomień potoku"],
+        "one": ["Wstrzymano ", ["count"], " uruchomienie potoku"],
+        "other": ["Wstrzymano ", ["count"], " uruchomień potoku"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano wstrzymać ", ["count"], " uruchomienia potoku"],
+        "many": ["Próbowano wstrzymać ", ["count"], " uruchomień potoku"],
+        "one": ["Próbowano wstrzymać ", ["count"], " uruchomienie potoku"],
+        "other": ["Próbowano wstrzymać ", ["count"], " uruchomień potoku"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Wznów",
+  "12d6fcdcdff30325": "Wstrzymaj",
+  "b624c15fae1c8785": ["Natychmiast zatrzymuje ", ["name"], ". „Wznów” pozwala kontynuować."],
+  "06b1c5b89a3ba590": "Nie udało się wstrzymać potoku"
 }

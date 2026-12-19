@@ -417,7 +417,7 @@ const NO_CONTENT_ONLY_KEYS: ReadonlySet<string> = new Set();
 
 type RunStatusInput = Pick<
   PipelineRunSummary,
-  "status" | "currentStepIndex" | "steps" | "pauseReason"
+  "status" | "currentStepIndex" | "steps" | "pauseReason" | "pausedByUser"
 >;
 
 /** What a pipeline's parent row shows for its steps and live run; the row merges it with its own status. */

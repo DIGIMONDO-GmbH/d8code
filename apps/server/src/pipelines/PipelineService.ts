@@ -121,6 +121,10 @@ export class PipelineService extends Context.Service<
     readonly cancel: (
       input: PipelineRunCancelInput,
     ) => Effect.Effect<PipelineRunResult, PipelineError>;
+    /** Stops the running step now; Continue resumes it in the same thread. */
+    readonly pause: (
+      input: PipelineRunStepActionInput,
+    ) => Effect.Effect<PipelineRunResult, PipelineError>;
     readonly setStepPauseBefore: (
       input: PipelineRunSetPauseBeforeInput,
     ) => Effect.Effect<PipelineRunResult, PipelineError>;
@@ -275,6 +279,7 @@ export const layerWithStarters = (
         name: run.definition.name,
         status: run.status,
         pauseReason: run.pauseReason,
+        pausedByUser: run.pausedByUser,
         currentStepIndex: run.currentStepIndex,
         steps: run.steps.map((step) => ({
           stepId: step.stepId,
@@ -407,6 +412,7 @@ export const layerWithStarters = (
         rerunFromStep: runner.rerunFromStep,
         reviseStep: runner.reviseStep,
         cancel: runner.cancel,
+        pause: runner.pause,
         setStepPauseBefore: runner.setStepPauseBefore,
       });
     }),

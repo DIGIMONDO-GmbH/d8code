@@ -24758,5 +24758,30 @@
   "dfbb83681f23e0da": ["Não reproduzido: ", ["device"], " não conseguiu reproduzir o áudio"],
   "ab82fb09718126e5": "Os avisos de voz estão ativados. Clique para desativá-los.",
   "3c4c1cc52031f91f": "Somente quem pode executar agentes nesta máquina pode respondê-la.",
-  "23774e172638f742": "Quando um agente diz uma frase curta em voz alta, ela é reproduzida aqui se este for o último dispositivo que você usou. É usada a sua voz de leitura em voz alta, ou a voz do sistema quando a leitura em voz alta está desativada."
+  "23774e172638f742": "Quando um agente diz uma frase curta em voz alta, ela é reproduzida aqui se este for o último dispositivo que você usou. É usada a sua voz de leitura em voz alta, ou a voz do sistema quando a leitura em voz alta está desativada.",
+  "57201693c42ebea7": ["Pausada em ", ["name"]],
+  "d638abe41cb99027": "Pausada",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pausou ", ["count"], " execução de pipeline"],
+        "other": ["Pausou ", ["count"], " execuções de pipeline"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou pausar ", ["count"], " execução de pipeline"],
+        "other": ["Tentou pausar ", ["count"], " execuções de pipeline"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Retomar",
+  "de9f08932e59e415": "Não foi possível pausar o pipeline",
+  "12d6fcdcdff30325": "Pausar"
 }

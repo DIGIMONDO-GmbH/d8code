@@ -144,7 +144,7 @@ in **Settings → Threads**; the run picks up the resumed turn's result.
 - **Refine before continuing.** When a run is paused, before a step or after a failure, keep
   chatting in the previous step's thread. **Continue** then passes that thread's latest answer on.
   A paused run is marked as needing attention in the sidebar, unless its step is waiting on a
-  pull request. Tap the attention badge on a run to open the step that needs you. After a retry
+  pull request or you paused it yourself. Tap the attention badge on a run to open the step that needs you. After a retry
   or a rerun, the run lists each step once; earlier attempts are folded under it.
 - **Retry** runs a failed step again in a new thread, in the same workspace. When the run uses a
   T3 Code worktree, you can choose **Retry from step start**: it first puts the files back to how
@@ -157,10 +157,22 @@ in **Settings → Threads**; the run picks up the resumed turn's result.
 - **Rerun from here** on an earlier step of a paused, cancelled or completed run starts that step
   and every step after it again. The steps before it keep their results.
 - **Cancel** stops the active step.
-- **Pause** a step that has not started yet if you want to check the result before it runs.
+- **Pause** stops the running step now. Use it when you want to look at something before the run
+  goes on. The step's agent is stopped in the middle of its turn, so its files may be half changed.
+  The run shows **Paused** and does not ask for your attention. **Resume** sends the same step
+  thread a message to carry on where it left off; the run continues after the step hands off. While
+  the run is paused you can chat in the step's thread. If its agent hands off, the step is done but
+  the run still waits before the next step until you **Resume**. **Retry**, **Skip**, **Rerun from
+  here**, feedback and **Cancel** work as they do for a stopped step; where **Retry from step start**
+  is offered, it undoes the half-finished changes. A run that waits between
+  steps, or whose step is still starting, pauses without stopping anything and **Resume** starts the
+  next step.
+- **Pause before** on a step that has not started yet stops the run before it runs, so you can check
+  the previous result first. It is a setting for later steps; **Pause** acts on the step running now.
 
-Agents cannot move past a pause on a run you started, with one exception: the run's coordinator
-(below) can continue it when you ask it to in its chat.
+Agents can pause a run they can operate, except a step pausing its own run. They cannot move past a
+pause on a run you started, or run its steps again while you paused it, with one exception: the
+run's coordinator (below) can do so when you ask it to in its chat.
 
 ### Give feedback to an earlier step
 
@@ -181,7 +193,7 @@ thread.
 ### Coordinator
 
 A run's page is a chat with its coordinator, an agent that knows the run and can check on it,
-send feedback to steps, continue past a pause when you ask it to, rerun or cancel. It acts when
+send feedback to steps, pause, continue past a pause when you ask it to, rerun or cancel. It acts when
 you message it, or when a step passes a request on (below), and it does not edit files itself.
 Change its model in the composer like in any thread. The step list stays pinned above the chat,
 where each step's feedback is listed.

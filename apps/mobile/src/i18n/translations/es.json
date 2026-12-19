@@ -15203,5 +15203,31 @@
     " bloqueó el audio hasta que interactúes con la página"
   ],
   "dfbb83681f23e0da": ["No reproducido: ", ["device"], " no pudo reproducir el audio"],
-  "3c4c1cc52031f91f": "Solo quien pueda ejecutar agentes en esta máquina puede responderla."
+  "3c4c1cc52031f91f": "Solo quien pueda ejecutar agentes en esta máquina puede responderla.",
+  "57201693c42ebea7": ["En pausa en ", ["name"]],
+  "d638abe41cb99027": "En pausa",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pausó ", ["count"], " ejecución de pipeline"],
+        "other": ["Pausó ", ["count"], " ejecuciones de pipeline"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó pausar ", ["count"], " ejecución de pipeline"],
+        "other": ["Intentó pausar ", ["count"], " ejecuciones de pipeline"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Reanudar",
+  "12d6fcdcdff30325": "Pausar",
+  "b624c15fae1c8785": ["Detiene ", ["name"], " de inmediato. «Reanudar» lo continúa."],
+  "06b1c5b89a3ba590": "No se pudo pausar el pipeline"
 }

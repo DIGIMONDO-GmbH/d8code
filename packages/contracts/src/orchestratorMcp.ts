@@ -1190,6 +1190,15 @@ export const OrchestratorMcpContinuePipelineInput = Schema.Struct({
 });
 export type OrchestratorMcpContinuePipelineInput = typeof OrchestratorMcpContinuePipelineInput.Type;
 
+export const OrchestratorMcpPausePipelineInput = Schema.Struct({
+  environmentId: OrchestratorMcpEnvironmentTarget,
+  runId: PipelineRunId,
+  stepIndex: NonNegativeInt.annotate({
+    description: "The run's `currentStepIndex`. A stale index is rejected.",
+  }),
+});
+export type OrchestratorMcpPausePipelineInput = typeof OrchestratorMcpPausePipelineInput.Type;
+
 export const OrchestratorMcpRerunPipelineInput = Schema.Struct({
   environmentId: OrchestratorMcpEnvironmentTarget,
   runId: PipelineRunId,
@@ -1285,6 +1294,7 @@ export const OrchestratorMcpPipelineRun = Schema.Struct({
   link: Schema.optional(Schema.String),
   status: PipelineRunStatus,
   pauseReason: Schema.NullOr(PipelinePauseReason),
+  pausedByUser: Schema.optional(Schema.Boolean),
   error: Schema.NullOr(Schema.String),
   currentStepIndex: NonNegativeInt,
   steps: Schema.Array(OrchestratorMcpPipelineStep),

@@ -240,3 +240,7 @@ export function pipelineReferencedStepIndexes(
   }
   return [...indexes].toSorted((left, right) => left - right);
 }
+
+/** Sent into a step's own thread when the user resumes it after a pause. */
+export const PIPELINE_RESUME_MESSAGE =
+  "The pipeline run was resumed. Continue this step where you left off, and hand off with `handoff_pipeline_step` when it is done.";

@@ -23,6 +23,7 @@ export type T3McpToolSummaryAction =
   | "pipeline-status"
   | "pipeline-run-list"
   | "pipeline-continue"
+  | "pipeline-pause"
   | "pipeline-escalate"
   | "pipeline-cancel"
   | "thread-create"
@@ -263,6 +264,7 @@ const T3_MCP_TOOLS: Readonly<Record<string, T3McpToolDefinition>> = {
     ["Continue", "Continuing", "Continued", "a pipeline run"],
     "pipeline-continue",
   ),
+  pause_pipeline: tool(["Pause", "Pausing", "Paused", "a pipeline run"], "pipeline-pause"),
   cancel_pipeline: tool(
     ["Cancel", "Canceling", "Requested cancellation of", "a pipeline run"],
     "pipeline-cancel",

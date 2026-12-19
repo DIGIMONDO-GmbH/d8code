@@ -1057,6 +1057,8 @@ function pipelineSegmentColor(theme: Theme, status: PipelineProgressStatus): str
       return theme.danger;
     case "stopped":
       return theme.muted;
+    case "paused":
+      return theme.warningForeground;
     case "skipped":
       return themeColorWithAlpha(theme.muted, 0.35);
     case "pending":

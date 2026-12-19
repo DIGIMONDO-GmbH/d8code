@@ -3422,6 +3422,10 @@ export const layerWsRpc = (
           Effect.annotateCurrentSpan({ "pipeline_run.id": input.runId }).pipe(
             Effect.andThen(pipelines.cancel(input)),
           ),
+        [WS_METHODS.pipelineRunsPause]: (input) =>
+          Effect.annotateCurrentSpan({ "pipeline_run.id": input.runId }).pipe(
+            Effect.andThen(pipelines.pause(input)),
+          ),
         [WS_METHODS.pipelineRunsSetPauseBefore]: (input) =>
           Effect.annotateCurrentSpan({ "pipeline_run.id": input.runId }).pipe(
             Effect.andThen(pipelines.setStepPauseBefore(input)),

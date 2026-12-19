@@ -15062,5 +15062,31 @@
     " blockerade ljud tills du interagerar med sidan"
   ],
   "dfbb83681f23e0da": ["Inte uppläst: ", ["device"], " kunde inte spela upp ljudet"],
-  "3c4c1cc52031f91f": "Bara den som kan köra agenter på den här datorn kan svara på den."
+  "3c4c1cc52031f91f": "Bara den som kan köra agenter på den här datorn kan svara på den.",
+  "57201693c42ebea7": ["Pausad vid ", ["name"]],
+  "d638abe41cb99027": "Pausad",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Pausade ", ["count"], " pipelinekörning"],
+        "other": ["Pausade ", ["count"], " pipelinekörningar"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte pausa ", ["count"], " pipelinekörning"],
+        "other": ["Försökte pausa ", ["count"], " pipelinekörningar"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Återuppta",
+  "12d6fcdcdff30325": "Pausa",
+  "b624c15fae1c8785": ["Stoppar ", ["name"], " direkt. ”Återuppta” fortsätter körningen."],
+  "06b1c5b89a3ba590": "Kunde inte pausa pipelinen"
 }

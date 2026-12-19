@@ -76,6 +76,7 @@ import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import * as PipelineStore from "./PipelineStore.ts";
 import { compactStepThread, latestRunIsCompaction } from "./PipelineStepCompaction.ts";
 import {
+  PIPELINE_RESUME_MESSAGE,
   pipelineEscalationMessage,
   pipelineHandoffInstructions,
   pipelineReferencedStepIndexes,
@@ -167,6 +168,14 @@ const advancePatch = (run: PipelineRun, now: string): PipelineStore.PipelineRunP
     pauseReason: gated ? "awaiting_continue" : null,
     error: null,
   };
+};
+
+/** Like `advancePatch`, but a run the user paused stays paused before the next step. */
+const pausedAdvancePatch = (run: PipelineRun, now: string): PipelineStore.PipelineRunPatch => {
+  const patch = advancePatch(run, now);
+  return patch.status === "completed"
+    ? patch
+    : { ...patch, status: "paused", pauseReason: "awaiting_continue", pausedByUser: true };
 };
 
 /** Placeholder until the generated title lands, and the fallback if generation fails. */
@@ -343,24 +352,34 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     run: PipelineRun,
     step: PipelineRunStep,
     threadId: ThreadId,
-    action: "cancel" | "retry" | "skip" | "rerun" | "revise" | "superseded",
+    action: "cancel" | "pause" | "retry" | "skip" | "rerun" | "revise" | "superseded",
+    /** For actions that repeat within one attempt, so a repeat is not deduplicated. */
+    unique?: string,
   ) =>
     bestEffort(
       "Could not stop pipeline step thread",
       threads.dispatch({
         type: "thread.stop",
-        commandId: commandIdFor(run.id, action, step.stepId, step.attempt),
+        commandId: commandIdFor(
+          run.id,
+          action,
+          step.stepId,
+          step.attempt,
+          ...(unique === undefined ? [] : [unique]),
+        ),
         threadId,
         reason:
           action === "cancel"
             ? "The pipeline run was stopped."
-            : action === "rerun"
-              ? "The pipeline was rerun from an earlier step."
-              : action === "revise"
-                ? "An earlier step of the pipeline was revised."
-                : action === "superseded"
-                  ? "The pipeline run moved on while this step's message was sent."
-                  : `The pipeline step was ${action === "retry" ? "retried" : "skipped"}.`,
+            : action === "pause"
+              ? "The pipeline run was paused."
+              : action === "rerun"
+                ? "The pipeline was rerun from an earlier step."
+                : action === "revise"
+                  ? "An earlier step of the pipeline was revised."
+                  : action === "superseded"
+                    ? "The pipeline run moved on while this step's message was sent."
+                    : `The pipeline step was ${action === "retry" ? "retried" : "skipped"}.`,
       }),
     );
 
@@ -842,6 +861,72 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     yield* settleRunning(run, step.index, childThreadId, step.attempt, sentRunId);
   });
 
+  /**
+   * Sends the fixed resume message into the paused step's own thread, then settles on its run.
+   * The token is saved with the resume, so a replay after a restart sends the same ids.
+   */
+  const resumeAfterPause = Effect.fn("PipelineRunner.resumeAfterPause")(function* (
+    run: PipelineRun,
+    step: PipelineRunStep,
+    childThreadId: ThreadId,
+    token: string,
+  ) {
+    const expect: StepExpectation = {
+      cursor: step.index,
+      attempt: step.attempt,
+      stepStatus: "running",
+    };
+    const sentRunId = yield* Effect.uninterruptible(
+      Effect.gen(function* () {
+        const sent = yield* Effect.result(
+          threads.sendToThread({
+            projectId: run.projectId,
+            commandId: commandIdFor(run.id, "resume-message", step.stepId, step.attempt, token),
+            threadId: childThreadId,
+            messageId: MessageId.make(
+              `pipeline-run-resume:${run.id}:${step.stepId}:${step.attempt}:${token}`,
+            ),
+            text: PIPELINE_RESUME_MESSAGE,
+            attachments: [],
+            mode: "auto",
+            createdBy: run.createdBy,
+            creationSource: run.creationSource,
+          }),
+        );
+        if (Result.isFailure(sent)) {
+          yield* endStep(
+            run.id,
+            expect,
+            "failed",
+            failureMessage(sent.failure, "The step's thread could not be reached."),
+          );
+          return null;
+        }
+        // The check that the attempt is still current also marks the message as sent.
+        let takenOver = false;
+        const current = yield* withGuard(run.id, expect, () =>
+          Effect.gen(function* () {
+            if ((yield* store.getStepResumeToken(run.id, step.index)) !== token) {
+              takenOver = true;
+              return;
+            }
+            yield* store.updateStep(run.id, step.index, { resumeToken: null });
+          }),
+        );
+        if (!current) {
+          // Paused again while the message was in flight: its turn missed that pause's stop.
+          yield* stopThread(run, step, childThreadId, "superseded", token);
+          return null;
+        }
+        // Paused and resumed again meanwhile: that resume's driver sends its message and settles.
+        if (takenOver) return null;
+        return sent.success.run.id;
+      }),
+    );
+    if (sentRunId === null) return;
+    yield* settleRunning(run, step.index, childThreadId, step.attempt, sentRunId);
+  });
+
   const launchPending = Effect.fn("PipelineRunner.launchPending")(function* (
     run: PipelineRun,
     cursor: number,
@@ -1030,10 +1115,15 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
             } else {
               yield* launchStep(run, cursor, step.attempt, saved);
             }
-          } else if (yield* store.isStepRevising(runId, cursor)) {
-            yield* resumeRunning(run, step, step.childThreadId);
           } else {
-            yield* settleRunning(run, cursor, step.childThreadId, step.attempt);
+            const resumeToken = yield* store.getStepResumeToken(runId, cursor);
+            if (resumeToken !== null) {
+              yield* resumeAfterPause(run, step, step.childThreadId, resumeToken);
+            } else if (yield* store.isStepRevising(runId, cursor)) {
+              yield* resumeRunning(run, step, step.childThreadId);
+            } else {
+              yield* settleRunning(run, cursor, step.childThreadId, step.attempt);
+            }
           }
           break;
         }
@@ -1367,6 +1457,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
               workspaceStrategy: input.workspaceStrategy,
               status: gated ? "paused" : "running",
               pauseReason: gated ? "awaiting_continue" : null,
+              pausedByUser: false,
               error: null,
               currentStepIndex: 0,
               createdBy: options?.createdBy ?? "user",
@@ -1447,11 +1538,20 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
               { runId: run.id },
             );
           }
-          // Re-wait the same thread and take its latest result.
+          // Re-wait the same thread and take its latest result. After a user pause the thread also
+          // gets a message to carry on, which the driver sends once under this token.
+          const resumeToken =
+            run.pausedByUser && step.status === "stopped" ? yield* random.uuidV4() : null;
           yield* store.updateRunWithSteps(run.id, resumed, [
             {
               index: step.index,
-              patch: { status: "running", error: null, completedAt: null, revising: false },
+              patch: {
+                status: "running",
+                error: null,
+                completedAt: null,
+                revising: false,
+                ...(resumeToken === null ? {} : { resumeToken }),
+              },
             },
           ]);
         } else {
@@ -1616,7 +1716,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     readonly threadId: ThreadId;
     readonly output: string;
   }) {
-    yield* section(
+    const heldByPause = yield* section(
       Effect.gen(function* () {
         const run = yield* readRun(input.runId);
         const step = run.steps.find((candidate) => candidate.childThreadId === input.threadId);
@@ -1648,7 +1748,23 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
           );
         }
         yield* requireNoBackgroundWork(run, input.threadId);
-        if (resume) {
+        let held: { readonly run: PipelineRun; readonly step: PipelineRunStep } | null = null;
+        if (reopen && run.pausedByUser) {
+          // The user's pause holds: the step is done, but the run waits for them before the next one.
+          yield* store.updateRunWithSteps(run.id, pausedAdvancePatch(run, now), [
+            {
+              index: step.index,
+              patch: {
+                ...handedOff,
+                revising: false,
+                status: "completed",
+                error: null,
+                completedAt: now,
+              },
+            },
+          ]);
+          held = { run, step };
+        } else if (resume) {
           yield* store.updateRunWithSteps(
             run.id,
             { updatedAt: now, status: "running", pauseReason: null, error: null },
@@ -1670,8 +1786,16 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
         }
         yield* store.updateRun(run.id, { updatedAt: now });
         yield* notifyRunChanged(run.id);
+        return held;
       }),
     );
+    if (heldByPause !== null) {
+      const { run, step } = heldByPause;
+      // No driver settles this step, so its end-of-step work happens here.
+      yield* Effect.uninterruptible(unwatchStepPullRequests(run, input.threadId));
+      yield* syncParentWorkspace(run, step.index, input.threadId, step.attempt, "done");
+      yield* compactLastStep(run.id);
+    }
     return yield* result(input.runId);
   });
 
@@ -2101,6 +2225,58 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     return yield* result(input.runId);
   });
 
+  /**
+   * Stops the running step now and holds the run until Continue. A step with a thread is stopped
+   * like a cancel does, and Continue sends that thread a message to carry on. Between steps, or
+   * while a launch is in flight, the step goes back to pending so nothing launches until Continue.
+   */
+  const pause = Effect.fn("PipelineRunner.pause")(function* (input: PipelineRunStepActionInput) {
+    const unique = yield* random.uuidV4();
+    yield* Effect.uninterruptible(
+      Effect.gen(function* () {
+        const paused = yield* section(
+          Effect.gen(function* () {
+            const run = yield* readRun(input.runId);
+            yield* requireStatus(run, ["running"], "Only a running run can be paused.");
+            yield* requireCursor(run, input.stepIndex);
+            const step = run.steps[run.currentStepIndex];
+            const now = yield* nowIso;
+            const stoppable =
+              step?.status === "running" && step.childThreadId !== null ? step : null;
+            if (stoppable !== null) {
+              yield* store.updateRunWithSteps(
+                run.id,
+                { ...pausePatch(now, "step_stopped", null), pausedByUser: true },
+                [{ index: stoppable.index, patch: { status: "stopped", completedAt: now } }],
+              );
+            } else {
+              yield* store.updateRunWithSteps(
+                run.id,
+                { ...pausePatch(now, "awaiting_continue", null), pausedByUser: true },
+                // A launch in flight finds the step no longer running and stops its own thread.
+                step?.status === "running"
+                  ? [{ index: step.index, patch: { status: "pending" } }]
+                  : [],
+              );
+            }
+            // Inside the section: a Continue that follows cannot have its new driver stopped by this.
+            yield* stopDriver(run.id);
+            yield* notifyRunChanged(run.id);
+            return stoppable === null ? null : { run, step: stoppable };
+          }),
+        );
+        if (paused === null) return;
+        const { run, step } = paused;
+        const threadId = step.childThreadId;
+        if (threadId === null) return;
+        yield* stopThread(run, step, threadId, "pause", unique);
+        yield* unwatchStepPullRequests(run, threadId);
+        yield* recordStartCheckpoint(run.id, step, threadId);
+      }),
+    );
+    return yield* result(input.runId);
+  });
+
   const setStepPauseBefore = Effect.fn("PipelineRunner.setStepPauseBefore")(function* (
     input: PipelineRunSetPauseBeforeInput,
   ) {
@@ -2251,6 +2427,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     rerunFromStep,
     reviseStep,
     cancel,
+    pause,
     setStepPauseBefore,
     startRecovery,
   };

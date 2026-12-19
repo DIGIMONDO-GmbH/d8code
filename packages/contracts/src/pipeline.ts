@@ -319,6 +319,12 @@ export const PipelineRunContextChip = Schema.Struct({
 });
 export type PipelineRunContextChip = typeof PipelineRunContextChip.Type;
 
+/**
+ * A person or agent paused the run on purpose. A field rather than a pause reason, so a client
+ * that does not know it still decodes the run and shows it as stopped.
+ */
+const PausedByUser = Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false)));
+
 export const PipelineRun = Schema.Struct({
   id: PipelineRunId,
   pipelineId: Schema.NullOr(PipelineId),
@@ -335,6 +341,7 @@ export const PipelineRun = Schema.Struct({
   workspaceStrategy: OrchestrationV2ThreadLaunchWorkspaceStrategy,
   status: PipelineRunStatus,
   pauseReason: Schema.NullOr(PipelinePauseReason),
+  pausedByUser: PausedByUser,
   error: Schema.NullOr(Schema.String),
   currentStepIndex: NonNegativeInt,
   steps: Schema.Array(PipelineRunStep),
@@ -378,7 +385,7 @@ export type PipelineRunStartInput = typeof PipelineRunStartInput.Type;
 export const PipelineRunSubscribeInput = Schema.Struct({ runId: PipelineRunId });
 export type PipelineRunSubscribeInput = typeof PipelineRunSubscribeInput.Type;
 
-/** Shared by continue, skipStep and rerunFromStep; the server rejects a stale `stepIndex`. */
+/** Shared by continue, pause, skipStep and rerunFromStep; the server rejects a stale `stepIndex`. */
 export const PipelineRunStepActionInput = Schema.Struct({
   runId: PipelineRunId,
   stepIndex: NonNegativeInt,
@@ -440,6 +447,7 @@ export const PipelineRunSummary = Schema.Struct({
   name: Schema.String.annotate({ description: "The pipeline's name when the run started." }),
   status: PipelineRunStatus,
   pauseReason: Schema.NullOr(PipelinePauseReason),
+  pausedByUser: PausedByUser,
   currentStepIndex: NonNegativeInt,
   steps: Schema.Array(
     Schema.Struct({

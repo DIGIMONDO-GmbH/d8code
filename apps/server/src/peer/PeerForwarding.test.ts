@@ -281,6 +281,7 @@ const pipelineRunOf = (status: PipelineRun["status"]): PipelineRun => ({
   workspaceStrategy: { type: "root" },
   status,
   pauseReason: null,
+  pausedByUser: false,
   error: null,
   currentStepIndex: 0,
   steps: [],

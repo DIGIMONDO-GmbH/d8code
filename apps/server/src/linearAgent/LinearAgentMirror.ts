@@ -344,7 +344,8 @@ const make = Effect.gen(function* () {
       if (mirror.currentWork !== null) currentWork = mirror.currentWork;
     }
 
-    if (run.status === "paused" && run.pauseReason !== null) {
+    // A pause the user set in J4 Code is theirs to lift, so it asks nothing here.
+    if (run.status === "paused" && run.pauseReason !== null && !run.pausedByUser) {
       const index = run.currentStepIndex;
       const attempt = run.steps[index]?.attempt ?? 0;
       const gate = run.pauseReason === "awaiting_continue";
@@ -368,6 +369,7 @@ const make = Effect.gen(function* () {
     // Answered in J4 first: the run moved on while Linear still waits on the old question.
     const stillWaiting = (waiting: PendingElicitation) =>
       run.status === "paused" &&
+      !run.pausedByUser &&
       run.currentStepIndex === waiting.stepIndex &&
       (run.pauseReason === "awaiting_continue") === (waiting.kind === "gate");
     const isRunQuestion = (waiting: PendingElicitation) =>

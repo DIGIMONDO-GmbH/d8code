@@ -334,7 +334,10 @@ export function resolveThreadListV2StepStatus<
   T extends Parameters<typeof resolveThreadListV2Status>[0] & PipelineNestable,
 >(
   steps: ReadonlyArray<T>,
-  run?: Pick<PipelineRunSummary, "status" | "currentStepIndex" | "steps" | "pauseReason"> | null,
+  run?: Pick<
+    PipelineRunSummary,
+    "status" | "currentStepIndex" | "steps" | "pauseReason" | "pausedByUser"
+  > | null,
   waitOf?: PipelineStepWaitOf<T>,
 ) {
   return aggregatePipelineStepStatus(steps, resolveThreadListV2Status, run, waitOf);

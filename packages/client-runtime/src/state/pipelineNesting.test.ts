@@ -465,6 +465,42 @@ describe("pipelineProgressSegments", () => {
     ).toContain("Build:attention:s2");
   });
 
+  it("shows a run the user paused as paused, not as waiting on them", () => {
+    const run = {
+      id: PipelineRunId.make("r1"),
+      status: "paused",
+      pauseReason: "step_stopped",
+      pausedByUser: true,
+      currentStepIndex: 1,
+      steps: [
+        { stepId: "plan", name: "Plan", status: "completed", childThreadId: null },
+        { stepId: "build", name: "Build", status: "stopped", childThreadId: null },
+        { stepId: "qa", name: "QA", status: "pending", childThreadId: null },
+      ],
+    } as unknown as PipelineRunSummary;
+    expect(summarize(pipelineProgressSegments(run, [], () => "ready"))[1]).toBe("Build:paused:-");
+    expect(aggregatePipelineStepStatus([], () => "ready", run)).toBeNull();
+    const buildThread = [titled("s2", "build", "2026-01-01T00:02:00Z", "P · Build")];
+    const withThread = {
+      ...run,
+      steps: run.steps.map((entry, index) =>
+        index === 1 ? { ...entry, childThreadId: ThreadId.make("s2") } : entry,
+      ),
+    } as PipelineRunSummary;
+    expect(pipelineAttentionTargets(withThread, buildThread, () => "ready").target).toBeNull();
+    // A user pause before a step reads as paused too.
+    const before = {
+      ...run,
+      pauseReason: "awaiting_continue",
+      steps: run.steps.map((entry, index) =>
+        index === 1 ? { ...entry, status: "pending" } : entry,
+      ),
+    } as PipelineRunSummary;
+    expect(summarize(pipelineProgressSegments(before, [], () => "ready"))[1]).toBe(
+      "Build:paused:-",
+    );
+  });
+
   it("marks the step a paused run waits on", () => {
     const run = {
       id: PipelineRunId.make("r1"),

@@ -424,6 +424,17 @@ export function summarizeT3ToolCalls(
           );
       break;
     }
+    case "pipeline-pause": {
+      const count = countEntities(entityIds("runId"));
+      label = done
+        ? resolve(
+            msg`${plural({ count }, { one: part`Paused ${{ count }} pipeline run`, other: part`Paused ${{ count }} pipeline runs` })}`,
+          )
+        : resolve(
+            msg`${plural({ count }, { one: part`Tried to pause ${{ count }} pipeline run`, other: part`Tried to pause ${{ count }} pipeline runs` })}`,
+          );
+      break;
+    }
     case "pipeline-cancel": {
       const count = countEntities(entityIds("runId"));
       label = done

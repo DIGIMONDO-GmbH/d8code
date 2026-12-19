@@ -85,6 +85,12 @@ export const ensurePipelineSchema = Effect.gen(function* () {
   if (!runColumns.some((column) => column.name === "input_context_json")) {
     yield* sql`ALTER TABLE pipeline_runs ADD COLUMN input_context_json TEXT`;
   }
+  if (!runColumns.some((column) => column.name === "paused_by_user")) {
+    yield* sql`ALTER TABLE pipeline_runs ADD COLUMN paused_by_user INTEGER NOT NULL DEFAULT 0`;
+  }
+  if (!stepColumns.some((column) => column.name === "resume_token")) {
+    yield* sql`ALTER TABLE pipeline_run_steps ADD COLUMN resume_token TEXT`;
+  }
   if (!runColumns.some((column) => column.name === "input_context_chips_json")) {
     yield* sql`ALTER TABLE pipeline_runs ADD COLUMN input_context_chips_json TEXT NOT NULL DEFAULT '[]'`;
   }

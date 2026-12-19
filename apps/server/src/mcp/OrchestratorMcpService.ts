@@ -47,6 +47,7 @@ import {
   type OrchestratorMcpRequestSecretResult,
   type OrchestratorMcpDeleteScheduledTaskResult,
   type OrchestratorMcpContinuePipelineInput,
+  type OrchestratorMcpPausePipelineInput,
   type OrchestratorMcpEscalateToPipelineCoordinatorInput,
   type OrchestratorMcpEscalateToPipelineCoordinatorResult,
   type OrchestratorMcpHandoffPipelineStepInput,
@@ -331,6 +332,10 @@ export interface OrchestratorMcpServiceShape {
     scope: McpInvocationScope,
     input: OrchestratorMcpContinuePipelineInput,
   ) => Effect.Effect<OrchestratorMcpPipelineRun, OrchestratorMcpFailure>;
+  readonly pausePipeline: (
+    scope: McpInvocationScope,
+    input: OrchestratorMcpPausePipelineInput,
+  ) => Effect.Effect<OrchestratorMcpPipelineRun, OrchestratorMcpFailure>;
   readonly cancelPipeline: (
     scope: McpInvocationScope,
     input: OrchestratorMcpPipelineRunInput,
@@ -487,6 +492,15 @@ const isRunCoordinator = (
   run: Pick<PipelineRun, "parentThreadId">,
 ) => parent?.thread.id === run.parentThreadId;
 
+/** A user's pause on a run they started holds until they, or its coordinator on their word, resume it. */
+const userPauseHolds = (
+  run: Pick<PipelineRun, "pausedByUser" | "createdBy">,
+  isCoordinator: boolean,
+) => run.pausedByUser && run.createdBy === "user" && !isCoordinator;
+
+const USER_PAUSE_REFUSAL =
+  "The user started this run and paused it, so only they can resume it or run its steps again. Tell the user they can do that on the run's page, or ask the run's coordinator.";
+
 function pipelineRunSummary(
   environmentId: EnvironmentId,
   run: PipelineRun,
@@ -500,6 +514,7 @@ function pipelineRunSummary(
     link: formatThreadLink({ environmentId, threadId: run.parentThreadId }),
     status: run.status,
     pauseReason: run.pauseReason,
+    ...(run.pausedByUser ? { pausedByUser: true } : {}),
     error: run.error,
     currentStepIndex: run.currentStepIndex,
     revisions: run.revisions.map((revision) => ({
@@ -3022,6 +3037,8 @@ const make = Effect.gen(function* () {
   ) {
     const pauseReason = run.status === "paused" ? (run.pauseReason ?? "awaiting_continue") : null;
     if (run.status !== "running" && run.status !== "paused") return null;
+    // The user paused it on purpose, so it waits for them to resume, not for their attention.
+    if (run.pausedByUser) return null;
     if (pauseReason !== null && pauseReason !== "awaiting_handoff") return pauseReason;
     const threadId = run.steps[run.currentStepIndex]?.childThreadId ?? null;
     if (threadId === null) return pauseReason;
@@ -3725,7 +3742,7 @@ const make = Effect.gen(function* () {
         yield* assertLiveCallerForOtherProject(scope, parent, existing.projectId);
         const isCoordinator = isRunCoordinator(parent, existing);
         if (
-          existing.pauseReason === "awaiting_continue" &&
+          (existing.pauseReason === "awaiting_continue" || existing.pausedByUser) &&
           existing.createdBy === "user" &&
           !isCoordinator
         ) {
@@ -3746,6 +3763,22 @@ const make = Effect.gen(function* () {
         return pipelineRunSummary(scope.environmentId, run);
       },
     ),
+    pausePipeline: Effect.fn("OrchestratorMcpService.pausePipeline")(function* (scope, input) {
+      const { parent } = yield* loadCaller(scope, ["runs"]);
+      const existing = yield* pipelines.getRun(input.runId).pipe(Effect.mapError(pipelineFailure));
+      yield* assertLiveCallerForOtherProject(scope, parent, existing.projectId);
+      // A step that pauses its own run stops itself and hides the run from the user's attention.
+      if (parent !== undefined && (yield* isWithinRunStep(parent, existing.id))) {
+        return yield* failure(
+          "invalid_request",
+          "A step of a run cannot pause its own run. To wait for the user, end your turn with your question; to ask the run's coordinator, use `escalate_to_pipeline_coordinator`.",
+        );
+      }
+      const { run } = yield* pipelines
+        .pause({ runId: input.runId, stepIndex: input.stepIndex })
+        .pipe(Effect.mapError(pipelineFailure));
+      return pipelineRunSummary(scope.environmentId, run);
+    }),
     cancelPipeline: Effect.fn("OrchestratorMcpService.cancelPipeline")(function* (scope, input) {
       const { parent } = yield* loadCaller(scope, ["runs"]);
       const existing = yield* pipelines.getRun(input.runId).pipe(Effect.mapError(pipelineFailure));
@@ -3762,6 +3795,9 @@ const make = Effect.gen(function* () {
           .getRun(input.runId)
           .pipe(Effect.mapError(pipelineFailure));
         yield* assertLiveCallerForOtherProject(scope, parent, existing.projectId);
+        if (userPauseHolds(existing, isRunCoordinator(parent, existing))) {
+          return yield* failure("invalid_request", USER_PAUSE_REFUSAL);
+        }
         // The run's steps were clamped to whoever started it. Rerunning launches them for this caller.
         yield* assertPipelineWithinLimits(limits, existing.definition.steps.slice(input.stepIndex));
         const { run } = yield* pipelines
@@ -3784,6 +3820,9 @@ const make = Effect.gen(function* () {
           );
         }
         const isCoordinator = isRunCoordinator(parent, existing);
+        if (userPauseHolds(existing, isCoordinator)) {
+          return yield* failure("invalid_request", USER_PAUSE_REFUSAL);
+        }
         // The run's steps were clamped to whoever started it, so its coordinator may redo them all.
         // Another caller redoes them for itself, including in step threads the user raised since.
         yield* assertPipelineWithinLimits(
