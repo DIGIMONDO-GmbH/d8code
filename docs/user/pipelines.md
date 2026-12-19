@@ -159,7 +159,8 @@ in **Settings → Threads**; the run picks up the resumed turn's result.
 - **Cancel** stops the active step.
 - **Pause** stops the running step now. Use it when you want to look at something before the run
   goes on. The step's agent is stopped in the middle of its turn, so its files may be half changed.
-  The run shows **Paused** and does not ask for your attention. **Resume** sends the same step
+  The run shows **Paused**, does not ask for your attention, and moves into the sidebar's **Paused**
+  section. **Resume** sends the same step
   thread a message to carry on where it left off; the run continues after the step hands off. While
   the run is paused you can chat in the step's thread. If its agent hands off, the step is done but
   the run still waits before the next step until you **Resume**. **Retry**, **Skip**, **Rerun from

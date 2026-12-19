@@ -260,6 +260,64 @@ describe("buildPipelineThreadListItems", () => {
     expect(paused.items.map((item) => item.stepLabel)).toEqual([undefined, "Plan"]);
   });
 
+  it("sets a run the user paused, with its steps, on the Paused shelf until it resumes", () => {
+    const flow = makeThread({
+      id: ThreadId.make("flow"),
+      title: "Flow: x",
+      pipeline: { ...run, stepId: null },
+    });
+    const step = makeThread({
+      id: ThreadId.make("one"),
+      title: "Flow · one",
+      createdAt: "2026-06-01T00:01:00.000Z",
+      pipeline: { ...run, stepId: "one" as never },
+    });
+    const build = (
+      status: "running" | "paused",
+      patch: { pausedByUser?: boolean; pauseReason?: string } = {},
+    ) =>
+      buildPipelineThreadListItems({
+        threads: [flow, step],
+        environmentId: null,
+        searchQuery: "",
+        now: NOW,
+        pausedShelfExpanded: true,
+        expandedPipelineKeys: [flowKey],
+        pipelineRuns: indexPipelineLiveRuns([
+          {
+            environmentId,
+            runs: [
+              {
+                id: "run-1" as never,
+                status,
+                currentStepIndex: 0,
+                steps: [{ stepId: "one" as never, name: "Plan" }],
+                pausedByUser: false,
+                ...patch,
+              } as never,
+            ],
+          },
+        ]),
+      });
+
+    const userPaused = build("paused", { pausedByUser: true, pauseReason: "step_stopped" });
+    expect([userPaused.pausedCount, userPaused.pausedShelfHeaderIndex]).toEqual([1, 0]);
+    expect(userPaused.items.map((item) => item.thread.id)).toEqual(["flow", "one"]);
+    const asItems = (layout: ReturnType<typeof build>) =>
+      buildPipelineThreadListListItems({
+        items: layout.items,
+        pendingTasks: [],
+        pausedCount: layout.pausedCount,
+        pausedShelfExpanded: true,
+        pausedShelfHeaderIndex: layout.pausedShelfHeaderIndex,
+      }).map((entry) => entry.key);
+    expect(asItems(userPaused)[0]).toBe("v2-paused-shelf");
+
+    // A pause that waits on the user, and a resumed run, stay in Active.
+    expect(build("paused", { pauseReason: "awaiting_continue" }).pausedCount).toBe(0);
+    expect(build("running").pausedCount).toBe(0);
+  });
+
   it("lists a thread whose background work outlived the threshold on the Possibly stuck shelf", () => {
     const withWork = (id: string, endedAt: string, taskId = "dev-server") =>
       makeThread({

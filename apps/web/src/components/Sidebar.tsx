@@ -433,6 +433,7 @@ const SETTLED_SHELF_EXPANDED_KEY = "t3code:sidebar:settled-expanded";
 const SNOOZED_SHELF_EXPANDED_KEY = "t3code:sidebar:snoozed-expanded";
 const WORKING_SHELF_EXPANDED_KEY = "t3code:sidebar:working-expanded";
 const STUCK_SHELF_EXPANDED_KEY = "t3code:sidebar:stuck-expanded";
+const PAUSED_SHELF_EXPANDED_KEY = "t3code:sidebar:paused-expanded";
 
 const inboxReturns = createInboxReturnTracker();
 
@@ -570,6 +571,11 @@ function useSidebarThreads(input: {
     false,
     Schema.Boolean,
   );
+  const [pausedShelfExpanded, setPausedShelfExpanded] = useLocalStorage(
+    PAUSED_SHELF_EXPANDED_KEY,
+    false,
+    Schema.Boolean,
+  );
   // Shared with the old per-project sidebar, so folders keep their open state.
   const projectExpandedById = useUiStateStore((store) => store.projectExpandedById);
   const setProjectExpanded = useUiStateStore((store) => store.setProjectExpanded);
@@ -607,6 +613,7 @@ function useSidebarThreads(input: {
     activeThreads,
     workingThreads,
     stuckThreads,
+    pausedThreads,
     snoozedThreads,
     settledThreads,
     pipelineStepsByParentKey,
@@ -651,6 +658,9 @@ function useSidebarThreads(input: {
   const visibleStuckThreads = stuckShelfExpanded
     ? stuckThreads
     : routeThreadOnly(stuckThreads, routeRowThreadKey, pipelineStepsByParentKey);
+  const visiblePausedThreads = pausedShelfExpanded
+    ? pausedThreads
+    : routeThreadOnly(pausedThreads, routeRowThreadKey, pipelineStepsByParentKey);
   const projectFolders =
     folderGroups === null
       ? null
@@ -731,6 +741,7 @@ function useSidebarThreads(input: {
     ),
     ...withShownSteps(visibleWorkingThreads),
     ...withShownSteps(visibleStuckThreads),
+    ...withShownSteps(visiblePausedThreads),
     ...withShownSteps(visibleSnoozedThreads),
     ...withShownSteps(renderedSettledThreads),
   ];
@@ -740,6 +751,7 @@ function useSidebarThreads(input: {
     [activeThreads, "active"],
     [workingThreads, "working"],
     [stuckThreads, "stuck"],
+    [pausedThreads, "paused"],
     [snoozedThreads, "snoozed"],
     [settledThreads, "settled"],
   ] as const) {
@@ -753,6 +765,7 @@ function useSidebarThreads(input: {
       ...withSteps(activeThreads),
       ...withSteps(workingThreads),
       ...withSteps(stuckThreads),
+      ...withSteps(pausedThreads),
       ...withSteps(snoozedThreads),
       ...withSteps(settledThreads),
     ],
@@ -774,6 +787,8 @@ function useSidebarThreads(input: {
     toggleWorkingShelf: () => setWorkingShelfExpanded((value) => !value),
     stuckShelfExpanded,
     toggleStuckShelf: () => setStuckShelfExpanded((value) => !value),
+    pausedShelfExpanded,
+    togglePausedShelf: () => setPausedShelfExpanded((value) => !value),
     shownPipelineStepsByParentKey,
     pipelineAttemptsByParentKey,
     expandedPipelines,
@@ -793,6 +808,7 @@ function useSidebarThreads(input: {
     visibleSnoozedThreads,
     visibleWorkingThreads,
     visibleStuckThreads,
+    visiblePausedThreads,
     orderedThreadKeys: orderedThreads.map(threadShellKey),
     threadByKey: new Map(orderedThreads.map((thread) => [threadShellKey(thread), thread] as const)),
     settledThreadKeys: new Set(withSteps(settledThreads).map(threadShellKey)),
@@ -933,6 +949,7 @@ function partitionSidebarThreads(input: SidebarThreadPartitionInput) {
           }),
     workingThreads: partition.workingThreads,
     stuckThreads: partition.stuckThreads,
+    pausedThreads: partition.pausedThreads,
     snoozedThreads: partition.snoozedThreads,
     settledThreads: partition.settledThreads,
     visibleThreads: partition.visibleThreads,
@@ -1536,6 +1553,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     activeThreads,
     workingThreads,
     stuckThreads,
+    pausedThreads,
     snoozedThreads,
     settledThreads,
     snoozeNow,
@@ -1560,6 +1578,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     toggleWorkingShelf,
     stuckShelfExpanded,
     toggleStuckShelf,
+    pausedShelfExpanded,
+    togglePausedShelf,
     projectFolders,
     toggleProjectFolder,
     toggleProjectFolderShowAll,
@@ -1567,6 +1587,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     visibleSnoozedThreads,
     visibleWorkingThreads,
     visibleStuckThreads,
+    visiblePausedThreads,
     orderedThreadKeys: allOrderedThreadKeys,
     threadByKey,
     settledThreadKeys,
@@ -2110,7 +2131,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     projectFolders !== null ||
     dragState?.contextDrag === true ||
     dragState?.activeSection === "working" ||
-    dragState?.activeSection === "stuck";
+    dragState?.activeSection === "stuck" ||
+    dragState?.activeSection === "paused";
   const dragTargetSection = isContextDrag ? null : (dragState?.targetSection ?? null);
   const finishThreadDrag = (started: boolean) => {
     dragSensorRef.current = null;
@@ -2567,6 +2589,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         activeThreads.length +
         workingThreads.length +
         stuckThreads.length +
+        pausedThreads.length +
         snoozedThreads.length +
         settledCount ===
         0
@@ -2587,6 +2610,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     if (stuckThreads.length > 0) {
       items.push({ kind: "marker", marker: "stuck-header" });
       items.push(...rowsOf(visibleStuckThreads, "stuck"));
+    }
+    if (pausedThreads.length > 0) {
+      items.push({ kind: "marker", marker: "paused-header" });
+      items.push(...rowsOf(visiblePausedThreads, "paused"));
     }
     if (snoozedThreads.length > 0) {
       items.push({ kind: "marker", marker: "snoozed-header" });
@@ -2648,6 +2675,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const shelfLayoutKey = [
     workingShelfExpanded,
     stuckShelfExpanded,
+    pausedShelfExpanded,
     snoozedShelfExpanded,
     settledShelfExpanded,
     showEmptyState,
@@ -4156,6 +4184,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                             folderRow ??
                             (section === "working" ||
                             section === "stuck" ||
+                            section === "paused" ||
                             section === "snoozed" ||
                             section === "settled"
                               ? `shelf:${section}`
@@ -4431,13 +4460,33 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                             />,
                           );
                           break;
+                        case "paused-header":
+                          items.push(
+                            <SidebarSectionHeader
+                              key="paused-shelf-header"
+                              marker="paused-header"
+                              className={cn(
+                                workingThreads.length + stuckThreads.length === 0 && "mt-auto",
+                              )}
+                              label={gt({ context: "sidebar section" })`Paused`}
+                              count={pausedThreads.length}
+                              toggle={{
+                                expanded: pausedShelfExpanded,
+                                onToggle: togglePausedShelf,
+                              }}
+                            />,
+                          );
+                          break;
                         case "snoozed-header":
                           items.push(
                             <SidebarSectionHeader
                               key="snoozed-shelf-header"
                               marker="snoozed-header"
                               className={cn(
-                                workingThreads.length + stuckThreads.length === 0 && "mt-auto",
+                                workingThreads.length +
+                                  stuckThreads.length +
+                                  pausedThreads.length ===
+                                  0 && "mt-auto",
                               )}
                               label={gt({ context: "sidebar section" })`Snoozed`}
                               count={snoozedThreads.length}
@@ -4456,6 +4505,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               className={cn(
                                 workingThreads.length +
                                   stuckThreads.length +
+                                  pausedThreads.length +
                                   snoozedThreads.length ===
                                   0 && "mt-auto",
                               )}

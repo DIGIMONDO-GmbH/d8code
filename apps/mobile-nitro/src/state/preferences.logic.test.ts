@@ -124,6 +124,7 @@ describe("decodePreferences", () => {
       threadListSnoozedShelfExpanded: true,
       threadListSettledShelfExpanded: false,
       threadListStuckShelfExpanded: true,
+      threadListPausedShelfExpanded: false,
       threadListExpandedPipelines: ["env-1:thread-1"],
       issueLastPipelineName: "Ship it",
       connectOnboardingOptOutAccounts: ["user_1"],

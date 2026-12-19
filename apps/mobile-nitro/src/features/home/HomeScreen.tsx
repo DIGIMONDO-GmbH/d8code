@@ -188,7 +188,7 @@ import {
   type PipelineThreadRowListItem,
 } from "./threadListPipelines.ts";
 
-type ShelfKind = "working" | "stuck" | "snoozed" | "settled";
+type ShelfKind = "working" | "stuck" | "paused" | "snoozed" | "settled";
 
 // Pipelines start collapsed, so only the latest expansions are worth keeping.
 const MAX_EXPANDED_PIPELINES = 200;
@@ -256,6 +256,7 @@ type Rows = {
 const SHELF_PREFERENCE = {
   working: "threadListWorkingShelfExpanded",
   stuck: "threadListStuckShelfExpanded",
+  paused: "threadListPausedShelfExpanded",
   snoozed: "threadListSnoozedShelfExpanded",
   settled: "threadListSettledShelfExpanded",
 } as const;
@@ -911,6 +912,7 @@ function ChatsContent() {
     threadListSnoozedShelfExpanded: snoozedShelfExpanded,
     threadListSettledShelfExpanded: settledShelfExpanded,
     threadListStuckShelfExpanded: stuckShelfExpanded,
+    threadListPausedShelfExpanded: pausedShelfExpanded,
     threadListExpandedPipelines: expandedPipelineKeys,
     threadListToggledGroups,
   } = preferences;
@@ -964,6 +966,7 @@ function ChatsContent() {
         toggledGroupKeys,
         stuckThreadKeys,
         stuckShelfExpanded,
+        pausedShelfExpanded,
         pipelineRuns,
         expandedPipelineKeys,
       }),
@@ -990,6 +993,7 @@ function ChatsContent() {
       toggledGroupKeys,
       stuckThreadKeys,
       stuckShelfExpanded,
+      pausedShelfExpanded,
       pipelineRuns,
       expandedPipelineKeys,
     ],
@@ -1021,6 +1025,9 @@ function ChatsContent() {
         stuckCount: layout.stuckCount,
         stuckShelfExpanded,
         stuckShelfHeaderIndex: layout.stuckShelfHeaderIndex,
+        pausedCount: layout.pausedCount,
+        pausedShelfExpanded,
+        pausedShelfHeaderIndex: layout.pausedShelfHeaderIndex,
         snoozedCount: layout.snoozedCount,
         snoozedShelfExpanded,
         snoozedShelfHeaderIndex: layout.snoozedShelfHeaderIndex,
@@ -1038,6 +1045,7 @@ function ChatsContent() {
       pendingTasks,
       workingShelfExpanded,
       stuckShelfExpanded,
+      pausedShelfExpanded,
       snoozedShelfExpanded,
       settledShelfExpanded,
       snoozeLabelNow,
@@ -1368,6 +1376,7 @@ function ChatsContent() {
     items.length * SHELF_MIN_HEIGHT < listHeight &&
     (layout.workingCount > 0 ||
       layout.stuckCount > 0 ||
+      layout.pausedCount > 0 ||
       layout.snoozedCount > 0 ||
       layout.settledCount > 0);
   if (!canFit && shelfGap > 0) setShelfGap(0);
@@ -1529,9 +1538,11 @@ function ChatsContent() {
             ? "working"
             : entry.type === "v2-stuck-shelf"
               ? "stuck"
-              : entry.type === "v2-snoozed-shelf"
-                ? "snoozed"
-                : "settled";
+              : entry.type === "v2-paused-shelf"
+                ? "paused"
+                : entry.type === "v2-snoozed-shelf"
+                  ? "snoozed"
+                  : "settled";
         listRows.push({
           type: "shelf",
           key: entry.key,

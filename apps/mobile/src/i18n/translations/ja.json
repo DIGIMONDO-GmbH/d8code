@@ -14475,5 +14475,18 @@
   "07c91a78bab4f6bf": "再開",
   "12d6fcdcdff30325": "一時停止",
   "b624c15fae1c8785": [["name"], " をすぐに停止します。「再開」で続行できます。"],
-  "06b1c5b89a3ba590": "パイプラインを一時停止できませんでした"
+  "06b1c5b89a3ba590": "パイプラインを一時停止できませんでした",
+  "b25b6e5f02552403": "Paused",
+  "2cc2a50e12d1608e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " paused thread"],
+        "other": [["count"], " paused threads"]
+      }
+    ]
+  ],
+  "fd8aaeda6e8798c8": "Collapses the paused threads.",
+  "53375c248cfe9565": "Expands the paused threads."
 }

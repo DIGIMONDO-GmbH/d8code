@@ -35,6 +35,8 @@ export function useThreadListV2ShelfPreferences() {
   const toggledGroupKeys = useMemo(() => new Set(toggledGroups ?? []), [toggledGroups]);
   const stuckShelfExpanded =
     loaded && preferencesResult.value.threadListStuckShelfExpanded === true;
+  const pausedShelfExpanded =
+    loaded && preferencesResult.value.threadListPausedShelfExpanded === true;
   const expandedPipelineKeys =
     (loaded ? preferencesResult.value.threadListExpandedPipelines : undefined) ??
     NO_EXPANDED_PIPELINES;
@@ -82,6 +84,14 @@ export function useThreadListV2ShelfPreferences() {
       }),
     });
   };
+  const togglePausedShelf = () => {
+    if (!loaded) return;
+    savePreferences({
+      transform: (current) => ({
+        threadListPausedShelfExpanded: current.threadListPausedShelfExpanded !== true,
+      }),
+    });
+  };
   const togglePipelineExpanded = (threadKey: string) => {
     if (!loaded) return;
     void savePreferences({
@@ -123,12 +133,14 @@ export function useThreadListV2ShelfPreferences() {
     toggledGroupKeys,
     toggleThreadGroup,
     stuckShelfExpanded,
+    pausedShelfExpanded,
     expandedPipelineKeys,
     toggleSettledShelf,
     toggleSnoozedShelf,
     toggleWorkingShelf,
     toggleProjectFolder,
     toggleStuckShelf,
+    togglePausedShelf,
     togglePipelineExpanded,
   } as const;
 }

@@ -1,6 +1,7 @@
 import { scopedThreadKey, scopeThreadRef } from "../environment/scoped.ts";
 import {
   isPipelineGroupActive,
+  isPipelineRunPausedByUser,
   livePipelineRunOf,
   nestPipelineSteps,
   pipelineHasStuckStep,
@@ -36,6 +37,8 @@ type PipelineListThread = PartitionableThread &
 export interface PipelineThreadListPartition<T> extends ThreadListPartition<T> {
   /** Threads and runs whose background work outlived the environment's threshold. */
   readonly stuckThreads: readonly T[];
+  /** Runs the user paused, with their steps; Pinned, Snoozed and Settled keep theirs. */
+  readonly pausedThreads: readonly T[];
   /** Steps by their parent's key; the section lists hold only the parent. */
   readonly stepsByParentKey: ReadonlyMap<string, readonly T[]>;
   readonly parentKeyByStepKey: ReadonlyMap<string, string>;
@@ -111,9 +114,14 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
       stepsOfParent.get(keyOf(thread)) ?? [],
       waitOf,
     );
+  const paused: T[] = [];
   const stuck: T[] = [];
   const unstuck = (threads: readonly T[]) =>
     threads.filter((thread) => {
+      if (isPipelineRunPausedByUser(livePipelineRunOf(input.liveRuns, thread))) {
+        paused.push(thread);
+        return false;
+      }
       if (!isStuck(thread)) return true;
       stuck.push(thread);
       return false;
@@ -151,6 +159,7 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
         );
   const nestedWorking = nestPipelineSteps(bySend(working));
   const nestedStuck = nestPipelineSteps(bySend(stuck));
+  const nestedPaused = nestPipelineSteps(bySend(paused));
   const nestedSnoozed = nestPipelineSteps(withSteps(partition.snoozedThreads), {
     anchored: () => true,
   });
@@ -162,6 +171,7 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
     ...nestedActive.stepsByParentKey,
     ...nestedWorking.stepsByParentKey,
     ...nestedStuck.stepsByParentKey,
+    ...nestedPaused.stepsByParentKey,
     ...nestedSnoozed.stepsByParentKey,
     ...nestedSettled.stepsByParentKey,
   ]);
@@ -174,6 +184,7 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
     nestedActive.rows,
     nestedWorking.rows,
     nestedStuck.rows,
+    nestedPaused.rows,
     nestedSnoozed.rows,
     nestedSettled.rows,
   ];
@@ -184,6 +195,7 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
     activeThreads: adjacentGroupMembers(nestedActive.rows, true),
     workingThreads: adjacentGroupMembers(nestedWorking.rows, true),
     stuckThreads: adjacentGroupMembers(nestedStuck.rows, true),
+    pausedThreads: adjacentGroupMembers(nestedPaused.rows, true),
     snoozedThreads: adjacentGroupMembers(nestedSnoozed.rows, true),
     settledThreads: nestedSettled.rows,
     searchableThreads: sections.flatMap(withSteps),

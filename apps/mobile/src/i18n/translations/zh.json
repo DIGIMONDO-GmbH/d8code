@@ -14050,5 +14050,18 @@
   "07c91a78bab4f6bf": "恢复",
   "12d6fcdcdff30325": "暂停",
   "b624c15fae1c8785": ["立即停止 ", ["name"], "。点击“恢复”可继续。"],
-  "06b1c5b89a3ba590": "无法暂停流水线"
+  "06b1c5b89a3ba590": "无法暂停流水线",
+  "b25b6e5f02552403": "Paused",
+  "2cc2a50e12d1608e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " paused thread"],
+        "other": [["count"], " paused threads"]
+      }
+    ]
+  ],
+  "fd8aaeda6e8798c8": "Collapses the paused threads.",
+  "53375c248cfe9565": "Expands the paused threads."
 }

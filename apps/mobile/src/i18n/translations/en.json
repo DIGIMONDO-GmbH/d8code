@@ -14993,5 +14993,18 @@
   "07c91a78bab4f6bf": "Resume",
   "12d6fcdcdff30325": "Pause",
   "b624c15fae1c8785": ["Stops ", ["name"], " now. Resume continues it."],
-  "06b1c5b89a3ba590": "Could not pause the pipeline"
+  "06b1c5b89a3ba590": "Could not pause the pipeline",
+  "b25b6e5f02552403": "Paused",
+  "2cc2a50e12d1608e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " paused thread"],
+        "other": [["count"], " paused threads"]
+      }
+    ]
+  ],
+  "fd8aaeda6e8798c8": "Collapses the paused threads.",
+  "53375c248cfe9565": "Expands the paused threads."
 }

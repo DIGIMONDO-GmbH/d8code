@@ -238,8 +238,9 @@ export function resolveSidebarStuckClock(
   return possiblyStuckClock(config?.settings, minuteTickToEpochMs(nowMinute));
 }
 
-/** The shared list's sections plus the Possibly-stuck shelf, which holds pipeline runs that stopped moving. */
-export type SidebarSection = ThreadListSection | "stuck";
+/** The shared list's sections plus the Possibly-stuck shelf, which holds pipeline runs that stopped moving, and the
+ * Paused shelf, which holds runs the user paused. */
+export type SidebarSection = ThreadListSection | "stuck" | "paused";
 
 const SIDEBAR_MARKER_PREFIX = "sidebar-marker-";
 
@@ -250,6 +251,7 @@ export type SidebarListMarker =
   | "pinned-divider"
   | "working-header"
   | "stuck-header"
+  | "paused-header"
   | "snoozed-header"
   | "settled-header";
 
@@ -289,6 +291,7 @@ function sectionAtSidebarSlot(items: readonly SidebarListItem[], index: number):
     if (item.marker === "pinned-divider") section = "active";
     else if (item.marker === "working-header") section = "working";
     else if (item.marker === "stuck-header") section = "stuck";
+    else if (item.marker === "paused-header") section = "paused";
     else if (item.marker === "snoozed-header") section = "snoozed";
     else if (item.marker === "settled-header") section = "settled";
   }
@@ -363,7 +366,8 @@ export function resolveSidebarDropTarget(
   }
   const moved = [...rest.slice(0, at), ...block, ...rest.slice(at)];
   const section = sectionAtSidebarSlot(moved, at);
-  if (section === "working" || section === "stuck" || section === "snoozed") return null;
+  if (section === "working" || section === "stuck" || section === "paused" || section === "snoozed")
+    return null;
   if (active.kind === "group" && (section !== active.section || section === "settled")) return null;
   const pinnedOrder: string[] = [];
   const activeOrder: string[] = [];
@@ -377,6 +381,7 @@ export function resolveSidebarDropTarget(
       else if (
         item.marker === "working-header" ||
         item.marker === "stuck-header" ||
+        item.marker === "paused-header" ||
         item.marker === "snoozed-header" ||
         item.marker === "settled-header"
       )
@@ -503,7 +508,14 @@ export function resolveSidebarDropVerb(
   from: SidebarSection,
   to: SidebarSection | null,
 ): SidebarDropVerb | null {
-  if (to === null || to === from || to === "working" || to === "stuck" || to === "snoozed") {
+  if (
+    to === null ||
+    to === from ||
+    to === "working" ||
+    to === "stuck" ||
+    to === "paused" ||
+    to === "snoozed"
+  ) {
     return null;
   }
   if (to === "pinned") return "pin";
@@ -636,7 +648,12 @@ export function planSidebarThreadDrop(input: {
   } = input;
   // An unpinned member of a pinned group has a section other than its row's. Without this, a
   // drop back on its own place would pin it.
-  if (activeSection === "working" || activeSection === "stuck" || target.stays)
+  if (
+    activeSection === "working" ||
+    activeSection === "stuck" ||
+    activeSection === "paused" ||
+    target.stays
+  )
     return { kind: "none" };
   if (input.supportsSettlement === false && (target.section === "settled" || activeSettled)) {
     return { kind: "none" };

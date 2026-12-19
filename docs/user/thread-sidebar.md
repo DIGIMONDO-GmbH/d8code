@@ -69,6 +69,13 @@ While the setting is off for a machine, its threads list as normal threads on ev
 
 Mobile cannot start a thread in a group, drag threads, add several selected threads to a group, or pin, settle, or snooze a whole group; use web or desktop for those. Threads on a machine with an older server cannot join a group until you update it. Rename and ungroup do not reach archived threads, or older settled threads this device has not loaded.
 
+### Set aside paused pipeline runs
+
+A pipeline run you pause moves, with its step threads, into a collapsed **Paused** section below
+Possibly stuck. **Resume** moves it back. Runs that stop on their own, or wait before a step, stay
+in Active because they need you. A pinned run stays in Pinned. Ordinary threads have no paused
+state; use **Snooze** to set those aside.
+
 ### Find threads that may be stuck
 
 A thread whose last turn ended while background work kept running, such as a dev server, a monitor,
