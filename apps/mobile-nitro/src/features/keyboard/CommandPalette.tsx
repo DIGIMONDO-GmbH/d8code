@@ -1,4 +1,4 @@
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
+const canShareWithGuest = (..._args: ReadonlyArray<unknown>) => false;
 import { threadRuntimeCanArchive } from "@t3tools/client-runtime/state/models";
 import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
