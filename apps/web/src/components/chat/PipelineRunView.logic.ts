@@ -80,7 +80,7 @@ export function pipelineStepStatusDisplay(
   wait: PipelineStepWait | null = null,
   /** The run is paused at this step: a failed or stopped one waits on the user. */
   pausedAtStep = false,
-  /** The user paused the run, so its stopped step reads as paused and does not call for them. */
+  /** The user paused the run, so the step it paused at reads as paused and does not call for them. */
   pausedByUser = false,
   resolve: MessageResolver = m,
 ): PipelineStepStatusDisplay {

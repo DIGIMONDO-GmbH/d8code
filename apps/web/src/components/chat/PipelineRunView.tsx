@@ -98,6 +98,7 @@ const STEP_STATUS_ICON: Record<PipelineRunStepStatus, { Icon: LucideIcon; classN
   skipped: { Icon: SkipForwardIcon, className: "text-muted-foreground" },
   cancelled: { Icon: BanIcon, className: "text-muted-foreground" },
 };
+const USER_PAUSED_STEP_ICON = { Icon: PauseIcon, className: "text-warning" };
 
 // A boolean per environment, so config pushes that leave the capability alone do not re-render.
 const supportsPipelinePauseAtom = Atom.family((environmentId: EnvironmentId) =>
@@ -341,7 +342,7 @@ function PipelineRunStatusBar(props: {
             }
           >
             <PauseIcon aria-hidden className="size-3.5" />
-            <T>Pause</T>
+            {gt({ context: "verb, pauses a running pipeline" })`Pause`}
           </Button>
         ) : null}
         {actions.retry && canRestoreFiles ? (
@@ -660,7 +661,10 @@ function PipelineStepRow(props: {
     step.childThreadId === null ? null : scopeThreadRef(environmentId, step.childThreadId),
   );
   const liveState = pipelineChildLiveState(shell);
-  const { Icon, className: iconClassName } = STEP_STATUS_ICON[step.status];
+  const userPausedHere = isCurrent && run.status === "paused" && run.pausedByUser;
+  const { Icon, className: iconClassName } = userPausedHere
+    ? USER_PAUSED_STEP_ICON
+    : STEP_STATUS_ICON[step.status];
   const model =
     definitionStep === undefined
       ? null

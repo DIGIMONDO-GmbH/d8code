@@ -39,6 +39,10 @@ export function pipelineRunTone(
         tone: "active",
       };
     case "paused":
+      // The user paused it on purpose, so it is not asking for attention.
+      if (run.pausedByUser) {
+        return { label: resolve(msg({ context: "pipeline run status" })`Paused`), tone: "muted" };
+      }
       if (!pipelineRunNeedsAttention(run, wait)) {
         return {
           label: resolve(msg({ context: "pipeline run status" })`Waiting`),

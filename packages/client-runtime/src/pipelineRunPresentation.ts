@@ -212,10 +212,10 @@ export function pipelineRunStateLabel(
 export function pipelineStepStatusLabel(
   step: Pick<PipelineRunStep, "status">,
   resolve: M = mFallback,
-  /** The user paused the run at this step, which stopped it. */
+  /** The user paused the run at this step: it was stopped, or it waits to start. */
   pausedByUser = false,
 ): string {
-  if (pausedByUser && step.status === "stopped") {
+  if (pausedByUser && (step.status === "stopped" || step.status === "pending")) {
     return resolve(msg({ context: "pipeline step status" })`Paused`);
   }
   switch (step.status) {

@@ -24753,15 +24753,15 @@
   "ab82fb09718126e5": "Las actualizaciones de voz están activadas. Haz clic para desactivarlas.",
   "3c4c1cc52031f91f": "Solo quien pueda ejecutar agentes en esta máquina puede responderla.",
   "23774e172638f742": "Cuando un agente dice una frase corta en voz alta, se reproduce aquí si este es el último dispositivo que usaste. Usa tu voz de lectura en voz alta, o la voz del sistema si la lectura en voz alta está desactivada.",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": ["En pausa en ", ["name"]],
+  "d638abe41cb99027": "En pausa",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "one": ["Pausó ", ["count"], " ejecución de pipeline"],
+        "other": ["Pausó ", ["count"], " ejecuciones de pipeline"]
       }
     ]
   ],
@@ -24770,12 +24770,12 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "one": ["Intentó pausar ", ["count"], " ejecución de pipeline"],
+        "other": ["Intentó pausar ", ["count"], " ejecuciones de pipeline"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "de9f08932e59e415": "Could not pause pipeline",
-  "6848686ec40ee487": "Pause"
+  "07c91a78bab4f6bf": "Reanudar",
+  "de9f08932e59e415": "No se pudo pausar el pipeline",
+  "12d6fcdcdff30325": "Pausar"
 }

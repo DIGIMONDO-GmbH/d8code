@@ -15262,15 +15262,15 @@
   ],
   "dfbb83681f23e0da": ["Non prononcé : ", ["device"], " n’a pas pu lire l’audio"],
   "3c4c1cc52031f91f": "Seule une personne autorisée à exécuter des agents sur cette machine peut y répondre.",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": ["En pause à ", ["name"]],
+  "d638abe41cb99027": "En pause",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "one": [["count"], " exécution de pipeline mise en pause"],
+        "other": [["count"], " exécutions de pipeline mises en pause"]
       }
     ]
   ],
@@ -15279,13 +15279,13 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "one": ["Tentative de mise en pause de ", ["count"], " exécution de pipeline"],
+        "other": ["Tentative de mise en pause de ", ["count"], " exécutions de pipeline"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "12d6fcdcdff30325": "Pause",
-  "b624c15fae1c8785": ["Stops ", ["name"], " now. Resume continues it."],
-  "06b1c5b89a3ba590": "Could not pause the pipeline"
+  "07c91a78bab4f6bf": "Reprendre",
+  "12d6fcdcdff30325": "Mettre en pause",
+  "b624c15fae1c8785": ["Arrête ", ["name"], " immédiatement. « Reprendre » permet de poursuivre."],
+  "06b1c5b89a3ba590": "Impossible de mettre le pipeline en pause"
 }

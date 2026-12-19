@@ -14452,15 +14452,14 @@
   ],
   "dfbb83681f23e0da": ["再生されませんでした: ", ["device"], " で音声を再生できませんでした"],
   "3c4c1cc52031f91f": "このマシンでエージェントを実行できる人だけが回答できます。",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": [["name"], " で一時停止中"],
+  "d638abe41cb99027": "一時停止中",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "other": [["count"], " 件のパイプライン実行を一時停止しました"]
       }
     ]
   ],
@@ -14469,13 +14468,12 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "other": [["count"], " 件のパイプライン実行を一時停止しようとしました"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "12d6fcdcdff30325": "Pause",
-  "b624c15fae1c8785": ["Stops ", ["name"], " now. Resume continues it."],
-  "06b1c5b89a3ba590": "Could not pause the pipeline"
+  "07c91a78bab4f6bf": "再開",
+  "12d6fcdcdff30325": "一時停止",
+  "b624c15fae1c8785": [["name"], " をすぐに停止します。「再開」で続行できます。"],
+  "06b1c5b89a3ba590": "パイプラインを一時停止できませんでした"
 }

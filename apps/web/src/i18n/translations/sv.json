@@ -24582,15 +24582,15 @@
   "ab82fb09718126e5": "Röstuppdateringar är på. Klicka för att stänga av dem.",
   "3c4c1cc52031f91f": "Bara den som kan köra agenter på den här datorn kan svara på den.",
   "23774e172638f742": "När en agent säger en kort mening högt spelas den upp här om det här är enheten du använde senast. Din uppläsningsröst används, eller systemrösten när uppläsning är av.",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": ["Pausad vid ", ["name"]],
+  "d638abe41cb99027": "Pausad",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "one": ["Pausade ", ["count"], " pipelinekörning"],
+        "other": ["Pausade ", ["count"], " pipelinekörningar"]
       }
     ]
   ],
@@ -24599,12 +24599,12 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "one": ["Försökte pausa ", ["count"], " pipelinekörning"],
+        "other": ["Försökte pausa ", ["count"], " pipelinekörningar"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "de9f08932e59e415": "Could not pause pipeline",
-  "6848686ec40ee487": "Pause"
+  "07c91a78bab4f6bf": "Återuppta",
+  "de9f08932e59e415": "Kunde inte pausa pipelinen",
+  "12d6fcdcdff30325": "Pausa"
 }

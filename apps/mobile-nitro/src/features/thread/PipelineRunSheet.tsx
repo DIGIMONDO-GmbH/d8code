@@ -36,6 +36,7 @@ import {
 } from "../../state/pipelineRuns.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { serverEnvironment } from "../../state/server.ts";
+import { environmentServerConfigsAtom } from "../../state/threadList.ts";
 import { environmentThreadShells } from "../../state/threads.ts";
 import { Button } from "../../ui/Button.tsx";
 import { Icon } from "../../ui/Icon.tsx";
@@ -53,6 +54,15 @@ import {
   stepRevisions,
 } from "./pipelineRunView.ts";
 import { formatMessageTime } from "./Timeline.tsx";
+
+// A boolean per environment, so config pushes that leave the capability alone do not re-render.
+const supportsPipelinePauseAtom = Atom.family((environmentId: EnvironmentId) =>
+  Atom.make(
+    (get) =>
+      get(environmentServerConfigsAtom).get(environmentId)?.environment.capabilities
+        .pipelinePause === true,
+  ).pipe(Atom.withLabel(`nitro-pipeline-pause-supported:${environmentId}`)),
+);
 
 const NO_SHELL_ATOM = Atom.make(null);
 
@@ -171,6 +181,10 @@ function PipelineRunDetails(props: {
   const canContinue = useAtomValue(
     serverEnvironment.continuePipelineRun.permissionAtom(environmentId),
   );
+  const canPausePermission = useAtomValue(
+    serverEnvironment.pausePipelineRun.permissionAtom(environmentId),
+  );
+  const canPause = useAtomValue(supportsPipelinePauseAtom(environmentId)) && canPausePermission;
   const canRetry = useAtomValue(serverEnvironment.retryPipelineStep.permissionAtom(environmentId));
   const canSkip = useAtomValue(serverEnvironment.skipPipelineStep.permissionAtom(environmentId));
   const canCancel = useAtomValue(serverEnvironment.cancelPipelineRun.permissionAtom(environmentId));
@@ -189,6 +203,7 @@ function PipelineRunDetails(props: {
   const stepInput = { environmentId, input: { runId: run.id, stepIndex } };
   const currentStepName = stepName(run, Math.min(stepIndex, run.steps.length - 1), m);
   const tone = pipelineRunTone(run, wait, m);
+  const showPause = actions.pause && canPause;
   const needsYou = pipelineRunNeedsYou(
     run,
     pipelineRunStepShells(shells, environmentId, run.id),
@@ -325,13 +340,17 @@ function PipelineRunDetails(props: {
             {run.error}
           </Text>
         ) : null}
-        {actions.continue || actions.retry || actions.skip || actions.cancel ? (
+        {actions.continue || showPause || actions.retry || actions.skip || actions.cancel ? (
           <View layout={{ flexDirection: "row", flexWrap: "wrap", gap: 8, paddingTop: 4 }}>
             {actions.continue ? (
               <Button
                 compact
                 tone="primary"
-                label={m(msg({ context: "verb, resumes a paused pipeline" })`Continue`)}
+                label={
+                  run.pausedByUser
+                    ? m(msg({ context: "verb, resumes a paused pipeline" })`Resume`)
+                    : m(msg({ context: "verb, resumes a paused pipeline" })`Continue`)
+                }
                 disabled={!canContinue || busy !== null}
                 onPress={() =>
                   void perform("continue", mNow(msg("Could not continue the pipeline")), () =>
@@ -341,6 +360,21 @@ function PipelineRunDetails(props: {
                       stepInput,
                       { reportFailure: false },
                     ),
+                  )
+                }
+              />
+            ) : null}
+            {showPause ? (
+              <Button
+                compact
+                tone="secondary"
+                label={m(msg({ context: "verb, pauses a running pipeline" })`Pause`)}
+                disabled={busy !== null}
+                onPress={() =>
+                  void perform("pause", mNow(msg("Could not pause the pipeline")), () =>
+                    runAtomCommand(appAtomRegistry, serverEnvironment.pausePipelineRun, stepInput, {
+                      reportFailure: false,
+                    }),
                   )
                 }
               />
@@ -494,7 +528,11 @@ function PipelineStepRow(props: {
       ? pipelineStepWaitLabel(props.wait, m)
       : props.needsYou && awaitsHandoff
         ? m(msg({ context: "pipeline step status" })`No handoff`)
-        : pipelineStepStatusLabel(step, m);
+        : pipelineStepStatusLabel(
+            step,
+            m,
+            run.status === "paused" && run.pausedByUser && step.index === run.currentStepIndex,
+          );
   const revisions = stepRevisions(run, step.index);
   const needsInput = childShell?.runtime?.status === "waiting";
   const details = [

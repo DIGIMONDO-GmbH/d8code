@@ -14367,15 +14367,14 @@
   ],
   "dfbb83681f23e0da": ["재생되지 않음: ", ["device"], "에서 오디오를 재생할 수 없음"],
   "3c4c1cc52031f91f": "이 컴퓨터에서 에이전트를 실행할 수 있는 사람만 답변할 수 있습니다.",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": [["name"], "에서 일시 중지됨"],
+  "d638abe41cb99027": "일시 중지됨",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "other": ["파이프라인 실행 ", ["count"], "개를 일시 중지함"]
       }
     ]
   ],
@@ -14384,13 +14383,12 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "other": ["파이프라인 실행 ", ["count"], "개 일시 중지 시도함"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "12d6fcdcdff30325": "Pause",
-  "b624c15fae1c8785": ["Stops ", ["name"], " now. Resume continues it."],
-  "06b1c5b89a3ba590": "Could not pause the pipeline"
+  "07c91a78bab4f6bf": "재개",
+  "12d6fcdcdff30325": "일시 중지",
+  "b624c15fae1c8785": [["name"], "을(를) 즉시 중지합니다. ‘재개’를 누르면 계속됩니다."],
+  "06b1c5b89a3ba590": "파이프라인을 일시 중지할 수 없음"
 }

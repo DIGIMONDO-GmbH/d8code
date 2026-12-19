@@ -23127,15 +23127,14 @@
   "ab82fb09718126e5": "语音播报已开启。点击即可关闭。",
   "3c4c1cc52031f91f": "只有能在这台机器上运行智能体的人才能回答。",
   "23774e172638f742": "当智能体大声说出一句简短的话时，如果这是你最近使用的设备，就会在这里播放。它使用你的朗读语音；朗读关闭时则使用系统语音。",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": ["已在 ", ["name"], " 暂停"],
+  "d638abe41cb99027": "已暂停",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "other": ["已暂停 ", ["count"], " 个流水线运行"]
       }
     ]
   ],
@@ -23144,12 +23143,11 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "other": ["尝试暂停 ", ["count"], " 个流水线运行"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "de9f08932e59e415": "Could not pause pipeline",
-  "6848686ec40ee487": "Pause"
+  "07c91a78bab4f6bf": "恢复",
+  "de9f08932e59e415": "无法暂停流水线",
+  "12d6fcdcdff30325": "暂停"
 }

@@ -26432,15 +26432,17 @@
   "ab82fb09718126e5": "Komunikaty głosowe są włączone. Kliknij, aby je wyłączyć.",
   "3c4c1cc52031f91f": "Tylko ktoś, kto może uruchamiać agentów na tym komputerze, może na nią odpowiedzieć.",
   "23774e172638f742": "Gdy agent wypowiada na głos krótkie zdanie, zostanie ono odtworzone tutaj, jeśli to urządzenie było ostatnio używane. Używany jest Twój głos do czytania na głos, a gdy czytanie na głos jest wyłączone, głos systemowy.",
-  "57201693c42ebea7": ["Paused at ", ["name"]],
-  "d638abe41cb99027": "Paused",
+  "57201693c42ebea7": ["Wstrzymano na kroku ", ["name"]],
+  "d638abe41cb99027": "Wstrzymane",
   "645eaf070e3a70b4": [
     [
       "count",
       "plural",
       {
-        "one": ["Paused ", ["count"], " pipeline run"],
-        "other": ["Paused ", ["count"], " pipeline runs"]
+        "few": ["Wstrzymano ", ["count"], " uruchomienia potoku"],
+        "many": ["Wstrzymano ", ["count"], " uruchomień potoku"],
+        "one": ["Wstrzymano ", ["count"], " uruchomienie potoku"],
+        "other": ["Wstrzymano ", ["count"], " uruchomień potoku"]
       }
     ]
   ],
@@ -26449,12 +26451,14 @@
       "count",
       "plural",
       {
-        "one": ["Tried to pause ", ["count"], " pipeline run"],
-        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+        "few": ["Próbowano wstrzymać ", ["count"], " uruchomienia potoku"],
+        "many": ["Próbowano wstrzymać ", ["count"], " uruchomień potoku"],
+        "one": ["Próbowano wstrzymać ", ["count"], " uruchomienie potoku"],
+        "other": ["Próbowano wstrzymać ", ["count"], " uruchomień potoku"]
       }
     ]
   ],
-  "07c91a78bab4f6bf": "Resume",
-  "de9f08932e59e415": "Could not pause pipeline",
-  "6848686ec40ee487": "Pause"
+  "07c91a78bab4f6bf": "Wznów",
+  "de9f08932e59e415": "Nie udało się wstrzymać potoku",
+  "12d6fcdcdff30325": "Wstrzymaj"
 }
