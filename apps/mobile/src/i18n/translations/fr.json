@@ -15288,17 +15288,17 @@
   "12d6fcdcdff30325": "Mettre en pause",
   "b624c15fae1c8785": ["Arrête ", ["name"], " immédiatement. « Reprendre » permet de poursuivre."],
   "06b1c5b89a3ba590": "Impossible de mettre le pipeline en pause",
-  "b25b6e5f02552403": "Paused",
+  "b25b6e5f02552403": "En pause",
   "2cc2a50e12d1608e": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " paused thread"],
-        "other": [["count"], " paused threads"]
+        "one": [["count"], " fil en pause"],
+        "other": [["count"], " fils en pause"]
       }
     ]
   ],
-  "fd8aaeda6e8798c8": "Collapses the paused threads.",
-  "53375c248cfe9565": "Expands the paused threads."
+  "fd8aaeda6e8798c8": "Réduit les fils en pause.",
+  "53375c248cfe9565": "Développe les fils en pause."
 }

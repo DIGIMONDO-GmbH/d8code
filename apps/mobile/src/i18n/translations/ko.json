@@ -14391,17 +14391,16 @@
   "12d6fcdcdff30325": "일시 중지",
   "b624c15fae1c8785": [["name"], "을(를) 즉시 중지합니다. ‘재개’를 누르면 계속됩니다."],
   "06b1c5b89a3ba590": "파이프라인을 일시 중지할 수 없음",
-  "b25b6e5f02552403": "Paused",
+  "b25b6e5f02552403": "일시 중지됨",
   "2cc2a50e12d1608e": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " paused thread"],
-        "other": [["count"], " paused threads"]
+        "other": ["일시 중지된 스레드 ", ["count"], "개"]
       }
     ]
   ],
-  "fd8aaeda6e8798c8": "Collapses the paused threads.",
-  "53375c248cfe9565": "Expands the paused threads."
+  "fd8aaeda6e8798c8": "일시 중지된 스레드를 접습니다.",
+  "53375c248cfe9565": "일시 중지된 스레드를 펼칩니다."
 }

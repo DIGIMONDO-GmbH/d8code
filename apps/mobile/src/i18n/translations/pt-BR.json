@@ -15211,17 +15211,17 @@
   "12d6fcdcdff30325": "Pausar",
   "b624c15fae1c8785": ["Interrompe ", ["name"], " agora. “Retomar” continua a execução."],
   "06b1c5b89a3ba590": "Não foi possível pausar o pipeline",
-  "b25b6e5f02552403": "Paused",
+  "b25b6e5f02552403": "Pausadas",
   "2cc2a50e12d1608e": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " paused thread"],
-        "other": [["count"], " paused threads"]
+        "one": [["count"], " thread pausada"],
+        "other": [["count"], " threads pausadas"]
       }
     ]
   ],
-  "fd8aaeda6e8798c8": "Collapses the paused threads.",
-  "53375c248cfe9565": "Expands the paused threads."
+  "fd8aaeda6e8798c8": "Recolhe as threads pausadas.",
+  "53375c248cfe9565": "Expande as threads pausadas."
 }
