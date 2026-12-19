@@ -459,6 +459,8 @@ export interface ThreadListV2Layout {
   readonly workingShelfHeaderIndex: number | null;
   readonly stuckCount: number;
   readonly stuckShelfHeaderIndex: number | null;
+  readonly pausedCount: number;
+  readonly pausedShelfHeaderIndex: number | null;
   readonly snoozedCount: number;
   readonly snoozedShelfHeaderIndex: number | null;
   readonly settledCount: number;
@@ -510,6 +512,14 @@ export interface ThreadListV2StuckShelfListItem {
   readonly disabled: boolean;
 }
 
+export interface ThreadListV2PausedShelfListItem {
+  readonly type: "v2-paused-shelf";
+  readonly key: "v2-paused-shelf";
+  readonly count: number;
+  readonly expanded: boolean;
+  readonly disabled: boolean;
+}
+
 export interface ThreadListV2SnoozedShelfListItem {
   readonly type: "v2-snoozed-shelf";
   readonly key: "v2-snoozed-shelf";
@@ -535,6 +545,7 @@ export type ThreadListV2ListItem =
   | ThreadListV2ProjectFolderMoreListItem
   | ThreadListV2WorkingShelfListItem
   | ThreadListV2StuckShelfListItem
+  | ThreadListV2PausedShelfListItem
   | ThreadListV2SnoozedShelfListItem
   | ThreadListV2SettledShelfListItem;
 
@@ -549,6 +560,7 @@ export function isThreadListV2ListItem(value: {
     value.type === "v2-project-folder-more" ||
     value.type === "v2-working-shelf" ||
     value.type === "v2-stuck-shelf" ||
+    value.type === "v2-paused-shelf" ||
     value.type === "v2-snoozed-shelf" ||
     value.type === "v2-settled-shelf"
   );
@@ -626,6 +638,13 @@ export function threadListV2ListItemsAreEqual(
         previous.expanded === item.expanded &&
         previous.disabled === item.disabled
       );
+    case "v2-paused-shelf":
+      return (
+        previous.type === "v2-paused-shelf" &&
+        previous.count === item.count &&
+        previous.expanded === item.expanded &&
+        previous.disabled === item.disabled
+      );
     case "v2-snoozed-shelf":
       return (
         previous.type === "v2-snoozed-shelf" &&
@@ -676,6 +695,9 @@ export function buildThreadListV2ListItems(input: {
   readonly stuckCount?: number;
   readonly stuckShelfExpanded?: boolean;
   readonly stuckShelfHeaderIndex?: number | null;
+  readonly pausedCount?: number;
+  readonly pausedShelfExpanded?: boolean;
+  readonly pausedShelfHeaderIndex?: number | null;
   readonly snoozedCount?: number;
   readonly snoozedShelfExpanded?: boolean;
   readonly snoozedShelfHeaderIndex?: number | null;
@@ -754,12 +776,15 @@ export function buildThreadListV2ListItems(input: {
   const workingShelfHeaderIndex = input.workingShelfHeaderIndex ?? null;
   const stuckCount = input.stuckCount ?? 0;
   const stuckShelfHeaderIndex = input.stuckShelfHeaderIndex ?? null;
+  const pausedCount = input.pausedCount ?? 0;
+  const pausedShelfHeaderIndex = input.pausedShelfHeaderIndex ?? null;
   const snoozedCount = input.snoozedCount ?? 0;
   const snoozedShelfHeaderIndex = input.snoozedShelfHeaderIndex ?? null;
   const settledCount = input.settledCount ?? 0;
   const settledShelfHeaderIndex = input.settledShelfHeaderIndex ?? null;
   const snoozedEnd = settledShelfHeaderIndex ?? threadItems.length;
-  const stuckEnd = snoozedShelfHeaderIndex ?? snoozedEnd;
+  const pausedEnd = snoozedShelfHeaderIndex ?? snoozedEnd;
+  const stuckEnd = pausedShelfHeaderIndex ?? pausedEnd;
   const workingEnd = stuckShelfHeaderIndex ?? stuckEnd;
   const activeEnd = workingShelfHeaderIndex ?? workingEnd;
   const shelfDisabled = input.shelfPreferencesLoading === true;
@@ -807,6 +832,16 @@ export function buildThreadListV2ListItems(input: {
       disabled: shelfDisabled,
     });
     result.push(...threadItems.slice(stuckShelfHeaderIndex, stuckEnd));
+  }
+  if (pausedShelfHeaderIndex !== null && pausedCount > 0) {
+    result.push({
+      type: "v2-paused-shelf",
+      key: "v2-paused-shelf",
+      count: pausedCount,
+      expanded: input.pausedShelfExpanded === true,
+      disabled: shelfDisabled,
+    });
+    result.push(...threadItems.slice(pausedShelfHeaderIndex, pausedEnd));
   }
   if (snoozedShelfHeaderIndex !== null && snoozedCount > 0) {
     result.push({
@@ -865,6 +900,7 @@ export function buildThreadListV2Items(input: {
   /** Threads past the Possibly stuck threshold, as `environmentId:threadId`; see `possiblyStuckThreadKeys`. */
   readonly stuckThreadKeys?: ReadonlySet<string>;
   readonly stuckShelfExpanded?: boolean;
+  readonly pausedShelfExpanded?: boolean;
   /** Live pipeline runs of every environment that offers pipelines. */
   readonly pipelineRuns?: PipelineLiveRuns;
   /** Pipeline parents, as `environmentId:threadId`, that list all their steps. */
@@ -977,6 +1013,8 @@ export function buildThreadListV2Items(input: {
       workingShelfHeaderIndex: null,
       stuckCount: 0,
       stuckShelfHeaderIndex: null,
+      pausedCount: 0,
+      pausedShelfHeaderIndex: null,
       snoozedCount: 0,
       snoozedShelfHeaderIndex: null,
       settledCount: 0,
@@ -1020,6 +1058,13 @@ export function buildThreadListV2Items(input: {
     input.stuckShelfExpanded === true
       ? partition.stuckThreads
       : partition.stuckThreads.filter(
+          (thread) => `${thread.environmentId}:${thread.id}` === selectedRowKey,
+        );
+
+  const visiblePaused =
+    input.pausedShelfExpanded === true
+      ? partition.pausedThreads
+      : partition.pausedThreads.filter(
           (thread) => `${thread.environmentId}:${thread.id}` === selectedRowKey,
         );
 
@@ -1193,6 +1238,8 @@ export function buildThreadListV2Items(input: {
   );
   const stuckShelfHeaderIndex = partition.stuckThreads.length > 0 ? items.length : null;
   push("working", visibleStuck, { variant: "card", snoozed: false, pinned: false }, null);
+  const pausedShelfHeaderIndex = partition.pausedThreads.length > 0 ? items.length : null;
+  push("working", visiblePaused, { variant: "card", snoozed: false, pinned: false }, null);
   const snoozedShelfHeaderIndex = shelves.snoozedCount > 0 ? items.length : null;
   push(
     "snoozed",
@@ -1220,6 +1267,8 @@ export function buildThreadListV2Items(input: {
     workingShelfHeaderIndex,
     stuckCount: partition.stuckThreads.length,
     stuckShelfHeaderIndex,
+    pausedCount: partition.pausedThreads.length,
+    pausedShelfHeaderIndex,
     snoozedCount: shelves.snoozedCount,
     snoozedShelfHeaderIndex,
     settledCount: shelves.settledCount,

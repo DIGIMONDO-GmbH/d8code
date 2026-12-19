@@ -74,6 +74,7 @@ it("reuses a large thread list across tab renders and updates when its inputs ch
     workingShelfEnabled: true,
     workingShelfExpanded: false,
     stuckShelfExpanded: false,
+    pausedShelfExpanded: false,
     snoozedShelfExpanded: false,
     settledShelfExpanded: true,
     pipelineEnvironmentIds: environmentIds,
@@ -360,6 +361,7 @@ it("keeps list layout, resolvers, and unaffected rows stable across 12 hosts bec
       settledShelfExpanded: false,
       selectedThreadKey: null,
       stuckShelfExpanded: false,
+      pausedShelfExpanded: false,
       pipelineEnvironmentIds: NO_PIPELINE_ENVIRONMENTS,
       expandedPipelineKeys: NO_EXPANDED_PIPELINES,
     });
@@ -568,6 +570,7 @@ it("computes per-row reorderSupported accurately across single pinned, active, s
       settledShelfExpanded: true,
       selectedThreadKey: null,
       stuckShelfExpanded: false,
+      pausedShelfExpanded: false,
       pipelineEnvironmentIds: NO_PIPELINE_ENVIRONMENTS,
       expandedPipelineKeys: NO_EXPANDED_PIPELINES,
     });

@@ -28,6 +28,7 @@ const isShelfHeader = (item: SidebarListItem | undefined) =>
   item?.kind === "marker" &&
   (item.marker === "working-header" ||
     item.marker === "stuck-header" ||
+    item.marker === "paused-header" ||
     item.marker === "snoozed-header" ||
     item.marker === "settled-header");
 
@@ -214,6 +215,7 @@ export function createSidebarSortingStrategy(input: {
       active: [],
       working: [],
       stuck: [],
+      paused: [],
       snoozed: [],
       settled: [],
     };
@@ -235,7 +237,8 @@ export function createSidebarSortingStrategy(input: {
           item.section === "pinned" ||
           item.section === "active" ||
           item.section === "working" ||
-          item.section === "stuck"
+          item.section === "stuck" ||
+          item.section === "paused"
         )
           cardHeight ??= rects[index]?.height;
         else slimHeight ??= rects[index]?.height;
@@ -311,6 +314,10 @@ export function createSidebarSortingStrategy(input: {
       marker("stuck-header");
       projected.push(...groups.stuck);
     }
+    if (items.some((item) => item.kind === "marker" && item.marker === "paused-header")) {
+      marker("paused-header");
+      projected.push(...groups.paused);
+    }
     if (
       groups.snoozed.length > 0 ||
       ((active.section !== "snoozed" || (input.snoozedThreadCount ?? 0) > 1) &&
@@ -330,7 +337,8 @@ export function createSidebarSortingStrategy(input: {
         (item.section === "pinned" ||
           item.section === "active" ||
           item.section === "working" ||
-          item.section === "stuck")
+          item.section === "stuck" ||
+          item.section === "paused")
           ? cardHeight
           : slimHeight;
       const moved =

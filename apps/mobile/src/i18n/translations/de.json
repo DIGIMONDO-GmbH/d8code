@@ -15270,5 +15270,18 @@
   "07c91a78bab4f6bf": "Fortsetzen",
   "12d6fcdcdff30325": "Pausieren",
   "b624c15fae1c8785": ["Hält ", ["name"], " sofort an. Mit „Fortsetzen“ geht es weiter."],
-  "06b1c5b89a3ba590": "Pipeline konnte nicht pausiert werden"
+  "06b1c5b89a3ba590": "Pipeline konnte nicht pausiert werden",
+  "b25b6e5f02552403": "Pausiert",
+  "2cc2a50e12d1608e": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " pausierter Thread"],
+        "other": [["count"], " pausierte Threads"]
+      }
+    ]
+  ],
+  "fd8aaeda6e8798c8": "Klappt die pausierten Threads ein.",
+  "53375c248cfe9565": "Klappt die pausierten Threads aus."
 }

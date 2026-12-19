@@ -91,6 +91,7 @@ import {
   ThreadListV2SettledShelfHeader,
   ThreadListV2ShowMoreRow,
   ThreadListV2SnoozedShelfHeader,
+  ThreadListV2PausedShelfHeader,
   ThreadListV2StuckShelfHeader,
   ThreadListV2WorkingShelfHeader,
 } from "../threads/thread-list-v2-items";
@@ -492,8 +493,10 @@ export function HomeScreen(props: HomeScreenProps) {
     toggleWorkingShelf,
     toggleProjectFolder,
     stuckShelfExpanded,
+    pausedShelfExpanded,
     expandedPipelineKeys,
     toggleStuckShelf,
+    togglePausedShelf,
     togglePipelineExpanded,
   } = useThreadListV2ShelfPreferences();
   const [readListedThreadGroups] = useState(createListedThreadGroupsCache);
@@ -563,6 +566,7 @@ export function HomeScreen(props: HomeScreenProps) {
     workingShelfExpanded,
     projectFolders,
     stuckShelfExpanded,
+    pausedShelfExpanded,
     snoozedShelfExpanded,
     settledShelfExpanded,
     expandedPipelineKeys,
@@ -764,6 +768,17 @@ export function HomeScreen(props: HomeScreenProps) {
           disabled={item.disabled}
           expanded={item.expanded}
           onToggle={toggleStuckShelf}
+        />
+      );
+    }
+    if (item.type === "v2-paused-shelf") {
+      return (
+        <ThreadListV2PausedShelfHeader
+          count={item.count}
+          disabled={item.disabled}
+          expanded={item.expanded}
+          onToggle={togglePausedShelf}
+          pane={sidebarSurface ? "sidebar" : "screen"}
         />
       );
     }

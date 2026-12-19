@@ -103,6 +103,13 @@ export function livePipelineRunOf(
     : runs?.get(runKey(shell.environmentId, shell.pipeline.runId));
 }
 
+/** A run the user paused on purpose: its threads are set aside, not waiting on anyone. */
+export function isPipelineRunPausedByUser(
+  run: Pick<PipelineRunSummary, "status" | "pausedByUser"> | undefined,
+): boolean {
+  return run?.status === "paused" && run.pausedByUser;
+}
+
 type PausedRunInput = Pick<
   PipelineRunSummary,
   "status" | "currentStepIndex" | "steps" | "pauseReason" | "pausedByUser"

@@ -600,6 +600,19 @@ const SHELF_COPY = {
     collapse: msg("Collapses the possibly stuck threads."),
     expand: msg("Expands the possibly stuck threads."),
   },
+  paused: {
+    label: msg({ context: "thread list section" })`Paused`,
+    count: ({ count }: { count: number }) =>
+      msg`${plural(
+        { count },
+        {
+          one: part`${{ count }} paused thread`,
+          other: part`${{ count }} paused threads`,
+        },
+      )}`,
+    collapse: msg("Collapses the paused threads."),
+    expand: msg("Expands the paused threads."),
+  },
   snoozed: {
     label: msg({ context: "thread list section" })`Snoozed`,
     count: ({ count }: { count: number }) =>
@@ -679,6 +692,12 @@ export const ThreadListV2StuckShelfHeader = memo(function ThreadListV2StuckShelf
   props: ThreadListV2ShelfHeaderProps,
 ) {
   return <ThreadListV2ShelfHeader {...props} kind="stuck" />;
+});
+
+export const ThreadListV2PausedShelfHeader = memo(function ThreadListV2PausedShelfHeader(
+  props: ThreadListV2ShelfHeaderProps,
+) {
+  return <ThreadListV2ShelfHeader {...props} kind="paused" />;
 });
 
 export const ThreadListV2SnoozedShelfHeader = memo(function ThreadListV2SnoozedShelfHeader(

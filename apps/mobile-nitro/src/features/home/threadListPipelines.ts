@@ -111,6 +111,8 @@ export interface PipelineThreadListLayout extends Omit<ThreadListV2Layout, "item
   readonly items: PipelineThreadListItem[];
   readonly stuckCount: number;
   readonly stuckShelfHeaderIndex: number | null;
+  readonly pausedCount: number;
+  readonly pausedShelfHeaderIndex: number | null;
 }
 
 export interface PipelineThreadRowListItem extends Omit<ThreadListV2ThreadListItem, "item"> {
@@ -125,10 +127,19 @@ export interface StuckShelfListItem {
   readonly disabled: boolean;
 }
 
+export interface PausedShelfListItem {
+  readonly type: "v2-paused-shelf";
+  readonly key: "v2-paused-shelf";
+  readonly count: number;
+  readonly expanded: boolean;
+  readonly disabled: boolean;
+}
+
 export type PipelineThreadListListItem<P extends ThreadListPendingTask = ThreadListPendingTask> =
   | Exclude<ThreadListV2ListItem<P>, ThreadListV2ThreadListItem>
   | PipelineThreadRowListItem
-  | StuckShelfListItem;
+  | StuckShelfListItem
+  | PausedShelfListItem;
 
 const threadKey = (thread: { readonly environmentId: EnvironmentId; readonly id: string }) =>
   `${thread.environmentId}:${thread.id}`;
@@ -257,6 +268,9 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   readonly stuckCount?: number;
   readonly stuckShelfExpanded?: boolean;
   readonly stuckShelfHeaderIndex?: number | null;
+  readonly pausedCount?: number;
+  readonly pausedShelfExpanded?: boolean;
+  readonly pausedShelfHeaderIndex?: number | null;
   readonly snoozedCount?: number;
   readonly snoozedShelfExpanded?: boolean;
   readonly snoozedShelfHeaderIndex?: number | null;
@@ -324,12 +338,15 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   const workingShelfHeaderIndex = input.workingShelfHeaderIndex ?? null;
   const stuckCount = input.stuckCount ?? 0;
   const stuckShelfHeaderIndex = input.stuckShelfHeaderIndex ?? null;
+  const pausedCount = input.pausedCount ?? 0;
+  const pausedShelfHeaderIndex = input.pausedShelfHeaderIndex ?? null;
   const snoozedCount = input.snoozedCount ?? 0;
   const snoozedShelfHeaderIndex = input.snoozedShelfHeaderIndex ?? null;
   const settledCount = input.settledCount ?? 0;
   const settledShelfHeaderIndex = input.settledShelfHeaderIndex ?? null;
   const snoozedEnd = settledShelfHeaderIndex ?? threadItems.length;
-  const stuckEnd = snoozedShelfHeaderIndex ?? snoozedEnd;
+  const pausedEnd = snoozedShelfHeaderIndex ?? snoozedEnd;
+  const stuckEnd = pausedShelfHeaderIndex ?? pausedEnd;
   const workingEnd = stuckShelfHeaderIndex ?? stuckEnd;
   const activeEnd = workingShelfHeaderIndex ?? workingEnd;
   const shelfDisabled = input.shelfPreferencesLoading === true;
@@ -377,6 +394,16 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
       disabled: shelfDisabled,
     });
     result.push(...threadItems.slice(stuckShelfHeaderIndex, stuckEnd));
+  }
+  if (pausedShelfHeaderIndex !== null && pausedCount > 0) {
+    result.push({
+      type: "v2-paused-shelf",
+      key: "v2-paused-shelf",
+      count: pausedCount,
+      expanded: input.pausedShelfExpanded === true,
+      disabled: shelfDisabled,
+    });
+    result.push(...threadItems.slice(pausedShelfHeaderIndex, pausedEnd));
   }
   if (snoozedShelfHeaderIndex !== null && snoozedCount > 0) {
     result.push({
@@ -462,6 +489,7 @@ export function buildPipelineThreadListItems(input: {
   /** Threads past the Possibly stuck threshold, as `environmentId:threadId`; see `possiblyStuckThreadKeys`. */
   readonly stuckThreadKeys?: ReadonlySet<string>;
   readonly stuckShelfExpanded?: boolean;
+  readonly pausedShelfExpanded?: boolean;
   /** Live pipeline runs of every environment that offers pipelines. */
   readonly pipelineRuns?: PipelineLiveRuns;
   /** Pipeline parents (and `#earlier` folds), as `environmentId:threadId`, that list all their steps. */
@@ -561,6 +589,8 @@ export function buildPipelineThreadListItems(input: {
       workingShelfHeaderIndex: null,
       stuckCount: 0,
       stuckShelfHeaderIndex: null,
+      pausedCount: 0,
+      pausedShelfHeaderIndex: null,
       snoozedCount: 0,
       snoozedShelfHeaderIndex: null,
       settledCount: 0,
@@ -602,6 +632,11 @@ export function buildPipelineThreadListItems(input: {
     input.stuckShelfExpanded === true
       ? partition.stuckThreads
       : partition.stuckThreads.filter((thread) => threadKey(thread) === selectedRowKey);
+
+  const visiblePaused =
+    input.pausedShelfExpanded === true
+      ? partition.pausedThreads
+      : partition.pausedThreads.filter((thread) => threadKey(thread) === selectedRowKey);
 
   const expandedPipelines = new Set(input.expandedPipelineKeys);
   const items: PipelineThreadListItem[] = [];
@@ -774,6 +809,8 @@ export function buildPipelineThreadListItems(input: {
   );
   const stuckShelfHeaderIndex = partition.stuckThreads.length > 0 ? items.length : null;
   push("working", visibleStuck, { variant: "card", snoozed: false, pinned: false }, null);
+  const pausedShelfHeaderIndex = partition.pausedThreads.length > 0 ? items.length : null;
+  push("working", visiblePaused, { variant: "card", snoozed: false, pinned: false }, null);
   const snoozedShelfHeaderIndex = shelves.snoozedCount > 0 ? items.length : null;
   push(
     "snoozed",
@@ -801,6 +838,8 @@ export function buildPipelineThreadListItems(input: {
     workingShelfHeaderIndex,
     stuckCount: partition.stuckThreads.length,
     stuckShelfHeaderIndex,
+    pausedCount: partition.pausedThreads.length,
+    pausedShelfHeaderIndex,
     snoozedCount: shelves.snoozedCount,
     snoozedShelfHeaderIndex,
     settledCount: shelves.settledCount,

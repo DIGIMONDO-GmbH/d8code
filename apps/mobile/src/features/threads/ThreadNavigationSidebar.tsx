@@ -91,6 +91,7 @@ import {
   ThreadListV2SettledShelfHeader,
   ThreadListV2ShowMoreRow,
   ThreadListV2SnoozedShelfHeader,
+  ThreadListV2PausedShelfHeader,
   ThreadListV2StuckShelfHeader,
   ThreadListV2WorkingShelfHeader,
 } from "./thread-list-v2-items";
@@ -336,8 +337,10 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
     toggleWorkingShelf,
     toggleProjectFolder,
     stuckShelfExpanded,
+    pausedShelfExpanded,
     expandedPipelineKeys,
     toggleStuckShelf,
+    togglePausedShelf,
     togglePipelineExpanded,
   } = useThreadListV2ShelfPreferences();
   const [readListedThreadGroups] = useState(createListedThreadGroupsCache);
@@ -406,6 +409,7 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
     workingShelfExpanded,
     projectFolders,
     stuckShelfExpanded,
+    pausedShelfExpanded,
     snoozedShelfExpanded,
     settledShelfExpanded,
     expandedPipelineKeys,
@@ -751,6 +755,16 @@ function ThreadNavigationSidebarPane(props: ThreadNavigationSidebarProps) {
             disabled={item.disabled}
             expanded={item.expanded}
             onToggle={toggleStuckShelf}
+            pane="sidebar"
+          />
+        );
+      case "v2-paused-shelf":
+        return (
+          <ThreadListV2PausedShelfHeader
+            count={item.count}
+            disabled={item.disabled}
+            expanded={item.expanded}
+            onToggle={togglePausedShelf}
             pane="sidebar"
           />
         );

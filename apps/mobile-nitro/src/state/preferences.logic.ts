@@ -299,6 +299,7 @@ const Preferences = Schema.Struct({
   threadListSnoozedShelfExpanded: Schema.Boolean,
   threadListSettledShelfExpanded: Schema.Boolean,
   threadListStuckShelfExpanded: Schema.Boolean,
+  threadListPausedShelfExpanded: Schema.Boolean,
   /** Pipeline parents, as `environmentId:threadId`, that list all their steps. */
   threadListExpandedPipelines: Schema.Array(Schema.String),
   /** The pipeline last started from an issue, by name: ids differ per machine. */
@@ -371,6 +372,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   threadListSnoozedShelfExpanded: false,
   threadListSettledShelfExpanded: false,
   threadListStuckShelfExpanded: false,
+  threadListPausedShelfExpanded: false,
   threadListExpandedPipelines: [],
   issueLastPipelineName: null,
   connectOnboardingOptOutAccounts: [],
@@ -564,6 +566,11 @@ export function decodePreferences(raw: string | undefined): Preferences {
       Schema.Boolean,
       record.threadListStuckShelfExpanded,
       DEFAULT_PREFERENCES.threadListStuckShelfExpanded,
+    ),
+    threadListPausedShelfExpanded: fieldOr(
+      Schema.Boolean,
+      record.threadListPausedShelfExpanded,
+      DEFAULT_PREFERENCES.threadListPausedShelfExpanded,
     ),
     threadListExpandedPipelines: decodeUniqueKeys(
       record.threadListExpandedPipelines,

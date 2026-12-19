@@ -614,7 +614,7 @@ describe("Working shelf (beta)", () => {
       row("s1", "settled"),
     ];
 
-    it("never drops into the Working or Possibly stuck shelf, and keeps them out of the inbox order", () => {
+    it("never drops into the Working, Possibly stuck or Paused shelf, and keeps them out of the inbox order", () => {
       expect(resolveSidebarDropTarget(items, "a1", "w1")).toBeNull();
       expect(resolveSidebarDropTarget(items, "a1", "k1")).toBeNull();
       expect(resolveSidebarDropVerb("active", "stuck")).toBeNull();
@@ -624,6 +624,23 @@ describe("Working shelf (beta)", () => {
         activeOrder: ["a1", "a2", "p1"],
       });
       expect(resolveSidebarDropVerb("active", "working")).toBeNull();
+      // Paused often follows Active directly, with no Working or Possibly stuck header before it.
+      const paused = [
+        marker("pinned-header"),
+        row("p1", "pinned"),
+        marker("pinned-divider"),
+        row("a1", "active"),
+        row("a2", "active"),
+        marker("paused-header"),
+        row("z1", "paused"),
+        marker("settled-header"),
+        row("s1", "settled"),
+      ];
+      expect(resolveSidebarDropTarget(paused, "a1", "z1")).toBeNull();
+      expect(resolveSidebarDropTarget(paused, "p1", "a2")).toMatchObject({
+        activeOrder: ["a1", "a2", "p1"],
+      });
+      expect(resolveSidebarDropVerb("active", "paused")).toBeNull();
     });
 
     describe("thread groups", () => {

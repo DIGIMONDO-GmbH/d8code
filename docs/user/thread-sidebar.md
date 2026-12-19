@@ -82,6 +82,14 @@ Set the time with **Settings → Threads → Mark threads as possibly stuck afte
 or **Settings → Threads** on iOS and Android. The default is 2 hours, and 0 turns it off. The
 setting belongs to the environment, so every device connected to it agrees.
 
+### Set aside paused pipeline runs
+
+When you **Pause** a pipeline run, it moves with its step threads into a collapsed **Paused** section
+above Snoozed. **Resume** moves it back. While one of its threads asks you for an approval or an
+answer, it shows in Active instead. A run that stops on its own or at **Pause before** stays in
+Active, because it needs you. Pinned, snoozed and settled runs stay where they are. Ordinary threads
+have no paused state; use **Snooze** to set those aside.
+
 ### Group threads by project (beta)
 
 Enable **Settings → Labs → Boring sidebar (group by project)** on web, desktop, or mobile (per device) to group active threads into collapsible project folders. Pinned threads stay above; Snoozed and Settled stay below. In this mode, the Working section and active thread reordering are disabled (dragging a thread onto the composer on web/desktop still works). On web and desktop, drop a thread on another project's folder to open **Move to project…** with that project chosen.
