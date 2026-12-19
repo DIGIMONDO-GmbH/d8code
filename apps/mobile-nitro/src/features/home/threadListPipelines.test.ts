@@ -318,7 +318,7 @@ describe("buildPipelineThreadListItems", () => {
     expect(build("running").pausedCount).toBe(0);
   });
 
-  it("leaves a paused run's Pinned, Snoozed and Settled placement alone", () => {
+  it("leaves a paused run's Pinned, Snoozed and Settled placement, and its questions, alone", () => {
     const pausedCount = (flowPatch: Partial<EnvironmentThreadShell>) =>
       buildPipelineThreadListItems({
         threads: [
@@ -353,6 +353,8 @@ describe("buildPipelineThreadListItems", () => {
     expect(pausedCount({ pinnedAt: "2026-06-01T00:00:00.000Z" })).toBe(0);
     expect(pausedCount({ snoozedUntil: "2026-06-03T00:00:00.000Z" })).toBe(0);
     expect(pausedCount({ settledOverride: "settled" })).toBe(0);
+    // A question from the run waits on the user, so it stays in Active.
+    expect(pausedCount({ hasPendingApprovals: true })).toBe(0);
   });
 
   it("lists a thread whose background work outlived the threshold on the Possibly stuck shelf", () => {

@@ -69,13 +69,6 @@ While the setting is off for a machine, its threads list as normal threads on ev
 
 Mobile cannot start a thread in a group, drag threads, add several selected threads to a group, or pin, settle, or snooze a whole group; use web or desktop for those. Threads on a machine with an older server cannot join a group until you update it. Rename and ungroup do not reach archived threads, or older settled threads this device has not loaded.
 
-### Set aside paused pipeline runs
-
-A pipeline run you pause moves, with its step threads, into a collapsed **Paused** section below
-Possibly stuck. **Resume** moves it back. Runs that stop on their own, or wait before a step, stay
-in Active because they need you. A pinned run stays in Pinned. Ordinary threads have no paused
-state; use **Snooze** to set those aside.
-
 ### Find threads that may be stuck
 
 A thread whose last turn ended while background work kept running, such as a dev server, a monitor,
@@ -88,6 +81,14 @@ message to clear it sooner. A pipeline step marked this way also needs your atte
 Set the time with **Settings → Threads → Mark threads as possibly stuck after** on web and desktop,
 or **Settings → Threads** on iOS and Android. The default is 2 hours, and 0 turns it off. The
 setting belongs to the environment, so every device connected to it agrees.
+
+### Set aside paused pipeline runs
+
+When you **Pause** a pipeline run, it moves with its step threads into a collapsed **Paused** section
+above Snoozed. **Resume** moves it back. While one of its threads asks you for an approval or an
+answer, it shows in Active instead. A run that stops on its own or at **Pause before** stays in
+Active, because it needs you. Pinned, snoozed and settled runs stay where they are. Ordinary threads
+have no paused state; use **Snooze** to set those aside.
 
 ### Group threads by project (beta)
 

@@ -237,7 +237,8 @@ export function createSidebarSortingStrategy(input: {
           item.section === "pinned" ||
           item.section === "active" ||
           item.section === "working" ||
-          item.section === "stuck"
+          item.section === "stuck" ||
+          item.section === "paused"
         )
           cardHeight ??= rects[index]?.height;
         else slimHeight ??= rects[index]?.height;
@@ -336,7 +337,8 @@ export function createSidebarSortingStrategy(input: {
         (item.section === "pinned" ||
           item.section === "active" ||
           item.section === "working" ||
-          item.section === "stuck")
+          item.section === "stuck" ||
+          item.section === "paused")
           ? cardHeight
           : slimHeight;
       const moved =

@@ -114,11 +114,22 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
       stepsOfParent.get(keyOf(thread)) ?? [],
       waitOf,
     );
+  // A paused run that asks the user something stays in view until they answer.
+  const asksUser = (thread: T) =>
+    [thread, ...(stepsOfParent.get(keyOf(thread)) ?? [])].some(
+      (candidate) =>
+        candidate.hasPendingApprovals ||
+        candidate.hasPendingUserInput ||
+        candidate.pendingSubagentRequest != null,
+    );
   const paused: T[] = [];
   const stuck: T[] = [];
   const unstuck = (threads: readonly T[]) =>
     threads.filter((thread) => {
-      if (isPipelineRunPausedByUser(livePipelineRunOf(input.liveRuns, thread))) {
+      if (
+        isPipelineRunPausedByUser(livePipelineRunOf(input.liveRuns, thread)) &&
+        !asksUser(thread)
+      ) {
         paused.push(thread);
         return false;
       }
