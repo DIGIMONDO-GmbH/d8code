@@ -15244,5 +15244,31 @@
     " blockiert Audio, bis du mit der Seite interagierst"
   ],
   "dfbb83681f23e0da": ["Nicht gesprochen: ", ["device"], " konnte das Audio nicht abspielen"],
-  "3c4c1cc52031f91f": "Nur wer auf diesem Rechner Agenten ausführen kann, kann sie beantworten."
+  "3c4c1cc52031f91f": "Nur wer auf diesem Rechner Agenten ausführen kann, kann sie beantworten.",
+  "57201693c42ebea7": ["Pausiert bei ", ["name"]],
+  "d638abe41cb99027": "Pausiert",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Pipeline-Lauf pausiert"],
+        "other": [["count"], " Pipeline-Läufe pausiert"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versuchte, ", ["count"], " Pipeline-Lauf zu pausieren"],
+        "other": ["Versuchte, ", ["count"], " Pipeline-Läufe zu pausieren"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Fortsetzen",
+  "12d6fcdcdff30325": "Pausieren",
+  "b624c15fae1c8785": ["Hält ", ["name"], " sofort an. Mit „Fortsetzen“ geht es weiter."],
+  "06b1c5b89a3ba590": "Pipeline konnte nicht pausiert werden"
 }

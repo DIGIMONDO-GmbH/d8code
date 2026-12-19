@@ -110,6 +110,13 @@ function runTone(
         ...STEP_TONES.active,
       };
     case "paused":
+      // The user paused it on purpose, so it is not asking for attention.
+      if (run.pausedByUser) {
+        return {
+          label: resolve(msg({ context: "pipeline run status" })`Paused`),
+          ...STEP_TONES.muted,
+        };
+      }
       if (!pipelineRunNeedsAttention(run, wait)) {
         return {
           label: resolve(msg({ context: "pipeline run status" })`Waiting`),
@@ -279,9 +286,19 @@ export function PipelineRunPanel(props: {
   const canContinue = useAtomValue(
     serverEnvironment.continuePipelineRun.permissionAtom(environmentId),
   );
+  const canPausePermission = useAtomValue(
+    serverEnvironment.pausePipelineRun.permissionAtom(environmentId),
+  );
+  const pauseSupported = useAtomValue(environmentPresentations.serverConfigsAtom).get(environmentId)
+    ?.environment.capabilities.pipelinePause;
+  const canPause = canPausePermission && pauseSupported === true;
   const canRetry = useAtomValue(serverEnvironment.retryPipelineStep.permissionAtom(environmentId));
   const canSkip = useAtomValue(serverEnvironment.skipPipelineStep.permissionAtom(environmentId));
   const canCancel = useAtomValue(serverEnvironment.cancelPipelineRun.permissionAtom(environmentId));
+  const pauseRun = useAtomCommand(serverEnvironment.pausePipelineRun, {
+    label: "pipeline pause",
+    reportFailure: false,
+  });
   const continueRun = useAtomCommand(serverEnvironment.continuePipelineRun, {
     label: "pipeline continue",
     reportFailure: false,
@@ -331,7 +348,9 @@ export function PipelineRunPanel(props: {
   const tone = runTone(run, wait, resolve);
   const stepInput = { runId: run.id, stepIndex };
   const currentStepName = stepName(run, Math.min(stepIndex, run.steps.length - 1), resolve);
-  const actionsVisible = actions.continue || actions.retry || actions.skip || actions.cancel;
+  const showPause = actions.pause && canPause;
+  const actionsVisible =
+    actions.continue || showPause || actions.retry || actions.skip || actions.cancel;
   const needsYou = pipelineRunNeedsYou(
     run,
     pipelineRunStepShells(shells, environmentId, run.id),
@@ -400,7 +419,11 @@ export function PipelineRunPanel(props: {
         <View className="flex-row flex-wrap items-center gap-2 px-4">
           {actions.continue ? (
             <Button
-              label={gt({ context: "verb, resumes a paused pipeline" })`Continue`}
+              label={
+                run.pausedByUser
+                  ? gt({ context: "verb, resumes a paused pipeline" })`Resume`
+                  : gt({ context: "verb, resumes a paused pipeline" })`Continue`
+              }
               tone="primary"
               accessibilityHint={gt`Runs ${{ name: currentStepName }}`}
               disabled={!canContinue || busy !== null}
@@ -408,6 +431,19 @@ export function PipelineRunPanel(props: {
               onPress={() =>
                 void perform("continue", gt`Could not continue the pipeline`, () =>
                   continueRun({ environmentId, input: stepInput }),
+                )
+              }
+            />
+          ) : null}
+          {showPause ? (
+            <Button
+              label={gt({ context: "verb, pauses a running pipeline" })`Pause`}
+              accessibilityHint={gt`Stops ${{ name: currentStepName }} now. Resume continues it.`}
+              disabled={busy !== null}
+              loading={busy === "pause"}
+              onPress={() =>
+                void perform("pause", gt`Could not pause the pipeline`, () =>
+                  pauseRun({ environmentId, input: stepInput }),
                 )
               }
             />
@@ -655,7 +691,11 @@ function PipelineStepRow(props: {
       ? pipelineStepWaitLabel(props.wait, resolve)
       : props.needsYou && awaitsHandoff
         ? gt({ context: "pipeline step status" })`No handoff`
-        : pipelineStepStatusLabel(step, resolve);
+        : pipelineStepStatusLabel(
+            step,
+            resolve,
+            run.status === "paused" && run.pausedByUser && step.index === run.currentStepIndex,
+          );
   const revisions = stepRevisions(run, step.index);
   const needsInput = childShell?.runtime?.status === "waiting";
   const details = [

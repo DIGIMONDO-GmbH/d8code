@@ -423,6 +423,7 @@ const PIPELINE_SEGMENT_CLASS_NAME: Record<PipelineProgressStatus, string> = {
   attention: "bg-adaptive-indigo-600-300",
   failed: "bg-adaptive-rose-600-400",
   stopped: "bg-foreground-muted",
+  paused: "bg-warning-foreground",
   skipped: "bg-foreground-muted/35",
   pending: "bg-foreground-muted/15",
 };

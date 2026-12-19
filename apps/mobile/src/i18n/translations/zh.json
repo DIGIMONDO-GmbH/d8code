@@ -14026,5 +14026,31 @@
   "6711d39d811e8323": ["未播报：", ["device"], " 上已关闭语音播报"],
   "9ad454548e01a190": ["未播报：在你与页面交互之前，", ["device"], " 阻止了音频播放"],
   "dfbb83681f23e0da": ["未播报：", ["device"], " 无法播放音频"],
-  "3c4c1cc52031f91f": "只有能在这台机器上运行智能体的人才能回答。"
+  "3c4c1cc52031f91f": "只有能在这台机器上运行智能体的人才能回答。",
+  "57201693c42ebea7": ["Paused at ", ["name"]],
+  "d638abe41cb99027": "Paused",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Paused ", ["count"], " pipeline run"],
+        "other": ["Paused ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to pause ", ["count"], " pipeline run"],
+        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Resume",
+  "12d6fcdcdff30325": "Pause",
+  "b624c15fae1c8785": ["Stops ", ["name"], " now. Resume continues it."],
+  "06b1c5b89a3ba590": "Could not pause the pipeline"
 }

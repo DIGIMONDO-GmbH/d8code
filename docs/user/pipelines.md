@@ -157,10 +157,21 @@ in **Settings → Threads**; the run picks up the resumed turn's result.
 - **Rerun from here** on an earlier step of a paused, cancelled or completed run starts that step
   and every step after it again. The steps before it keep their results.
 - **Cancel** stops the active step.
-- **Pause** a step that has not started yet if you want to check the result before it runs.
+- **Pause** stops the running step now. Use it when you want to look at something before the run
+  goes on. The step's agent is stopped in the middle of its turn, so its files may be half changed.
+  The run shows **Paused** and does not ask for your attention. **Resume** sends the same step
+  thread a message to carry on where it left off; the run continues after the step hands off. You can
+  pause and resume as often as you like. While the run is paused you can chat in the step's thread. If
+  its agent hands off, the step is done but the run still waits before the next step until you
+  **Resume**. **Retry**, **Skip**, **Rerun from here**, feedback and **Cancel** work as they do for a
+  stopped step; **Retry from step start** undoes the half-finished changes. A run that waits between
+  steps, or whose step is still starting, pauses without stopping anything and **Resume** starts the
+  next step.
+- **Pause before** on a step that has not started yet stops the run before it runs, so you can check
+  the previous result first. It is a setting for later steps; **Pause** acts on the step running now.
 
-Agents cannot move past a pause on a run you started, with one exception: the run's coordinator
-(below) can continue it when you ask it to in its chat.
+Agents can pause a run they can operate. They cannot move past a pause on a run you started, with one
+exception: the run's coordinator (below) can continue it when you ask it to in its chat.
 
 ### Give feedback to an earlier step
 

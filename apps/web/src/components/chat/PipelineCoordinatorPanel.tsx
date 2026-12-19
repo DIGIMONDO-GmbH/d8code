@@ -33,6 +33,7 @@ function summarizeRun(run: PipelineRun): PipelineRunSummary {
     name: run.definition.name,
     status: run.status,
     pauseReason: run.pauseReason,
+    pausedByUser: run.pausedByUser,
     currentStepIndex: run.currentStepIndex,
     steps: run.steps.map((step) => ({
       stepId: step.stepId,

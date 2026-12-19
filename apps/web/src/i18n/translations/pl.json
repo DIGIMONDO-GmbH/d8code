@@ -26431,5 +26431,30 @@
   "dfbb83681f23e0da": ["Nie odtworzono: urządzenie ", ["device"], " nie mogło odtworzyć dźwięku"],
   "ab82fb09718126e5": "Komunikaty głosowe są włączone. Kliknij, aby je wyłączyć.",
   "3c4c1cc52031f91f": "Tylko ktoś, kto może uruchamiać agentów na tym komputerze, może na nią odpowiedzieć.",
-  "23774e172638f742": "Gdy agent wypowiada na głos krótkie zdanie, zostanie ono odtworzone tutaj, jeśli to urządzenie było ostatnio używane. Używany jest Twój głos do czytania na głos, a gdy czytanie na głos jest wyłączone, głos systemowy."
+  "23774e172638f742": "Gdy agent wypowiada na głos krótkie zdanie, zostanie ono odtworzone tutaj, jeśli to urządzenie było ostatnio używane. Używany jest Twój głos do czytania na głos, a gdy czytanie na głos jest wyłączone, głos systemowy.",
+  "57201693c42ebea7": ["Paused at ", ["name"]],
+  "d638abe41cb99027": "Paused",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Paused ", ["count"], " pipeline run"],
+        "other": ["Paused ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to pause ", ["count"], " pipeline run"],
+        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Resume",
+  "de9f08932e59e415": "Could not pause pipeline",
+  "6848686ec40ee487": "Pause"
 }

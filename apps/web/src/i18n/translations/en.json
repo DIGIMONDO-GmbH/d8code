@@ -24434,5 +24434,30 @@
   "dfbb83681f23e0da": ["Not spoken: ", ["device"], " could not play the audio"],
   "ab82fb09718126e5": "Voice updates are on. Click to turn them off.",
   "3c4c1cc52031f91f": "Only someone who can run agents on this machine can answer it.",
-  "23774e172638f742": "When an agent says a short line out loud, play it here if this is the device you used last. It uses your read-aloud voice, or the system voice when read aloud is off."
+  "23774e172638f742": "When an agent says a short line out loud, play it here if this is the device you used last. It uses your read-aloud voice, or the system voice when read aloud is off.",
+  "57201693c42ebea7": ["Paused at ", ["name"]],
+  "d638abe41cb99027": "Paused",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Paused ", ["count"], " pipeline run"],
+        "other": ["Paused ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to pause ", ["count"], " pipeline run"],
+        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Resume",
+  "de9f08932e59e415": "Could not pause pipeline",
+  "6848686ec40ee487": "Pause"
 }

@@ -20,6 +20,7 @@ const PIPELINE_PROGRESS_SEGMENT_CLASS: Record<PipelineProgressStatus, string> = 
   running: "bg-info",
   attention: "bg-indigo-500 dark:bg-indigo-400",
   failed: "bg-destructive",
+  paused: "bg-warning",
   stopped:
     "bg-[repeating-linear-gradient(135deg,currentColor_0_2px,transparent_2px_4px)] text-muted-foreground/70",
   skipped: "bg-muted-foreground/35",
@@ -32,6 +33,7 @@ const PIPELINE_PROGRESS_STATUS_LABEL: Record<PipelineProgressStatus, string> = {
   attention: "Needs you",
   failed: "Failed",
   stopped: "Stopped",
+  paused: "Paused",
   skipped: "Skipped",
   pending: "Pending",
 };

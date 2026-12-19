@@ -23692,5 +23692,30 @@
   "dfbb83681f23e0da": ["再生されませんでした: ", ["device"], " で音声を再生できませんでした"],
   "ab82fb09718126e5": "音声通知はオンです。クリックするとオフになります。",
   "3c4c1cc52031f91f": "このマシンでエージェントを実行できる人だけが回答できます。",
-  "23774e172638f742": "エージェントが短い文を声に出すとき、これが最後に使ったデバイスであればここで再生します。読み上げの音声を使い、読み上げがオフのときはシステムの音声を使います。"
+  "23774e172638f742": "エージェントが短い文を声に出すとき、これが最後に使ったデバイスであればここで再生します。読み上げの音声を使い、読み上げがオフのときはシステムの音声を使います。",
+  "57201693c42ebea7": ["Paused at ", ["name"]],
+  "d638abe41cb99027": "Paused",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Paused ", ["count"], " pipeline run"],
+        "other": ["Paused ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to pause ", ["count"], " pipeline run"],
+        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Resume",
+  "de9f08932e59e415": "Could not pause pipeline",
+  "6848686ec40ee487": "Pause"
 }

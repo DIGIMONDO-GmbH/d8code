@@ -24861,5 +24861,30 @@
   "dfbb83681f23e0da": ["Non prononcé : ", ["device"], " n’a pas pu lire l’audio"],
   "ab82fb09718126e5": "Les annonces vocales sont activées. Cliquez pour les désactiver.",
   "3c4c1cc52031f91f": "Seule une personne autorisée à exécuter des agents sur cette machine peut y répondre.",
-  "23774e172638f742": "Quand un agent prononce une courte phrase à voix haute, elle est lue ici si c’est le dernier appareil que vous avez utilisé. Elle utilise votre voix de lecture à voix haute, ou la voix du système si la lecture à voix haute est désactivée."
+  "23774e172638f742": "Quand un agent prononce une courte phrase à voix haute, elle est lue ici si c’est le dernier appareil que vous avez utilisé. Elle utilise votre voix de lecture à voix haute, ou la voix du système si la lecture à voix haute est désactivée.",
+  "57201693c42ebea7": ["Paused at ", ["name"]],
+  "d638abe41cb99027": "Paused",
+  "645eaf070e3a70b4": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Paused ", ["count"], " pipeline run"],
+        "other": ["Paused ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "01a31fd64a56cd91": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to pause ", ["count"], " pipeline run"],
+        "other": ["Tried to pause ", ["count"], " pipeline runs"]
+      }
+    ]
+  ],
+  "07c91a78bab4f6bf": "Resume",
+  "de9f08932e59e415": "Could not pause pipeline",
+  "6848686ec40ee487": "Pause"
 }

@@ -45,6 +45,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
+import { Atom } from "effect/reactivity";
 import { useState } from "react";
 
 import { requestConfirmDialog } from "../../confirmDialog";
@@ -55,7 +56,11 @@ import { deriveProviderInstanceEntries } from "../../providerInstances";
 import { useEnvironmentQuery } from "../../state/query";
 import { useQuietThreadShell, useQuietThreadShells } from "../../state/entities";
 import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
-import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
+import {
+  EMPTY_SERVER_PROVIDERS,
+  environmentServerConfigsAtom,
+  serverEnvironment,
+} from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { buildThreadRouteParams } from "../../threadRoutes";
 import { cn } from "../../lib/utils";
@@ -93,6 +98,15 @@ const STEP_STATUS_ICON: Record<PipelineRunStepStatus, { Icon: LucideIcon; classN
   skipped: { Icon: SkipForwardIcon, className: "text-muted-foreground" },
   cancelled: { Icon: BanIcon, className: "text-muted-foreground" },
 };
+
+// A boolean per environment, so config pushes that leave the capability alone do not re-render.
+const supportsPipelinePauseAtom = Atom.family((environmentId: EnvironmentId) =>
+  Atom.make(
+    (get) =>
+      get(environmentServerConfigsAtom).get(environmentId)?.environment.capabilities
+        .pipelinePause === true,
+  ).pipe(Atom.withLabel(`web-pipeline-pause-supported:${environmentId}`)),
+);
 
 function reportFailure(title: string, error: unknown) {
   toastManager.add(
@@ -195,11 +209,19 @@ function PipelineRunStatusBar(props: {
   const canContinue = useAtomValue(
     serverEnvironment.continuePipelineRun.permissionAtom(environmentId),
   );
+  const canPausePermission = useAtomValue(
+    serverEnvironment.pausePipelineRun.permissionAtom(environmentId),
+  );
+  const canPause = useAtomValue(supportsPipelinePauseAtom(environmentId)) && canPausePermission;
   const canRetry = useAtomValue(serverEnvironment.retryPipelineStep.permissionAtom(environmentId));
   const canSkip = useAtomValue(serverEnvironment.skipPipelineStep.permissionAtom(environmentId));
   const canCancel = useAtomValue(serverEnvironment.cancelPipelineRun.permissionAtom(environmentId));
   const continueRun = useAtomCommand(serverEnvironment.continuePipelineRun, {
     label: "pipeline continue",
+    reportFailure: false,
+  });
+  const pauseRun = useAtomCommand(serverEnvironment.pausePipelineRun, {
+    label: "pipeline pause",
     reportFailure: false,
   });
   const retryStep = useAtomCommand(serverEnvironment.retryPipelineStep, {
@@ -300,9 +322,26 @@ function PipelineRunStatusBar(props: {
               )
             }
           >
-            {run.pauseReason === "awaiting_handoff"
-              ? gt`Continue with last message`
-              : gt({ context: "verb, resumes a paused pipeline" })`Continue`}
+            {run.pausedByUser
+              ? gt({ context: "verb, resumes a paused pipeline" })`Resume`
+              : run.pauseReason === "awaiting_handoff"
+                ? gt`Continue with last message`
+                : gt({ context: "verb, resumes a paused pipeline" })`Continue`}
+          </Button>
+        ) : null}
+        {actions.pause && canPause ? (
+          <Button
+            size="xs"
+            variant="outline"
+            disabled={busy}
+            onClick={() =>
+              void perform("pause", gt`Could not pause pipeline`, () =>
+                pauseRun({ environmentId, input: stepAction }),
+              )
+            }
+          >
+            <PauseIcon aria-hidden className="size-3.5" />
+            <T>Pause</T>
           </Button>
         ) : null}
         {actions.retry && canRestoreFiles ? (
@@ -632,6 +671,7 @@ function PipelineStepRow(props: {
     pipelineStepAwaitsHandoff(run, step.index),
     props.waitOf(shell),
     isCurrent && run.status === "paused",
+    run.pausedByUser,
     m,
   );
   const childThreadId = step.childThreadId;
