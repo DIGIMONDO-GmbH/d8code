@@ -5810,7 +5810,7 @@ describe("OrchestratorMcpService pipelines", () => {
     }),
   );
 
-  it.effect("refuses to continue a run the user paused mid-step", () =>
+  it.effect("refuses to continue or redo a run the user paused mid-step", () =>
     Effect.gen(function* () {
       const paused = harness(
         { runtimeMode: "full-access", interactionMode: "default" },
@@ -5826,6 +5826,18 @@ describe("OrchestratorMcpService pipelines", () => {
       );
       assert.include(refused.message, "only they can continue it");
       assert.equal(paused.continued.length, 0);
+      // Feedback would relaunch the paused step, which is the same as continuing it.
+      const redo = yield* withService(paused, (service) =>
+        service
+          .revisePipelineStep(paused.scope, {
+            runId: PipelineRunId.make("pipeline-run:one"),
+            stepIndex: 1,
+            feedback: "Try again",
+          })
+          .pipe(Effect.flip),
+      );
+      assert.include(redo.message, "only they can resume it");
+      assert.equal(paused.revised.length, 0);
     }),
   );
 
