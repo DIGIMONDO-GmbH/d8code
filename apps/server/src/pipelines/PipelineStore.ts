@@ -45,6 +45,8 @@ export interface PipelineRunPatch {
   readonly updatedAt: string;
   readonly status?: PipelineRunStatus;
   readonly pauseReason?: PipelinePauseReason | null;
+  /** Cleared by any patch that sets `status` without saying otherwise: it only holds while paused. */
+  readonly pausedByUser?: boolean;
   readonly error?: string | null;
   readonly currentStepIndex?: number;
   readonly completedAt?: string | null;
@@ -74,6 +76,11 @@ export interface PipelineStepPatch {
    * Cleared whenever the step is launched, retried or taken over by hand.
    */
   readonly revising?: boolean;
+  /**
+   * Set when the user resumes a paused step: the resume message is still to be sent into its
+   * thread. The token keeps that message's ids unique per resume; cleared once it is sent.
+   */
+  readonly resumeToken?: string | null;
 }
 
 export interface StepLaunch {
@@ -165,6 +172,11 @@ export class PipelineStore extends Context.Service<
       runId: PipelineRunId,
       stepIndex: number,
     ) => Effect.Effect<boolean, PipelineError>;
+    /** The token of a resume message still to be sent to the step's thread, or null. */
+    readonly getStepResumeToken: (
+      runId: PipelineRunId,
+      stepIndex: number,
+    ) => Effect.Effect<string | null, PipelineError>;
     /** The step's saved starting snapshot, or null when none was recorded. */
     readonly getStepStartCheckpoint: (
       runId: PipelineRunId,
@@ -197,6 +209,7 @@ interface PipelineRunRow {
   readonly workspace_strategy_json: string;
   readonly status: string;
   readonly pause_reason: string | null;
+  readonly paused_by_user: number;
   readonly error: string | null;
   readonly current_step_index: number;
   readonly created_by: string;
@@ -305,6 +318,7 @@ const decodeRunRow = Effect.fnUntraced(function* (
     workspaceStrategy,
     status: row.status,
     pauseReason: row.pause_reason,
+    pausedByUser: row.paused_by_user === 1,
     error: row.error,
     currentStepIndex: row.current_step_index,
     revisions,
@@ -337,6 +351,14 @@ const runColumns = (patch: PipelineRunPatch) =>
   definedColumns({
     status: patch.status,
     pause_reason: patch.pauseReason,
+    paused_by_user:
+      patch.pausedByUser === undefined
+        ? patch.status === undefined
+          ? undefined
+          : 0
+        : patch.pausedByUser
+          ? 1
+          : 0,
     error: patch.error,
     current_step_index: patch.currentStepIndex,
     updated_at: patch.updatedAt,
@@ -368,6 +390,7 @@ const stepColumns = (patch: PipelineStepPatch) =>
     started_at: patch.startedAt,
     completed_at: patch.completedAt,
     revising: patch.revising === undefined ? undefined : patch.revising ? 1 : 0,
+    resume_token: patch.resumeToken,
   });
 
 export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Layer.effect(
@@ -514,6 +537,7 @@ export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Lay
                 workspace_strategy_json: encodeWorkspaceStrategyJson(run.workspaceStrategy),
                 status: run.status,
                 pause_reason: run.pauseReason,
+                paused_by_user: run.pausedByUser ? 1 : 0,
                 error: run.error,
                 current_step_index: run.currentStepIndex,
                 created_by: run.createdBy,
@@ -559,7 +583,8 @@ export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Lay
           Effect.gen(function* () {
             const rows = yield* sql<PipelineRunRow>`
                 SELECT run_id, pipeline_id, definition_json, project_id, parent_thread_id, input,
-                       workspace_strategy_json, status, pause_reason, error, current_step_index,
+                       workspace_strategy_json, status, pause_reason, paused_by_user, error,
+                       current_step_index,
                        created_by, creation_source, created_at, updated_at, completed_at,
                        revisions_json, input_attachments_json, input_context_chips_json
                 FROM pipeline_runs WHERE ${sql(column)} = ${value}
@@ -728,6 +753,16 @@ export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Lay
       return rows[0]?.revising === 1;
     });
 
+    const getStepResumeToken: PipelineStore["Service"]["getStepResumeToken"] = Effect.fn(
+      "PipelineStore.getStepResumeToken",
+    )(function* (runId, stepIndex) {
+      const rows = yield* sql<{ readonly resume_token: string | null }>`
+        SELECT resume_token FROM pipeline_run_steps
+        WHERE run_id = ${runId} AND step_index = ${stepIndex}
+      `.pipe(NodeSqliteClient.readOnly, storageError("Could not read step resume.", { runId }));
+      return rows[0]?.resume_token ?? null;
+    });
+
     const getStepStartCheckpoint: PipelineStore["Service"]["getStepStartCheckpoint"] = Effect.fn(
       "PipelineStore.getStepStartCheckpoint",
     )(function* (runId, stepIndex) {
@@ -774,6 +809,7 @@ export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Lay
       updateRunWithSteps,
       getStepLaunch,
       isStepRevising,
+      getStepResumeToken,
       getStepStartCheckpoint,
       getStepOutputs,
     });

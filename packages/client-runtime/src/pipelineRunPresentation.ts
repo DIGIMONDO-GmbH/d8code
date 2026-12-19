@@ -12,6 +12,8 @@ import type { M, Msg } from "gt-i18n";
 
 export interface PipelineRunActions {
   readonly continue: boolean;
+  /** Stops the running step now; the server only allows it while the run is running. */
+  readonly pause: boolean;
   readonly retry: boolean;
   readonly skip: boolean;
   readonly cancel: boolean;
@@ -30,8 +32,8 @@ export interface PipelineRunActions {
 }
 
 /**
- * Mirrors the server guards: continue needs paused; retry/skip need paused or
- * cancelled; cancel needs running or paused; rerun needs paused, cancelled or completed;
+ * Mirrors the server guards: continue needs paused; pause needs running; retry/skip need
+ * paused or cancelled; cancel needs running or paused; rerun needs paused, cancelled or completed;
  * revise needs a step that ran and is not working.
  */
 export function availablePipelineActions(run: PipelineRun): PipelineRunActions {
@@ -40,6 +42,7 @@ export function availablePipelineActions(run: PipelineRun): PipelineRunActions {
   const editable = run.status !== "completed";
   return {
     continue: paused,
+    pause: run.status === "running",
     retry: resumable,
     skip: resumable,
     cancel: run.status === "running" || paused,
@@ -137,6 +140,9 @@ export function pipelineRunStatusLabel(
       );
     }
     case "paused":
+      if (run.pausedByUser && run.pauseReason !== "awaiting_continue") {
+        return resolve(msg`Paused at ${{ name }}`);
+      }
       switch (run.pauseReason) {
         case "awaiting_continue":
           return resolve(msg`Paused before ${{ name }}`);
@@ -169,7 +175,7 @@ export function pipelineRunStatusLabel(
 
 /** The run's state without a step name, for headers that already show the current step. */
 export function pipelineRunStateLabel(
-  run: Pick<PipelineRun, "status" | "pauseReason">,
+  run: Pick<PipelineRun, "status" | "pauseReason" | "pausedByUser">,
   wait: PipelineStepWait | null = null,
   resolve: M = mFallback,
 ): string {
@@ -177,6 +183,7 @@ export function pipelineRunStateLabel(
     case "running":
       return resolve(msg({ context: "pipeline run status" })`Running`);
     case "paused":
+      if (run.pausedByUser) return resolve(msg({ context: "pipeline run status" })`Paused`);
       switch (run.pauseReason) {
         case "awaiting_handoff":
           return wait === "pull_request"
@@ -205,7 +212,12 @@ export function pipelineRunStateLabel(
 export function pipelineStepStatusLabel(
   step: Pick<PipelineRunStep, "status">,
   resolve: M = mFallback,
+  /** The user paused the run at this step, which stopped it. */
+  pausedByUser = false,
 ): string {
+  if (pausedByUser && step.status === "stopped") {
+    return resolve(msg({ context: "pipeline step status" })`Paused`);
+  }
   switch (step.status) {
     case "pending":
       return resolve(msg({ context: "pipeline step status" })`Pending`);
@@ -425,10 +437,10 @@ export function createPipelineEscalationWatcher() {
 
 /** A paused run's step waits on its own work, not the user, until that work looks stuck. */
 export function pipelineRunNeedsAttention(
-  run: Pick<PipelineRun, "status" | "pauseReason">,
+  run: Pick<PipelineRun, "status" | "pauseReason" | "pausedByUser">,
   wait: PipelineStepWait | null,
 ): boolean {
-  if (run.status !== "paused") return false;
+  if (run.status !== "paused" || run.pausedByUser) return false;
   return !(
     run.pauseReason === "awaiting_handoff" &&
     (wait === "pull_request" || wait === "background_work")
@@ -460,6 +472,7 @@ export function pipelineRunNeedsYou<T extends PipelineNestable & { readonly titl
     {
       status: run.status,
       pauseReason: run.pauseReason,
+      pausedByUser: run.pausedByUser,
       currentStepIndex: run.currentStepIndex,
       steps: run.steps.map((step) => ({
         stepId: step.stepId,
@@ -473,7 +486,7 @@ export function pipelineRunNeedsYou<T extends PipelineNestable & { readonly titl
     waitOf,
   );
   if (target === null) {
-    if (run.status === "paused" && run.pauseReason === "awaiting_continue") {
+    if (run.status === "paused" && run.pauseReason === "awaiting_continue" && !run.pausedByUser) {
       const name = stepName(run, run.currentStepIndex, resolve);
       return {
         text: resolve(msg`Paused before ${{ name }}`),

@@ -833,6 +833,7 @@ export const WS_METHODS = {
   linearAgentListProjects: "linearAgent.listProjects",
   linearAgentSaveProjectDefault: "linearAgent.saveProjectDefault",
   linearAgentSaveWorkers: "linearAgent.saveWorkers",
+  pipelineRunsPause: "pipelineRuns.pause",
 
   cloudGetRelayClientStatus: "cloud.getRelayClientStatus",
   cloudInstallRelayClient: "cloud.installRelayClient",
@@ -3022,6 +3023,12 @@ const WsPipelineRunsCancelRpc = Rpc.make(WS_METHODS.pipelineRunsCancel, {
   error: Schema.Union([PipelineError, EnvironmentAuthorizationError]),
 });
 
+const WsPipelineRunsPauseRpc = Rpc.make(WS_METHODS.pipelineRunsPause, {
+  payload: PipelineRunStepActionInput,
+  success: PipelineRunResult,
+  error: Schema.Union([PipelineError, EnvironmentAuthorizationError]),
+});
+
 const WsPipelineRunsSetPauseBeforeRpc = Rpc.make(WS_METHODS.pipelineRunsSetPauseBefore, {
   payload: PipelineRunSetPauseBeforeInput,
   success: PipelineRunResult,
@@ -3318,6 +3325,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsPipelineRunsReviseRpc,
   WsPipelineRunsCancelRpc,
   WsPipelineRunsSetPauseBeforeRpc,
+  WsPipelineRunsPauseRpc,
   WsServerReportClientActivityRpc,
   WsCloudGetRelayClientStatusRpc,
   WsCloudInstallRelayClientRpc,

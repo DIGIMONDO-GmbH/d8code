@@ -105,7 +105,7 @@ export function livePipelineRunOf(
 
 type PausedRunInput = Pick<
   PipelineRunSummary,
-  "status" | "currentStepIndex" | "steps" | "pauseReason"
+  "status" | "currentStepIndex" | "steps" | "pauseReason" | "pausedByUser"
 >;
 
 /**
@@ -333,6 +333,8 @@ export function aggregatePipelineStepStatus<T extends PipelineNestable>(
   if (pipelineHasStuckStep(run, steps, waitOf)) seen.add("stuck");
   else if (
     run?.status === "paused" &&
+    // The user paused it on purpose, so it waits for them to resume, not for their attention.
+    !run.pausedByUser &&
     pausedRunWaitsOnUser(run, steps, (step) => pausedStepIsBusy(run, step, threadStatus, waitOf))
   ) {
     seen.add("input");
@@ -355,6 +357,8 @@ export type PipelineProgressStatus =
   | "attention"
   | "failed"
   | "stopped"
+  /** The user paused the run at this step. */
+  | "paused"
   | "skipped"
   | "pending";
 
@@ -407,13 +411,20 @@ export function pipelineProgressSegments<T extends PipelineNestable & { readonly
       null;
     // A paused run waits on the user at its current step (Continue before it, or its handoff)
     // unless that step is busy again.
+    const pausedByUserHere =
+      run.status === "paused" && run.pausedByUser && index === run.currentStepIndex;
     const awaitsUser =
       (run.status === "paused" &&
+        !run.pausedByUser &&
         index === run.currentStepIndex &&
         (thread === null || !pausedStepIsBusy(run, thread, threadStatus, waitOf))) ||
       (thread !== null && ATTENTION_THREAD_STATUSES.has(threadStatus(thread)));
     const status: PipelineProgressStatus =
-      entry.status === "stopped" || entry.status === "cancelled" ? "stopped" : entry.status;
+      pausedByUserHere && (entry.status === "stopped" || entry.status === "pending")
+        ? "paused"
+        : entry.status === "stopped" || entry.status === "cancelled"
+          ? "stopped"
+          : entry.status;
     return {
       stepId: entry.stepId,
       label:
@@ -486,6 +497,7 @@ export function pipelineAttentionTargets<T extends PipelineNestable & { readonly
     const pausedHere =
       isCurrent &&
       run.status === "paused" &&
+      !run.pausedByUser &&
       run.pauseReason !== "awaiting_continue" &&
       !pausedStepIsBusy(run, thread, threadStatus, waitOf);
     if (!isPipelineAttentionStatus(own) && !pausedHere) return;

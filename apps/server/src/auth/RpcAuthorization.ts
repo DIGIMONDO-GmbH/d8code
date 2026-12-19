@@ -170,6 +170,7 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.pipelineRunsRevise]: AuthOrchestrationOperateScope,
   [WS_METHODS.pipelineRunsCancel]: AuthOrchestrationOperateScope,
   [WS_METHODS.pipelineRunsSetPauseBefore]: AuthOrchestrationOperateScope,
+  [WS_METHODS.pipelineRunsPause]: AuthOrchestrationOperateScope,
   // Delivery logs hold request bodies, so they need the same scope as the URL.
   [WS_METHODS.scheduledTasksListWebhookDeliveries]: AuthOrchestrationOperateScope,
   [WS_METHODS.scheduledTasksGetWebhookDelivery]: AuthOrchestrationOperateScope,

@@ -47,6 +47,7 @@ import {
   type OrchestratorMcpRequestSecretResult,
   type OrchestratorMcpDeleteScheduledTaskResult,
   type OrchestratorMcpContinuePipelineInput,
+  type OrchestratorMcpPausePipelineInput,
   type OrchestratorMcpEscalateToPipelineCoordinatorInput,
   type OrchestratorMcpEscalateToPipelineCoordinatorResult,
   type OrchestratorMcpHandoffPipelineStepInput,
@@ -331,6 +332,10 @@ export interface OrchestratorMcpServiceShape {
     scope: McpInvocationScope,
     input: OrchestratorMcpContinuePipelineInput,
   ) => Effect.Effect<OrchestratorMcpPipelineRun, OrchestratorMcpFailure>;
+  readonly pausePipeline: (
+    scope: McpInvocationScope,
+    input: OrchestratorMcpPausePipelineInput,
+  ) => Effect.Effect<OrchestratorMcpPipelineRun, OrchestratorMcpFailure>;
   readonly cancelPipeline: (
     scope: McpInvocationScope,
     input: OrchestratorMcpPipelineRunInput,
@@ -500,6 +505,7 @@ function pipelineRunSummary(
     link: formatThreadLink({ environmentId, threadId: run.parentThreadId }),
     status: run.status,
     pauseReason: run.pauseReason,
+    pausedByUser: run.pausedByUser,
     error: run.error,
     currentStepIndex: run.currentStepIndex,
     revisions: run.revisions.map((revision) => ({
@@ -3022,6 +3028,8 @@ const make = Effect.gen(function* () {
   ) {
     const pauseReason = run.status === "paused" ? (run.pauseReason ?? "awaiting_continue") : null;
     if (run.status !== "running" && run.status !== "paused") return null;
+    // The user paused it on purpose, so it waits for them to resume, not for their attention.
+    if (run.pausedByUser) return null;
     if (pauseReason !== null && pauseReason !== "awaiting_handoff") return pauseReason;
     const threadId = run.steps[run.currentStepIndex]?.childThreadId ?? null;
     if (threadId === null) return pauseReason;
@@ -3725,7 +3733,7 @@ const make = Effect.gen(function* () {
         yield* assertLiveCallerForOtherProject(scope, parent, existing.projectId);
         const isCoordinator = isRunCoordinator(parent, existing);
         if (
-          existing.pauseReason === "awaiting_continue" &&
+          (existing.pauseReason === "awaiting_continue" || existing.pausedByUser) &&
           existing.createdBy === "user" &&
           !isCoordinator
         ) {
@@ -3746,6 +3754,15 @@ const make = Effect.gen(function* () {
         return pipelineRunSummary(scope.environmentId, run);
       },
     ),
+    pausePipeline: Effect.fn("OrchestratorMcpService.pausePipeline")(function* (scope, input) {
+      const { parent } = yield* loadCaller(scope, ["runs"]);
+      const existing = yield* pipelines.getRun(input.runId).pipe(Effect.mapError(pipelineFailure));
+      yield* assertLiveCallerForOtherProject(scope, parent, existing.projectId);
+      const { run } = yield* pipelines
+        .pause({ runId: input.runId, stepIndex: input.stepIndex })
+        .pipe(Effect.mapError(pipelineFailure));
+      return pipelineRunSummary(scope.environmentId, run);
+    }),
     cancelPipeline: Effect.fn("OrchestratorMcpService.cancelPipeline")(function* (scope, input) {
       const { parent } = yield* loadCaller(scope, ["runs"]);
       const existing = yield* pipelines.getRun(input.runId).pipe(Effect.mapError(pipelineFailure));

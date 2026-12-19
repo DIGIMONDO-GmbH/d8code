@@ -2707,6 +2707,10 @@ export function createServerEnvironmentAtoms<R, E>(
       label: "environment-data:server:pipeline-run:cancel",
       tag: WS_METHODS.pipelineRunsCancel,
     }),
+    pausePipelineRun: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:server:pipeline-run:pause",
+      tag: WS_METHODS.pipelineRunsPause,
+    }),
     setPipelineStepPauseBefore: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:server:pipeline-run:set-pause-before",
       tag: WS_METHODS.pipelineRunsSetPauseBefore,

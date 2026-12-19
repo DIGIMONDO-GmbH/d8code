@@ -53,6 +53,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
 import * as PipelineService from "./PipelineService.ts";
 import * as PipelineStore from "./PipelineStore.ts";
+import { PIPELINE_RESUME_MESSAGE } from "./pipelineTemplate.ts";
 import { beforeRestoreRef } from "./pipelineWorkspace.ts";
 
 const decodeDefinition = Schema.decodeSync(PipelineDefinition);
@@ -886,6 +887,122 @@ it.effect("cancel stops the child and the driver, and retry resumes from cancell
       assert.strictEqual(resumed.status, "running");
     }),
   ),
+);
+
+it.effect("pause stops the step now, and Continue resumes its thread, again and again", () =>
+  withService(
+    Effect.fn(function* (harness, service) {
+      const { run } = yield* service.start(startInput("cmd-pause"));
+      const first = yield* Queue.take(harness.launches);
+      assert.strictEqual(yield* Queue.take(harness.waitsStarted), first.threadId);
+
+      const stale = yield* Effect.flip(service.pause({ runId: run.id, stepIndex: 1 }));
+      assert.include(stale.message, "no longer the current step");
+
+      const paused = (yield* service.pause({ runId: run.id, stepIndex: 0 })).run;
+      assert.deepStrictEqual(
+        [paused.status, paused.pauseReason, paused.pausedByUser, paused.steps[0]?.status],
+        ["paused", "step_stopped", true, "stopped"],
+      );
+      assert.strictEqual(yield* Deferred.await(harness.interrupted), first.threadId);
+      const refused = yield* Effect.flip(service.pause({ runId: run.id, stepIndex: 0 }));
+      assert.include(refused.message, "Only a running run can be paused");
+
+      const resumeMessageIds: Array<string> = [];
+      for (const round of [1, 2]) {
+        yield* service.continueRun({ runId: run.id, stepIndex: 0 });
+        const sent = yield* Queue.take(harness.sentMessages);
+        assert.strictEqual(sent.input.threadId, first.threadId);
+        assert.strictEqual(sent.input.text, PIPELINE_RESUME_MESSAGE);
+        resumeMessageIds.push(sent.input.messageId);
+        assert.strictEqual(yield* Queue.take(harness.waitsStarted), first.threadId);
+        const resumed = yield* service.getRun(run.id);
+        assert.deepStrictEqual(
+          [
+            resumed.status,
+            resumed.pausedByUser,
+            resumed.steps[0]?.status,
+            resumed.steps[0]?.attempt,
+          ],
+          ["running", false, "running", 1],
+        );
+        if (round === 2) break;
+        yield* service.pause({ runId: run.id, stepIndex: 0 });
+      }
+      assert.strictEqual(new Set(resumeMessageIds).size, 2);
+      assert.strictEqual(yield* Queue.size(harness.launches), 0);
+      const stops = commandOfType(harness.commands, "thread.stop").map((stop) => stop.commandId);
+      assert.strictEqual(stops.length, 2);
+      assert.strictEqual(new Set(stops).size, 2);
+
+      // The resumed turn finishes and hands off: the run goes on to the next step.
+      yield* harness.settle(first.threadId, "completed", `turn-of:${resumeMessageIds.at(-1)}`);
+      yield* harness.settle(first.threadId, "completed");
+      const second = yield* Queue.take(harness.launches);
+      assert.strictEqual(second.input.pipeline?.stepId, "build");
+    }),
+  ),
+);
+
+it.effect("a handoff while the user has paused completes the step but holds the next one", () =>
+  withService(
+    Effect.fn(function* (harness, service) {
+      harness.behavior.autoHandoff = false;
+      const { run } = yield* service.start(startInput("cmd-pause-handoff"));
+      const first = yield* Queue.take(harness.launches);
+      assert.strictEqual(yield* Queue.take(harness.waitsStarted), first.threadId);
+      yield* service.pause({ runId: run.id, stepIndex: 0 });
+
+      const held = (yield* service.handoffStep({
+        runId: run.id,
+        threadId: first.threadId,
+        output: "plan on main",
+      })).run;
+      assert.deepStrictEqual(
+        [held.status, held.pauseReason, held.pausedByUser, held.currentStepIndex],
+        ["paused", "awaiting_continue", true, 1],
+      );
+      assert.deepStrictEqual(
+        [held.steps[0]?.status, held.steps[0]?.handedOff],
+        ["completed", true],
+      );
+      assert.strictEqual(yield* Queue.size(harness.launches), 0);
+
+      yield* harness.settle(first.threadId, "completed");
+      yield* service.continueRun({ runId: run.id, stepIndex: 1 });
+      const second = yield* Queue.take(harness.launches);
+      assert.strictEqual(promptBody(second.input.initialMessage?.text), "Build from: plan on main");
+      assert.isFalse((yield* service.getRun(run.id)).pausedByUser);
+    }),
+  ),
+);
+
+it.effect(
+  "a pause while a step is still launching stops that launch's thread and launches nothing",
+  () =>
+    withService(
+      Effect.fn(function* (harness, service) {
+        harness.behavior.holdLaunches = true;
+        const { run } = yield* service.start(startInput("cmd-pause-launch"));
+        const first = yield* Queue.take(harness.launches);
+
+        const paused = (yield* service.pause({ runId: run.id, stepIndex: 0 })).run;
+        assert.deepStrictEqual(
+          [paused.status, paused.pauseReason, paused.pausedByUser, paused.steps[0]?.status],
+          ["paused", "awaiting_continue", true, "pending"],
+        );
+        harness.behavior.holdLaunches = false;
+        yield* Deferred.succeed(harness.launchGate, undefined);
+        // Nothing recorded the thread, so the launch stops it itself.
+        assert.strictEqual(yield* Queue.take(harness.stopStarted), first.threadId);
+        assert.strictEqual(yield* Queue.size(harness.launches), 0);
+        assert.isNull((yield* service.getRun(run.id)).steps[0]?.childThreadId);
+
+        yield* service.continueRun({ runId: run.id, stepIndex: 0 });
+        const relaunched = yield* Queue.take(harness.launches);
+        assert.strictEqual(relaunched.input.commandId, `pipeline-run:${run.id}:plan:2`);
+      }),
+    ),
 );
 
 const seedRun = (

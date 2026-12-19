@@ -4781,6 +4781,7 @@ describe("OrchestratorMcpService pipelines", () => {
     workspaceStrategy: { type: "root" },
     status: "paused",
     pauseReason: "awaiting_continue",
+    pausedByUser: false,
     error: null,
     currentStepIndex: 1,
     steps: [
@@ -5806,6 +5807,25 @@ describe("OrchestratorMcpService pipelines", () => {
         }),
       );
       assert.equal(failed.continued.length, 1);
+    }),
+  );
+
+  it.effect("refuses to continue a run the user paused mid-step", () =>
+    Effect.gen(function* () {
+      const paused = harness(
+        { runtimeMode: "full-access", interactionMode: "default" },
+        { run: { createdBy: "user", pauseReason: "step_stopped", pausedByUser: true } },
+      );
+      const refused = yield* withService(paused, (service) =>
+        service
+          .continuePipeline(paused.scope, {
+            runId: PipelineRunId.make("pipeline-run:one"),
+            stepIndex: 1,
+          })
+          .pipe(Effect.flip),
+      );
+      assert.include(refused.message, "only they can continue it");
+      assert.equal(paused.continued.length, 0);
     }),
   );
 

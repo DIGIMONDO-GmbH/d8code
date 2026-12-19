@@ -21,6 +21,7 @@ import {
   OrchestratorMcpSavePipelineInput,
   OrchestratorMcpDeleteScheduledTaskResult,
   OrchestratorMcpContinuePipelineInput,
+  OrchestratorMcpPausePipelineInput,
   OrchestratorMcpEscalateToPipelineCoordinatorInput,
   OrchestratorMcpEscalateToPipelineCoordinatorResult,
   OrchestratorMcpHandoffPipelineStepInput,
@@ -317,7 +318,7 @@ const StartPipelineTool = Tool.make("start_pipeline", {
 
 const PipelineStatusTool = Tool.make("pipeline_status", {
   description:
-    "Status of a pipeline run: each step's status, thread `link`, output preview, and the feedback sent to steps so far (`revisions`). `paused` with `awaiting_continue`: `continue_pipeline` if you started the run, or if you are the run's own coordinator chat and the user's latest message asks you to; else wait for the user. The user's feedback on an earlier step: `revise_pipeline_step`. `awaiting_handoff`: the step's agent ended its turn without handing off, usually with a question; tell the user, unless its thread still has background work: it waits on that until `list_pipeline_runs` reports `possibly_stuck`. No tool retries or skips a failed or stopped step: tell the user.",
+    "Status of a pipeline run: each step's status, thread `link`, output preview, and the feedback sent to steps so far (`revisions`). `paused` with `awaiting_continue`, or `pausedByUser` (paused on purpose, mid-step or before a step): `continue_pipeline` if you started the run, or if you are the run's own coordinator chat and the user's latest message asks you to; else wait for the user. A user pause waits for them: do not treat it as stuck. The user's feedback on an earlier step: `revise_pipeline_step`. `awaiting_handoff`: the step's agent ended its turn without handing off, usually with a question; tell the user, unless its thread still has background work: it waits on that until `list_pipeline_runs` reports `possibly_stuck`. No tool retries or skips a failed or stopped step: tell the user.",
   parameters: OrchestratorMcpPipelineRunInput,
   success: OrchestratorMcpPipelineRun,
   failure: OrchestratorMcpFailure,
@@ -331,7 +332,7 @@ const PipelineStatusTool = Tool.make("pipeline_status", {
 
 const ListPipelineRunsTool = Tool.make("list_pipeline_runs", {
   description:
-    "List pipeline runs newest first, with each step's status and thread `link`. Filter by `pipeline`, `projectId`, `statuses`. What waits for the user: `needsAttention=true`; each run's `attention` says why (a pause reason; `pending_request`: the running step asks an approval or question in its thread; `possibly_stuck`: a step without a handoff has had background work running for hours). A step still waiting on background work has none. Details and feedback: `pipeline_status`. Page with `cursor`.",
+    "List pipeline runs newest first, with each step's status and thread `link`. Filter by `pipeline`, `projectId`, `statuses`. What waits for the user: `needsAttention=true` (a run paused on purpose, `pausedByUser`, is not listed); each run's `attention` says why (a pause reason; `pending_request`: the running step asks an approval or question in its thread; `possibly_stuck`: a step without a handoff has had background work running for hours). A step still waiting on background work has none. Details and feedback: `pipeline_status`. Page with `cursor`.",
   parameters: OrchestratorMcpListPipelineRunsInput,
   success: OrchestratorMcpListPipelineRunsResult,
   failure: OrchestratorMcpFailure,
@@ -345,7 +346,7 @@ const ListPipelineRunsTool = Tool.make("list_pipeline_runs", {
 
 const ContinuePipelineTool = Tool.make("continue_pipeline", {
   description:
-    "Resume a paused pipeline run at `stepIndex`, its `currentStepIndex`. Starts the next step. Refused for a user-started run's `awaiting_continue` pause, unless you are that run's own coordinator chat: then only when the user's latest message asks you to continue. For a failed, stopped or `awaiting_handoff` step, takes its thread's latest message as its result: only if the user asks.",
+    "Resume a paused pipeline run at `stepIndex`, its `currentStepIndex`. Starts the next step, or, for a run paused with `pause_pipeline` or by the user (`pausedByUser`), the step's agent carries on in its thread. Refused for a user-started run's `awaiting_continue` or `pausedByUser` pause, unless you are that run's own coordinator chat: then only when the user's latest message asks you to continue. For a failed, stopped or `awaiting_handoff` step, takes its thread's latest message as its result: only if the user asks.",
   parameters: OrchestratorMcpContinuePipelineInput,
   success: OrchestratorMcpPipelineRun,
   failure: OrchestratorMcpFailure,
@@ -355,6 +356,18 @@ const ContinuePipelineTool = Tool.make("continue_pipeline", {
   .annotate(Tool.Title, "Continue a pipeline")
   .annotate(Tool.Destructive, true)
   .annotate(Tool.OpenWorld, true);
+
+const PausePipelineTool = Tool.make("pause_pipeline", {
+  description:
+    "Pause a running pipeline run at `stepIndex`, its `currentStepIndex`: stops the running step's agent mid-turn, so its files may be half changed, and starts no more steps. Its thread and work stay. `continue_pipeline` resumes it: the step's agent carries on in the same thread. Only a running run can be paused.",
+  parameters: OrchestratorMcpPausePipelineInput,
+  success: OrchestratorMcpPipelineRun,
+  failure: OrchestratorMcpFailure,
+  failureMode: "return",
+  dependencies,
+})
+  .annotate(Tool.Title, "Pause a pipeline")
+  .annotate(Tool.Destructive, true);
 
 const CancelPipelineTool = Tool.make("cancel_pipeline", {
   description:
@@ -621,6 +634,7 @@ export const OrchestratorToolkit = Toolkit.make(
   PipelineStatusTool,
   ListPipelineRunsTool,
   ContinuePipelineTool,
+  PausePipelineTool,
   CancelPipelineTool,
   RerunPipelineTool,
   RevisePipelineStepTool,

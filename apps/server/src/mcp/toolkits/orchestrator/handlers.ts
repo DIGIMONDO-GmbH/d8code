@@ -250,6 +250,15 @@ const handlers = {
       }),
     { refusedWhenLinked: "continue this environment's pipelines" },
   ),
+  pause_pipeline: McpToolAccess.writes(
+    (input) =>
+      Effect.gen(function* () {
+        const scope = yield* McpInvocationContext.McpInvocationContext;
+        const service = yield* OrchestratorMcpService.OrchestratorMcpService;
+        return yield* service.pausePipeline(scope, input);
+      }),
+    { refusedWhenLinked: "pause this environment's pipelines" },
+  ),
   cancel_pipeline: McpToolAccess.writes(
     (input) =>
       Effect.gen(function* () {
