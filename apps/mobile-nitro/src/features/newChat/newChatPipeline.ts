@@ -23,11 +23,8 @@ import { useRef } from "react";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import { randomUUID } from "../../platform/native.ts";
-import {
-  type DraftAttachment,
-  discardAttachmentFiles,
-  uploadAttachmentsForSend,
-} from "../../state/composerAttachments.ts";
+import { discardAttachmentFiles } from "../../state/attachmentCache.ts";
+import { type DraftAttachment, uploadAttachmentsForSend } from "../../state/composerAttachments.ts";
 import type { NewChatDraft } from "../../state/newChat.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { takeReviewComments } from "../../state/reviewComments.ts";

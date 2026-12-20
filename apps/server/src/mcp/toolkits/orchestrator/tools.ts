@@ -464,7 +464,7 @@ const CreateThreadsTool = Tool.make("create_threads", {
 
 const ThreadListTool = Tool.make("t3_thread_list", {
   description:
-    "List threads newest first, in one project or with `allProjects`. `pipeline` marks a pipeline run's coordinator chat or step thread. Page with `cursor`.",
+    "Newest first by project or `allProjects`. Page with `cursor`. `clientRequestId` finds your active launch (a miss may be in flight). `pipeline` marks a pipeline run's coordinator or step thread.",
   parameters: OrchestratorMcpThreadListInput,
   success: OrchestratorMcpThreadListResult,
   failure: OrchestratorMcpFailure,

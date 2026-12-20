@@ -1,4 +1,4 @@
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { type OrchestrationV2TurnItem, VoiceUpdatesError } from "@t3tools/contracts";
 import * as Schema from "effect/Schema";
@@ -21,7 +21,7 @@ export type VoiceConsentDisplay =
 export function voiceConsentDisplay(
   item: Pick<VoiceConsentItem, "voiceStatus">,
   visibility: "local" | "inherited" | "synthetic",
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): VoiceConsentDisplay {
   switch (item.voiceStatus) {
     case "pending":
@@ -48,7 +48,7 @@ export function voiceConsentDisplay(
 
 const isVoiceUpdatesError = Schema.is(VoiceUpdatesError);
 
-export function voiceConsentFailureMessage(failure: unknown, resolve: M = mFallback): string {
+export function voiceConsentFailureMessage(failure: unknown, resolve: M = mSource): string {
   switch (isVoiceUpdatesError(failure) ? failure.reason : undefined) {
     case "already_answered":
       return resolve(msg("This voice request was already answered."));

@@ -4,7 +4,7 @@ import type {
   PeerLinkSummary,
   ThreadId,
 } from "@t3tools/contracts";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mSource, msg, type M } from "gt-i18n";
 
 /** A linked environment, as the "Machines that take Linear work" setting lists it. */
 export interface LinearAgentMachineOption {
@@ -46,7 +46,7 @@ export function linearAgentToggleMachine(
 
 export function linearAgentMachineBlockedText(
   blocked: NonNullable<LinearAgentMachineOption["blocked"]>,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (blocked) {
     case "needs-full-access":
@@ -57,7 +57,7 @@ export function linearAgentMachineBlockedText(
 /** Only worth saying when a machine cannot take chats right now. */
 export function linearAgentMachineStatusText(
   status: PeerLinkSummary["status"],
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   switch (status) {
     case "reachable":

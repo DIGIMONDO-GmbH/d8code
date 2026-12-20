@@ -299,7 +299,9 @@ const make = Effect.gen(function* () {
       ? Effect.succeed([])
       : (project.repositoryIdentity != null
           ? Effect.succeed(project.repositoryIdentity)
-          : repositoryIdentities.resolve(project.workspaceRoot)
+          : repositoryIdentities
+              .resolve(project.workspaceRoot)
+              .pipe(Effect.orElseSucceed(() => null))
         ).pipe(
           Effect.map((repositoryIdentity) =>
             resolveGitHostBindings({ ...project, repositoryIdentity }),

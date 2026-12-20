@@ -9,7 +9,7 @@ import {
   type IssueLinkedThreadsResult,
   type ThreadIssueKey,
 } from "@t3tools/contracts";
-import { T, useGT } from "gt-react-native";
+import { T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
@@ -17,7 +17,6 @@ import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import * as Dialog from "../../components/ui/Dialog";
 import { Menu } from "../../components/ui/Menu";
-import { m } from "../../i18n/messages";
 import { useEnvironmentScope } from "../../state/session";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -32,6 +31,7 @@ export function LinkedThreadRow(props: {
 }) {
   const { environmentId, issueKey, thread } = props;
   const gt = useGT();
+  const m = useMessages();
   const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
   const unlink = useAtomCommand(threadEnvironment.unlinkIssue, { reportFailure: false });
   const [pending, setPending] = useState(false);

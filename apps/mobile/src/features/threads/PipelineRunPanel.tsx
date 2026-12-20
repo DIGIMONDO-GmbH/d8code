@@ -33,7 +33,7 @@ import {
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
 import { formatModelSlugName } from "@t3tools/shared/model";
-import { msg, T, useGT, useMessages } from "gt-react-native";
+import { mSource, msg, T, useGT, useMessages } from "gt-react-native";
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
@@ -43,12 +43,12 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import { formatMessageTime } from "../../lib/time";
 import { useNowMinuteMs } from "../../lib/clock";
 import { environmentPresentations } from "../../state/presentation";
 import { useQuietThreadShell, useQuietThreadShells } from "../../state/entities";
-import { resolveThreadListV2Status, threadHasUnseenCompletion } from "./threadListV2";
+import { resolveThreadListStatus, threadHasUnseenCompletion } from "./threadList";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -101,7 +101,7 @@ function useStepWait(environmentId: EnvironmentId, run: PipelineRun | null) {
 function runTone(
   run: PipelineRun,
   wait: PipelineStepWait | null,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): StatusTone {
   switch (run.status) {
     case "running":
@@ -146,7 +146,7 @@ function runTone(
 }
 
 /** Compact "Step n/N" label for the step the run is at. */
-function runProgressLabel(run: PipelineRun, resolve: MessageResolver = m): string {
+function runProgressLabel(run: PipelineRun, resolve: MessageResolver = mSource): string {
   const total = run.definition.steps.length;
   return resolve(msg`Step ${{ number: Math.min(run.currentStepIndex + 1, total) }}/${{ total }}`);
 }
@@ -354,7 +354,7 @@ export function PipelineRunPanel(props: {
   const needsYou = pipelineRunNeedsYou(
     run,
     pipelineRunStepShells(shells, environmentId, run.id),
-    resolveThreadListV2Status,
+    resolveThreadListStatus,
     waitOf,
     afterHours,
     resolve,
@@ -559,7 +559,7 @@ export function PipelineRunDetails(props: {
   const needsYou = pipelineRunNeedsYou(
     run,
     pipelineRunStepShells(shells, environmentId, run.id),
-    resolveThreadListV2Status,
+    resolveThreadListStatus,
     waitOf,
     afterHours,
     resolve,

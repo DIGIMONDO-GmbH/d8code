@@ -14,7 +14,7 @@ import {
   resolvePipelineStepCompaction,
 } from "@t3tools/contracts";
 import { resolveStepIds } from "@t3tools/shared/pipelineStepIds";
-import { mFallback, msg, part, plural } from "gt-i18n";
+import { mSource, msg, part, plural } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 /**
@@ -207,7 +207,7 @@ export interface PipelineDraftIssues {
 export function pipelineDraftIssues(
   draft: PipelineDraft,
   availableInstanceIds?: ReadonlySet<string>,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): PipelineDraftIssues {
   const name = draft.name.trim()
     ? draft.name.trim().length > PIPELINE_NAME_MAX_LENGTH
@@ -357,7 +357,7 @@ export function pipelineStepSummary(
 /** "3 steps: Plan, Build, Review" for a list row. */
 export function describePipelineSteps(
   steps: ReadonlyArray<{ readonly name: string }>,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const count = steps.length;
   if (count === 0) {

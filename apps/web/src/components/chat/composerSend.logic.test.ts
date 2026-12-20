@@ -6,6 +6,7 @@ import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
 import {
   activeDraftPipelineId,
   composerDraftContentChanged,
+  environmentsReadingEveryThread,
   multipleModelSendBlock,
   PIPELINE_TEXT_ONLY_HINT,
   pipelineSendBlock,
@@ -127,5 +128,31 @@ describe("pipelineSendBlock", () => {
     expect(
       pipelineSendBlock({ attachmentCount: 2, hasContext: true, supportsAttachments: true }),
     ).toBeNull();
+  });
+});
+
+describe("environmentsReadingEveryThread", () => {
+  const remote = EnvironmentId.make("remote");
+  const remoteThread = threadContextRecord(scopeThreadRef(remote, ThreadId.make("b")), "Remote");
+  const readers = (
+    threadContexts: ReadonlyArray<typeof localThread>,
+    draftEnvironmentId: EnvironmentId,
+    linked: ReadonlyArray<EnvironmentId>,
+  ) =>
+    environmentsReadingEveryThread({
+      threadContexts,
+      candidateEnvironmentIds: [local, remote],
+      draftEnvironmentId,
+      linkedEnvironments: new Map(linked.map((id) => [id, id])),
+    });
+
+  it("keeps only a machine holding every thread, even when the draft's machine links to it", () => {
+    expect(readers([remoteThread], local, [remote])).toEqual([remote]);
+  });
+
+  it("counts the draft's machine through its links when the threads are split", () => {
+    expect(readers([localThread, remoteThread], local, [remote])).toEqual([local]);
+    expect(readers([localThread, remoteThread], local, [])).toEqual([]);
+    expect(readers([localThread, remoteThread], remote, [])).toEqual([]);
   });
 });

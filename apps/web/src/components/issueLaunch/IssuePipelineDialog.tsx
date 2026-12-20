@@ -23,7 +23,6 @@ import { msg, part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { WorkflowIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { m } from "~/i18n/messages";
 import { randomUUID } from "../../lib/utils";
 import { useProjects, useServerConfigs } from "../../state/entities";
 import { useEnvironmentQuery } from "../../state/query";
@@ -256,7 +255,7 @@ function PipelineDialogBody({
     if (result._tag === "Failure") {
       const failure = squashAtomCommandFailure(result);
       setError(
-        failure instanceof Error ? failure.message : m(msg("Failed to start the pipeline.")),
+        failure instanceof Error ? failure.message : messages(msg("Failed to start the pipeline.")),
       );
       return;
     }
@@ -277,10 +276,10 @@ function PipelineDialogBody({
     toastManager.add(
       stackedThreadToast({
         type: "success",
-        title: m(msg("Pipeline started")),
+        title: messages(msg("Pipeline started")),
         description: isPrimaryRun
-          ? m(msg`${{ pipeline: pipeline.name }} on ${{ issue: detail.displayKey }}`)
-          : m(
+          ? messages(msg`${{ pipeline: pipeline.name }} on ${{ issue: detail.displayKey }}`)
+          : messages(
               msg`${{ pipeline: pipeline.name }} on ${{ issue: detail.displayKey }} · ${{ machine: machine.label }}`,
             ),
       }),

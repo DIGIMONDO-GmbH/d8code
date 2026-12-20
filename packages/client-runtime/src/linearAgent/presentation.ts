@@ -5,7 +5,7 @@ import {
   type LinearAgentWizardStep,
   type ServerPublicAccess,
 } from "@t3tools/contracts";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mSource, msg, type M } from "gt-i18n";
 
 import { publicAccessTunnelStatusText } from "../state/publicAccess.ts";
 
@@ -23,7 +23,7 @@ export const LINEAR_AGENT_WIZARD_STEPS: ReadonlyArray<LinearAgentWizardStep> = [
 
 export function linearAgentStateLabel(
   status: Pick<LinearAgentStatus, "state" | "blockedBy">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (status.state) {
     case "off":
@@ -44,7 +44,7 @@ export function linearAgentStateLabel(
 /** Why the agent is blocked, worded from the policy limit; the chip already names the organization's block. */
 export function linearAgentBlockedText(
   status: Pick<LinearAgentStatus, "blockedBy" | "blockedReasonCode">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const organization = status.blockedBy;
   switch (status.blockedReasonCode) {
@@ -121,7 +121,7 @@ export function linearAgentIndicatorState(
 
 export function linearAgentIndicatorLabel(
   state: LinearAgentSessionState,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (linearAgentIndicatorState(state)) {
     case "working":
@@ -140,7 +140,7 @@ export function linearAgentIndicatorLabel(
 /** The state alone, for places that already say the session is in Linear. */
 export function linearAgentIndicatorShortLabel(
   state: LinearAgentSessionState,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (linearAgentIndicatorState(state)) {
     case "working":
@@ -158,7 +158,7 @@ export function linearAgentIndicatorShortLabel(
 
 export function linearAgentWizardStepLabel(
   step: LinearAgentWizardStep,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (step) {
     case "public-url":
@@ -239,7 +239,7 @@ export function linearAgentPublicUrlState(
 export function linearAgentPublicUrlWarning(
   status: Pick<LinearAgentStatus, "appUrl" | "clientId" | "publicUrl" | "publicUrlChanged">,
   publicAccess: Pick<ServerPublicAccess, "tunnel">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   switch (linearAgentPublicUrlState(status, publicAccess)) {
     case null:

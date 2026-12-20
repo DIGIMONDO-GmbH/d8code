@@ -11,9 +11,9 @@ import { ListRowLabel } from "../pull-requests/PullRequestListRow";
 import { PullRequestAvatar } from "../pull-requests/PullRequestPresentation";
 import {
   selectedThreadRowColors,
-  THREAD_LIST_V2_SIDEBAR_ROW_CONTAINER_STYLE,
-  THREAD_LIST_V2_SIDEBAR_ROW_STYLE,
-} from "../threads/thread-list-v2-row-appearance";
+  THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE,
+  THREAD_LIST_SIDEBAR_ROW_STYLE,
+} from "../threads/thread-list-row-appearance";
 import { IssueStatusIcon, issueStatus } from "./issuePresentation";
 
 export const IssueListRow = memo(function IssueListRow(props: {
@@ -41,7 +41,7 @@ export const IssueListRow = memo(function IssueListRow(props: {
   const status = issueStatus(item.state);
   const subIssueCount = props.subIssueCount ?? 0;
   return (
-    <View style={props.sidebar ? THREAD_LIST_V2_SIDEBAR_ROW_CONTAINER_STYLE : undefined}>
+    <View style={props.sidebar ? THREAD_LIST_SIDEBAR_ROW_CONTAINER_STYLE : undefined}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ selected: props.selected }}
@@ -71,7 +71,7 @@ export const IssueListRow = memo(function IssueListRow(props: {
           .filter(Boolean)
           .join(", ")}
         onPress={() => props.onSelect(item)}
-        style={props.sidebar ? THREAD_LIST_V2_SIDEBAR_ROW_STYLE : undefined}
+        style={props.sidebar ? THREAD_LIST_SIDEBAR_ROW_STYLE : undefined}
         className={cn(
           "flex-row gap-3 overflow-hidden",
           !props.sidebar && "px-4 active:bg-row-hover",

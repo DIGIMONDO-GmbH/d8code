@@ -4,7 +4,7 @@ import {
 } from "@t3tools/client-runtime/pipeline-run-presentation";
 import type { PipelineStepWait } from "@t3tools/client-runtime/state/pipeline-nesting";
 import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts";
-import { type M, mFallback, msg } from "gt-i18n";
+import { type M, mSource, msg } from "gt-i18n";
 
 export type PipelineStepTone = "active" | "success" | "danger" | "muted" | "attention";
 
@@ -30,7 +30,7 @@ export function stepRevisions(run: PipelineRun, stepIndex: number): PipelineRun[
 export function pipelineRunTone(
   run: PipelineRun,
   wait: PipelineStepWait | null,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): { readonly label: string; readonly tone: PipelineStepTone } {
   switch (run.status) {
     case "running":
@@ -73,7 +73,7 @@ export function pipelineRunTone(
 }
 
 /** Compact "Step n/N" label for the step the run is at. */
-export function pipelineRunProgressLabel(run: PipelineRun, resolve: M = mFallback): string {
+export function pipelineRunProgressLabel(run: PipelineRun, resolve: M = mSource): string {
   const total = run.definition.steps.length;
   return resolve(msg`Step ${{ number: Math.min(run.currentStepIndex + 1, total) }}/${{ total }}`);
 }

@@ -7,7 +7,7 @@ import {
 } from "./state/pipelineNesting.ts";
 import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
 import { compactDynamicToolOutput } from "@t3tools/shared/toolOutput";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M, Msg } from "gt-i18n";
 
 export interface PipelineRunActions {
@@ -72,7 +72,7 @@ export function availablePipelineActions(run: PipelineRun): PipelineRunActions {
 export function stepName(
   run: Pick<PipelineRun, "definition">,
   index: number,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   return run.definition.steps[index]?.name ?? resolve(msg`Step ${{ number: index + 1 }}`);
 }
@@ -96,7 +96,7 @@ export function pipelineAwaitingHandoffThreadId(run: PipelineRun | null) {
 }
 
 /** A step row's status while its thread waits after ending its turn without a handoff. */
-export function pipelineStepWaitLabel(wait: PipelineStepWait, resolve: M = mFallback): string {
+export function pipelineStepWaitLabel(wait: PipelineStepWait, resolve: M = mSource): string {
   switch (wait) {
     case "pull_request":
       return resolve(msg("Waiting on pull request"));
@@ -124,7 +124,7 @@ export function pipelineRunStatusLabel(
   feedingActive = false,
   wait: PipelineStepWait | null = null,
   stuckAfterHours?: number,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const name = stepName(run, run.currentStepIndex, resolve);
   switch (run.status) {
@@ -177,7 +177,7 @@ export function pipelineRunStatusLabel(
 export function pipelineRunStateLabel(
   run: Pick<PipelineRun, "status" | "pauseReason" | "pausedByUser">,
   wait: PipelineStepWait | null = null,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (run.status) {
     case "running":
@@ -211,7 +211,7 @@ export function pipelineRunStateLabel(
 
 export function pipelineStepStatusLabel(
   step: Pick<PipelineRunStep, "status">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
   /** The user paused the run at this step: it was stopped, or it waits to start. */
   pausedByUser = false,
 ): string {
@@ -242,7 +242,7 @@ export function pipelineStepStatusLabel(
 export function pipelineStepPosition(
   run: Pick<PipelineRun, "definition" | "steps">,
   stepId: string,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): { readonly number: number; readonly total: number; readonly name: string } | null {
   const index = run.steps.findIndex((step) => step.stepId === stepId);
   if (index < 0) return null;
@@ -257,7 +257,7 @@ export function pipelineStepPosition(
 export function pipelineStepBreadcrumbTitle(
   run: Pick<PipelineRun, "definition" | "steps">,
   stepId: string,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const position = pipelineStepPosition(run, stepId, resolve);
   const name = run.definition.name;
@@ -281,7 +281,7 @@ export interface PipelineFeedingStep {
  */
 export function pipelineFeedingStep(
   run: PipelineRun,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): PipelineFeedingStep | null {
   if (run.status !== "running") return null;
   const current = run.steps[run.currentStepIndex];
@@ -319,7 +319,7 @@ export interface PipelineFeedbackRoute {
  */
 export function pipelineFeedbackRoutes(
   run: PipelineRun,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): ReadonlyArray<PipelineFeedbackRoute> {
   const actions = availablePipelineActions(run);
   const routes: PipelineFeedbackRoute[] = [];
@@ -347,7 +347,7 @@ const REVISION_AUTHOR_LABELS: Record<PipelineRun["revisions"][number]["author"],
 
 export function pipelineRevisionAuthorLabel(
   author: PipelineRun["revisions"][number]["author"],
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   return resolve(REVISION_AUTHOR_LABELS[author]);
 }
@@ -466,7 +466,7 @@ export function pipelineRunNeedsYou<T extends PipelineNestable & { readonly titl
   threadStatus: (step: T) => string,
   waitOf?: PipelineStepWaitOf<T>,
   stuckAfterHours?: number,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): PipelineNeedsYou | null {
   const { target } = pipelineAttentionTargets(
     {

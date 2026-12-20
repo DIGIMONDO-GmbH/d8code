@@ -23,7 +23,6 @@ import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { ChevronDownIcon, MessageSquarePlusIcon, WorkflowIcon } from "lucide-react";
 import { useRef, useState } from "react";
 
-import { m } from "~/i18n/messages";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { useProjects, useServerConfigs } from "../../state/entities";
 import { issueTrackerEnvironment } from "../../state/issueTrackers";
@@ -32,7 +31,7 @@ import { serverEnvironment } from "../../state/server";
 import { useEnvironmentScope } from "../../state/session";
 import { useNewThreadHandler } from "../../hooks/useHandleNewThread";
 import { issueContextReference } from "../../lib/composerContextRecords";
-import { formatInlineContextReference } from "../../lib/composerContextReferences";
+import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
 import { Button } from "../ui/button";
 import { Group, GroupSeparator } from "../ui/group";
 import { Menu, MenuItem, MenuPopup, MenuTrigger } from "../ui/menu";
@@ -114,8 +113,8 @@ export function IssueLaunchBar({
     if (opened === null) {
       toastManager.add({
         type: "error",
-        title: m(msg`Could not open a chat for ${{ displayKey: detail.displayKey }}`),
-        description: m(msg("Try again from the project, or open a thread first.")),
+        title: messages(msg`Could not open a chat for ${{ displayKey: detail.displayKey }}`),
+        description: messages(msg("Try again from the project, or open a thread first.")),
       });
       return;
     }

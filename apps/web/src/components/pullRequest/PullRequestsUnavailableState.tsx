@@ -1,4 +1,5 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import { Link } from "@tanstack/react-router";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { T, useGT } from "gt-react";
@@ -10,23 +11,25 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "..
 import { PullRequestGlyph } from "./pullRequestIcons";
 
 export function PullRequestsUnavailableState({
+  icon,
   title,
   error,
   onRetry,
   refreshing = false,
   host,
-  icon,
+  settingsEnvironmentId,
 }: {
+  icon?: ReactNode;
   title?: string;
   error: string;
   onRetry?: () => void;
   refreshing?: boolean;
+  settingsEnvironmentId?: EnvironmentId;
   host?: {
     readonly url: string;
     readonly openLabel: string;
     readonly threadRef: ScopedThreadRef | null;
   };
-  icon?: ReactNode;
 }) {
   const gt = useGT();
   const openLink = useOpenLink(host?.threadRef);
@@ -37,8 +40,19 @@ export function PullRequestsUnavailableState({
         <EmptyTitle>{title ?? gt`Could not load pull requests`}</EmptyTitle>
         <EmptyDescription>{error}</EmptyDescription>
       </EmptyHeader>
-      {onRetry || host ? (
+      {onRetry || host || settingsEnvironmentId ? (
         <div className="flex flex-wrap justify-center gap-2">
+          {settingsEnvironmentId ? (
+            <Button
+              size="sm"
+              variant="outline"
+              render={
+                <Link to="/settings/source-control" search={{ machine: settingsEnvironmentId }} />
+              }
+            >
+              {gt`Open settings`}
+            </Button>
+          ) : null}
           {onRetry ? (
             <Button
               size="sm"

@@ -8,9 +8,9 @@ import {
 import type { PipelineStepWait } from "@t3tools/client-runtime/state/pipeline-nesting";
 import type { ModelSelection, PipelineRun, PipelineRunStep } from "@t3tools/contracts";
 import { formatModelSlugName, resolveSelectableModel } from "@t3tools/shared/model";
-import { msg, type Msg } from "gt-react";
+import { mSource, msg, type Msg } from "gt-react";
 
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { getTriggerDisplayModelName } from "./providerIconUtils";
 
@@ -82,7 +82,7 @@ export function pipelineStepStatusDisplay(
   pausedAtStep = false,
   /** The user paused the run, so the step it paused at reads as paused and does not call for them. */
   pausedByUser = false,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): PipelineStepStatusDisplay {
   if (step.status === "running" && awaitingHandoff && wait === "possibly_stuck") {
     return { label: pipelineStepWaitLabel(wait, resolve), tone: "attention" };

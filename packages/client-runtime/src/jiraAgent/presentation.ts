@@ -9,7 +9,7 @@ import {
   type JiraAgentWizardStep,
   type ServerPublicAccess,
 } from "@t3tools/contracts";
-import { mFallback, msg, part, plural, type M } from "gt-i18n";
+import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 import { publicAccessTunnelStatusText } from "../state/publicAccess.ts";
 
@@ -22,7 +22,7 @@ export const JIRA_AGENT_WIZARD_STEPS: ReadonlyArray<JiraAgentWizardStep> = [
 
 export function jiraAgentStateLabel(
   status: Pick<JiraAgentStatus, "state" | "blockedBy">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (status.state) {
     case "off":
@@ -43,7 +43,7 @@ export function jiraAgentStateLabel(
 /** Why the agent is blocked, worded from the policy limit. */
 export function jiraAgentBlockedText(
   status: Pick<JiraAgentStatus, "blockedBy" | "blockedReasonCode">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const organization = status.blockedBy;
   switch (status.blockedReasonCode) {
@@ -136,7 +136,7 @@ export function jiraAgentIndicatorTone(state: JiraAgentSessionState): JiraAgentD
 
 export function jiraAgentIndicatorLabel(
   state: JiraAgentSessionState,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (jiraAgentIndicatorState(state)) {
     case "working":
@@ -155,7 +155,7 @@ export function jiraAgentIndicatorLabel(
 /** The state alone, for places that already say the session is in Jira. */
 export function jiraAgentIndicatorShortLabel(
   state: JiraAgentSessionState,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (jiraAgentIndicatorState(state)) {
     case "working":
@@ -179,10 +179,7 @@ export function jiraAgentIssueLink(link: Pick<JiraAgentSessionLink, "issueKey" |
   return { label: link.issueKey, href: link.url.length > 0 ? link.url : null };
 }
 
-export function jiraAgentWizardStepLabel(
-  step: JiraAgentWizardStep,
-  resolve: M = mFallback,
-): string {
+export function jiraAgentWizardStepLabel(step: JiraAgentWizardStep, resolve: M = mSource): string {
   switch (step) {
     case "account":
       return resolve(msg("Account"));
@@ -218,7 +215,7 @@ export function jiraAgentWizardStepDone(
 
 export function jiraAgentWebhookModeLabel(
   mode: JiraAgentAccount["webhook"]["mode"],
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (mode) {
     case "none":
@@ -238,7 +235,7 @@ export function jiraAgentWebhookNeedsUpdate(account: Pick<JiraAgentAccount, "web
 /** Which people-triggers an account responds to, for the account summary line. */
 export function jiraAgentTriggerSummary(
   account: Pick<JiraAgentAccount, "botOnly">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   return account.botOnly
     ? resolve(msg("Assignment, @mentions, labels and /j4 comments start work."))
@@ -265,7 +262,7 @@ export function jiraAgentRouteSummary(
     readonly pipeline: string | null;
     readonly runtime: string | null;
   },
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const jiraProject =
     route.projectName.length > 0 ? `${route.projectKey} · ${route.projectName}` : route.projectKey;
@@ -308,7 +305,7 @@ export function jiraAgentTestStages(
 export function jiraAgentTestStageLabel(
   id: JiraAgentTestStageId,
   test: Pick<JiraAgentTestProgress, "via">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (id) {
     case "event":
@@ -359,7 +356,7 @@ export function jiraAgentPublicUrlState(
 export function jiraAgentPublicUrlWarning(
   status: Pick<JiraAgentStatus, "accounts" | "publicUrl">,
   publicAccess: Pick<ServerPublicAccess, "tunnel">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   switch (jiraAgentPublicUrlState(status, publicAccess)) {
     case null:

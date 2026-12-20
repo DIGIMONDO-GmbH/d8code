@@ -1,9 +1,11 @@
 import type { EnvironmentIssueEntry } from "@t3tools/client-runtime/issue-list";
+import { formatCount } from "@t3tools/shared/usageFormat";
 import { T } from "gt-react";
 import { ListTreeIcon, MessageSquareIcon } from "lucide-react";
 import { memo } from "react";
 
 import { Badge } from "~/components/ui/badge";
+import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { cn } from "~/lib/utils";
 
 import {
@@ -52,6 +54,7 @@ function IssueRowImpl({
   onSelect: (entry: IssueRowTarget) => void;
   onIntent?: (entry: IssueRowTarget | null) => void;
 }) {
+  const locale = useFormattingLocale();
   const tracker = issueTrackerPresentation(entry.tracker);
   return (
     <div
@@ -117,7 +120,7 @@ function IssueRowImpl({
               {entry.commentCount > 0 ? (
                 <span className="inline-flex items-center gap-0.5 tabular-nums">
                   <MessageSquareIcon aria-hidden className="size-3" />
-                  {entry.commentCount}
+                  {formatCount(entry.commentCount, locale)}
                 </span>
               ) : null}
             </>

@@ -13,6 +13,7 @@ export const CONTEXT_CHIP_ICON_SOURCES = {
   image: require("../../assets/context-chip-icons/image.png"),
   jira: require("../../assets/context-chip-icons/jira.png"),
   linear: require("../../assets/context-chip-icons/linear.png"),
+  lock: require("../../assets/context-chip-icons/lock.png"),
   "message-circle": require("../../assets/context-chip-icons/message-circle.png"),
   "messages-square": require("../../assets/context-chip-icons/messages-square.png"),
   "mouse-pointer-click": require("../../assets/context-chip-icons/mouse-pointer-click.png"),

@@ -7,7 +7,7 @@ import {
 import { modelSelectionsEqual } from "@t3tools/shared/model";
 
 import { buildModelOptions } from "../modelPicker/modelOptions.ts";
-import { scheduledTaskDefaultModel } from "./scheduledTaskDraft.ts";
+import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
 
 /** The provider instances a pipeline step can run on in `config`'s environment. */
 export function pipelineAvailableInstanceIds(config: ServerConfig | null): ReadonlySet<string> {

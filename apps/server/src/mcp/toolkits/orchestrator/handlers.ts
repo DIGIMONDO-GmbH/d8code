@@ -191,7 +191,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.savePipeline(scope, input);
       }),
-    { refusedWhenLinked: "change this environment's pipelines" },
+    { linkedCallers: { refused: "change this environment's pipelines" } },
   ),
   delete_pipeline: McpToolAccess.writes(
     (input) =>
@@ -200,7 +200,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.deletePipeline(scope, input);
       }),
-    { refusedWhenLinked: "change this environment's pipelines" },
+    { linkedCallers: { refused: "change this environment's pipelines" } },
   ),
   start_pipeline: McpToolAccess.startsThreads(
     () => ({}),
@@ -248,7 +248,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.continuePipeline(scope, input);
       }),
-    { refusedWhenLinked: "continue this environment's pipelines" },
+    { linkedCallers: { refused: "continue this environment's pipelines" } },
   ),
   pause_pipeline: McpToolAccess.writes(
     (input) =>
@@ -257,7 +257,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.pausePipeline(scope, input);
       }),
-    { refusedWhenLinked: "pause this environment's pipelines" },
+    { linkedCallers: { refused: "pause this environment's pipelines" } },
   ),
   cancel_pipeline: McpToolAccess.writes(
     (input) =>
@@ -266,7 +266,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.cancelPipeline(scope, input);
       }),
-    { refusedWhenLinked: "cancel this environment's pipelines" },
+    { linkedCallers: { refused: "cancel this environment's pipelines" } },
   ),
   rerun_pipeline_step: McpToolAccess.writes(
     (input) =>
@@ -275,7 +275,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.rerunPipelineStep(scope, input);
       }),
-    { refusedWhenLinked: "rerun this environment's pipelines" },
+    { linkedCallers: { refused: "rerun this environment's pipelines" } },
   ),
   revise_pipeline_step: McpToolAccess.writes(
     (input) =>
@@ -284,7 +284,7 @@ const handlers = {
         const service = yield* OrchestratorMcpService.OrchestratorMcpService;
         return yield* service.revisePipelineStep(scope, input);
       }),
-    { refusedWhenLinked: "send feedback to this environment's pipelines" },
+    { linkedCallers: { refused: "send feedback to this environment's pipelines" } },
   ),
   handoff_pipeline_step: McpToolAccess.actsAsCaller((input) =>
     Effect.gen(function* () {

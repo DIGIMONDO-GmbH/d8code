@@ -17,33 +17,36 @@ import {
 } from "@t3tools/client-runtime/state/pipeline-nesting";
 import { partitionPipelineThreadList } from "@t3tools/client-runtime/state/pipeline-thread-list";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { adjacentGroupMembers } from "@t3tools/client-runtime/state/thread-groups";
+import {
+  adjacentGroupMembers,
+  threadGroupIcons,
+} from "@t3tools/client-runtime/state/thread-groups";
 import {
   buildProjectFolderSections,
   createMemoizedSettledThreadSorter,
   deriveThreadListShelves,
   filterVisibleThreadListThreads,
-  getThreadListV2OrderedSection,
+  getThreadListOrderedSection,
   layoutThreadGroupSection,
   relativeTime,
-  resolveThreadListV2RowStatus,
-  resolveThreadListV2Status,
+  resolveThreadListRowStatus,
+  resolveThreadListStatus,
   searchThreadList,
   spliceProjectFolderListItems,
   threadHasUnseenCompletion,
-  threadListV2ListItemsAreEqual,
+  threadListRowsAreEqual,
   withThreadGroupHeadings,
   type ThreadListPendingTask,
   type ThreadListSection,
-  type ThreadListV2GroupHeading,
-  type ThreadListV2GroupHeadingPlacement,
-  type ThreadListV2GroupListItem,
-  type ThreadListV2Item,
-  type ThreadListV2Layout,
-  type ThreadListV2ListItem,
-  type ThreadListV2ProjectFolders,
-  type ThreadListV2Status,
-  type ThreadListV2ThreadListItem,
+  type ThreadListGroupHeading,
+  type ThreadListGroupHeadingPlacement,
+  type ThreadListGroupListItem,
+  type ThreadListItem,
+  type ThreadListLayout,
+  type ThreadListRowItem,
+  type ThreadListProjectFolders,
+  type ThreadListStatus,
+  type ThreadListThreadRow,
 } from "@t3tools/client-runtime/state/thread-list";
 import {
   applyPendingThreadOrder,
@@ -66,17 +69,17 @@ import {
 } from "@t3tools/client-runtime/state/thread-sort";
 import type { EnvironmentId, PipelineRunSummary, ProjectId } from "@t3tools/contracts";
 import { foldSearchQuery } from "@t3tools/shared/paletteSearch";
-import { mFallback, type M } from "gt-i18n";
+import { mSource, type M } from "gt-i18n";
 
 /** The shared list status, or stuck when background work outlived the user's threshold. */
-export type ThreadRowStatus = ThreadListV2Status | "stuck";
+export type ThreadRowStatus = ThreadListStatus | "stuck";
 
 export interface PipelineSegment {
   readonly stepId: string;
   readonly status: PipelineProgressStatus;
 }
 
-export interface PipelineThreadListItem extends ThreadListV2Item {
+export interface PipelineThreadListItem extends ThreadListItem {
   /** A pipeline step, listed under its parent. */
   readonly nested?: boolean;
   /** Whether this is the last step of its pipeline. */
@@ -107,7 +110,7 @@ export interface PipelineThreadListItem extends ThreadListV2Item {
   readonly pipelineExpanded?: boolean;
 }
 
-export interface PipelineThreadListLayout extends Omit<ThreadListV2Layout, "items"> {
+export interface PipelineThreadListLayout extends Omit<ThreadListLayout, "items"> {
   readonly items: PipelineThreadListItem[];
   readonly stuckCount: number;
   readonly stuckShelfHeaderIndex: number | null;
@@ -115,28 +118,28 @@ export interface PipelineThreadListLayout extends Omit<ThreadListV2Layout, "item
   readonly pausedShelfHeaderIndex: number | null;
 }
 
-export interface PipelineThreadRowListItem extends Omit<ThreadListV2ThreadListItem, "item"> {
+export interface PipelineThreadRowListItem extends Omit<ThreadListThreadRow, "item"> {
   readonly item: PipelineThreadListItem;
 }
 
 export interface StuckShelfListItem {
-  readonly type: "v2-stuck-shelf";
-  readonly key: "v2-stuck-shelf";
+  readonly type: "list-stuck-shelf";
+  readonly key: "list-stuck-shelf";
   readonly count: number;
   readonly expanded: boolean;
   readonly disabled: boolean;
 }
 
 export interface PausedShelfListItem {
-  readonly type: "v2-paused-shelf";
-  readonly key: "v2-paused-shelf";
+  readonly type: "list-paused-shelf";
+  readonly key: "list-paused-shelf";
   readonly count: number;
   readonly expanded: boolean;
   readonly disabled: boolean;
 }
 
 export type PipelineThreadListListItem<P extends ThreadListPendingTask = ThreadListPendingTask> =
-  | Exclude<ThreadListV2ListItem<P>, ThreadListV2ThreadListItem>
+  | Exclude<ThreadListRowItem<P>, ThreadListThreadRow>
   | PipelineThreadRowListItem
   | StuckShelfListItem
   | PausedShelfListItem;
@@ -159,24 +162,24 @@ export function possiblyStuckThreadKeys(
 }
 
 export function resolvePipelineRowStatus(
-  thread: Parameters<typeof resolveThreadListV2RowStatus>[0],
+  thread: Parameters<typeof resolveThreadListRowStatus>[0],
   possiblyStuck = false,
 ): ThreadRowStatus {
-  const status = resolveThreadListV2RowStatus(thread);
+  const status = resolveThreadListRowStatus(thread);
   if (possiblyStuck && (status === "ready" || status === "waiting")) return "stuck";
   return status;
 }
 
-/** `getThreadListV2OrderedSection` where a pipeline's steps move with their parent, holding no place of their own. */
+/** `getThreadListOrderedSection` where a pipeline's steps move with their parent, holding no place of their own. */
 export function getPipelineOrderedSection(
-  input: Parameters<typeof getThreadListV2OrderedSection>[0],
+  input: Parameters<typeof getThreadListOrderedSection>[0],
 ): EnvironmentThreadShell[] {
   const parentOfStep = pipelineParentsOfSteps(
     filterVisibleThreadListThreads(input.threads, {
       delegatedUnderParent: input.delegatedUnderParent,
     }),
   );
-  return getThreadListV2OrderedSection(
+  return getThreadListOrderedSection(
     parentOfStep.size === 0
       ? input
       : {
@@ -198,7 +201,7 @@ function samePipelineProgress(
   );
 }
 
-/** `threadListV2ListItemsAreEqual` for thread rows, including what pipelines and Possibly stuck add. */
+/** `threadListRowsAreEqual` for thread rows, including what pipelines and Possibly stuck add. */
 export function pipelineThreadRowsAreEqual(
   previous: PipelineThreadRowListItem,
   next: PipelineThreadRowListItem,
@@ -206,7 +209,7 @@ export function pipelineThreadRowsAreEqual(
   const left = previous.item;
   const right = next.item;
   return (
-    threadListV2ListItemsAreEqual(previous, next) &&
+    threadListRowsAreEqual(previous, next) &&
     left.possiblyStuck === right.possiblyStuck &&
     left.nested === right.nested &&
     left.isLastStep === right.isLastStep &&
@@ -244,7 +247,7 @@ function resolveTimeLabel(
   if (showSnoozeWakeLabel) return "";
   if (
     variant !== "slim" &&
-    (resolveThreadListV2RowStatus(thread) !== "ready" ||
+    (resolveThreadListRowStatus(thread) !== "ready" ||
       item.wokeAt !== null ||
       threadHasUnseenCompletion(thread))
   )
@@ -261,7 +264,7 @@ function resolveTimeLabel(
 export function buildPipelineThreadListListItems<P extends ThreadListPendingTask>(input: {
   readonly items: ReadonlyArray<PipelineThreadListItem>;
   readonly pendingTasks: ReadonlyArray<P>;
-  readonly projectFolders?: ThreadListV2Layout["projectFolders"];
+  readonly projectFolders?: ThreadListLayout["projectFolders"];
   readonly workingCount?: number;
   readonly workingShelfExpanded?: boolean;
   readonly workingShelfHeaderIndex?: number | null;
@@ -282,10 +285,10 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   readonly queuedThreadKeys?: ReadonlySet<string>;
   readonly moveAvailability?: ReadonlyMap<string, ThreadMoveAvailability>;
   readonly shelfPreferencesLoading?: boolean;
-  readonly groupHeadings?: ThreadListV2Layout["groupHeadings"];
+  readonly groupHeadings?: ThreadListLayout["groupHeadings"];
   readonly resolve?: M;
 }): PipelineThreadListListItem<P>[] {
-  const resolve = input.resolve ?? mFallback;
+  const resolve = input.resolve ?? mSource;
   const queuedThreadKeys = input.queuedThreadKeys?.size ? input.queuedThreadKeys : undefined;
   const headings = input.groupHeadings ?? [];
   // A Snoozed heading that shows one wake time for its rows replaces their own labels.
@@ -313,8 +316,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
     const move =
       item.variant === "card" ? input.moveAvailability?.get(threadKey(item.thread)) : undefined;
     return {
-      type: "v2-thread",
-      key: `v2-thread:${threadKey(item.thread)}${item.earlierFold ? "#earlier" : ""}`,
+      type: "list-thread",
+      key: `list-thread:${threadKey(item.thread)}${item.earlierFold ? "#earlier" : ""}`,
       item,
       snoozeWakeLabelText,
       timeLabel: resolveTimeLabel(item, snoozeWakeLabelText !== undefined, resolve),
@@ -327,8 +330,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   });
   const pendingItems = input.pendingTasks.map(
     (pendingTask, index): PipelineThreadListListItem<P> => ({
-      type: "v2-pending",
-      key: `v2-${pendingTask.key}`,
+      type: "list-pending",
+      key: `list-${pendingTask.key}`,
       pendingTask,
       showPendingDivider: index === 0,
       showTrailingDivider: false,
@@ -350,9 +353,9 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   const workingEnd = stuckShelfHeaderIndex ?? stuckEnd;
   const activeEnd = workingShelfHeaderIndex ?? workingEnd;
   const shelfDisabled = input.shelfPreferencesLoading === true;
-  const toGroupItem = (heading: ThreadListV2GroupHeading): ThreadListV2GroupListItem => ({
-    type: "v2-group",
-    key: `v2-${heading.key}`,
+  const toGroupItem = (heading: ThreadListGroupHeading): ThreadListGroupListItem => ({
+    type: "list-group",
+    key: `list-${heading.key}`,
     heading,
     sharedWakeLabelText:
       heading.sharedWakeAt !== null && input.snoozeLabelNow !== undefined
@@ -377,8 +380,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   ];
   if (workingShelfHeaderIndex !== null && workingCount > 0) {
     result.push({
-      type: "v2-working-shelf",
-      key: "v2-working-shelf",
+      type: "list-working-shelf",
+      key: "list-working-shelf",
       count: workingCount,
       expanded: input.workingShelfExpanded === true,
       disabled: shelfDisabled,
@@ -387,8 +390,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   }
   if (stuckShelfHeaderIndex !== null && stuckCount > 0) {
     result.push({
-      type: "v2-stuck-shelf",
-      key: "v2-stuck-shelf",
+      type: "list-stuck-shelf",
+      key: "list-stuck-shelf",
       count: stuckCount,
       expanded: input.stuckShelfExpanded === true,
       disabled: shelfDisabled,
@@ -397,8 +400,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   }
   if (pausedShelfHeaderIndex !== null && pausedCount > 0) {
     result.push({
-      type: "v2-paused-shelf",
-      key: "v2-paused-shelf",
+      type: "list-paused-shelf",
+      key: "list-paused-shelf",
       count: pausedCount,
       expanded: input.pausedShelfExpanded === true,
       disabled: shelfDisabled,
@@ -407,8 +410,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   }
   if (snoozedShelfHeaderIndex !== null && snoozedCount > 0) {
     result.push({
-      type: "v2-snoozed-shelf",
-      key: "v2-snoozed-shelf",
+      type: "list-snoozed-shelf",
+      key: "list-snoozed-shelf",
       count: snoozedCount,
       expanded: input.snoozedShelfExpanded === true,
       disabled: shelfDisabled,
@@ -417,8 +420,8 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
   }
   if (settledShelfHeaderIndex !== null && settledCount > 0) {
     result.push({
-      type: "v2-settled-shelf",
-      key: "v2-settled-shelf",
+      type: "list-settled-shelf",
+      key: "list-settled-shelf",
       count: settledCount,
       expanded: input.settledShelfExpanded !== false,
       disabled: shelfDisabled,
@@ -426,10 +429,10 @@ export function buildPipelineThreadListListItems<P extends ThreadListPendingTask
     result.push(...section(settledShelfHeaderIndex, threadItems.length, ["settled"]));
   }
   return result.map((entry, index) => {
-    if (entry.type !== "v2-thread" && entry.type !== "v2-pending") return entry;
+    if (entry.type !== "list-thread" && entry.type !== "list-pending") return entry;
     const next = result[index + 1];
     const showTrailingDivider =
-      next?.type === "v2-thread" || (next?.type === "v2-pending" && !next.showPendingDivider);
+      next?.type === "list-thread" || (next?.type === "list-pending" && !next.showPendingDivider);
     return showTrailingDivider === entry.showTrailingDivider
       ? entry
       : { ...entry, showTrailingDivider };
@@ -453,10 +456,10 @@ function resolveStepStatus(
   run: RunStatusInput | null | undefined,
   waitOf: PipelineStepWaitOf<EnvironmentThreadShell>,
 ) {
-  return aggregatePipelineStepStatus(steps, resolveThreadListV2Status, run, waitOf);
+  return aggregatePipelineStepStatus(steps, resolveThreadListStatus, run, waitOf);
 }
 
-/** The shared `buildThreadListV2Items` with apps/mobile's pipeline nesting and Possibly stuck shelf. */
+/** The shared `buildThreadListItems` with apps/mobile's pipeline nesting and Possibly stuck shelf. */
 export function buildPipelineThreadListItems(input: {
   readonly pendingOrder?: PendingThreadOrder | null;
   readonly threads: ReadonlyArray<EnvironmentThreadShell>;
@@ -471,19 +474,21 @@ export function buildPipelineThreadListItems(input: {
   /** Titles a search also matches, by `environmentId:projectId`; leave scratch projects out. */
   readonly projectTitleByKey?: ReadonlyMap<string, string>;
   readonly environmentLabelById?: ReadonlyMap<EnvironmentId, string>;
-  readonly settlementEnvironmentIds?: ReadonlySet<EnvironmentId>;
-  readonly snoozeEnvironmentIds?: ReadonlySet<EnvironmentId>;
   readonly settledLimit?: number;
   readonly now: string;
   readonly workingShelfEnabled?: boolean;
   readonly workingShelfExpanded?: boolean;
-  readonly projectFolders?: ThreadListV2ProjectFolders | null;
+  readonly projectFolders?: ThreadListProjectFolders | null;
   readonly isWorking?: (thread: EnvironmentThreadShell) => boolean;
   readonly inboxReturnAt?: (thread: EnvironmentThreadShell) => number | undefined;
   readonly snoozedShelfExpanded?: boolean;
   readonly settledShelfExpanded?: boolean;
   readonly selectedThreadKey?: string | null;
   readonly queuedThreadKeys?: ReadonlySet<string>;
+  /** Whether the shelf may list a settled row yet; older settled rows load in pages. */
+  readonly isListedSettled?: (thread: EnvironmentThreadShell) => boolean;
+  /** Settled threads in scope that are not local (older settled threads not loaded). */
+  readonly unloadedSettledCount?: number;
   /** Groups toggled away from how their section starts (see threadGroupCollapseKey). */
   readonly toggledGroupKeys?: ReadonlySet<string>;
   /** Threads past the Possibly stuck threshold, as `environmentId:threadId`; see `possiblyStuckThreadKeys`. */
@@ -525,8 +530,6 @@ export function buildPipelineThreadListItems(input: {
     environmentId: input.environmentId,
     scopedProjectKeys,
     delegatedUnderParent: input.delegatedUnderParent,
-    settlementEnvironmentIds: input.settlementEnvironmentIds,
-    snoozeEnvironmentIds: input.snoozeEnvironmentIds,
     queuedThreadKeys: input.queuedThreadKeys?.size ? input.queuedThreadKeys : undefined,
     workingShelfEnabled,
     sortActiveBySend: projectFolders !== null,
@@ -627,6 +630,8 @@ export function buildPipelineThreadListItems(input: {
     workingRouteThreadKey: selectedRowKey,
     parkedRouteThreadKey: selectedRowKey,
     settledLimit: input.settledLimit ?? Number.POSITIVE_INFINITY,
+    isListedSettled: input.isListedSettled,
+    unloadedSettledCount: input.unloadedSettledCount,
   });
   const visibleStuck =
     input.stuckShelfExpanded === true
@@ -640,7 +645,8 @@ export function buildPipelineThreadListItems(input: {
 
   const expandedPipelines = new Set(input.expandedPipelineKeys);
   const items: PipelineThreadListItem[] = [];
-  const groupHeadings: ThreadListV2GroupHeadingPlacement[] = [];
+  const groupHeadings: ThreadListGroupHeadingPlacement[] = [];
+  const groupIcons = threadGroupIcons(input.threads);
   // A parent's steps follow it directly, so the list reads in the order it draws. A collapsed
   // pipeline shows its progress bar instead, keeping only the open step's row.
   const pushRow = (
@@ -652,12 +658,12 @@ export function buildPipelineThreadListItems(input: {
     const run = livePipelineRunOf(input.pipelineRuns, thread);
     const isRun = thread.pipeline != null && thread.pipeline.stepId === null;
     const progress = isRun
-      ? pipelineProgressSegments(run, steps ?? [], resolveThreadListV2Status, waitOf)
+      ? pipelineProgressSegments(run, steps ?? [], resolveThreadListStatus, waitOf)
       : [];
     const expanded = expandedPipelines.has(key);
     const attempts = steps === undefined ? undefined : pipelineStepAttempts(run, steps);
     const attention = isRun
-      ? pipelineAttentionTargets(run, steps ?? [], resolveThreadListV2Status, waitOf)
+      ? pipelineAttentionTargets(run, steps ?? [], resolveThreadListStatus, waitOf)
       : undefined;
     const foldKey = pipelineEarlierFoldKey(key);
     const foldExpanded = expandedPipelines.has(foldKey);
@@ -736,7 +742,7 @@ export function buildPipelineThreadListItems(input: {
   const push = (
     section: ThreadListSection,
     listed: ReadonlyArray<EnvironmentThreadShell>,
-    shape: Pick<ThreadListV2Item, "variant" | "snoozed" | "pinned">,
+    shape: Pick<ThreadListItem, "variant" | "snoozed" | "pinned">,
     loaded: ReadonlyArray<EnvironmentThreadShell> | null = listed,
   ) => {
     // A closed shelf keeps only the open thread. Its group cannot expand until the shelf opens.
@@ -745,6 +751,7 @@ export function buildPipelineThreadListItems(input: {
         ? { threads: listed, outlines: null, headings: [], ends: null, activeIds: null }
         : layoutThreadGroupSection({
             threads: listed,
+            groupIcons,
             loaded,
             section,
             // Step rows shift the list, so headings are placed by row offset below.

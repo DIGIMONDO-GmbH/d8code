@@ -13,12 +13,11 @@ import {
 } from "@t3tools/client-runtime/errors";
 import type { PipelineStartAttempt } from "@t3tools/client-runtime/pipeline-start";
 import { Atom } from "effect/reactivity";
-import { msg, plural, part } from "gt-react";
+import { type M, getMessages, msg, plural, part } from "gt-react";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
-import { m } from "../../i18n/messages";
 import { readLocalApi } from "../../localApi";
 import {
   getUploadedAttachments,
@@ -64,7 +63,7 @@ import {
 } from "../../lib/composerContextRecords";
 import type { TerminalContextDraft } from "../../lib/terminalContext";
 import type { ReviewCommentContext } from "../../reviewCommentContext";
-import { formatInlineContextReference } from "../../lib/composerContextReferences";
+import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import type { DraftPipelineSelection } from "./composerSend.logic";
@@ -125,6 +124,7 @@ export async function startFanoutThread(input: {
   readonly start: (threadId: ThreadId) => Promise<AtomCommandResult<unknown, unknown>>;
   readonly openThread: (threadId: ThreadId) => void;
 }): Promise<boolean> {
+  const m = await getMessages();
   const { retryKey, uncertainSubmissions } = input;
   const uncertainThreadId = uncertainSubmissions.get(retryKey);
   const targetThreadId = uncertainThreadId ?? newThreadId();
@@ -234,6 +234,7 @@ export async function rewindToMessage(input: {
   | { readonly error: string; readonly prompt?: never }
   | { readonly error: null; readonly prompt: string }
 > {
+  const m = await getMessages();
   const { message, environmentId, draftTarget } = input;
   try {
     if (input.composerHasPendingAttachments) {
@@ -475,11 +476,14 @@ export interface MultipleModelTarget {
  * The thread each selected model starts for a multiple-model send, in
  * selection order, or why that model cannot take the message.
  */
-export function resolveMultipleModelTargets(input: {
-  readonly selections: ReadonlyArray<ModelSelection>;
-  readonly providerInstanceEntries: ReadonlyArray<ProviderInstanceEntry>;
-  readonly messageText: string;
-}): Array<MultipleModelTarget | { readonly error: string }> {
+export function resolveMultipleModelTargets(
+  input: {
+    readonly selections: ReadonlyArray<ModelSelection>;
+    readonly providerInstanceEntries: ReadonlyArray<ProviderInstanceEntry>;
+    readonly messageText: string;
+  },
+  m: M,
+): Array<MultipleModelTarget | { readonly error: string }> {
   const { messageText } = input;
   return input.selections.map((selection) => {
     const provider = input.providerInstanceEntries.find(
@@ -488,7 +492,11 @@ export function resolveMultipleModelTargets(input: {
     if (!provider?.enabled || !provider.isAvailable || provider.status !== "ready") {
       return { error: m(msg`Provider for ${{ model: selection.model }} is unavailable.`) };
     }
-    const providerBlockReason = getAntigravitySendBlockReason(provider.snapshot, selection.model);
+    const providerBlockReason = getAntigravitySendBlockReason(
+      provider.snapshot,
+      selection.model,
+      m,
+    );
     if (providerBlockReason) return { error: providerBlockReason };
     const providerState = getComposerProviderState({
       provider: provider.driverKind,
@@ -527,6 +535,7 @@ export function prepareTurnAttachments(input: {
   const { environmentId, usesAttachmentUploads, draftTarget } = input;
   return Promise.all(
     input.attachments.map(async (attachment) => {
+      const m = await getMessages();
       if (usesAttachmentUploads) {
         await refreshExpiredAttachmentUploads({
           environmentId,

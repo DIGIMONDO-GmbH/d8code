@@ -43,9 +43,11 @@ import {
 import { pullRequestTarget, type PullRequestParams } from "./pullRequestDiff.ts";
 import type { PullRequestPermissions } from "./pullRequestPermissions.ts";
 import {
-  allowedMergeMethods,
-  allowedUpdateMethods,
+  allowedPullRequestMergeMethods,
+  allowedPullRequestUpdateMethods,
   canPerformPullRequestAction,
+} from "@t3tools/client-runtime/pull-request-actions";
+import {
   CHECK_PRIORITY,
   checkStatus,
   MERGE_METHOD_LABELS,
@@ -70,7 +72,7 @@ import {
   SkeletonBar,
 } from "./PullRequestUI.tsx";
 
-export type Section = "overview" | "guide" | "activity";
+export type Section = "overview" | "artifacts" | "guide" | "activity";
 
 /** What every overview row shares, so the native list's rows stay plain data. */
 export type OverviewContextValue = {
@@ -83,6 +85,7 @@ export type OverviewContextValue = {
   readonly selectSection: (section: Section) => void;
   /** The server writes review guides, so the Guide tab shows. */
   readonly guidesEnabled: boolean;
+  readonly artifactsEnabled: boolean;
   readonly stack: PullRequestStackState;
   readonly expanded: ReadonlySet<string>;
   readonly toggleExpanded: (key: string) => void;
@@ -194,7 +197,7 @@ export const PullRequestHeader = memo(function PullRequestHeader(props: {
 }) {
   const theme = useTheme();
   const m = useMessages();
-  const { section, selectSection, guidesEnabled } = useOverview();
+  const { section, selectSection, guidesEnabled, artifactsEnabled } = useOverview();
   const { pr } = props;
   const isDetail = "capabilities" in pr;
   const hasStats =
@@ -257,6 +260,9 @@ export const PullRequestHeader = memo(function PullRequestHeader(props: {
         compact
         options={[
           { value: "overview" as const, label: m(msg("Overview")) },
+          ...(artifactsEnabled
+            ? [{ value: "artifacts" as const, label: m(msg("Artifacts")) }]
+            : []),
           ...(guidesEnabled
             ? [
                 {
@@ -483,7 +489,7 @@ function BranchRow(props: { readonly pr: PullRequestDetail }) {
   const m = useMessages();
   const { action } = useOverview();
   const { pr } = props;
-  const methods = action.available("update-branch") ? allowedUpdateMethods(pr) : [];
+  const methods = action.available("update-branch") ? allowedPullRequestUpdateMethods(pr) : [];
   const summary = action.busy ? m(msg("Updating…")) : pullRequestBranchSummary(pr, m);
   const clean = pr.mergeability === "mergeable";
   const conflicting = pr.mergeability === "conflicting";
@@ -541,7 +547,7 @@ function MergeControls(props: { readonly pr: PullRequestDetail }) {
   const [selectedMethod, setSelectedMethod] = useState<PullRequestMergeMethod | null>(null);
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
-  const methods = allowedMergeMethods(pr);
+  const methods = allowedPullRequestMergeMethods(pr);
   const projectDefault = serverSettings
     ? resolveProjectSettings(serverSettings, params.projectId).settings.pullRequestMergeMethod
     : null;
@@ -700,7 +706,7 @@ function MergeControls(props: { readonly pr: PullRequestDetail }) {
                     resolveMergeMethod: (fresh: PullRequestDetail) => {
                       if (
                         !canPerformPullRequestAction(fresh, "merge") ||
-                        !allowedMergeMethods(fresh).includes(method)
+                        !allowedPullRequestMergeMethods(fresh).includes(method)
                       )
                         throw new Error(
                           mNow(

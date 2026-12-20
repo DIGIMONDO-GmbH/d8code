@@ -95,6 +95,13 @@ describe("nonInterferingTracer", () => {
   );
 });
 
+const testRelay = (isEnabled: () => boolean) =>
+  layer(
+    { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
+    { serviceName: "t3code-test", runtime: "node", serviceInstanceId: "id", client: "test" },
+    { isEnabled },
+  );
+
 it.effect.each([true, false])("exports nothing at flush (%s)", (enabledAtFlush) => {
   const fetchFn = vi.fn<typeof fetch>(async () => new Response(null, { status: 202 }));
   let enabled = true;
@@ -111,13 +118,7 @@ it.effect.each([true, false])("exports nothing at flush (%s)", (enabledAtFlush) 
     withRelayClientTracing,
     Effect.andThen(Effect.sync(() => (enabled = enabledAtFlush))),
     Layer.effectDiscard,
-    Layer.provide(
-      layer(
-        { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
-        { serviceName: "t3code-test", runtime: "node", serviceInstanceId: "id", client: "test" },
-        { isEnabled: () => enabled },
-      ),
-    ),
+    Layer.provide(testRelay(() => enabled)),
     Layer.provide(FetchHttpClient.layer),
     Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetchFn)),
     Layer.provide(

@@ -1,11 +1,11 @@
 import type { HostAdmissionState, OrchestrationV2AdmissionWait } from "@t3tools/contracts";
-import { mFallback, msg, part, plural, type M } from "gt-i18n";
+import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 /** Why a queued run waits for the host; counts are omitted when the host's state is unknown. */
 export function hostAdmissionWaitReason(
   wait: OrchestrationV2AdmissionWait | undefined,
   admission: HostAdmissionState | undefined,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   if (wait === "capacity") {
     return admission?.maxRunningTurns
@@ -25,7 +25,7 @@ export function hostAdmissionWaitReason(
 /** Why the host holds new turns right now; the cap comes first, as on the server. */
 export function hostAdmissionHoldReason(
   admission: HostAdmissionState,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   const atCap =
     admission.maxRunningTurns !== null && admission.runningTurns >= admission.maxRunningTurns;
@@ -38,7 +38,7 @@ export function hostAdmissionHoldReason(
 
 export function hostAdmissionWaitingLabel(
   admission: HostAdmissionState,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   return resolve(
     msg`${plural({ count: admission.waitingTurns }, { one: part`${{ count: admission.waitingTurns }} turn waiting`, other: part`${{ count: admission.waitingTurns }} turns waiting` })}`,
@@ -46,10 +46,7 @@ export function hostAdmissionWaitingLabel(
 }
 
 /** "2 turns waiting · 4/4 running" */
-export function hostAdmissionSummary(
-  admission: HostAdmissionState,
-  resolve: M = mFallback,
-): string {
+export function hostAdmissionSummary(admission: HostAdmissionState, resolve: M = mSource): string {
   return admission.maxRunningTurns === null
     ? resolve(
         msg`${plural({ count: admission.waitingTurns }, { one: part`${{ count: admission.waitingTurns }} turn waiting`, other: part`${{ count: admission.waitingTurns }} turns waiting` })} · ${{ running: admission.runningTurns }} running`,
@@ -60,7 +57,7 @@ export function hostAdmissionSummary(
 }
 
 /** "4 running · 2 waiting" */
-export function hostAdmissionCounts(admission: HostAdmissionState, resolve: M = mFallback): string {
+export function hostAdmissionCounts(admission: HostAdmissionState, resolve: M = mSource): string {
   return resolve(
     msg`${{ running: admission.runningTurns }} running · ${{ waiting: admission.waitingTurns }} waiting`,
   );

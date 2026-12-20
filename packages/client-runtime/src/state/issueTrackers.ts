@@ -15,7 +15,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
-import { mFallback, msg, plural, part, type Msg } from "gt-i18n";
+import { mSource, msg, plural, part, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 import {
@@ -76,14 +76,14 @@ function knownTrackerSentence(
   candidates: ReadonlyArray<string | Msg>,
   resolve: M,
 ): string {
-  const known = candidates.find((candidate) => mFallback(candidate) === english);
+  const known = candidates.find((candidate) => mSource(candidate) === english);
   return known === undefined ? english : resolve(known);
 }
 
 const SERVER_TRACKER_DETAILS = [msg("Issues cannot be browsed for this host yet.")];
 
 /** A tracker's `detail` from the issue list, translated when it is a fixed server line. */
-export function issueTrackerDetailText(detail: string, resolve: M = mFallback): string {
+export function issueTrackerDetailText(detail: string, resolve: M = mSource): string {
   return knownTrackerSentence(detail, SERVER_TRACKER_DETAILS, resolve);
 }
 
@@ -117,7 +117,7 @@ function issueTrackerBindingIsFor(
 export function issueTrackerSummary(
   tracker: IssueTrackerConnection,
   bindings: IssueTrackerConnectionList["bindings"],
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   if (!tracker.connected) {
     // Mid-sentence case, keeping an acronym: "personal API key", "API token".
@@ -221,13 +221,14 @@ export function hasIssueTrackerTeams(
 
 export interface MergedIssueTrackerConnections {
   readonly answers: ReadonlyArray<readonly [EnvironmentId, IssueTrackerConnectionList]>;
-  readonly error: string | null;
+  /** The first environment's failure; clients format it in their own language. */
+  readonly failure: Cause.Cause<unknown> | null;
   readonly isPending: boolean;
 }
 
 const NO_CONNECTIONS: MergedIssueTrackerConnections = {
   answers: [],
-  error: null,
+  failure: null,
   isPending: false,
 };
 
@@ -237,22 +238,21 @@ export function createMergedIssueTrackerConnectionsAtoms<E>(
     readonly environmentId: EnvironmentId;
     readonly input: Record<string, never>;
   }) => Atom.Atom<AsyncResult.AsyncResult<IssueTrackerConnectionList, E>>,
-  formatError: (cause: Cause.Cause<E>) => string,
 ) {
   const empty = Atom.make(NO_CONNECTIONS).pipe(Atom.withLabel("issue-trackers:merged:empty"));
   const family = Atom.family((key: string) =>
     Atom.make((get): MergedIssueTrackerConnections => {
       const answers: Array<readonly [EnvironmentId, IssueTrackerConnectionList]> = [];
-      let error: string | null = null;
+      let failure: Cause.Cause<unknown> | null = null;
       let isPending = false;
       for (const environmentId of JSON.parse(key) as ReadonlyArray<EnvironmentId>) {
         const result = get(connections({ environmentId, input: {} }));
         isPending ||= result.waiting;
-        if (result._tag === "Failure" && error === null) error = formatError(result.cause);
+        if (result._tag === "Failure" && failure === null) failure = result.cause;
         const value = Option.getOrNull(AsyncResult.value(result));
         if (value !== null) answers.push([environmentId, value]);
       }
-      return { answers, error, isPending };
+      return { answers, failure, isPending };
     }).pipe(Atom.withLabel(`issue-trackers:merged:${key}`)),
   );
   return {

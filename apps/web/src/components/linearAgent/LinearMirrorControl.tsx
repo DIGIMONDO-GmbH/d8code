@@ -4,11 +4,10 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import type { ScopedThreadRef } from "@t3tools/contracts";
-import { msg, useGT } from "gt-react";
+import { msg, useGT, useMessages } from "gt-react";
 import { MessageSquareShareIcon } from "lucide-react";
 import { useState } from "react";
 
-import { m } from "~/i18n/messages";
 import { linearAgentEnvironment, useLinearMirrorTargets } from "~/state/linearAgent";
 import { useAtomCommand } from "~/state/use-atom-command";
 
@@ -18,6 +17,7 @@ import { stackedThreadToast, toastManager } from "../ui/toast";
 
 /** Mirrors a thread to one of its linked Linear issues and reports the outcome in a toast. */
 export function useMirrorThreadToLinear() {
+  const m = useMessages();
   const mirrorThread = useAtomCommand(linearAgentEnvironment.mirrorThread, {
     reportFailure: false,
   });

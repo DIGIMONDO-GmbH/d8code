@@ -1,5 +1,5 @@
 import {
-  resolveProjectProviderInstanceEnabled,
+  resolveReportedProviderEnabled,
   type HostResourcesSnapshot,
   type ProjectId,
   type ServerProvider,
@@ -17,7 +17,7 @@ export function providerInstanceReady(input: {
 }): boolean {
   const { provider } = input;
   const enabled = input.settings
-    ? resolveProjectProviderInstanceEnabled(input.settings, input.projectId, provider.instanceId)
+    ? resolveReportedProviderEnabled(input.settings, input.projectId, provider)
     : provider.enabled;
   return (
     enabled &&

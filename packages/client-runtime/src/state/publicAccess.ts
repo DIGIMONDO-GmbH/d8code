@@ -13,7 +13,7 @@ import type {
 } from "@t3tools/contracts";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";
 import { Atom } from "effect/reactivity";
-import { mFallback, msg, type M } from "gt-i18n";
+import { mSource, msg, type M } from "gt-i18n";
 
 export const PUBLIC_ACCESS_FUNNEL_PORTS = [8443, 10000] as const;
 const PUBLIC_ACCESS_DEFAULT_FUNNEL_PORT = 8443;
@@ -68,7 +68,7 @@ export function publicAccessProviderInfo(
 
 export function publicAccessProviderLabel(
   provider: PublicAccessTunnelProvider,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (provider) {
     case "tailscale-funnel":
@@ -85,7 +85,7 @@ export function publicAccessProviderLabel(
 /** Public access's line for a tunnel that is starting, failed or not installed; null otherwise. */
 export function publicAccessTunnelStatusText(
   tunnel: PublicAccessStatus,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   switch (tunnel.state) {
     case "off":

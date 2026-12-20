@@ -31,7 +31,7 @@ import {
   issueLaunchGaps,
 } from "@t3tools/shared/issueLaunch";
 import * as Schema from "effect/Schema";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 import { sourceControlClients } from "../sourceControlClients.ts";
@@ -101,7 +101,7 @@ export function relatedIssueScope(
  */
 export function issueLaunchGapNote(
   detail: Pick<IssueDetail, "tracker" | "subIssues" | "blockedBy">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   const gaps = issueLaunchGaps(detail);
   const tracker = issueTrackerName(detail.tracker);
@@ -429,7 +429,7 @@ export function pipelineInputText(input: {
 }
 
 /** Size of the input; `startable` when it is non-empty and within the limit. */
-export function pipelineInputSummary(text: string, resolve: M = mFallback) {
+export function pipelineInputSummary(text: string, resolve: M = mSource) {
   const tokens = formatTokenEstimate(text.length);
   const overLimit = text.length > PROVIDER_SEND_TURN_MAX_INPUT_CHARS;
   return {

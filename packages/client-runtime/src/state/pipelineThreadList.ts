@@ -89,12 +89,7 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
       if (own !== null || thread.settledOverride !== "settled") return own;
       const steps = stepsOfParent.get(threadKey);
       if (steps === undefined || !runNeedsView(steps)) return null;
-      if (
-        (input.snoozeEnvironmentIds?.has(thread.environmentId) ?? true) &&
-        effectiveSnoozed(thread, { now: input.now })
-      ) {
-        return null;
-      }
+      if (effectiveSnoozed(thread, { now: input.now })) return null;
       return {
         section:
           thread.pinnedAt != null

@@ -1,4 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
+import { useMessages } from "gt-react";
 import {
   createIssueTrackerEnvironmentAtoms,
   createMergedIssueTrackerConnectionsAtoms,
@@ -13,11 +14,15 @@ export const issueTrackerEnvironment = createIssueTrackerEnvironmentAtoms(connec
 
 const mergedConnections = createMergedIssueTrackerConnectionsAtoms(
   issueTrackerEnvironment.connections,
-  formatEnvironmentQueryError,
 );
 
 /** Every environment's standalone trackers, read together for the teams Issues can browse. */
 export function useIssueTrackerConnections(environmentIds: ReadonlyArray<EnvironmentId>) {
-  const view = useAtomValue(mergedConnections.atom(environmentIds));
-  return { ...view, refresh: () => mergedConnections.refresh(appAtomRegistry, environmentIds) };
+  const { failure, ...view } = useAtomValue(mergedConnections.atom(environmentIds));
+  const m = useMessages();
+  return {
+    ...view,
+    error: failure === null ? null : formatEnvironmentQueryError(failure, m),
+    refresh: () => mergedConnections.refresh(appAtomRegistry, environmentIds),
+  };
 }

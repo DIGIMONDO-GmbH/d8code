@@ -11,8 +11,7 @@ import { nextPipelineStartAttempt } from "@t3tools/client-runtime/pipeline-start
 import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { useNavigate } from "@tanstack/react-router";
-import { msg } from "gt-react";
-import { m } from "~/i18n/messages";
+import { msg, useMessages } from "gt-react";
 import { randomUUID } from "~/lib/utils";
 import {
   type ComposerThreadDraftState,
@@ -61,6 +60,7 @@ export function pipelineDraftContentKey(draft: ComposerThreadDraftState | null):
  * parent thread; failure keeps the draft and toasts. A retry reuses its command id.
  */
 export function usePipelineSend(input: PipelineSendInput) {
+  const m = useMessages();
   const {
     environmentId,
     routeThreadKey,

@@ -2,9 +2,9 @@ import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments"
 import { imageMimeType } from "@t3tools/shared/image";
 import { issueExtrasSummary } from "@t3tools/shared/issueLaunch";
 import { videoMimeType } from "@t3tools/shared/video";
-import { msg } from "gt-react-native";
+import { mSource, msg } from "gt-react-native";
 
-import { m, type MessageResolver } from "../i18n/messages";
+import type { MessageResolver } from "../i18n/messages";
 
 import type { CONTEXT_CHIP_ICON_SOURCES } from "./contextChipIcons.generated";
 import { resolveMarkdownFileIcon, type MarkdownFileIcon } from "./markdownLinks";
@@ -49,6 +49,8 @@ const CONTEXT_CHIP_PRESENTATIONS = {
     accent: "#009c96",
     icon: "messages-square",
   },
+  // A key saved out of chat; the reference names its file, never the value.
+  secret: { accent: "#009f6e", icon: "lock" },
   // A machine: the record carries only its identity, so every machine wears one glyph.
   environment: { accent: "#3f9a4f", icon: "server" },
   // An earlier response the message replies to. Mobile shows it as a plain labelled chip.
@@ -107,7 +109,7 @@ export const UNAVAILABLE_CONTEXT_CHIP_PRESENTATION: ContextChipPresentation = {
 export function contextChipLabel(
   label: string,
   available: boolean,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
 ): string {
   return available
     ? label
@@ -125,7 +127,7 @@ export function composerChipSizeSuffix(
     readonly subIssues?: ReadonlyArray<unknown>;
     readonly comments?: ReadonlyArray<unknown>;
   },
-  resolve: MessageResolver = m,
+  resolve: MessageResolver = mSource,
   locale?: string,
 ): string {
   if (record?.kind === "linear-issue" || record?.kind === "issue") {

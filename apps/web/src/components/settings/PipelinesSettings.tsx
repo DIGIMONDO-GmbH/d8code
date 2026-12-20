@@ -90,7 +90,8 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../
 import { Switch } from "../ui/switch";
 import { Textarea } from "../ui/textarea";
 import { stackedThreadToast, toastManager } from "../ui/toast";
-import { scheduledTaskDefaultModel, usableProviderEntries } from "./scheduledTasksSettings.logic";
+import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
+import { usableProviderEntries } from "./scheduledTasksSettings.logic";
 
 import {
   SettingsPageContainer,
@@ -274,6 +275,7 @@ function PipelinesEnvironmentList({
   readonly onEdit: (environmentId: EnvironmentId, pipeline: PipelineDefinition) => void;
 }) {
   const gt = useGT();
+  const m = useMessages();
   // Only environments that answer pipelines.* are subscribed; the rest get a note instead.
   const subscribedIds = environments.flatMap((entry) =>
     supportsPipelines(entry) ? [entry.environmentId] : [],
@@ -313,7 +315,7 @@ function PipelinesEnvironmentList({
             ) : query?._tag === "Failure" ? (
               <SettingsRow
                 title={gt`Could not load pipelines`}
-                description={formatEnvironmentQueryError(query.cause)}
+                description={formatEnvironmentQueryError(query.cause, m)}
               />
             ) : !data ? (
               <SettingsRow title={gt`Loading pipelines…`} role="status" />
@@ -454,7 +456,7 @@ function PipelineEditorDialog({
     usableProviderEntries(instanceEntries).map((entry) => entry.instanceId),
   );
   const defaults: PipelineStepDefaults = {
-    modelSelection: scheduledTaskDefaultModel(settings, null, instanceEntries),
+    modelSelection: scheduledTaskDefaultModel({ settings, providers }, null),
     runtimeMode: settings.defaultRuntimeMode,
   };
   const [baseline, setBaseline] = useState<PipelineDraft>(() =>

@@ -311,7 +311,7 @@ describe("buildPipelineThreadListItems", () => {
         pausedShelfExpanded: true,
         pausedShelfHeaderIndex: layout.pausedShelfHeaderIndex,
       }).map((entry) => entry.key);
-    expect(asItems(userPaused)[0]).toBe("v2-paused-shelf");
+    expect(asItems(userPaused)[0]).toBe("list-paused-shelf");
 
     // A pause that waits on the user, and a resumed run, stay in Active.
     expect(build("paused", { pauseReason: "awaiting_continue" }).pausedCount).toBe(0);
@@ -401,10 +401,10 @@ describe("buildPipelineThreadListItems", () => {
         stuckShelfHeaderIndex: layout.stuckShelfHeaderIndex,
       }).map((entry) => entry.key),
     ).toEqual([
-      `v2-thread:${environmentId}:fresh`,
-      `v2-thread:${environmentId}:watching`,
-      "v2-stuck-shelf",
-      `v2-thread:${environmentId}:stale`,
+      `list-thread:${environmentId}:fresh`,
+      `list-thread:${environmentId}:watching`,
+      "list-stuck-shelf",
+      `list-thread:${environmentId}:stale`,
     ]);
     // 0 turns the indicator off.
     expect(build(0).stuckCount).toBe(0);

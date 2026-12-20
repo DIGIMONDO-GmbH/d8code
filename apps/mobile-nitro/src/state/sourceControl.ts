@@ -5,7 +5,6 @@ import {
 import { createSourceControlEnvironmentAtoms } from "@t3tools/client-runtime/state/source-control";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";
-import { formatQueryError } from "./forge.ts";
 
 /** Source control providers each server found, and the app sign-in flow for hosts that have one. */
 export const sourceControlEnvironment = createSourceControlEnvironmentAtoms(connectionAtomRuntime);
@@ -16,5 +15,4 @@ export const issueTrackerEnvironment = createIssueTrackerEnvironmentAtoms(connec
 /** Every environment's standalone trackers, read together for the teams Issues can browse. */
 export const mergedIssueTrackerConnections = createMergedIssueTrackerConnectionsAtoms(
   issueTrackerEnvironment.connections,
-  formatQueryError,
 );

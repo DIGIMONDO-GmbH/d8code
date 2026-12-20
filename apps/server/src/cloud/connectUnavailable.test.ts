@@ -48,10 +48,12 @@ it.effect("J4 Code never turns T3 Connect on, whatever the environment holds", (
   }),
 );
 
-it("lists no connect command and no connect-device", () => {
-  const cli = makeCli();
-  assert.notInclude(listed(cli), "connect");
-  const auth = cli.subcommands.flatMap((group) => group.commands).find((c) => c.name === "auth");
-  assert.isDefined(auth);
-  assert.notInclude(listed(auth!), "connect-device");
-});
+it.effect("lists no connect command and no connect-device", () =>
+  Effect.gen(function* () {
+    const cli = yield* makeCli();
+    assert.notInclude(listed(cli), "connect");
+    const auth = cli.subcommands.flatMap((group) => group.commands).find((c) => c.name === "auth");
+    assert.isDefined(auth);
+    assert.notInclude(listed(auth!), "connect-device");
+  }),
+);

@@ -1,4 +1,4 @@
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import type { SpokenOutcome } from "@t3tools/shared/toolOutput";
 import { parseSpeakFailure, type SpeakFailure } from "@t3tools/shared/voiceUpdatesText";
@@ -36,7 +36,7 @@ function notSpokenLabel(failure: SpeakFailure | undefined, resolve: M): string {
 }
 
 /** One line under a spoken row: where it played, or why nothing did. */
-export function spokenOutcomeLabel(outcome: SpokenOutcome, resolve: M = mFallback): string | null {
+export function spokenOutcomeLabel(outcome: SpokenOutcome, resolve: M = mSource): string | null {
   switch (outcome.state) {
     case "waiting":
       return resolve(msg("Waiting…"));
