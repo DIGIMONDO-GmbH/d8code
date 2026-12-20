@@ -786,36 +786,3 @@ const make = Effect.gen(function* () {
 });
 
 export const layer = Layer.effect(LinearAgentService, make);
-
-const refuse = Effect.fn("LinearAgentService.disabled")(function* () {
-  return yield* fail("unavailable", "The Linear agent is not running here.");
-});
-
-/** For hosts and tests that serve the RPC surface without the agent. */
-export const layerDisabled = Layer.succeed(
-  LinearAgentService,
-  LinearAgentService.of({
-    blocked: Effect.succeed(null),
-    status: Effect.die("The Linear agent is not running here."),
-    watchStatus: Stream.empty,
-    watchSessions: Stream.empty,
-    sessions: Effect.succeed([]),
-    saveApp: refuse,
-    checkPublicUrl: refuse,
-    startInstall: refuse,
-    disconnectWorkspace: refuse,
-    remove: refuse(),
-    setEnabled: refuse,
-    listTeams: refuse,
-    saveRoute: refuse,
-    listProjects: refuse,
-    saveProjectDefault: refuse,
-    saveWorkers: refuse,
-    startTest: refuse,
-    listSessionRows: refuse,
-    inspectSession: refuse,
-    postActivity: refuse,
-    recordDelivery: Effect.void,
-    notifyChanged: Effect.void,
-  }),
-);

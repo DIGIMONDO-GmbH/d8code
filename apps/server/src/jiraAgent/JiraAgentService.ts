@@ -918,35 +918,3 @@ const make = Effect.gen(function* () {
  * JiraAgentPoller, IssueTrackerConnections, HttpClient, ManagedPolicy and PublicAccess.
  */
 export const layer = Layer.effect(JiraAgentService, make);
-
-const refuse = Effect.fn("JiraAgentService.disabled")(function* () {
-  return yield* fail("unavailable", "The Jira agent is not running here.");
-});
-
-/** For hosts and tests that serve the RPC surface without the agent. */
-export const layerDisabled = Layer.succeed(
-  JiraAgentService,
-  JiraAgentService.of({
-    blocked: Effect.succeed(null),
-    status: Effect.die("The Jira agent is not running here."),
-    watchStatus: Stream.empty,
-    watchSessions: Stream.empty,
-    checkPublicUrl: refuse,
-    listAccounts: refuse(),
-    selectAccount: refuse,
-    reconnect: refuse,
-    removeAccount: refuse,
-    setEnabled: refuse,
-    registerWebhook: refuse,
-    showWebhook: refuse,
-    chooseWebhook: refuse,
-    removeWebhook: refuse,
-    listProjects: refuse,
-    saveRoute: refuse,
-    deleteRoute: refuse,
-    findUsers: refuse,
-    startTest: refuse,
-    syncWebhooks: Effect.void,
-    listSessionRows: refuse,
-  }),
-);

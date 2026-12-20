@@ -167,7 +167,7 @@ const make = Effect.gen(function* () {
   const repositoryOf: LinearAgentRemoteHost["Service"]["repositoryOf"] = Effect.fn(
     "LinearAgentRemoteHost.repositoryOf",
   )(function* (folder) {
-    const identity = yield* repositories.resolve(folder);
+    const identity = yield* repositories.resolve(folder).pipe(Effect.orElseSucceed(() => null));
     if (identity === null) return null;
     return {
       key: identity.canonicalKey.toLowerCase(),

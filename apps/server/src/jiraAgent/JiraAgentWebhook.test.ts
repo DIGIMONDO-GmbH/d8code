@@ -30,6 +30,7 @@ const harness = (policy?: Parameters<typeof ManagedPolicy.layerTest>[0]) => {
     JiraAgentPoller.JiraAgentPoller,
     Effect.gen(function* () {
       const store = yield* JiraAgentStore.JiraAgentStore;
+      // oxlint-disable-next-line t3code/no-mock-soup-in-tests -- the webhook calls only `wake`.
       return JiraAgentPoller.JiraAgentPoller.of({
         wake: (input) =>
           store.unprocessedDeliveries(0).pipe(

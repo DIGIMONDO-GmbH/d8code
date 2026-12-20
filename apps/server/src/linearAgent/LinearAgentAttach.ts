@@ -343,15 +343,3 @@ const make = Effect.gen(function* () {
 
 /** Needs LinearAgentStore, LinearAgentOAuth, LinearAgentApi, LinearAgentHost and LinearAgentSessions. */
 export const layer = Layer.effect(LinearAgentAttach, make);
-
-/** For hosts and tests that serve the RPC surface without the agent. */
-const refuse = Effect.fn("LinearAgentAttach.disabled")(function* () {
-  return yield* fail("unavailable", "The Linear agent is not running here.");
-});
-
-const ignoreLinks = Effect.fn("LinearAgentAttach.disabledLinks")(function* () {});
-
-export const layerDisabled = Layer.succeed(
-  LinearAgentAttach,
-  LinearAgentAttach.of({ mirrorThread: refuse, onLinks: ignoreLinks, start: Effect.void }),
-);
