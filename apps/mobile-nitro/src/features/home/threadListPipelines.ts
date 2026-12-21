@@ -15,6 +15,7 @@ import {
   type PipelineStepWaitOf,
   type PossiblyStuckClock,
 } from "@t3tools/client-runtime/state/pipeline-nesting";
+import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
 import { partitionPipelineThreadList } from "@t3tools/client-runtime/state/pipeline-thread-list";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
 import {
@@ -28,7 +29,6 @@ import {
   filterVisibleThreadListThreads,
   getThreadListOrderedSection,
   layoutThreadGroupSection,
-  relativeTime,
   resolveThreadListRowStatus,
   resolveThreadListStatus,
   searchThreadList,
@@ -254,9 +254,8 @@ function resolveTimeLabel(
     return "";
   const settledTimestamp =
     variant === "slim" && !snoozed ? resolveSettledThreadTimestamp(thread) : null;
-  return relativeTime(
+  return formatCompactRelativeTime(
     settledTimestamp ?? resolveThreadActivityTimestamp(thread) ?? thread.createdAt,
-    undefined,
     resolve,
   );
 }

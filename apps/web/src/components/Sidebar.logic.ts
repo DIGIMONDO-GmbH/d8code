@@ -241,6 +241,11 @@ export function resolveSidebarStuckClock(
  * Paused shelf, which holds runs the user paused. */
 export type SidebarSection = ThreadListSection | "stuck" | "paused";
 
+/** The fork's shelves pin a group's threads like Active does. */
+export function sidebarPinSection(section: SidebarSection): ThreadListSection {
+  return section === "stuck" || section === "paused" ? "active" : section;
+}
+
 const SIDEBAR_MARKER_PREFIX = "sidebar-marker-";
 
 export type SidebarListMarker =

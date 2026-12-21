@@ -248,6 +248,7 @@ import {
   threadShortcutContext,
   useThreadJumpHintsVisible,
   type SidebarListItem,
+  sidebarPinSection,
   type SidebarSection,
 } from "./Sidebar.logic";
 import {
@@ -1750,7 +1751,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const pinnedByGroup = pinnedThreadsByGroup(threads);
   const groupPinTargets = (outline: Parameters<typeof SidebarThreadGroup>[0]["outline"]) =>
     threadGroupPinTargets(
-      { section: outline.section, groupId: outline.group.id },
+      { section: sidebarPinSection(outline.section), groupId: outline.group.id },
       outline.members,
       pinnedByGroup,
     );
