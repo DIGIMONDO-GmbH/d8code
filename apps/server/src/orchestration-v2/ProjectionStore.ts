@@ -487,7 +487,7 @@ export interface ProjectionCheckpointCaptureContext {
   /** Side chats share their parent's worktree and never snapshot it. */
   readonly sideChat: boolean;
   /**
-   * The run is a `/compact` T3 Code sent on its own. It can run while another thread edits the
+   * The run is a `/compact` J4 Code sent on its own. It can run while another thread edits the
    * same worktree, so it must not claim those edits.
    */
   readonly serverCompaction: boolean;
@@ -2372,7 +2372,7 @@ export function threadShellFromProjection(
         (left, right) =>
           DateTime.toEpochMillis(right.updatedAt) - DateTime.toEpochMillis(left.updatedAt),
       )[0] ?? null;
-  // T3 Code's own idle compactions stay out of the shell unless they fail, so thread lists,
+  // J4 Code's own idle compactions stay out of the shell unless they fail, so thread lists,
   // notifications and the relay keep presenting the user's last turn.
   const runs = projection.runs.filter((run) => !isSilentRunForShell(run, projection));
   const latestRun =
