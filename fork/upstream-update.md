@@ -41,7 +41,9 @@ only commits. `main` stays as it was.
   longer blocks the wake turn`); without it a pipeline step cannot hand off while its wake turn runs.
   On a conflict, keep upstream's code and re-apply that commit's two small edits. If upstream reworked
   the code, keep the commit's tests (`claude_background_task_wake/output.ts` and the "release a
-  finished background task" adapter test) and make them pass.
+  finished background task" adapter test) and make them pass. When upstream adds a newer Claude model,
+  the test "starters use the newest model of each Claude family" fails: move the steps in
+  `packages/shared/src/pipelineStarters.ts` to it. Saved pipelines move on their own.
 - **Linear and issue launch.** Adds Linear's project and milestone drill-down (`issues.browse`) and
   Start chat / Run pipeline from any tracker's issue to upstream's Issues (`issue-launch` in
   client-runtime, `issueLaunch.ts` in shared, `IssueLaunchService`, the Issues page and panel, the

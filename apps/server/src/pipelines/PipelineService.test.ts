@@ -7,10 +7,13 @@ import {
   PipelineId,
   PipelineRunId,
   PipelineUpsertInput,
+  type ServerProvider,
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
+import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
@@ -21,11 +24,13 @@ import {
   PR_VISUAL_REVIEW_PIPELINE,
   pipelineStarterFingerprint,
   withStarterRuntimeMode,
+  parseClaudeModel,
   type PipelineStarter,
 } from "@t3tools/shared/pipelineStarters";
 
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as ServerConfig from "../config.ts";
+import { BUNDLED_CLAUDE_MODEL_CATALOG } from "../provider/ClaudeModelCatalog.ts";
 import * as DocumentText from "../provider/DocumentText.ts";
 import * as ThreadLaunchService from "../orchestration-v2/ThreadLaunchService.ts";
 import * as ThreadIssueService from "../orchestration-v2/ThreadIssueService.ts";
@@ -62,6 +67,8 @@ const upsertInput = (overrides: Partial<typeof PipelineUpsertInput.Encoded> = {}
 const serviceLayer = (
   starters: ReadonlyArray<PipelineStarter>,
   settings: Parameters<typeof ServerSettings.layerTest>[0] = {},
+  providers: ReadonlyArray<ServerProvider> = [],
+  providerChanges: Stream.Stream<ReadonlyArray<ServerProvider>> = Stream.never,
 ) =>
   PipelineService.layerWithStarters(starters).pipe(
     Layer.provide(
@@ -75,7 +82,10 @@ const serviceLayer = (
         IdAllocator.layer,
         Layer.mock(CheckpointStore.CheckpointStore)({}),
         Layer.mock(TaskFolderStore.TaskFolderStore)({}),
-        Layer.mock(ProviderRegistry.ProviderRegistry)({}),
+        Layer.mock(ProviderRegistry.ProviderRegistry)({
+          getProviders: Effect.succeed(providers),
+          streamChanges: providerChanges,
+        }),
         Layer.mock(DocumentText.DocumentText)({}),
         // Only the worktrees directory is read, to tell managed worktrees from other folders.
         Layer.succeed(ServerConfig.ServerConfig, {
@@ -331,10 +341,10 @@ it("every shipped starter's previous step lists are recorded before its steps ch
   // previousFingerprints, so unedited copies upgrade, then update it here. A new starter adds its
   // current fingerprint here.
   const pinned: Record<string, string> = {
-    "feature-delivery": "yn9bcqmgiu",
-    "pr-visual-review": "14rxnqloi0r",
-    "backlog-triage": "onzzg0lnbq",
-    "repo-care": "279h214zw1k",
+    "feature-delivery": "wjb0zw042k",
+    "pr-visual-review": "ad08gmz1rc",
+    "backlog-triage": "1olbbdi2255",
+    "repo-care": "1yzbo0r0gx3",
   };
   assert.deepStrictEqual(
     PIPELINE_STARTERS.map((starter) => starter.key).toSorted(),
@@ -348,3 +358,114 @@ it("every shipped starter's previous step lists are recorded before its steps ch
     }
   }
 });
+
+it("starters use the newest model of each Claude family", () => {
+  // Fails when the model manifest gains a newer model: move the starters to it.
+  for (const starter of PIPELINE_STARTERS) {
+    for (const { id, modelSelection } of starter.steps) {
+      const family = parseClaudeModel(modelSelection.model)?.family;
+      const newest = BUNDLED_CLAUDE_MODEL_CATALOG.models.find(
+        ({ model }) => family !== undefined && model.aliases?.includes(family),
+      );
+      assert.strictEqual(modelSelection.model, newest?.model.slug, `${starter.key}/${id}`);
+    }
+  }
+});
+
+it.effect("moves edited pipelines to each newer Claude model once, keeping the rest", () =>
+  Effect.gen(function* () {
+    const claudeModel = (slug: string, aliases: ReadonlyArray<string> = []) => ({
+      slug,
+      name: slug,
+      aliases,
+      isCustom: false,
+      capabilities: {
+        optionDescriptors: [
+          {
+            id: "effort",
+            label: "Effort",
+            type: "select" as const,
+            options: [
+              { id: "medium", label: "Medium" },
+              { id: "high", label: "High" },
+            ],
+          },
+        ],
+      },
+    });
+    const claude = (...models: ReadonlyArray<ReturnType<typeof claudeModel>>) => [
+      { instanceId: "claudeAgent", driver: "claudeAgent", enabled: true, models } as never,
+    ];
+    const on = (id: string, model: string, options?: ReadonlyArray<object>) => ({
+      ...step(id, "Mine"),
+      modelSelection: {
+        instanceId: "claudeAgent",
+        model,
+        ...(options ? { options } : {}),
+      } as never,
+    });
+    const high = [{ id: "effort", value: "high" }];
+    const stepsOf = (list: { readonly pipelines: ReadonlyArray<{ steps: ReadonlyArray<any> }> }) =>
+      list.pipelines[0]?.steps.map(({ modelSelection }) => [
+        modelSelection.model,
+        modelSelection.options,
+      ]);
+
+    const changes = yield* Queue.unbounded<ReadonlyArray<ServerProvider>>();
+    yield* Effect.gen(function* () {
+      const service = yield* PipelineService.PipelineService;
+      const steps = [
+        on("old", "claude-opus-5-5", high),
+        on("newer", "claude-opus-5-7"),
+        on("sonnet", "claude-sonnet-5-5"),
+        step("codex", "Other provider"),
+      ];
+      const { pipeline } = yield* service.upsert(upsertInput({ steps }));
+
+      // Each wait ends on the list the upgrade publishes.
+      const publish = Effect.fnUntraced(function* (slug: string) {
+        const next = yield* service.subscribeList().pipe(
+          Stream.filter((list) => stepsOf(list)?.[0]?.[0] === slug),
+          Stream.runHead,
+          Effect.forkScoped,
+        );
+        yield* Queue.offer(changes, claude(claudeModel(slug, ["opus"])));
+        yield* Fiber.join(next);
+        return yield* service.list();
+      });
+
+      assert.deepStrictEqual(stepsOf(yield* publish("claude-opus-5-6")), [
+        ["claude-opus-5-6", high],
+        ["claude-opus-5-7", undefined],
+        ["claude-sonnet-5-5", undefined],
+        ["gpt-5", undefined],
+      ]);
+
+      // Going back to the older model sticks until the next one arrives.
+      yield* service.upsert(upsertInput({ id: pipeline.id, steps }));
+      yield* Queue.offer(changes, claude(claudeModel("claude-opus-5-6", ["opus"])));
+      const store = yield* PipelineStore.PipelineStore;
+      assert.deepStrictEqual(
+        yield* store.upgradeStepsOnce({
+          instanceId: "claudeAgent" as never,
+          model: "claude-opus-5-6",
+          now: "2026-12-22T00:00:00.000Z",
+          upgrade: () => assert.fail("already applied"),
+        }),
+        [],
+      );
+      assert.strictEqual(stepsOf(yield* service.list())?.[0]?.[0], "claude-opus-5-5");
+      assert.strictEqual(stepsOf(yield* publish("claude-opus-5-8"))?.[1]?.[0], "claude-opus-5-8");
+    }).pipe(
+      Effect.scoped,
+      Effect.provide(
+        serviceLayer(
+          [],
+          {},
+          claude(claudeModel("claude-opus-5-5", ["opus"])),
+          Stream.fromQueue(changes),
+        ),
+      ),
+    );
+  }).pipe(Effect.provide(storeLayer)),
+);

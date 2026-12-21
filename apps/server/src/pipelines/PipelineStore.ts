@@ -17,6 +17,7 @@ import {
   type PipelineRunStatus,
   type PipelineRunStepStatus,
   type ProjectId,
+  type ProviderInstanceId,
   type ThreadId,
 } from "@t3tools/contracts";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
@@ -117,6 +118,18 @@ export class PipelineStore extends Context.Service<
       readonly key: string;
       readonly definition: PipelineDefinition;
     }) => Effect.Effect<boolean, PipelineError>;
+    /**
+     * Applies `upgrade` to every definition once per provider instance and model, and records it in
+     * the same transaction. Later calls do nothing, so a user can go back to an older model.
+     * Returns the ids of the definitions it changed.
+     */
+    readonly upgradeStepsOnce: (input: {
+      readonly instanceId: ProviderInstanceId;
+      readonly model: string;
+      readonly now: string;
+      /** The new steps, or null to leave the definition alone. */
+      readonly upgrade: (steps: PipelineDefinition["steps"]) => PipelineDefinition["steps"] | null;
+    }) => Effect.Effect<ReadonlyArray<PipelineId>, PipelineError>;
     /** Inserts the run and one pending step per entry in a single transaction. */
     readonly insertRunWithSteps: (
       run: NewPipelineRun,
@@ -517,6 +530,33 @@ export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Lay
         .pipe(storageError("Could not seed starter pipeline.", { pipelineId: definition.id }));
     });
 
+    const upgradeStepsOnce: PipelineStore["Service"]["upgradeStepsOnce"] = Effect.fn(
+      "PipelineStore.upgradeStepsOnce",
+    )(function* ({ instanceId, model, now, upgrade }) {
+      const applied = sql<{ readonly model: string }>`
+        SELECT model FROM pipeline_model_upgrades
+        WHERE instance_id = ${instanceId} AND model = ${model}
+      `;
+      const save = Effect.gen(function* () {
+        if ((yield* applied).length > 0) return [];
+        const changed: PipelineId[] = [];
+        for (const definition of yield* listDefinitions()) {
+          const steps = upgrade(definition.steps);
+          if (steps === null) continue;
+          yield* updateDefinition({ ...definition, steps, updatedAt: now });
+          changed.push(definition.id);
+        }
+        yield* sql`
+          INSERT INTO pipeline_model_upgrades (instance_id, model, applied_at)
+          VALUES (${instanceId}, ${model}, ${now})
+        `;
+        return changed;
+      });
+      return yield* sql
+        .withTransaction(save)
+        .pipe(storageError("Could not upgrade pipeline models.", {}));
+    });
+
     const insertRunWithSteps: PipelineStore["Service"]["insertRunWithSteps"] = Effect.fn(
       "PipelineStore.insertRunWithSteps",
     )(function* (run, steps) {
@@ -798,6 +838,7 @@ export const layer: Layer.Layer<PipelineStore, never, SqlClient.SqlClient> = Lay
       updateDefinition,
       deleteDefinition,
       seedStarter,
+      upgradeStepsOnce,
       insertRunWithSteps,
       getRunContext,
       getRun,
