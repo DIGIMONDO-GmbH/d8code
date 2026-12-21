@@ -29,9 +29,9 @@ export interface ProviderMaintenanceCapabilities {
   readonly installPath?: string;
   /** Names the installation the launched command runs, alike across T3 servers and versions. */
   readonly commandPath?: string;
-  /** Displayed for manual updates; never executed by T3 Code. */
+  /** Displayed for manual updates; never executed by J4 Code. */
   readonly manualCommand?: string;
-  /** Updates a runtime T3 Code installed itself, used when there is no `update` command. */
+  /** Updates a runtime J4 Code installed itself, used when there is no `update` command. */
   readonly managedUpdate?: ProviderMaintenanceManagedAction;
 }
 

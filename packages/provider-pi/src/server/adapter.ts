@@ -3341,7 +3341,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
             const disposition = recordString(result, "disposition");
             if (disposition !== undefined && disposition !== "handled") {
               return yield* protocolError(
-                "T3 Code's Pi extension did not take the prepared compaction",
+                "J4 Code's Pi extension did not take the prepared compaction",
               );
             }
             if (payload === undefined) preparedMayBeInstalled = false;
@@ -4143,7 +4143,7 @@ export const makePiAdapter = Effect.fn("makePiAdapter")(function* (options: PiAd
           // Pi before 0.99 acknowledges a handled extension command without a disposition.
           const disposition = recordString(result, "disposition");
           if (disposition !== undefined && disposition !== "handled") {
-            return yield* protocolError("T3 Code's Pi extension did not apply the service tier");
+            return yield* protocolError("J4 Code's Pi extension did not apply the service tier");
           }
           serviceTierMayBeSet = serviceTier !== null;
         }
