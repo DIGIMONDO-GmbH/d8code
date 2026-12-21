@@ -50,7 +50,7 @@ jobs:
           install: "false"
 
       - name: Install Claude Code
-        run: npm install --global @anthropic-ai/claude-code@2.1.332
+        run: npm install --global @anthropic-ai/claude-code@2.1.354
 
       - name: Run the weekly update
         id: claude
@@ -69,7 +69,7 @@ jobs:
           OK: already up to date
           FAILED: <what failed>"
           claude -p "$prompt" \
-            --model claude-opus-5-5 \
+            --model claude-opus-5-6 \
             --dangerously-skip-permissions \
             --output-format stream-json --verbose \
             > "$RUNNER_TEMP/claude.jsonl"
