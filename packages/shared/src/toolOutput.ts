@@ -96,7 +96,7 @@ function readResult(value: unknown, budget: ResultReadBudget, depth = 0): Result
       return { failed: false };
     }
     budget.remainingBytes -= bytes;
-    if (!JSON_ENVELOPE_START.test(value)) return { failed: false };
+    if (!JSON_ENVELOPE_START.test(value)) return { failed: false, text: value };
     try {
       return readResult(JSON.parse(value), budget, depth + 1);
     } catch {
