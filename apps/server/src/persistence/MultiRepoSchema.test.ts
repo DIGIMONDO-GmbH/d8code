@@ -34,6 +34,7 @@ const currentShape = {
     "project_is_worktree",
     "repositories_json",
     "created_at",
+    "base_branch",
   ],
   objects: ["idx_task_folders_real_root", "sqlite_autoindex_task_folders_1", "task_folders"],
 };
