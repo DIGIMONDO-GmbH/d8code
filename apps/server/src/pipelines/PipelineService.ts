@@ -24,6 +24,7 @@ import {
   type PipelineRunSubscribeInput,
   type PipelineRunSummary,
   type PipelineUpsertInput,
+  type ServerProvider,
 } from "@t3tools/contracts";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -38,6 +39,8 @@ import * as Stream from "effect/Stream";
 
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import {
+  exactPipelineStarterFingerprint,
+  parseClaudeModel,
   PIPELINE_STARTERS,
   pipelineStarterFingerprint,
   withStarterRuntimeMode,
@@ -54,6 +57,8 @@ import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
+import { forkParked } from "../serverActivation.ts";
+import { latestClaudeModels, upgradeStepModels } from "./pipelineModelUpgrade.ts";
 import { makePipelineRunner, pipelineError } from "./pipelineRunner.ts";
 import * as PipelineStore from "./PipelineStore.ts";
 
@@ -158,6 +163,7 @@ export const layerWithStarters = (
       const store = yield* PipelineStore.PipelineStore;
       const random = yield* SecureRandom.SecureRandom;
       const serverSettings = yield* ServerSettings.ServerSettingsService;
+      const providerRegistry = yield* ProviderRegistry.ProviderRegistry;
 
       // Notifications re-emit the full list; slow subscribers need only the newest dirty signal.
       const defsChanged = yield* PubSub.sliding<void>(1);
@@ -327,18 +333,34 @@ export const layerWithStarters = (
       const upgradeStarterCopy = Effect.fn("PipelineService.upgradeStarterCopy")(function* (
         existing: PipelineDefinition,
       ) {
-        const fingerprint = pipelineStarterFingerprint(existing.steps);
+        const fingerprints = [
+          pipelineStarterFingerprint(existing.steps),
+          exactPipelineStarterFingerprint(existing.steps),
+        ];
         const starter = starters.find((candidate) =>
-          candidate.previousFingerprints?.includes(fingerprint),
+          candidate.previousFingerprints?.some((previous) => fingerprints.includes(previous)),
         );
         if (starter === undefined) return false;
         const { defaultRuntimeMode } = yield* serverSettings.getSettings;
         // Keep the runtime mode each step was saved with; it is this server's, not the starter's.
-        const modes = new Map(existing.steps.map((step) => [step.id, step.runtimeMode] as const));
-        const steps = withStarterRuntimeMode(starter.steps, defaultRuntimeMode).map((step) => ({
-          ...step,
-          runtimeMode: modes.get(step.id) ?? step.runtimeMode,
-        }));
+        const saved = new Map(existing.steps.map((step) => [step.id, step] as const));
+        const steps = withStarterRuntimeMode(starter.steps, defaultRuntimeMode).map((step) => {
+          const before = saved.get(step.id);
+          if (before === undefined) return step;
+          const family = parseClaudeModel(step.modelSelection.model)?.family;
+          // Model versions move with upgradeModels, which knows what this server can run.
+          const keepsModel =
+            family !== undefined &&
+            before.modelSelection.instanceId === step.modelSelection.instanceId &&
+            parseClaudeModel(before.modelSelection.model)?.family === family;
+          return {
+            ...step,
+            runtimeMode: before.runtimeMode,
+            modelSelection: keepsModel
+              ? { ...step.modelSelection, model: before.modelSelection.model }
+              : step.modelSelection,
+          };
+        });
         const updated = yield* store.updateDefinition({
           ...existing,
           steps,
@@ -352,6 +374,35 @@ export const layerWithStarters = (
         }
         return updated;
       });
+
+      const upgradeModels = Effect.fn("PipelineService.upgradeModels")(
+        function* (providers: ReadonlyArray<ServerProvider>) {
+          for (const latest of latestClaudeModels(providers)) {
+            const { instanceId, model } = latest;
+            const key = `${instanceId}:${model.slug}`;
+            // Provider snapshots change often; only a model new to this server reaches the database.
+            if (upgradedModels.has(key)) continue;
+            const pipelineIds = yield* store.upgradeStepsOnce({
+              instanceId,
+              model: model.slug,
+              now: DateTime.formatIso(yield* DateTime.now),
+              upgrade: (steps) => upgradeStepModels(steps, latest),
+            });
+            upgradedModels.add(key);
+            if (pipelineIds.length === 0) continue;
+            yield* Effect.logInfo("Moved pipelines to a newer model", {
+              instanceId,
+              model: model.slug,
+              pipelineIds,
+            });
+            yield* notifyDefsChanged;
+          }
+        },
+        Effect.catch((cause) =>
+          Effect.logWarning("Could not move pipelines to a newer model", { cause }),
+        ),
+      );
+      const upgradedModels = new Set<string>();
 
       // Seeding is best effort: a failure must never keep the server from starting.
       const seeded = yield* Effect.forEach(starters, (starter) =>
@@ -393,6 +444,12 @@ export const layerWithStarters = (
       if (seeded.includes(true) || upgraded) yield* notifyDefsChanged;
 
       yield* runner.startRecovery();
+      yield* forkParked(
+        Stream.merge(
+          Stream.fromEffect(providerRegistry.getProviders),
+          providerRegistry.streamChanges,
+        ).pipe(Stream.runForEach(upgradeModels)),
+      );
 
       return PipelineService.of({
         list,

@@ -23,6 +23,7 @@ export interface PipelineStarter {
   /**
    * `pipelineStarterFingerprint` of each step list this starter shipped with before. A saved copy
    * that still matches one was never edited, so the server upgrades it to the current steps.
+   * Older entries are `exactPipelineStarterFingerprint`s, which include the model version.
    */
   readonly previousFingerprints?: ReadonlyArray<string>;
 }
@@ -53,8 +54,35 @@ const hash53 = (text: string): string => {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 };
 
-/** Identifies a step list regardless of runtime mode, which each server sets for itself. */
+/** A plain Claude slug such as `claude-opus-5-6`; null for dated, suffixed and other models. */
+export function parseClaudeModel(
+  slug: string,
+): { readonly family: string; readonly version: readonly [number, number] } | null {
+  const match = /^claude-([a-z]+)-(\d{1,2})(?:-(\d{1,2}))?$/.exec(slug);
+  if (match === null) return null;
+  return { family: match[1]!, version: [Number(match[2]), Number(match[3] ?? 0)] };
+}
+
+/**
+ * Identifies a step list regardless of runtime mode and Claude model version. The server moves both
+ * on its own, so a copy that differs only there still counts as unedited.
+ */
 export function pipelineStarterFingerprint(
+  steps: ReadonlyArray<PipelineStarterStep | PipelineStep>,
+): string {
+  return exactPipelineStarterFingerprint(
+    steps.map((step) => ({
+      ...step,
+      modelSelection: {
+        ...step.modelSelection,
+        model: parseClaudeModel(step.modelSelection.model)?.family ?? step.modelSelection.model,
+      },
+    })),
+  );
+}
+
+/** Identifies a step list regardless of runtime mode, which each server sets for itself. */
+export function exactPipelineStarterFingerprint(
   steps: ReadonlyArray<PipelineStarterStep | PipelineStep>,
 ): string {
   return hash53(
@@ -116,12 +144,15 @@ export const FEATURE_DELIVERY_PIPELINE: PipelineStarter = {
     "29ivh7t9mwk",
     "29vn25aijod",
     "p2bra1h15t",
+    "2d9ljl7fsz3",
+    // The previous list with "Opus 5.6" in its review prompt, as agents updated it by hand.
+    "zg42tlwx5f",
   ],
   steps: [
     step({
       id: "requirements",
       name: "Refine requirements",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       promptTemplate: `You are the first step of a delivery pipeline. Later steps (implementation, QA, review) only see what you write, so make the requirements unambiguous.
 
 Request:
@@ -137,7 +168,7 @@ Finish with the refined requirements: goal, scope and non-goals, what the work b
     step({
       id: "implement",
       name: "Implement",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       pauseBefore: true,
       promptTemplate: `Implement these requirements:
 
@@ -161,7 +192,7 @@ Finish with: what you built, the areas you changed, how to run and try it, test 
     step({
       id: "qa-prep",
       name: "Prepare QA",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       promptTemplate: `Prepare a hands-on QA run for this change.
 
 Requirements:
@@ -184,7 +215,7 @@ Do not change code. Finish with the environment details (URLs, PIDs, where crede
     step({
       id: "qa",
       name: "QA",
-      modelSelection: claude("claude-sonnet-5-5", "high"),
+      modelSelection: claude("claude-sonnet-5-6", "high"),
       promptTemplate: `Execute this QA plan against the running app and fix what you find.
 
 Environment and QA plan:
@@ -211,7 +242,7 @@ Finish with a QA report: a table of tasks marked pass, fixed or open; each issue
     step({
       id: "review",
       name: "Review",
-      modelSelection: claude("claude-opus-5-5", "high"),
+      modelSelection: claude("claude-opus-5-6", "high"),
       promptTemplate: `You coordinate the code review of this change.
 
 Requirements:
@@ -223,7 +254,7 @@ Implementation:
 QA report:
 {{steps.qa.output}}
 
-Launch several reviewer subagents in parallel (Claude Opus 5.5 with high effort where your tools let you choose), each reviewing the full diff against the base branch from one perspective: correctness and edge cases; requirements coverage; architecture and maintainability (duplication, fit with existing patterns); security and data safety; performance; tests; UX consistency. Give each the requirements and ask for concrete findings with file and line.
+Launch several reviewer subagents in parallel (Claude Opus with high effort where your tools let you choose), each reviewing the full diff against the base branch from one perspective: correctness and edge cases; requirements coverage; architecture and maintainability (duplication, fit with existing patterns); security and data safety; performance; tests; UX consistency. Give each the requirements and ask for concrete findings with file and line.
 
 Verify every finding yourself and drop false positives. Fix the confirmed ones (or delegate the fixes), keep tests green, and re-review risky fixes.
 
@@ -239,7 +270,7 @@ Finish with: confirmed findings and how each was resolved, rejected findings and
     step({
       id: "guide",
       name: "Visual review guide",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       promptTemplate: `Prepare a visual review guide for me, as if a coworker walks me through this change at their desk.
 
 Requirements:
@@ -266,7 +297,7 @@ Do not change code. Finish with the path to the guide and a three-line summary.`
     step({
       id: "merge",
       name: "Merge & follow-through",
-      modelSelection: claude("claude-sonnet-5-5", "high"),
+      modelSelection: claude("claude-sonnet-5-6", "high"),
       pauseBefore: true,
       promptTemplate: `Merge this change and make sure it landed cleanly. My starting this step is my approval of the pull request and my go-ahead to merge it, nothing more: releasing and deploying stay with me unless I say otherwise when you ask in step 5. I reviewed the change through this pipeline's review guide; I just have not recorded that approval on the code host yet.
 
@@ -318,7 +349,7 @@ export const PR_VISUAL_REVIEW_PIPELINE: PipelineStarter = {
     step({
       id: "understand",
       name: "Understand the change",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       compactAfterHandoff: true,
       promptTemplate: `You are the first step of a review pipeline. Someone else wrote this work and I review it. Later steps only see what you write.
 
@@ -337,7 +368,7 @@ Finish with: pull request link, base branch and head commit, the author's intent
     step({
       id: "capture",
       name: "Capture before and after",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       compactAfterHandoff: true,
       promptTemplate: `Capture what this change looks like, before and after.
 
@@ -358,7 +389,7 @@ Finish with: the capture folder, a list of captures (file, what it shows, before
     step({
       id: "guide",
       name: "Visual review guide",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       compactAfterHandoff: true,
       promptTemplate: `Prepare a visual review guide for me, as if the author walks me through their change at their desk.
 
@@ -390,7 +421,7 @@ const BACKLOG_TRIAGE_PIPELINE: PipelineStarter = {
     step({
       id: "triage",
       name: "Triage",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       promptTemplate: `You are the first step of a backlog triage pipeline. The next step refines tickets with me one at a time and sees only what you write. Do not change tickets, code or files.
 
 Scope and current focus (a team or project, optionally a milestone, cycle or label to focus on; "all" means everything I can see):
@@ -412,7 +443,7 @@ Finish with:
     step({
       id: "refine",
       name: "Refine with me",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       promptTemplate: `Refine these triaged tickets with me, one at a time.
 
 Triage results:
@@ -436,7 +467,7 @@ Finish with, per refined ticket: ID, title, milestone or cycle, decision, the po
     step({
       id: "launch",
       name: "Launch delivery",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       pauseBefore: true,
       promptTemplate: `Start delivery pipelines for the refined tickets I want built now.
 
@@ -469,7 +500,7 @@ const REPO_CARE_PIPELINE: PipelineStarter = {
     step({
       id: "survey",
       name: "Survey",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       promptTemplate: `You are the first step of a "Repo care" pipeline. It checks the health of this repository, turns every problem I care about into a ticket, and then starts delivery pipelines for the tickets I pick. The next step picks the areas with me, and it sees only what you write. Do not change any files, branches or tickets.
 
 Input (empty or "full survey" means survey everything; otherwise a focus hint, or areas to skip):
@@ -515,7 +546,7 @@ Finish with:
     step({
       id: "pick",
       name: "Pick areas with me",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       promptTemplate: `Help me pick every area this Repo care run should work on. I may care about several: we keep all of them, and none gets lost.
 
 Survey:
@@ -539,7 +570,7 @@ If I choose to stop, finish with the line \`STOP\` and a plain one-line reason. 
     step({
       id: "deepdive",
       name: "Deep dive",
-      modelSelection: claude("claude-opus-5-5", "high"),
+      modelSelection: claude("claude-opus-5-6", "high"),
       promptTemplate: `If the area briefs below start with \`STOP\`, hand off \`STOP\` with its reason right away and do nothing else.
 
 Audit each chosen area in depth, and turn what you find into work packages. Each package becomes one ticket, and a delivery pipeline builds it as one pull request. Do not change any files or tickets.
@@ -566,7 +597,7 @@ Finish with:
     step({
       id: "tickets",
       name: "File tickets with me",
-      modelSelection: claude("claude-opus-5-5", "medium"),
+      modelSelection: claude("claude-opus-5-6", "medium"),
       promptTemplate: `If the deep dive output below starts with \`STOP\`, hand off \`STOP\` with its reason right away and do nothing else.
 
 File a ticket for every work package I want to keep, so nothing gets lost, whether or not we build it now.
@@ -593,7 +624,7 @@ Finish with:
     step({
       id: "launch",
       name: "Launch delivery",
-      modelSelection: claude("claude-sonnet-5-5", "medium"),
+      modelSelection: claude("claude-sonnet-5-6", "medium"),
       promptTemplate: `If the tickets output below starts with \`STOP\`, or lists no tickets, hand off a plain one-line summary and start nothing.
 
 Ask me which tickets to start delivery pipelines for now. The rest stay filed for later.

@@ -44,7 +44,13 @@ from a template:
 T3 Code adds each template once. If you delete one, it stays deleted, and you can recreate it from
 the template. While you have not edited a pipeline made from a template, it is updated to the
 latest template when T3 Code updates. Once you edit it, or an agent edits it for you, it is yours
-and stays as you left it.
+and its steps stay as you left them, apart from new Claude models.
+
+When a newer Claude model comes out, every pipeline moves to it on its own, including ones you made
+or edited: Opus steps go to the new Opus, Sonnet steps to the new Sonnet. The effort and other
+options stay the same where the new model has them. This happens once for each new model, as soon as
+that machine can run it. If you then set a step back to the older model, it stays there until the
+next new model. Runs that have already started keep the models they started with.
 
 Each step has a name, a provider and model, a prompt template, optional skills, and a
 [permission mode](./permission-modes.md). Pipelines have no plan mode. The templates' steps use the

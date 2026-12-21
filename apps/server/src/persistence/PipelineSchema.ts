@@ -110,4 +110,13 @@ export const ensurePipelineSchema = Effect.gen(function* () {
       seeded_at TEXT NOT NULL
     )
   `;
+
+  yield* sql`
+    CREATE TABLE IF NOT EXISTS pipeline_model_upgrades (
+      instance_id TEXT NOT NULL,
+      model TEXT NOT NULL,
+      applied_at TEXT NOT NULL,
+      PRIMARY KEY (instance_id, model)
+    )
+  `;
 });

@@ -29,7 +29,13 @@ describe("Pipeline schema", () => {
       `;
       assert.deepStrictEqual(
         tables.map((table) => table.name),
-        ["pipeline_run_steps", "pipeline_runs", "pipeline_starter_seeds", "pipelines"],
+        [
+          "pipeline_model_upgrades",
+          "pipeline_run_steps",
+          "pipeline_runs",
+          "pipeline_starter_seeds",
+          "pipelines",
+        ],
       );
       assert.strictEqual((yield* sql`SELECT * FROM pipeline_starter_seeds`).length, 1);
       const [latest] = yield* sql<{ readonly migration_id: number }>`
