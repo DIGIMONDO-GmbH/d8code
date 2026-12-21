@@ -400,6 +400,13 @@ export function CommandPalette(props: {
         run: () => openSettings(navigation, "SettingsPipelines"),
       },
       {
+        key: "tools",
+        kind: "action",
+        title: gt`MCP servers`,
+        searchTerms: ["tools", "mcp", "sign in", "oauth"],
+        run: () => openSettings(navigation, "SettingsTools"),
+      },
+      {
         key: "usage",
         kind: "action",
         title: gt({ context: "command, opens usage settings" })`Usage`,

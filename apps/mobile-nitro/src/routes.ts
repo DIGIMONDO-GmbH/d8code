@@ -1,4 +1,5 @@
 import type { IssueBrowseTeam } from "@t3tools/client-runtime/issue-browse";
+import type { ScheduledTaskTemplate } from "@t3tools/client-runtime/scheduled-task-templates";
 import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
 import type { DefaultBranchConfirmableAction } from "@t3tools/client-runtime/state/vcs";
 import type {
@@ -151,6 +152,9 @@ export type DetailRoutes = AddProjectRoutes & {
   ThreadReview: {
     readonly environmentId: EnvironmentId;
     readonly threadId: ThreadId;
+    /** A turn's diff to open on, at its changed file `path`, from a chat file link's Open diff. */
+    readonly turnCount?: number;
+    readonly path?: string;
   };
   /** An agent's HTML render full screen. */
   HtmlRender: {
@@ -370,8 +374,14 @@ export type SettingsRoutes = {
     readonly accountId?: string;
   };
   ScheduledTasks: undefined;
+  Tools: undefined;
   HomeWidgets: undefined;
-  ScheduledTask: { readonly environmentId: EnvironmentId; readonly taskId: string | null };
+  ScheduledTask: {
+    readonly environmentId: EnvironmentId;
+    readonly taskId: string | null;
+    /** A new task prefilled from this example. */
+    readonly templateId?: ScheduledTaskTemplate["id"];
+  };
   ScheduledTaskBranch: undefined;
   ScheduledTaskThread: undefined;
   Pipelines: undefined;

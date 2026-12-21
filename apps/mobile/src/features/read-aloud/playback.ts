@@ -1,4 +1,5 @@
 import {
+  appleSystemSpeechRate,
   createEnvironmentReadAloud,
   createReadAloudController,
   type SpeechPlayback,
@@ -69,7 +70,7 @@ function systemPlayback(
       Speech.speak(text.slice(start), {
         ...(settings.voice ? { voice: settings.voice } : {}),
         ...(settings.language !== "auto" ? { language: settings.language } : {}),
-        rate: settings.speed,
+        rate: Platform.OS === "ios" ? appleSystemSpeechRate(settings.speed) : settings.speed,
         useApplicationAudioSession: true,
         onBoundary: (event: { charIndex: number }) => {
           if (current !== generation) return;

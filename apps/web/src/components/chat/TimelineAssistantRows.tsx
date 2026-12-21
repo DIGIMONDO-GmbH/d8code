@@ -304,7 +304,11 @@ function AssistantMessageMeta({
         <AssistantReplyButton message={message} itemId={projectedItem.sourceItemId} />
       ) : null}
       {!copyStreaming && message.text?.trim() && (
-        <ReadAloudButton id={`${ctx.routeThreadKey}:${message.id}`} text={message.text} />
+        <ReadAloudButton
+          id={`${ctx.routeThreadKey}:${message.id}`}
+          text={message.text}
+          windowsDrivePaths={ctx.windowsDrivePaths}
+        />
       )}
       {ctx.onSendFeedback && !message.streaming && (message.text ?? "").trim() !== "" ? (
         <AssistantFeedbackButton text={message.text ?? ""} onSendFeedback={ctx.onSendFeedback} />

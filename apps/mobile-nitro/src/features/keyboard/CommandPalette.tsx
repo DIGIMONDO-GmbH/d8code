@@ -466,6 +466,13 @@ function OpenCommandPaletteContent() {
         run: () => openAppLink({ kind: "settings", screen: { name: "Pipelines" } }),
       },
       {
+        key: "tools",
+        kind: "action",
+        title: m(msg("MCP servers")),
+        searchTerms: ["tools", "mcp", "sign in", "oauth"],
+        run: () => openAppLink({ kind: "settings", screen: { name: "Tools" } }),
+      },
+      {
         key: "homeWidgets",
         kind: "action",
         title: m(msg("Home Screen widgets")),
