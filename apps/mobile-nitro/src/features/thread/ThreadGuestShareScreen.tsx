@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
+const canShareWithGuest = (..._args: ReadonlyArray<unknown>) => false;
 import { threadErrorText } from "@t3tools/client-runtime/state/threads";
 import {
   isAtomCommandInterrupted,
