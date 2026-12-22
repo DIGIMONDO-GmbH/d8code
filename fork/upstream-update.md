@@ -279,10 +279,12 @@ only commits. `main` stays as it was.
   `environmentPause/` and `persistence/EnvironmentPauseSchema.ts`, client-runtime
   `environmentPause.ts`, web `components/environmentPause/` and `SidebarEnvironmentPause.tsx`, the
   mobile apps' `useEnvironmentPause` / `environmentPause.ts` and `EnvironmentPauseCard.tsx`. Keep in
-  upstream files: the turn hold in `EffectWorker.ts` and `EffectOutbox.ts`, the denial in
-  `HostAdmission.ts`, `pauseThread` in `ProviderRuntimeRecoveryService.ts`, `queued-run.continue` in
+  upstream files: the turn hold in `EffectWorker.ts` and `EffectOutbox.ts` (also
+  `interruptRunning`), the denial in `HostAdmission.ts`, the pause cases in `RestartContinuation.ts`
+  and `QueuedRunOrder.ts`, the age and quiet rules in `ProjectionStore.ts`, `pauseThread` in `ProviderRuntimeRecoveryService.ts`, `queued-run.continue` in
   `Orchestrator.ts`, `pausedByEnvironment` wherever a cancelled run is read, the gates in
-  `ScheduledTaskService.ts` and `WorkflowRuntime.ts`, and the "Start now" hiding in the queue views.
+  `ScheduledTaskService.ts`, `IdleCompactionService.ts` and `WorkflowRuntime.ts`, the paused overlay
+  in client-runtime `threadShell.ts`, and the "Start now" hiding in the queue views.
 
 ### Schema rule
 

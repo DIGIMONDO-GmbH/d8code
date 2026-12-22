@@ -36,10 +36,12 @@ Use the pause button in the sidebar footer, the command palette, or **Settings â
 
 While an environment is paused:
 
-- New messages, scheduled tasks, webhooks and agent requests are accepted and wait as **Queued: environment paused**. Nothing can be started early.
+- New messages, scheduled tasks, webhooks and agent requests are accepted and wait as **Environment paused**. Nothing can be started early.
 - Running pipeline runs show **Paused**. Their own **Resume** does not start work; resume the environment.
 - Interrupted chats show **Paused**. A message you send to one replaces the automatic "continue" when you resume.
 
-**Resume** continues what the pause interrupted, then works through what queued, within your capacity settings. Chats you stopped, archived, snoozed or deleted in the meantime stay that way, as do pipeline runs you had paused yourself. A question or approval that was open when you paused is discarded, and the agent may ask again. A scheduled task that came due several times runs once; every webhook delivery runs.
+**Resume** continues what the pause interrupted, then works through what queued, within your capacity settings. Chats you stopped, archived, settled, snoozed or deleted in the meantime stay that way, as do pipeline runs you had paused yourself. A question or approval that was open when you paused is discarded, and the agent may ask again. A scheduled task that came due several times runs once; every webhook delivery runs.
 
-Agents can pause or resume their environment when you ask them to.
+Agents can pause an environment when you ask them to. That stops the agent too, so resume from the app, or ask an agent on another environment linked with Full access.
+
+Resume before you go back to an older server version, which does not know about the pause.
