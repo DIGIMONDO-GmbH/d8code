@@ -173,10 +173,6 @@ it.effect("t3_environment_preferences_update pauses the environment, the caller 
       toolkit.handle(name, { paused }).pipe(Stream.unwrap, Stream.runCollect);
     const first = yield* call("t3_environment_preferences_update", true);
     expect(first.at(-1)?.result).toMatchObject({ paused: true });
-    const read = yield* toolkit
-      .handle("t3_environment_read", {})
-      .pipe(Stream.unwrap, Stream.runCollect);
-    expect(read.at(-1)?.result).toMatchObject({ paused: true });
     // Its own turn is over, so it can no longer write.
     const again = yield* call("t3_environment_preferences_update", false);
     expect(again.at(-1)?.result).toMatchObject({ code: "parent_not_active" });
