@@ -144,17 +144,22 @@
     ["variable"],
     " no servidor."
   ],
-  "70b4a134e9205125": "Nenhum turno em execução. Nada começa até você retomar.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Nenhum turno em execução. O trabalho em segundo plano é interrompido e nada começa até você retomar.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " turno em execução é interrompido no meio."],
-        "other": [["count"], " turnos em execução são interrompidos no meio."]
+        "one": [
+          ["count"],
+          " turno em execução é interrompido no meio, junto com o trabalho em segundo plano. Nada começa até você retomar."
+        ],
+        "other": [
+          ["count"],
+          " turnos em execução são interrompidos no meio, junto com o trabalho em segundo plano. Nada começa até você retomar."
+        ]
       }
-    ],
-    " Nada começa até você retomar."
+    ]
   ],
   "a279312cbf1d834e": "Aguardando na thread original",
   "ba8d5d38bac36bdf": "Enviado",
@@ -12350,6 +12355,7 @@
   "6b1e4d9f06bb2f09": "Não foi possível pausar o ambiente",
   "a32d03c1faf40f59": "Não foi possível retomar o ambiente",
   "d638442bfe6ccbb2": "Ambiente pausado",
+  "2e98a9818e789ead": "Parar chat",
   "3f2254956e8df58c": "Mostrar o código Mermaid",
   "c7734d64c9da374f": "Mostrar o diagrama renderizado",
   "2677b2dcc81ecb76": "Mostrar código-fonte",
@@ -24245,7 +24251,6 @@
     }
   ],
   "056fc5657820d5a4": "parada travada trabalho em segundo plano horas monitor servidor de desenvolvimento barra lateral grupo stale stuck",
-  "0e37b0449ea5f2d9": "Pausar o trabalho dos agentes",
   "367e66b51bd3b193": "pausar retomar parar todos agentes chats pipelines ambiente",
   "73bdc4322cf858f2": "Agente",
   "d03f21f91977522f": "Unknown",
@@ -24738,7 +24743,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -24747,6 +24751,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Os próximos turnos esperam até que um em execução termine. Este limite nunca interrompe um turno em execução.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

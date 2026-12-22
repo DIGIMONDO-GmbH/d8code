@@ -153,19 +153,30 @@
     ["variable"],
     " na serwerze."
   ],
-  "70b4a134e9205125": "Żadna tura nie jest uruchomiona. Nic nie ruszy, dopóki nie wznowisz.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Żadna tura nie jest uruchomiona. Praca w tle zostanie zatrzymana i nic nie ruszy, dopóki nie wznowisz.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " uruchomiona tura zostanie przerwana w trakcie."],
-        "few": [["count"], " uruchomione tury zostaną przerwane w trakcie."],
-        "many": [["count"], " uruchomionych tur zostanie przerwanych w trakcie."],
-        "other": [["count"], " uruchomionej tury zostanie przerwane w trakcie."]
+        "one": [
+          ["count"],
+          " uruchomiona tura zostanie przerwana w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "few": [
+          ["count"],
+          " uruchomione tury zostaną przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "many": [
+          ["count"],
+          " uruchomionych tur zostanie przerwanych w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "other": [
+          ["count"],
+          " uruchomionej tury zostanie przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ]
       }
-    ],
-    " Nic nie ruszy, dopóki nie wznowisz."
+    ]
   ],
   "a279312cbf1d834e": "Oczekiwanie w pierwotnym wątku",
   "ba8d5d38bac36bdf": "Wysłano",
@@ -13399,6 +13410,7 @@
   "6b1e4d9f06bb2f09": "Nie udało się wstrzymać środowiska",
   "a32d03c1faf40f59": "Nie udało się wznowić środowiska",
   "d638442bfe6ccbb2": "Środowisko wstrzymane",
+  "2e98a9818e789ead": "Zatrzymaj czat",
   "3f2254956e8df58c": "Pokaż źródło Mermaid",
   "c7734d64c9da374f": "Pokaż wyrenderowany diagram",
   "2677b2dcc81ecb76": "Pokaż źródło",
@@ -25941,7 +25953,6 @@
     }
   ],
   "056fc5657820d5a4": "nieaktualne zawieszone utknięte praca w tle godziny monitor serwer deweloperski pasek boczny grupa stale stuck",
-  "0e37b0449ea5f2d9": "Wstrzymaj pracę agentów",
   "367e66b51bd3b193": "wstrzymaj wznów zatrzymaj wszystkich agentów czaty potoki środowisko",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Nieznane",
@@ -26432,7 +26443,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -26441,6 +26451,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Kolejne tury czekają, aż któraś z uruchomionych się zakończy. Ten limit nigdy nie zatrzymuje uruchomionej tury.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

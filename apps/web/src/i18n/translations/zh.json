@@ -125,16 +125,15 @@
     ["variable"],
     "。"
   ],
-  "70b4a134e9205125": "没有正在运行的轮次。恢复之前不会启动任何任务。",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "没有正在运行的轮次。后台工作将停止，恢复之前不会启动任何任务。",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 个正在运行的轮次将被中途停止。"]
+        "other": [["count"], " 个正在运行的轮次和后台工作将被中途停止。恢复之前不会启动任何任务。"]
       }
-    ],
-    "恢复之前不会启动任何任务。"
+    ]
   ],
   "a279312cbf1d834e": "正在原始对话中等待",
   "ba8d5d38bac36bdf": "已发送",
@@ -11368,6 +11367,7 @@
   "6b1e4d9f06bb2f09": "无法暂停环境",
   "a32d03c1faf40f59": "无法恢复环境",
   "d638442bfe6ccbb2": "环境已暂停",
+  "2e98a9818e789ead": "停止聊天",
   "3f2254956e8df58c": "显示 Mermaid 源码",
   "c7734d64c9da374f": "显示渲染后的图表",
   "2677b2dcc81ecb76": "显示源码",
@@ -22617,7 +22617,6 @@
     }
   ],
   "056fc5657820d5a4": "卡住 停滞 后台 任务 小时 监视 开发服务器 侧边栏 分组 stale stuck background",
-  "0e37b0449ea5f2d9": "暂停智能体工作",
   "367e66b51bd3b193": "暂停 恢复 停止 全部 智能体 聊天 流水线 环境",
   "73bdc4322cf858f2": "智能体",
   "d03f21f91977522f": "未知",
@@ -23095,7 +23094,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -23104,6 +23102,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "后续轮次会等待正在运行的轮次结束。此限制绝不会停止正在运行的轮次。",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

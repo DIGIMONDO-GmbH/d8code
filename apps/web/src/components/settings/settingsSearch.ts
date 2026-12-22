@@ -567,7 +567,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "pause-environment",
-    title: msg("Pause agent work"),
+    title: msg("Pause all agents"),
     to: "/settings/threads",
     searchTerms: [msg("pause resume stop all agents chats pipelines environment")],
     hostAdmissionOnly: true,

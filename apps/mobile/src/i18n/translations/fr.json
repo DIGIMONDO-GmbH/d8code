@@ -4725,17 +4725,22 @@
     ["variable"],
     " sur le serveur."
   ],
-  "70b4a134e9205125": "Aucun tour n’est en cours. Rien ne démarre avant la reprise.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Aucun tour n’est en cours. Le travail en arrière-plan est arrêté et rien ne démarre avant la reprise.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " tour en cours est arrêté en plein travail."],
-        "other": [["count"], " tours en cours sont arrêtés en plein travail."]
+        "one": [
+          ["count"],
+          " tour en cours est arrêté en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."
+        ],
+        "other": [
+          ["count"],
+          " tours en cours sont arrêtés en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."
+        ]
       }
-    ],
-    " Rien ne démarre avant la reprise."
+    ]
   ],
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "ba8d5d38bac36bdf": "Envoyé",
@@ -10635,6 +10640,7 @@
   "27b24e3e8eaada60": ["Lecture de ", ["path"], " +", ["count"], " autres"],
   "1eda8f0046341481": ["Lecture de ", ["path"]],
   "15166c1be00d83be": "Indisponible",
+  "ee3c9857d132b6d6": "Arrêter la discussion",
   "7043ae3b6fd36f0d": "En pause",
   "cdd8e73822ccaa38": "En cours",
   "9934be8a15d616f3": [["amount"], " (partiel)"],
@@ -14786,6 +14792,7 @@
     ". Elle démarrera lorsque l'environnement sera connecté."
   ],
   "6310de4b0aa9e385": ["Discussion démarrée dans ", ["project"], "."],
+  "12b3293d964e6a19": [["title"], " s’exécutera à la reprise de l’environnement."],
   "af14d98ea14638ce": [["title"], ": démarré."],
   "96443cf98fb8d972": "T3 Code n'a pas pu le faire.",
   "d1ff4e050cceab22": "Cela a pris trop de temps, donc T3 Code ne l’a pas fait. Réessayez.",
@@ -15519,7 +15526,6 @@
   "b6f4d6bdc8b20709": "Maximum running turns",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "e0c314f08b01696d": "maximum running turns",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "6882a996f86c1b0f": [
     [
       "count",
@@ -15530,6 +15536,7 @@
     ]
   ],
   "e70e488b400ecb48": "Limit running turns",
+  "c2c6e8686dbefb73": "Les tours suivants attendent qu’un tour en cours se termine. Cette limite n’arrête jamais un tour en cours.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "bb888bd0d817240b": "pace new turns",

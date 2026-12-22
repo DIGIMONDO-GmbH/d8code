@@ -4,6 +4,7 @@ import type {
   EnvironmentProject,
   EnvironmentThreadShell,
 } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentPauseControl } from "@t3tools/client-runtime/environment-pause";
 import { withPipelineExpanded } from "@t3tools/client-runtime/state/pipeline-nesting";
 import {
   resolveOlderSettledScopes,
@@ -152,7 +153,7 @@ import {
 } from "../../ui/NavigationBar.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { impactHaptic, isListScrolling, waitForScrollIdle } from "../../ui/uikit.ts";
-import { useEnvironmentPauseControls } from "../../state/environmentPause.ts";
+import { environmentPauseControlsAtom } from "../../state/environmentPause.ts";
 import { EnvironmentPauseCard, environmentPauseSignature } from "./EnvironmentPauseCard.tsx";
 import { HostAdmissionCard, hostAdmissionSignature } from "./HostAdmissionCard.tsx";
 import { HostPressurePill } from "./HostPressurePill.tsx";
@@ -225,7 +226,7 @@ type Rows = {
   admission: { readonly signature: string; readonly sidebarPane: boolean };
   environmentPause: {
     readonly signature: string;
-    readonly controls: ReturnType<typeof useEnvironmentPauseControls>;
+    readonly controls: ReadonlyArray<EnvironmentPauseControl>;
     readonly sidebarPane: boolean;
   };
   group: Parameters<typeof ThreadGroupHeader>[0] & { readonly sidebarPane: boolean };
@@ -695,7 +696,7 @@ function ChatsContent() {
   const preferences = useAtomValueWhileVisible(preferencesAtom, focused);
   const connectionStatus = useConnectionStatus();
   const admissionSignature = useAtomValue(environmentServerConfigsAtom, hostAdmissionSignature);
-  const pauseControls = useEnvironmentPauseControls();
+  const pauseControls = useAtomValueWhileVisible(environmentPauseControlsAtom, focused);
   const pauseSignature = environmentPauseSignature(pauseControls);
   const changeQuery = useCallback((text: string) => {
     setActiveThreadSearch(text);

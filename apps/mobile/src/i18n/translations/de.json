@@ -2849,7 +2849,7 @@
   "3a974b8cdd5bd597": "Auto-settle defaults differ",
   "5c596848e31e0797": "Standards für automatisches Erledigen anwenden",
   "3e07caf61ddef26e": "Agentenarbeit",
-  "778f9692a71f5ca4": "Pausiert. Bis zum Fortsetzen startet kein Agenten-Turn.",
+  "778f9692a71f5ca4": "Pausiert. Bis zum Fortsetzen startet keine Agentenrunde.",
   "76bfa11d8d9b26e2": "Hält hier jeden Chat und jede Pipeline an, bis du fortsetzt.",
   "c3634a39f8c033a6": "Widerrufen",
   "fffe0c4762768026": "Alle zurücksetzen",
@@ -4684,17 +4684,22 @@
     ["variable"],
     " auf dem Server."
   ],
-  "70b4a134e9205125": "Es läuft kein Turn. Bis zum Fortsetzen startet nichts.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Es läuft keine Runde. Hintergrundarbeit wird gestoppt, und bis zum Fortsetzen startet nichts.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " laufender Turn wird mittendrin abgebrochen."],
-        "other": [["count"], " laufende Turns werden mittendrin abgebrochen."]
+        "one": [
+          ["count"],
+          " laufende Runde wird mittendrin unterbrochen, ebenso Hintergrundarbeit. Bis zum Fortsetzen startet nichts."
+        ],
+        "other": [
+          ["count"],
+          " laufende Runden werden mittendrin unterbrochen, ebenso Hintergrundarbeit. Bis zum Fortsetzen startet nichts."
+        ]
       }
-    ],
-    " Bis zum Fortsetzen startet nichts."
+    ]
   ],
   "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
   "ba8d5d38bac36bdf": "Gesendet",
@@ -10626,6 +10631,7 @@
   "27b24e3e8eaada60": [["path"], " gelesen +", ["count"], " weitere"],
   "1eda8f0046341481": [["path"], " gelesen"],
   "15166c1be00d83be": "Nicht verfügbar",
+  "ee3c9857d132b6d6": "Chat stoppen",
   "7043ae3b6fd36f0d": "Pausiert",
   "cdd8e73822ccaa38": "Läuft",
   "9934be8a15d616f3": [["amount"], " (teilweise)"],
@@ -14774,6 +14780,7 @@
     " gespeichert. Er startet, sobald die Umgebung verbunden ist."
   ],
   "6310de4b0aa9e385": ["Chat in ", ["project"], " gestartet."],
+  "12b3293d964e6a19": [["title"], " läuft, sobald die Umgebung fortgesetzt wird."],
   "af14d98ea14638ce": [["title"], " gestartet."],
   "96443cf98fb8d972": "T3 Code konnte das nicht ausführen.",
   "d1ff4e050cceab22": "Das hat zu lange gedauert, daher hat T3 Code es nicht ausgeführt. Versuch es noch einmal.",
@@ -15501,7 +15508,6 @@
   "b6f4d6bdc8b20709": "Maximum running turns",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "e0c314f08b01696d": "maximum running turns",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "6882a996f86c1b0f": [
     [
       "count",
@@ -15512,6 +15518,7 @@
     ]
   ],
   "e70e488b400ecb48": "Limit running turns",
+  "c2c6e8686dbefb73": "Weitere Runden warten, bis eine laufende fertig ist. Dieses Limit stoppt nie eine laufende Runde.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "bb888bd0d817240b": "pace new turns",

@@ -57,8 +57,7 @@ export function startBackgroundThreadAnnouncements(
         runId: thread.latestRun?.runId ?? null,
         runStatus: resolveBackgroundThreadRunStatus(
           thread,
-          registry.get(serverEnvironment.environmentPausedThreadsAtom(thread.environmentId)) !==
-            null,
+          registry.get(serverEnvironment.environmentPausedAtom(thread.environmentId)),
         ),
         activeRunId: thread.runtime?.activeRunId ?? null,
         snoozed: effectiveSnoozed(thread, { now }),

@@ -153,17 +153,22 @@
     ["variable"],
     " auf dem Server."
   ],
-  "70b4a134e9205125": "Es läuft kein Turn. Bis zum Fortsetzen startet nichts.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Es läuft keine Runde. Hintergrundarbeit wird gestoppt, und bis zum Fortsetzen startet nichts.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " laufender Turn wird mittendrin abgebrochen."],
-        "other": [["count"], " laufende Turns werden mittendrin abgebrochen."]
+        "one": [
+          ["count"],
+          " laufende Runde wird mittendrin unterbrochen, ebenso Hintergrundarbeit. Bis zum Fortsetzen startet nichts."
+        ],
+        "other": [
+          ["count"],
+          " laufende Runden werden mittendrin unterbrochen, ebenso Hintergrundarbeit. Bis zum Fortsetzen startet nichts."
+        ]
       }
-    ],
-    " Bis zum Fortsetzen startet nichts."
+    ]
   ],
   "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
   "ba8d5d38bac36bdf": "Gesendet",
@@ -12439,6 +12444,7 @@
   "6b1e4d9f06bb2f09": "Umgebung konnte nicht pausiert werden",
   "a32d03c1faf40f59": "Umgebung konnte nicht fortgesetzt werden",
   "d638442bfe6ccbb2": "Umgebung pausiert",
+  "2e98a9818e789ead": "Chat stoppen",
   "3f2254956e8df58c": "Mermaid-Quelltext anzeigen",
   "c7734d64c9da374f": "Gerendertes Diagramm anzeigen",
   "2677b2dcc81ecb76": "Quelltext anzeigen",
@@ -24299,7 +24305,6 @@
     }
   ],
   "056fc5657820d5a4": "veraltet hängt hängend festgefahren hintergrundarbeit stunden überwachen dev-server seitenleiste gruppe",
-  "0e37b0449ea5f2d9": "Agentenarbeit pausieren",
   "367e66b51bd3b193": "pausieren fortsetzen stoppen alle agenten chats pipelines umgebung",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Unbekannt",
@@ -24326,7 +24331,7 @@
   "374bab9bfe6932ed": "Schritte und Prompt der Ausführung anzeigen",
   "3ab49faf31010c47": "Führe Schritte nacheinander aus, jeden in einem eigenen Thread mit eigenem Modell und Prompt.",
   "f582e6adf2947066": "Stunden, bis ein Thread als „hängt möglicherweise“ markiert wird",
-  "778f9692a71f5ca4": "Pausiert. Bis zum Fortsetzen startet kein Agenten-Turn.",
+  "778f9692a71f5ca4": "Pausiert. Bis zum Fortsetzen startet keine Agentenrunde.",
   "76bfa11d8d9b26e2": "Hält hier jeden Chat und jede Pipeline an, bis du fortsetzt.",
   "201d23b39a70d0df": "Fortsetzen",
   "6fda86fcc53c76b5": "Pausieren",
@@ -24789,7 +24794,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -24798,6 +24802,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Weitere Runden warten, bis eine laufende fertig ist. Dieses Limit stoppt nie eine laufende Runde.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

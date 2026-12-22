@@ -31,13 +31,9 @@ export function pipelineRunTone(
   run: PipelineRun,
   wait: PipelineStepWait | null,
   resolve: M = mSource,
-  environmentPaused = false,
 ): { readonly label: string; readonly tone: PipelineStepTone } {
   switch (run.status) {
     case "running":
-      if (environmentPaused) {
-        return { label: resolve(msg({ context: "pipeline run status" })`Paused`), tone: "muted" };
-      }
       return {
         label: resolve(msg({ context: "pipeline run status" })`Running`),
         tone: "active",

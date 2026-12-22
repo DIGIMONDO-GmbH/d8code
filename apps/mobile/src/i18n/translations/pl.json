@@ -4837,19 +4837,30 @@
     ["variable"],
     " na serwerze."
   ],
-  "70b4a134e9205125": "Żadna tura nie jest uruchomiona. Nic nie ruszy, dopóki nie wznowisz.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Żadna tura nie jest uruchomiona. Praca w tle zostanie zatrzymana i nic nie ruszy, dopóki nie wznowisz.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " uruchomiona tura zostanie przerwana w trakcie."],
-        "few": [["count"], " uruchomione tury zostaną przerwane w trakcie."],
-        "many": [["count"], " uruchomionych tur zostanie przerwanych w trakcie."],
-        "other": [["count"], " uruchomionej tury zostanie przerwane w trakcie."]
+        "one": [
+          ["count"],
+          " uruchomiona tura zostanie przerwana w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "few": [
+          ["count"],
+          " uruchomione tury zostaną przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "many": [
+          ["count"],
+          " uruchomionych tur zostanie przerwanych w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "other": [
+          ["count"],
+          " uruchomionej tury zostanie przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ]
       }
-    ],
-    " Nic nie ruszy, dopóki nie wznowisz."
+    ]
   ],
   "a279312cbf1d834e": "Oczekiwanie w oryginalnym wątku",
   "ba8d5d38bac36bdf": "Wysłano",
@@ -11373,6 +11384,7 @@
   "27b24e3e8eaada60": ["Przeczytano ", ["path"], " +", ["count"], " więcej"],
   "1eda8f0046341481": ["Przeczytano ", ["path"]],
   "15166c1be00d83be": "Niedostępne",
+  "ee3c9857d132b6d6": "Zatrzymaj czat",
   "7043ae3b6fd36f0d": "Wstrzymane",
   "cdd8e73822ccaa38": "Działa",
   "9934be8a15d616f3": [["amount"], " (częściowo)"],
@@ -15859,6 +15871,7 @@
     ". Rozpocznie się po połączeniu środowiska."
   ],
   "6310de4b0aa9e385": ["Rozpoczęto czat w ", ["project"], "."],
+  "12b3293d964e6a19": [["title"], " uruchomi się po wznowieniu środowiska."],
   "af14d98ea14638ce": ["Uruchomiono ", ["title"], "."],
   "96443cf98fb8d972": "T3 Code nie mógł tego zrobić.",
   "d1ff4e050cceab22": "Trwało to zbyt długo, więc T3 Code tego nie zrobił. Spróbuj ponownie.",
@@ -16591,7 +16604,6 @@
   "b6f4d6bdc8b20709": "Maximum running turns",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "e0c314f08b01696d": "maximum running turns",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "6882a996f86c1b0f": [
     [
       "count",
@@ -16602,6 +16614,7 @@
     ]
   ],
   "e70e488b400ecb48": "Limit running turns",
+  "c2c6e8686dbefb73": "Kolejne tury czekają, aż któraś z uruchomionych się zakończy. Ten limit nigdy nie zatrzymuje uruchomionej tury.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "bb888bd0d817240b": "pace new turns",

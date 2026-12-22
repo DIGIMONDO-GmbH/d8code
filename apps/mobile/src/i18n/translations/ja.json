@@ -4560,16 +4560,19 @@
     ["variable"],
     " を設定してください。"
   ],
-  "70b4a134e9205125": "実行中のターンはありません。再開するまで何も開始されません。",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "実行中のターンはありません。バックグラウンド作業は停止され、再開するまで何も開始されません。",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "other": ["実行中の ", ["count"], " 件のターンは途中で停止されます。"]
+        "other": [
+          "実行中の ",
+          ["count"],
+          " 件のターンとバックグラウンド作業は途中で停止されます。再開するまで何も開始されません。"
+        ]
       }
-    ],
-    "再開するまで何も開始されません。"
+    ]
   ],
   "a279312cbf1d834e": "元のスレッドで待機中",
   "ba8d5d38bac36bdf": "送信済み",
@@ -10128,6 +10131,7 @@
   "27b24e3e8eaada60": [["path"], " と他 ", ["count"], " 件を読み取りました"],
   "1eda8f0046341481": [["path"], " を読み取りました"],
   "15166c1be00d83be": "利用不可",
+  "ee3c9857d132b6d6": "チャットを停止",
   "7043ae3b6fd36f0d": "一時停止中",
   "cdd8e73822ccaa38": "実行中",
   "9934be8a15d616f3": [["amount"], "（一部）"],
@@ -13965,6 +13969,7 @@
   "200b4b8a0e780bff": "そのプロジェクトを読み込めませんでした。環境が接続されているか確認してください。",
   "bde35a67a94a3e42": [["project"], "にチャットを保存しました。環境が接続されると開始します。"],
   "6310de4b0aa9e385": [["project"], "でチャットを開始しました。"],
+  "12b3293d964e6a19": [["title"], "は環境が再開されると実行されます。"],
   "af14d98ea14638ce": [["title"], "を開始しました。"],
   "96443cf98fb8d972": "T3 Code ではそれを実行できませんでした。",
   "d1ff4e050cceab22": "時間がかかりすぎたため、T3 Code は実行しませんでした。もう一度お試しください。",
@@ -14695,7 +14700,6 @@
   "b6f4d6bdc8b20709": "Maximum running turns",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "e0c314f08b01696d": "maximum running turns",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "6882a996f86c1b0f": [
     [
       "count",
@@ -14706,6 +14710,7 @@
     ]
   ],
   "e70e488b400ecb48": "Limit running turns",
+  "c2c6e8686dbefb73": "以降のターンは、実行中のターンが終わるまで待機します。この上限によって実行中のターンが停止されることはありません。",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "bb888bd0d817240b": "pace new turns",

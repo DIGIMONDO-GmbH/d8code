@@ -19,7 +19,7 @@ export function EnvironmentPauseCommand() {
     const control =
       controls.find((entry) => entry.environmentId === environmentId) ??
       (controls.length === 1 ? controls[0] : undefined);
-    if (!control?.canOperate || !control.connected) return false;
+    if (!control?.canOperate || !control.connected || control.busy) return false;
     event.preventDefault();
     event.stopPropagation();
     if (!event.repeat) void setPaused(control, !control.paused);

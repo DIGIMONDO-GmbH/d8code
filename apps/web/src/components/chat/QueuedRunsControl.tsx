@@ -152,12 +152,13 @@ export function QueuedRunsControl({
     props.environmentId,
     queuedImageAttachmentResources,
   );
-  const workflow = projection ? deriveThreadQueueWorkflowState(projection, messages) : null;
+  const environmentPaused = hostAdmission?.environmentPause !== undefined;
+  const workflow = projection
+    ? deriveThreadQueueWorkflowState(projection, messages, environmentPaused)
+    : null;
   const queued = workflow?.queuedRuns ?? [];
   const activeRun = workflow?.activeRun ?? null;
-  // A paused environment runs nothing, so there is no way to send one early.
   const canSendRun = (startsOwnTurn: boolean, stopBlocksPromotion = false) =>
-    hostAdmission?.environmentPause === undefined &&
     !props.workspaceMissing &&
     (workflow?.canSendNow === true ||
       (workflow?.canPromoteToSteer === true &&
@@ -460,7 +461,7 @@ export function QueuedRunsControl({
                     </SharedTooltipTrigger>
                   </>
                 ) : null}
-                {item.admissionWait || hostAdmission?.environmentPause !== undefined ? (
+                {item.admissionWait || environmentPaused ? (
                   <span className="px-1">
                     {hostAdmissionWaitReason(item.admissionWait, hostAdmission, messages)}
                   </span>

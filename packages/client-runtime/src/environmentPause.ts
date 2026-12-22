@@ -1,46 +1,120 @@
-import type { EnvironmentId, ServerConfig } from "@t3tools/contracts";
+import {
+  AuthOrchestrationOperateScope,
+  type AuthSessionState,
+  type EnvironmentId,
+  isProviderNativeSubagentThread,
+  sessionGrantsScope,
+} from "@t3tools/contracts";
+import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
+import type { EnvironmentPresentation } from "./connection/presentation.ts";
 import type { EnvironmentThreadShell } from "./state/models.ts";
+import { type AtomCommand, type AtomCommandResult, runAtomCommand } from "./state/runtime.ts";
 
-export interface EnvironmentPauseTarget {
+export interface EnvironmentPauseControl {
   readonly environmentId: EnvironmentId;
   readonly label: string;
   readonly connected: boolean;
   readonly paused: boolean;
+  /** This client may pause and resume it. */
+  readonly canOperate: boolean;
+  /** This client's own pause or resume has not been answered yet. */
+  readonly busy: boolean;
 }
 
-/** The environments that can be paused; servers without the capability are left out. */
-export function environmentPauseTargets(
-  environments: ReadonlyArray<{
-    readonly environmentId: EnvironmentId;
-    readonly label: string;
-    readonly connected: boolean;
-    readonly config: Pick<ServerConfig, "environment" | "hostAdmission"> | null | undefined;
-  }>,
-): ReadonlyArray<EnvironmentPauseTarget> {
-  return environments.flatMap(({ environmentId, label, connected, config }) =>
-    config?.environment.capabilities.environmentPause === true
-      ? [
-          {
-            environmentId,
-            label,
-            connected,
-            paused: config.hostAdmission?.environmentPause !== undefined,
-          },
-        ]
-      : [],
+function sameControls(
+  left: ReadonlyArray<EnvironmentPauseControl>,
+  right: ReadonlyArray<EnvironmentPauseControl>,
+): boolean {
+  return (
+    left.length === right.length &&
+    left.every((control, index) => {
+      const other = right[index]!;
+      return (
+        control.environmentId === other.environmentId &&
+        control.label === other.label &&
+        control.connected === other.connected &&
+        control.paused === other.paused &&
+        control.canOperate === other.canOperate &&
+        control.busy === other.busy
+      );
+    })
   );
 }
 
-/** Turns a pause would stop mid-way. */
+export function createEnvironmentPauseAtoms<SessionError, A, E>(input: {
+  readonly presentationsAtom: Atom.Atom<ReadonlyMap<EnvironmentId, EnvironmentPresentation>>;
+  readonly sessionStateAtom: (
+    environmentId: EnvironmentId,
+  ) => Atom.Atom<AsyncResult.AsyncResult<AuthSessionState, SessionError>>;
+  readonly command: AtomCommand<
+    { readonly environmentId: EnvironmentId; readonly input: { readonly paused: boolean } },
+    A,
+    E
+  >;
+}) {
+  const busyAtom = Atom.make<ReadonlySet<EnvironmentId>>(new Set<EnvironmentId>()).pipe(
+    Atom.keepAlive,
+    Atom.withLabel("environment-pause-busy"),
+  );
+  const canOperate = (session: AsyncResult.AsyncResult<AuthSessionState, SessionError>) =>
+    session._tag === "Success" && sessionGrantsScope(session.value, AuthOrchestrationOperateScope);
+
+  /** The environments that can be paused. Keeps its value through config pushes about other things. */
+  const controlsAtom = Atom.make((get): ReadonlyArray<EnvironmentPauseControl> => {
+    const busy = get(busyAtom);
+    return [...get(input.presentationsAtom)].flatMap(([environmentId, presentation]) => {
+      const { entry, connection, serverConfig } = presentation;
+      return entry.enabled && serverConfig?.environment.capabilities.environmentPause === true
+        ? [
+            {
+              environmentId,
+              label: entry.target.label,
+              connected: connection.phase === "connected",
+              paused: serverConfig.hostAdmission?.environmentPause !== undefined,
+              canOperate: canOperate(get(input.sessionStateAtom(environmentId))),
+              busy: busy.has(environmentId),
+            },
+          ]
+        : [];
+    });
+  }).pipe(Atom.withEquality(sameControls), Atom.withLabel("environment-pause-controls"));
+
+  /** Null when this client already waits for an answer about that environment. */
+  const setPaused = async (
+    registry: AtomRegistry.AtomRegistry,
+    environmentId: EnvironmentId,
+    paused: boolean,
+  ): Promise<AtomCommandResult<A, E> | null> => {
+    const busy = registry.get(busyAtom);
+    if (busy.has(environmentId)) return null;
+    registry.set(busyAtom, new Set([...busy, environmentId]));
+    const result = await runAtomCommand(
+      registry,
+      input.command,
+      { environmentId, input: { paused } },
+      { reportFailure: false },
+    );
+    registry.set(
+      busyAtom,
+      new Set([...registry.get(busyAtom)].filter((candidate) => candidate !== environmentId)),
+    );
+    return result;
+  };
+
+  return { controlsAtom, setPaused };
+}
+
+/** Turns a pause would stop mid-way. A provider's own subagents run inside their parent's turn. */
 export function countRunningTurns(
-  threads: ReadonlyArray<Pick<EnvironmentThreadShell, "environmentId" | "runtime">>,
+  threads: ReadonlyArray<Pick<EnvironmentThreadShell, "environmentId" | "runtime" | "source">>,
   environmentId: EnvironmentId,
 ): number {
   return threads.filter(
     (thread) =>
       thread.environmentId === environmentId &&
+      !isProviderNativeSubagentThread(thread.source) &&
       (thread.runtime?.status === "starting" ||
         thread.runtime?.status === "running" ||
         thread.runtime?.status === "waiting"),
@@ -49,8 +123,10 @@ export function countRunningTurns(
 
 export function environmentPauseConfirmation(runningTurns: number, resolve: M = mSource): string {
   return runningTurns === 0
-    ? resolve(msg`No turn is running. Nothing starts until you resume.`)
+    ? resolve(
+        msg`No turn is running. Background work is stopped, and nothing starts until you resume.`,
+      )
     : resolve(
-        msg`${plural({ count: runningTurns }, { one: part`${{ count: runningTurns }} running turn is stopped mid-turn.`, other: part`${{ count: runningTurns }} running turns are stopped mid-turn.` })} Nothing starts until you resume.`,
+        msg`${plural({ count: runningTurns }, { one: part`${{ count: runningTurns }} running turn is stopped mid-turn, along with background work. Nothing starts until you resume.`, other: part`${{ count: runningTurns }} running turns are stopped mid-turn, along with background work. Nothing starts until you resume.` })}`,
       );
 }

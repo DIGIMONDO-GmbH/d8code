@@ -915,7 +915,7 @@ export function ServerSettingsScreen() {
                           : m(msg("Stops every chat and pipeline here until you resume."))
                     }
                     value={control.paused}
-                    disabled={!control.connected || !control.canOperate}
+                    disabled={!control.connected || !control.canOperate || control.busy}
                     onChange={(value) => void setEnvironmentPaused(control, value)}
                   />
                 ))}
@@ -944,7 +944,7 @@ export function ServerSettingsScreen() {
                     hostCapacity.counts ??
                     m(
                       msg(
-                        "Further turns wait until a running one finishes. Running turns are never paused.",
+                        "Further turns wait until a running one finishes. This limit never stops a running turn.",
                       ),
                     )
                   }

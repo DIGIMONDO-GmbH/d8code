@@ -79,7 +79,7 @@ import {
   type EnvironmentRpcInput,
 } from "../rpc/client.ts";
 import type { RpcSession } from "../rpc/session.ts";
-import { indexPipelineLiveRuns, presentRunsDuringPause } from "./pipelineNesting.ts";
+import { indexPipelineLiveRuns, pipelineRunDuringPause } from "./pipelineNesting.ts";
 import { mSource, msg, select, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { bumpMcpGatewayRevision, mcpGatewayRevision } from "./mcpGatewayRevision.ts";
@@ -1449,19 +1449,27 @@ export function createServerEnvironmentAtoms<R, E>(
     label: "environment-data:server:pipeline-runs:live",
     tag: WS_METHODS.pipelineRunsSubscribeLive,
   });
+  // A boolean, so the many config pushes that leave the pause alone do not rebuild its readers.
+  const environmentPausedAtom = Atom.family((environmentId: EnvironmentId) =>
+    Atom.make(
+      (get) => get(configValueAtom(environmentId))?.hostAdmission?.environmentPause !== undefined,
+    ).pipe(Atom.withLabel(`environment-data:server:paused:${environmentId}`)),
+  );
   /** Keyed by the environments' ids joined with "\n", so equal lists share one atom. */
   const pipelineLiveRunsAtom = Atom.family((environmentIdsKey: string) =>
     Atom.make((get) =>
       indexPipelineLiveRuns(
         (environmentIdsKey === "" ? [] : (environmentIdsKey.split("\n") as EnvironmentId[])).map(
-          (environmentId) => ({
-            environmentId,
-            runs: presentRunsDuringPause(
+          (environmentId) => {
+            const paused = get(environmentPausedAtom(environmentId));
+            const runs =
               AsyncResult.getOrElse(get(pipelineRunsLive({ environmentId, input: {} })), () => null)
-                ?.runs ?? [],
-              get(configValueAtom(environmentId))?.hostAdmission?.environmentPause !== undefined,
-            ),
-          }),
+                ?.runs ?? [];
+            return {
+              environmentId,
+              runs: paused ? runs.map((run) => pipelineRunDuringPause(run, true).run) : runs,
+            };
+          },
         ),
       ),
     ).pipe(Atom.withLabel(`environment-data:server:pipeline-live-runs:${environmentIdsKey}`)),
@@ -1529,6 +1537,7 @@ export function createServerEnvironmentAtoms<R, E>(
 
   return {
     setEnvironmentPaused,
+    environmentPausedAtom,
     environmentPausedThreadsAtom,
     configValueAtom,
     skillMentionsAtom,

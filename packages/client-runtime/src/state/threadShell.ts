@@ -549,7 +549,6 @@ export function createEnvironmentThreadShellAtoms(input: {
     overlay?: ThreadOverlay,
   ) => {
     const remoteWork = overlay?.remoteWork;
-    const paused = overlay?.paused.has(threadKey({ environmentId, threadId: thread.id })) === true;
     let byEnvironment = scopedThreads.get(thread);
     if (byEnvironment === undefined) {
       byEnvironment = new Map();
@@ -560,6 +559,11 @@ export function createEnvironmentThreadShellAtoms(input: {
       remoteWork !== undefined &&
       remoteWork.size > 0 &&
       remoteWork.has(threadKey({ environmentId, threadId: thread.id }));
+    const pausedThreads = overlay?.paused;
+    const paused =
+      pausedThreads !== undefined &&
+      pausedThreads.size > 0 &&
+      pausedThreads.has(threadKey({ environmentId, threadId: thread.id }));
     const key = `${environmentId}:${request ?? ""}:${remote}:${paused}`;
     let value = byEnvironment.get(key);
     if (value === undefined) {

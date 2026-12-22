@@ -889,6 +889,13 @@ export function resolveThreadStatusPresentation(
     readonly unread: boolean;
   },
 ) {
+  if (input.status === "paused") {
+    return {
+      label: gt({ context: "thread status" })`Paused`,
+      icon: "paused" as const,
+      className: "text-muted-foreground",
+    };
+  }
   return input.status === "preparing" || input.status === "working"
     ? {
         label:
@@ -906,70 +913,64 @@ export function resolveThreadStatusPresentation(
           icon: "queued" as const,
           className: "text-muted-foreground",
         }
-      : input.status === "paused"
+      : input.status === "waiting"
         ? {
-            label: gt({ context: "thread status" })`Paused`,
-            icon: "paused" as const,
+            label: gt({ context: "thread status" })`Waiting`,
+            icon: "waiting" as const,
             className: "text-muted-foreground",
           }
-        : input.status === "waiting"
+        : input.status === "approval"
           ? {
-              label: gt({ context: "thread status" })`Waiting`,
-              icon: "waiting" as const,
-              className: "text-muted-foreground",
+              label: gt({ context: "thread status: needs approval" })`Approval`,
+              icon: "approval" as const,
+              className: "text-warning-foreground",
             }
-          : input.status === "approval"
+          : input.status === "input"
             ? {
-                label: gt({ context: "thread status: needs approval" })`Approval`,
-                icon: "approval" as const,
-                className: "text-warning-foreground",
+                label: gt({ context: "thread status: needs user input" })`Input`,
+                icon: "input" as const,
+                className: "text-indigo-600 dark:text-indigo-300",
               }
-            : input.status === "input"
+            : input.status === "action"
               ? {
-                  label: gt({ context: "thread status: needs user input" })`Input`,
-                  icon: "input" as const,
+                  label: gt({
+                    context:
+                      "thread status: the agent waits until the user does something outside the thread",
+                  })`Needs you`,
+                  icon: "action" as const,
                   className: "text-indigo-600 dark:text-indigo-300",
                 }
-              : input.status === "action"
+              : input.status === "request"
                 ? {
-                    label: gt({
-                      context:
-                        "thread status: the agent waits until the user does something outside the thread",
-                    })`Needs you`,
-                    icon: "action" as const,
-                    className: "text-indigo-600 dark:text-indigo-300",
+                    label: gt({ context: "thread status: guest request" })`Request`,
+                    icon: "request" as const,
+                    className: "text-guest-foreground",
                   }
-                : input.status === "request"
+                : input.status === "limited"
                   ? {
-                      label: gt({ context: "thread status: guest request" })`Request`,
-                      icon: "request" as const,
-                      className: "text-guest-foreground",
+                      label: gt({ context: "thread status: usage limited" })`Limited`,
+                      icon: "failed" as const,
+                      className: "text-warning-foreground",
                     }
-                  : input.status === "limited"
+                  : input.status === "failed"
                     ? {
-                        label: gt({ context: "thread status: usage limited" })`Limited`,
+                        label: gt({ context: "thread status" })`Failed`,
                         icon: "failed" as const,
-                        className: "text-warning-foreground",
+                        className: "text-error-foreground",
                       }
-                    : input.status === "failed"
+                    : input.woke
                       ? {
-                          label: gt({ context: "thread status" })`Failed`,
-                          icon: "failed" as const,
-                          className: "text-error-foreground",
+                          label: gt({ context: "thread status: woke from snooze" })`Woke`,
+                          icon: "woke" as const,
+                          className: "text-info-foreground",
                         }
-                      : input.woke
+                      : input.unread
                         ? {
-                            label: gt({ context: "thread status: woke from snooze" })`Woke`,
-                            icon: "woke" as const,
-                            className: "text-info-foreground",
+                            label: gt({ context: "thread status" })`Done`,
+                            icon: "done" as const,
+                            className: "text-success-foreground",
                           }
-                        : input.unread
-                          ? {
-                              label: gt({ context: "thread status" })`Done`,
-                              icon: "done" as const,
-                              className: "text-success-foreground",
-                            }
-                          : null;
+                        : null;
 }
 
 /** Resolves a thread row's status and top-right badge; null `topStatus` leaves the slot to time. */

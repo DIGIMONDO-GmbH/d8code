@@ -1780,7 +1780,7 @@ function OpenCommandPaletteDialog(props: {
   }
 
   for (const control of pauseControls) {
-    if (!control.canOperate || !control.connected) continue;
+    if (!control.canOperate || !control.connected || control.busy) continue;
     const environment = control.label;
     const title = control.paused
       ? gt`Resume agents on ${{ environment }}`

@@ -1973,9 +1973,7 @@ export default function ChatView(props: ChatViewProps) {
     (isSendBusy || phase === "connecting" || phase === "running") &&
     (compactionRunning || compactCommandIsActive);
   // A paused environment runs nothing, so a queued message is not work in progress.
-  const environmentPaused =
-    useAtomValue(serverEnvironment.environmentPausedThreadsAtom(environmentId)) !== null;
-  const environmentPauseBannerItem = useEnvironmentPauseBannerItem(environmentId);
+  const environmentPaused = useAtomValue(serverEnvironment.environmentPausedAtom(environmentId));
   const canSteer =
     !environmentPaused &&
     threadCanSteer(serverProjection, {
@@ -2437,6 +2435,7 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const onInterruptStable = useStableCallback(onInterrupt);
+  const environmentPauseBannerItem = useEnvironmentPauseBannerItem(routeThreadRef, onInterrupt);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window listener for the desktop snapshot event that focuses the composer
   useEffect(
     () => (embedded || poppedOut ? undefined : subscribeSnapShotComposerFocus(focusComposerStable)),

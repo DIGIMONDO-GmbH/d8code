@@ -895,15 +895,17 @@ function EnvironmentPauseRow(props: { readonly environmentId: EnvironmentId }) {
     <SettingsRow
       {...setting("pause-environment")}
       description={
-        control.paused
-          ? gt`Paused. No agent turn starts until you resume.`
-          : gt`Stops every chat and pipeline here until you resume.`
+        !control.connected
+          ? gt`Unavailable`
+          : control.paused
+            ? gt`Paused. No agent turn starts until you resume.`
+            : gt`Stops every chat and pipeline here until you resume.`
       }
       control={
         <Button
           variant="outline"
           size="sm"
-          disabled={!control.connected}
+          disabled={!control.connected || control.busy}
           onClick={() => void setPaused(control, !control.paused)}
         >
           {control.paused ? gt`Resume` : gt({ context: "action" })`Pause`}
@@ -950,7 +952,7 @@ function HostCapacitySettings(props: { readonly environmentId: EnvironmentId }) 
         description={
           showCounts
             ? hostAdmissionCounts(admission, m)
-            : gt`Further turns wait until a running one finishes. Running turns are never paused.`
+            : gt`Further turns wait until a running one finishes. This limit never stops a running turn.`
         }
         control={
           <ScopedSwitch

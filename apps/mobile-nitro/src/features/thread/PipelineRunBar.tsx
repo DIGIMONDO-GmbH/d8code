@@ -16,7 +16,11 @@ import { Text, View } from "nitro-ui-renderer";
 import { useMessages } from "../../i18n/messages.ts";
 import { useIsFocused } from "../../lib/screenState.ts";
 import type { DetailRoutes } from "../../routes.ts";
-import { usePipelineRun, usePipelineStepWait } from "../../state/pipelineRuns.ts";
+import {
+  usePipelineRun,
+  usePipelineRunDuringPause,
+  usePipelineStepWait,
+} from "../../state/pipelineRuns.ts";
 import { environmentThreadDetails, environmentThreadShells } from "../../state/threads.ts";
 import { Button } from "../../ui/Button.tsx";
 import { Icon } from "../../ui/Icon.tsx";
@@ -24,7 +28,6 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { threadLinkStep } from "./messageLinks.ts";
 import { PipelineStatusPill } from "./PipelineRunSheet.tsx";
-import { useEnvironmentPaused } from "../../state/environmentPause.ts";
 import { pipelineRunProgressLabel, pipelineRunTone } from "./pipelineRunView.ts";
 
 const NO_SHELL_ATOM = Atom.make(null);
@@ -53,8 +56,8 @@ export function PipelineRunBar(props: {
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const { run, error } = usePipelineRun(props.environmentId, props.runId);
   const { wait } = usePipelineStepWait(props.environmentId, run);
-  const environmentPaused = useEnvironmentPaused(props.environmentId);
-  const tone = run === null ? null : pipelineRunTone(run, wait, m, environmentPaused);
+  const shown = usePipelineRunDuringPause(props.environmentId, run);
+  const tone = shown === null ? null : pipelineRunTone(shown.run, wait, m);
   return (
     <Pressable
       onPress={() =>
@@ -82,7 +85,7 @@ export function PipelineRunBar(props: {
                 Math.min(run.currentStepIndex, run.steps.length - 1),
                 m,
               )} · ${
-                environmentPaused && run.status === "running"
+                shown?.held
                   ? m(msg("Paused: environment paused"))
                   : pipelineRunStateLabel(run, wait, m)
               }`}

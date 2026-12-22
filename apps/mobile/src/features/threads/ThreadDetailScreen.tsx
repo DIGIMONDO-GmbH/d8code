@@ -2165,7 +2165,10 @@ function ThreadDetailBody(
                     >
                       <ThreadHandoffCard thread={props.selectedThread} />
                     </View>
-                    <ThreadEnvironmentPauseCard environmentId={props.environmentId} />
+                    <ThreadEnvironmentPauseCard
+                      environmentId={props.environmentId}
+                      threadRef={props.selectedThreadDetailRef}
+                    />
                     <UsageLimitRecoveryCard
                       key={props.selectedThread.latestRun?.runId}
                       thread={props.selectedThread}

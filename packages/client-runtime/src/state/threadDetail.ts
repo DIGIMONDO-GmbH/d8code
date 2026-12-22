@@ -527,12 +527,14 @@ export function makeQueueWorkflowSelector() {
     "thread" | "runs" | "messages" | "providerThreads" | "providerSessions" | "providerTurns"
   > | null = null;
   let previousStopRequested = false;
+  let previousPaused = false;
   let previousStructure: EnvironmentThreadStructure | null = null;
   let stopRequested = false;
   let value: ThreadQueueWorkflowState | null = null;
   return (
     state: EnvironmentThreadState,
     structure: EnvironmentThreadStructure | null,
+    environmentPaused = false,
   ): ThreadQueueWorkflowState | null => {
     const projection = Option.getOrNull(state.data);
     if (structure !== previousStructure) {
@@ -547,6 +549,7 @@ export function makeQueueWorkflowSelector() {
     } else if (
       previous === null ||
       stopRequested !== previousStopRequested ||
+      environmentPaused !== previousPaused ||
       projection.thread !== previous.thread ||
       projection.runs !== previous.runs ||
       projection.providerThreads !== previous.providerThreads ||
@@ -556,12 +559,13 @@ export function makeQueueWorkflowSelector() {
         (value === null ||
           !isNonWorkflowMessageReplacement(previous.messages, projection.messages, value)))
     ) {
-      const next = deriveThreadQueueWorkflowState(projection);
+      const next = deriveThreadQueueWorkflowState(projection, undefined, environmentPaused);
       if (value === null || !queueWorkflowStatesEqual(value, next)) value = next;
       const { thread, runs, messages, providerThreads, providerSessions, providerTurns } =
         projection;
       previous = { thread, runs, messages, providerThreads, providerSessions, providerTurns };
       previousStopRequested = stopRequested;
+      previousPaused = environmentPaused;
     } else if (projection.messages !== previous.messages) {
       // Keep the latest messages reference so consecutive streamed replacements stay linked.
       previous = { ...previous, messages: projection.messages };
@@ -754,6 +758,7 @@ export function createEnvironmentThreadDetailAtoms<E>(
     environmentId: ScopedThreadRef["environmentId"],
     threadId: ScopedThreadRef["threadId"],
   ) => Atom.Atom<AsyncResult.AsyncResult<EnvironmentThreadState, E>>,
+  environmentPausedAtom?: (environmentId: ScopedThreadRef["environmentId"]) => Atom.Atom<boolean>,
 ) {
   const threadStateValueAtomFamily = Atom.family((key: string) => {
     const ref = parseThreadKey(key);
@@ -918,7 +923,13 @@ export function createEnvironmentThreadDetailAtoms<E>(
   const queueWorkflowAtomFamily = Atom.family((key: string) => {
     const select = makeQueueWorkflowSelector();
     return Atom.make((get) =>
-      select(get(threadStateValueAtomFamily(key)), get(quietThreadAtomFamily(key))),
+      select(
+        get(threadStateValueAtomFamily(key)),
+        get(quietThreadAtomFamily(key)),
+        environmentPausedAtom === undefined
+          ? false
+          : get(environmentPausedAtom(parseThreadKey(key).environmentId)),
+      ),
     ).pipe(Atom.setIdleTTL(0), Atom.withLabel(`environment-thread-queue:${key}`));
   });
   // Read from the structure, which holds through streamed text.

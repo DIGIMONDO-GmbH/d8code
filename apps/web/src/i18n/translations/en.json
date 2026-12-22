@@ -134,17 +134,22 @@
     ["variable"],
     " on the server."
   ],
-  "70b4a134e9205125": "No turn is running. Nothing starts until you resume.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "No turn is running. Background work is stopped, and nothing starts until you resume.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " running turn is stopped mid-turn."],
-        "other": [["count"], " running turns are stopped mid-turn."]
+        "one": [
+          ["count"],
+          " running turn is stopped mid-turn, along with background work. Nothing starts until you resume."
+        ],
+        "other": [
+          ["count"],
+          " running turns are stopped mid-turn, along with background work. Nothing starts until you resume."
+        ]
       }
-    ],
-    " Nothing starts until you resume."
+    ]
   ],
   "a279312cbf1d834e": "Waiting in the original thread",
   "ba8d5d38bac36bdf": "Sent",
@@ -12123,6 +12128,7 @@
   "6b1e4d9f06bb2f09": "Could not pause the environment",
   "a32d03c1faf40f59": "Could not resume the environment",
   "d638442bfe6ccbb2": "Environment paused",
+  "2e98a9818e789ead": "Stop chat",
   "3f2254956e8df58c": "Show Mermaid source",
   "c7734d64c9da374f": "Show rendered diagram",
   "2677b2dcc81ecb76": "Show source",
@@ -23930,7 +23936,6 @@
     }
   ],
   "056fc5657820d5a4": "stale stuck background work hours monitor dev server sidebar group",
-  "0e37b0449ea5f2d9": "Pause agent work",
   "367e66b51bd3b193": "pause resume stop all agents chats pipelines environment",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Unknown",
@@ -24414,7 +24419,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -24423,6 +24427,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Further turns wait until a running one finishes. This limit never stops a running turn.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

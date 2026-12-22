@@ -378,7 +378,7 @@ export function EnvironmentPauseSettingsRows() {
                 : gt`Stops every chat and pipeline here until you resume.`
           }
           value={control.paused}
-          disabled={!control.connected || !control.canOperate}
+          disabled={!control.connected || !control.canOperate || control.busy}
           onValueChange={(value) => setPaused(control, value)}
         />
       ))}
@@ -436,7 +436,7 @@ export function HostCapacitySettingsRows(props: {
         subtitle={
           showCounts
             ? hostAdmissionCounts(admission, messages)
-            : gt`Further turns wait until a running one finishes. Running turns are never paused.`
+            : gt`Further turns wait until a running one finishes. This limit never stops a running turn.`
         }
         value={maxRunningTurns !== null}
         disabled={disabledFor("maxRunningTurns")}

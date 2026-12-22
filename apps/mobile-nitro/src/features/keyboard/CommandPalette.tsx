@@ -546,7 +546,7 @@ function OpenCommandPaletteContent() {
     }
 
     for (const control of pauseControls) {
-      if (!control.canOperate || !control.connected) continue;
+      if (!control.canOperate || !control.connected || control.busy) continue;
       actions.push({
         key: `environmentPause:${control.environmentId}`,
         kind: "action",

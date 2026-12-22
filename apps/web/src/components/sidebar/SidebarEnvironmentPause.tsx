@@ -33,7 +33,13 @@ export const SidebarEnvironmentPauseBanner = memo(function SidebarEnvironmentPau
         {!control.connected ? (
           <span className="shrink-0 pr-1 text-muted-foreground">{gt`Unavailable`}</span>
         ) : control.canOperate ? (
-          <Button size="xs" variant="outline" onClick={() => void setPaused(control, false)}>
+          <Button
+            size="xs"
+            variant="outline"
+            aria-label={gt`Resume agents on ${{ environment: control.label }}`}
+            disabled={control.busy}
+            onClick={() => void setPaused(control, false)}
+          >
             <T>Resume</T>
           </Button>
         ) : null}
@@ -56,7 +62,7 @@ export const SidebarEnvironmentPauseButton = memo(function SidebarEnvironmentPau
           render={
             <SidebarMenuButton
               aria-label={label}
-              disabled={!only.connected}
+              disabled={!only.connected || only.busy}
               onClick={() => void setPaused(only, !only.paused)}
               size="icon"
             >
@@ -95,7 +101,12 @@ export const SidebarEnvironmentPauseButton = memo(function SidebarEnvironmentPau
                   <Button
                     size="xs"
                     variant="outline"
-                    disabled={!control.connected || !control.canOperate}
+                    aria-label={
+                      control.paused
+                        ? gt`Resume agents on ${{ environment: control.label }}`
+                        : gt`Pause all agents on ${{ environment: control.label }}`
+                    }
+                    disabled={!control.connected || !control.canOperate || control.busy}
                     onClick={() => void setPaused(control, !control.paused)}
                   >
                     {control.paused ? gt`Resume` : gt({ context: "action" })`Pause`}

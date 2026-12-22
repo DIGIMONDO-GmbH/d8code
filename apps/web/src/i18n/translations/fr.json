@@ -153,17 +153,22 @@
     ["variable"],
     " sur le serveur."
   ],
-  "70b4a134e9205125": "Aucun tour n’est en cours. Rien ne démarre avant la reprise.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Aucun tour n’est en cours. Le travail en arrière-plan est arrêté et rien ne démarre avant la reprise.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " tour en cours est arrêté en plein travail."],
-        "other": [["count"], " tours en cours sont arrêtés en plein travail."]
+        "one": [
+          ["count"],
+          " tour en cours est arrêté en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."
+        ],
+        "other": [
+          ["count"],
+          " tours en cours sont arrêtés en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."
+        ]
       }
-    ],
-    " Rien ne démarre avant la reprise."
+    ]
   ],
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "ba8d5d38bac36bdf": "Envoyé",
@@ -12396,6 +12401,7 @@
   "6b1e4d9f06bb2f09": "Impossible de mettre l’environnement en pause",
   "a32d03c1faf40f59": "Impossible de reprendre l’environnement",
   "d638442bfe6ccbb2": "Environnement en pause",
+  "2e98a9818e789ead": "Arrêter la discussion",
   "3f2254956e8df58c": "Afficher la source Mermaid",
   "c7734d64c9da374f": "Afficher le diagramme rendu",
   "2677b2dcc81ecb76": "Afficher la source",
@@ -24344,7 +24350,6 @@
     }
   ],
   "056fc5657820d5a4": "inactif bloqué coincé travail arrière-plan heures surveiller serveur dev barre latérale groupe",
-  "0e37b0449ea5f2d9": "Mettre le travail des agents en pause",
   "367e66b51bd3b193": "pause reprendre arrêter tous agents discussions pipelines environnement",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Unknown",
@@ -24837,7 +24842,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -24846,6 +24850,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Les tours suivants attendent qu’un tour en cours se termine. Cette limite n’arrête jamais un tour en cours.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

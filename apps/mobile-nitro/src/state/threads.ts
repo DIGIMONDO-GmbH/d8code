@@ -100,7 +100,10 @@ const deliveredThreadStateAtom = Atom.family((key: string) => {
 export const threadStateAtom = (environmentId: EnvironmentId, threadId: ThreadId) =>
   deliveredThreadStateAtom(scopedThreadKey({ environmentId, threadId }));
 
-export const environmentThreadDetails = createEnvironmentThreadDetailAtoms(threadStateAtom);
+export const environmentThreadDetails = createEnvironmentThreadDetailAtoms(
+  threadStateAtom,
+  serverEnvironment.environmentPausedAtom,
+);
 
 export const threadFamilies = createThreadFamilyAtoms(
   connectionAtomRuntime,

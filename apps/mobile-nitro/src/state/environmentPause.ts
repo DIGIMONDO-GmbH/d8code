@@ -1,64 +1,42 @@
 import { useAtomValue } from "@effect/atom-react";
 import {
   countRunningTurns,
+  createEnvironmentPauseAtoms,
   environmentPauseConfirmation,
-  environmentPauseTargets,
-  type EnvironmentPauseTarget,
+  type EnvironmentPauseControl,
 } from "@t3tools/client-runtime/environment-pause";
 import {
   isAtomCommandInterrupted,
-  runAtomCommand,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts";
 import { msg } from "gt-i18n";
-import { useMemo } from "react";
 
 import { m } from "../i18n/messages.ts";
 import { alert, confirm } from "../ui/uikit.ts";
 import { environmentPresentations } from "./environments.ts";
 import { appAtomRegistry } from "./registry.ts";
-import { serverEnvironment } from "./server.ts";
-import { environmentOperateScopesAtom, environmentServerConfigsAtom } from "./threadList.ts";
+import { environmentSession, serverEnvironment } from "./server.ts";
 import { environmentThreadShells } from "./threads.ts";
 
-export type EnvironmentPauseControl = EnvironmentPauseTarget & {
-  /** This client may pause and resume it. */
-  readonly canOperate: boolean;
-};
+const environmentPause = createEnvironmentPauseAtoms({
+  presentationsAtom: environmentPresentations.presentationsAtom,
+  sessionStateAtom: environmentSession.sessionStateAtom,
+  command: serverEnvironment.setEnvironmentPaused,
+});
+export const environmentPauseControlsAtom = environmentPause.controlsAtom;
 
 export function useEnvironmentPauseControls(): ReadonlyArray<EnvironmentPauseControl> {
-  const presentations = useAtomValue(environmentPresentations.presentationsAtom);
-  const configs = useAtomValue(environmentServerConfigsAtom);
-  const scopes = useAtomValue(environmentOperateScopesAtom);
-  // Memoized: Home's list effect depends on the array.
-  return useMemo(
-    () =>
-      environmentPauseTargets(
-        [...presentations].map(([environmentId, presentation]) => ({
-          environmentId,
-          label: presentation.entry.target.label,
-          connected: presentation.connection.phase === "connected",
-          config: configs.get(environmentId),
-        })),
-      ).map((target) => ({
-        ...target,
-        canOperate: scopes.get(target.environmentId)?.canOperate === true,
-      })),
-    [presentations, configs, scopes],
-  );
+  return useAtomValue(environmentPauseControlsAtom);
 }
 
 export function useEnvironmentPaused(environmentId: EnvironmentId): boolean {
-  return (
-    useAtomValue(environmentServerConfigsAtom).get(environmentId)?.hostAdmission
-      ?.environmentPause !== undefined
-  );
+  return useAtomValue(serverEnvironment.environmentPausedAtom(environmentId));
 }
 
 /** Pauses after asking, resumes at once. */
 export async function setEnvironmentPaused(
-  target: EnvironmentPauseTarget,
+  target: EnvironmentPauseControl,
   paused: boolean,
 ): Promise<void> {
   if (paused) {
@@ -73,13 +51,8 @@ export async function setEnvironmentPaused(
     });
     if (!confirmed) return;
   }
-  const result = await runAtomCommand(
-    appAtomRegistry,
-    serverEnvironment.setEnvironmentPaused,
-    { environmentId: target.environmentId, input: { paused } },
-    { reportFailure: false },
-  );
-  if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
+  const result = await environmentPause.setPaused(appAtomRegistry, target.environmentId, paused);
+  if (result?._tag === "Failure" && !isAtomCommandInterrupted(result)) {
     const error = squashAtomCommandFailure(result);
     alert(
       paused

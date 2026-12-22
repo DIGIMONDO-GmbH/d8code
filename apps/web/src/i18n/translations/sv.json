@@ -149,17 +149,22 @@
     ["variable"],
     " på servern."
   ],
-  "70b4a134e9205125": "Ingen tur körs. Inget startar förrän du återupptar.",
-  "fea8eb100acd2212": [
+  "66c3a91cb761ae59": "Ingen tur körs. Bakgrundsarbete stoppas och inget startar förrän du återupptar.",
+  "d2e584fdfea470bd": [
     [
       "count",
       "plural",
       {
-        "one": [["count"], " pågående tur avbryts mitt i."],
-        "other": [["count"], " pågående turer avbryts mitt i."]
+        "one": [
+          ["count"],
+          " pågående tur avbryts mitt i, liksom bakgrundsarbete. Inget startar förrän du återupptar."
+        ],
+        "other": [
+          ["count"],
+          " pågående turer avbryts mitt i, liksom bakgrundsarbete. Inget startar förrän du återupptar."
+        ]
       }
-    ],
-    " Inget startar förrän du återupptar."
+    ]
   ],
   "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
   "ba8d5d38bac36bdf": "Skickat",
@@ -12262,6 +12267,7 @@
   "6b1e4d9f06bb2f09": "Det gick inte att pausa miljön",
   "a32d03c1faf40f59": "Det gick inte att återuppta miljön",
   "d638442bfe6ccbb2": "Miljön är pausad",
+  "2e98a9818e789ead": "Stoppa chatten",
   "3f2254956e8df58c": "Visa Mermaid-källa",
   "c7734d64c9da374f": "Visa renderat diagram",
   "2677b2dcc81ecb76": "Visa källa",
@@ -24069,7 +24075,6 @@
     }
   ],
   "056fc5657820d5a4": "inaktuell fastnat hängd bakgrundsarbete timmar övervaka utvecklingsserver dev server sidofält grupp stale stuck",
-  "0e37b0449ea5f2d9": "Pausa agenternas arbete",
   "367e66b51bd3b193": "pausa återuppta stoppa alla agenter chattar pipelines miljö",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Okänd",
@@ -24559,7 +24564,6 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
@@ -24568,6 +24572,7 @@
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Fler turer väntar tills en pågående är klar. Den här gränsen stoppar aldrig en pågående tur.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",
