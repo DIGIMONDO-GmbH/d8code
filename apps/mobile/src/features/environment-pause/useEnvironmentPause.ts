@@ -73,7 +73,6 @@ export function useSetEnvironmentPaused() {
       title: gt`Pause ${{ environment: target.label }}?`,
       message: environmentPauseConfirmation(running, m),
       confirmText: gt({ context: "action" })`Pause`,
-      destructive: true,
       onConfirm: () => void apply(target, true),
     });
   };
