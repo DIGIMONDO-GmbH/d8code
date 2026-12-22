@@ -93,6 +93,7 @@ import { ROLLBACK_FAILED_MESSAGE } from "./CheckpointRollbackService.ts";
 import * as EffectWorker from "./EffectWorker.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
+import * as HostAdmission from "./HostAdmission.ts";
 import * as ProviderRuntimeRecoveryService from "./ProviderRuntimeRecoveryService.ts";
 import * as EventStore from "./EventStore.ts";
 import * as ProjectionReplay from "../../testkit/ProjectionReplay.ts";
@@ -401,6 +402,7 @@ const layerProjectionReplayTest = ProjectionReplay.layer.pipe(
 
 const layerTest = Layer.mergeAll(
   RuntimeLayer.layer,
+  RuntimeLayer.layerHostAdmission,
   layerProjectionReplayTest,
   RuntimeLayer.layerEventSink,
   ProjectStore.layer,
@@ -4454,12 +4456,17 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
     Effect.gen(function* () {
       const pause = yield* EnvironmentPause.EnvironmentPause;
       const state = yield* EnvironmentPauseState.EnvironmentPauseState;
+      const admission = yield* HostAdmission.HostAdmission;
       const recovery = yield* ProviderRuntimeRecoveryService.ProviderRuntimeRecoveryService;
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const running = yield* queueTestThread(ThreadId.make("pause-running"));
       const redirected = yield* queueTestThread(ThreadId.make("pause-redirected"));
       const work = yield* startAccepted(running, "work");
       const stale = yield* startAccepted(redirected, "work");
+      const stopped = yield* startAccepted(
+        yield* queueTestThread(ThreadId.make("pause-stopped")),
+        "work",
+      );
       yield* running.send("later", "user", false);
       yield* interject(work, "steer_active");
       yield* TestClock.adjust("1 second");
@@ -4500,6 +4507,20 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         .pipe(Effect.flip);
       assert.include(String(settle.cause), "resume");
 
+      // Stopping a chat the pause cut takes it off the clients' list, and Resume leaves it alone.
+      const listed = yield* admission.stateChanges.pipe(
+        Stream.map(({ environmentPause }) => environmentPause?.interruptedThreadIds ?? []),
+        Stream.takeUntil((threadIds) => !threadIds.includes(stopped.threadId)),
+        Stream.runCollect,
+        Effect.forkScoped({ startImmediately: true }),
+      );
+      yield* orchestrator.dispatch({
+        type: "thread.stop",
+        commandId: CommandId.make("pause-stop"),
+        threadId: stopped.threadId,
+      });
+      assert.lengthOf(yield* Fiber.join(listed), 2);
+
       // A restart while paused comes back paused and queues nothing a second time.
       yield* recovery.recover;
       assert.equal((yield* state.current)?.phase, "paused");
@@ -4515,6 +4536,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       );
       assert.lengthOf(continued, 1);
       assert.equal(continued[0]?.status, "starting");
+      assert.lengthOf(yield* runsOf(stopped.threadId), 1);
       // Its work timer starts over, and what was queued before the pause still waits behind it.
       assert.isUndefined(continued[0]?.workStartedAt);
       assert.equal((yield* running.runFor("later")).status, "queued");

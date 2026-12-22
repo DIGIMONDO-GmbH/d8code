@@ -20085,7 +20085,11 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       Effect.tap((result) => {
         if (result.replayed) return Effect.void;
         rewindStarts.delete(command.threadId);
-        return worktreeSetupTracker.stopWorkspaceRetries(command.threadId);
+        return worktreeSetupTracker.stopWorkspaceRetries(command.threadId).pipe(
+          Effect.andThen(currentPause),
+          // Stopping a run a pause already cut changes no run, and clients still list it as held.
+          Effect.flatMap((pause) => (pause === null ? Effect.void : hostAdmission.publishState)),
+        );
       }),
       Effect.uninterruptible,
     );
