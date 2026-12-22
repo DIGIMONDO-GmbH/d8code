@@ -535,7 +535,6 @@ export function PipelineRunPanel(props: {
   );
 }
 
-/** The Run sheet's body: the run's steps, then its starting prompt and attachments. */
 /** A run cannot go on while its environment is paused; its own buttons do not lift that. */
 function EnvironmentPausedNotice(props: {
   readonly environmentId: EnvironmentId;
@@ -552,6 +551,7 @@ function EnvironmentPausedNotice(props: {
   );
 }
 
+/** The Run sheet's body: the run's steps, then its starting prompt and attachments. */
 export function PipelineRunDetails(props: {
   readonly environmentId: EnvironmentId;
   readonly run: PipelineRun;
@@ -706,16 +706,22 @@ function PipelineStepRow(props: {
   const childShell = useQuietThreadShell(
     childThreadId === null ? null : { environmentId: props.environmentId, threadId: childThreadId },
   );
+  const environmentPaused = useEnvironmentPaused(props.environmentId);
+  // The environment's pause cut this step's turn, so nothing runs or waits on the user.
+  const heldByEnvironment = environmentPaused && step.status === "running";
   // A wake turn runs the step again, so it reads as running whatever work is still pending.
   const awaitsHandoff =
+    !heldByEnvironment &&
     step.status === "running" &&
     pipelineStepAwaitsHandoff(run, step.index) &&
     childShell?.runtime?.activeRunId == null;
-  const tone = props.needsYou
-    ? ATTENTION_TONE
-    : awaitsHandoff && props.wait !== null
-      ? STEP_TONES.muted
-      : STEP_TONES[pipelineStepTone(step.status)];
+  const tone = heldByEnvironment
+    ? STEP_TONES.muted
+    : props.needsYou
+      ? ATTENTION_TONE
+      : awaitsHandoff && props.wait !== null
+        ? STEP_TONES.muted
+        : STEP_TONES[pipelineStepTone(step.status)];
   const statusLabel =
     awaitsHandoff && props.wait !== null
       ? pipelineStepWaitLabel(props.wait, resolve)
@@ -724,7 +730,8 @@ function PipelineStepRow(props: {
         : pipelineStepStatusLabel(
             step,
             resolve,
-            run.status === "paused" && run.pausedByUser && step.index === run.currentStepIndex,
+            heldByEnvironment ||
+              (run.status === "paused" && run.pausedByUser && step.index === run.currentStepIndex),
           );
   const revisions = stepRevisions(run, step.index);
   const needsInput = childShell?.runtime?.status === "waiting";

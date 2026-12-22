@@ -9,6 +9,7 @@ import {
   pipelineRunNeedsYou,
   pipelineRunStatusLabel,
   pipelineStepAwaitsHandoff,
+  pipelineStepStatusLabel,
   stepName,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
 import { pipelineRunStepShells } from "@t3tools/client-runtime/state/pipeline-nesting";
@@ -614,7 +615,6 @@ function PipelineRunPanelBody(props: {
   );
 }
 
-/** Between steps the run reads `running` with the next step still `pending`. */
 function useEnvironmentPaused(environmentId: EnvironmentId): boolean {
   return useServerConfigs().get(environmentId)?.hostAdmission?.environmentPause !== undefined;
 }
@@ -635,6 +635,7 @@ function EnvironmentPausedNotice(props: {
   );
 }
 
+/** Between steps the run reads `running` with the next step still `pending`. */
 function useRunStatusLabel(environmentId: EnvironmentId, run: PipelineRun | null): string | null {
   const m = useMessages();
   const feeding = run === null ? null : pipelineFeedingStep(run, m);
@@ -685,23 +686,27 @@ function PipelineStepRow(props: {
     step.childThreadId === null ? null : scopeThreadRef(environmentId, step.childThreadId),
   );
   const liveState = pipelineChildLiveState(shell);
+  const environmentPaused = useEnvironmentPaused(environmentId);
+  // The environment's pause cut this step's turn, so nothing runs or waits on the user.
+  const heldByEnvironment = environmentPaused && step.status === "running";
   const userPausedHere = isCurrent && run.status === "paused" && run.pausedByUser;
-  const { Icon, className: iconClassName } = userPausedHere
-    ? USER_PAUSED_STEP_ICON
-    : STEP_STATUS_ICON[step.status];
+  const { Icon, className: iconClassName } =
+    userPausedHere || heldByEnvironment ? USER_PAUSED_STEP_ICON : STEP_STATUS_ICON[step.status];
   const model =
     definitionStep === undefined
       ? null
       : pipelineStepModelLabel(definitionStep.modelSelection, props.providerEntries);
-  const status = pipelineStepStatusDisplay(
-    step,
-    liveState,
-    pipelineStepAwaitsHandoff(run, step.index),
-    props.waitOf(shell),
-    isCurrent && run.status === "paused",
-    run.pausedByUser,
-    m,
-  );
+  const status = heldByEnvironment
+    ? { label: pipelineStepStatusLabel(step, m, true), tone: "default" as const }
+    : pipelineStepStatusDisplay(
+        step,
+        liveState,
+        pipelineStepAwaitsHandoff(run, step.index),
+        props.waitOf(shell),
+        isCurrent && run.status === "paused",
+        run.pausedByUser,
+        m,
+      );
   const childThreadId = step.childThreadId;
 
   return (
@@ -736,7 +741,7 @@ function PipelineStepRow(props: {
         >
           {status.label}
         </span>
-        {step.startedAt ? (
+        {step.startedAt && !heldByEnvironment ? (
           <span className="shrink-0 text-2xs tabular-nums text-muted-foreground">
             <AgentElapsed
               agent={{
