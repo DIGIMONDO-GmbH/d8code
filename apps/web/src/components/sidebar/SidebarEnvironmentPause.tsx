@@ -25,7 +25,7 @@ export const SidebarEnvironmentPauseBanner = memo(function SidebarEnvironmentPau
         className="flex min-w-0 items-center gap-2 rounded-md border border-warning/40 bg-warning/10 py-1 pr-1 pl-2 text-xs"
       >
         <PauseIcon aria-hidden className="size-3.5 shrink-0 text-warning-foreground" />
-        <span className="min-w-0 flex-1 truncate">
+        <span className="line-clamp-2 min-w-0 flex-1 break-words">
           {controls.length > 1
             ? gt`${{ environment: control.label }} is paused`
             : gt`Environment paused`}

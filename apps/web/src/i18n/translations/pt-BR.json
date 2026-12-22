@@ -12349,6 +12349,7 @@
   "61e5d1f33609b54b": ["Pausar ", ["environment"], "?"],
   "6b1e4d9f06bb2f09": "Não foi possível pausar o ambiente",
   "a32d03c1faf40f59": "Não foi possível retomar o ambiente",
+  "d638442bfe6ccbb2": "Ambiente pausado",
   "3f2254956e8df58c": "Mostrar o código Mermaid",
   "c7734d64c9da374f": "Mostrar o diagrama renderizado",
   "2677b2dcc81ecb76": "Mostrar código-fonte",

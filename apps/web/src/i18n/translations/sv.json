@@ -12261,6 +12261,7 @@
   "61e5d1f33609b54b": ["Pausa ", ["environment"], "?"],
   "6b1e4d9f06bb2f09": "Det gick inte att pausa miljön",
   "a32d03c1faf40f59": "Det gick inte att återuppta miljön",
+  "d638442bfe6ccbb2": "Miljön är pausad",
   "3f2254956e8df58c": "Visa Mermaid-källa",
   "c7734d64c9da374f": "Visa renderat diagram",
   "2677b2dcc81ecb76": "Visa källa",

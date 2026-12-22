@@ -12122,6 +12122,7 @@
   "61e5d1f33609b54b": ["Pause ", ["environment"], "?"],
   "6b1e4d9f06bb2f09": "Could not pause the environment",
   "a32d03c1faf40f59": "Could not resume the environment",
+  "d638442bfe6ccbb2": "Environment paused",
   "3f2254956e8df58c": "Show Mermaid source",
   "c7734d64c9da374f": "Show rendered diagram",
   "2677b2dcc81ecb76": "Show source",

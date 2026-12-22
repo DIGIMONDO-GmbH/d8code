@@ -1,3 +1,4 @@
+import type { EnvironmentId } from "@t3tools/contracts";
 import { T, useGT } from "gt-react-native";
 import { Pressable, View } from "react-native";
 
@@ -6,9 +7,51 @@ import { SymbolView } from "../../components/ui/AppSymbol";
 import { Button } from "../../components/ui/Button";
 import { choose } from "../../components/ui/Dialog";
 import {
+  type EnvironmentPauseControl,
   useEnvironmentPauseControls,
   useSetEnvironmentPaused,
 } from "../environment-pause/useEnvironmentPause";
+
+function PausedRow(props: {
+  readonly control: EnvironmentPauseControl;
+  readonly label: string;
+  readonly onResume: () => void;
+}) {
+  const gt = useGT();
+  return (
+    <View
+      accessibilityRole="summary"
+      className="flex-row items-center gap-2 rounded-2xl border border-border bg-card px-3.5 py-2"
+    >
+      <SymbolView name="pause.fill" size={14} tintColorClassName="accent-foreground-muted" />
+      <AppText textRole="footnote" className="min-w-0 flex-1 font-t3-medium text-foreground">
+        {props.label}
+      </AppText>
+      {props.control.canOperate && props.control.connected ? (
+        <Button size="compact" label={gt`Resume`} onPress={props.onResume} />
+      ) : null}
+    </View>
+  );
+}
+
+/** The thread's own notice: its queued work waits because the environment is paused. */
+export function ThreadEnvironmentPauseCard(props: { readonly environmentId: EnvironmentId }) {
+  const gt = useGT();
+  const control = useEnvironmentPauseControls().find(
+    (entry) => entry.environmentId === props.environmentId,
+  );
+  const setPaused = useSetEnvironmentPaused();
+  if (!control?.paused) return null;
+  return (
+    <View className="px-4 pb-2">
+      <PausedRow
+        control={control}
+        label={gt`Environment paused`}
+        onResume={() => setPaused(control, false)}
+      />
+    </View>
+  );
+}
 
 /** Says which environments are paused, and holds Home's own pause control. */
 export function EnvironmentPauseCard() {
@@ -36,21 +79,16 @@ export function EnvironmentPauseCard() {
   return (
     <View className="gap-2 px-4 pb-2">
       {paused.map((control) => (
-        <View
+        <PausedRow
           key={control.environmentId}
-          accessibilityRole="summary"
-          className="flex-row items-center gap-2 rounded-2xl border border-border bg-card px-3.5 py-2"
-        >
-          <SymbolView name="pause.fill" size={14} tintColorClassName="accent-foreground-muted" />
-          <AppText textRole="footnote" className="min-w-0 flex-1 font-t3-medium text-foreground">
-            {controls.length > 1
+          control={control}
+          label={
+            controls.length > 1
               ? gt`${{ environment: control.label }} is paused`
-              : gt`Environment paused`}
-          </AppText>
-          {control.canOperate && control.connected ? (
-            <Button size="compact" label={gt`Resume`} onPress={() => setPaused(control, false)} />
-          ) : null}
-        </View>
+              : gt`Environment paused`
+          }
+          onResume={() => setPaused(control, false)}
+        />
       ))}
       {operable.length > 0 && !(only !== null && only.paused) ? (
         <Pressable

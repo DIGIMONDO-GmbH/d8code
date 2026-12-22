@@ -205,6 +205,7 @@ import {
 } from "./Timeline.tsx";
 import { createTimelineScroll, TimelineScrollContext } from "./HtmlRender.tsx";
 import { UsageLimitRecoveryCard } from "./UsageLimitRecoveryCard.tsx";
+import { ThreadEnvironmentPauseCard } from "../home/EnvironmentPauseCard.tsx";
 import {
   syncWorktreeSetupDetails,
   useWorktreeSetup,
@@ -1344,6 +1345,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
           <MissingWorkspaceCard thread={shell} workspace={missingWorkspace} />
         ) : null}
         {shell ? <ThreadHandoffCard thread={shell} /> : null}
+        <ThreadEnvironmentPauseCard environmentId={environmentId} />
         {shell ? (
           <UsageLimitRecoveryCard
             key={shell.latestRun?.runId}

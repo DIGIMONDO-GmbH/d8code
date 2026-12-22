@@ -1,3 +1,4 @@
+import type { EnvironmentId } from "@t3tools/contracts";
 import { msg } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 
@@ -5,6 +6,7 @@ import { useMessages } from "../../i18n/messages.ts";
 import {
   type EnvironmentPauseControl,
   setEnvironmentPaused,
+  useEnvironmentPauseControls,
 } from "../../state/environmentPause.ts";
 import { Icon } from "../../ui/Icon.tsx";
 import { MenuOverlay } from "../../ui/MenuButton.tsx";
@@ -27,6 +29,62 @@ export function environmentPauseSignature(
         `${control.environmentId}:${control.label}:${control.paused}:${control.connected}:${control.canOperate}`,
     )
     .join("\n");
+}
+
+function PausedRow(props: {
+  readonly control: EnvironmentPauseControl;
+  readonly label: string;
+  readonly muted: string;
+}) {
+  const theme = useTheme();
+  const m = useMessages();
+  return (
+    <View
+      layout={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+        borderWidth: 1,
+        paddingLeft: 14,
+        paddingRight: 14,
+        paddingTop: 8,
+        paddingBottom: 8,
+      }}
+      style={{ background: theme.card, borderColor: theme.border, cornerRadius: 16 }}
+    >
+      <Icon name="pause" size={14} color={props.muted} />
+      <Text
+        fontSize={13}
+        fontWeight="medium"
+        color={theme.foreground}
+        numberOfLines={2}
+        layout={{ flex: 1, minWidth: 0 }}
+      >
+        {props.label}
+      </Text>
+      {props.control.canOperate && props.control.connected ? (
+        <Pressable
+          onPress={() => void setEnvironmentPaused(props.control, false)}
+          layout={{ paddingTop: 8, paddingBottom: 8, paddingLeft: 8 }}
+        >
+          <Text fontSize={13} fontWeight="semibold" color={theme.foreground}>
+            {m(msg("Resume"))}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+/** The thread's own notice: its queued work waits because the environment is paused. */
+export function ThreadEnvironmentPauseCard(props: { readonly environmentId: EnvironmentId }) {
+  const theme = useTheme();
+  const m = useMessages();
+  const control = useEnvironmentPauseControls().find(
+    (entry) => entry.environmentId === props.environmentId,
+  );
+  if (!control?.paused) return null;
+  return <PausedRow control={control} label={m(msg("Environment paused"))} muted={theme.muted} />;
 }
 
 /** apps/mobile's EnvironmentPauseCard: paused environments, and Home's own pause control. */
@@ -66,43 +124,16 @@ export function EnvironmentPauseCard(props: {
       {controls
         .filter((control) => control.paused)
         .map((control) => (
-          <View
+          <PausedRow
             key={control.environmentId}
-            layout={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 8,
-              borderWidth: 1,
-              paddingLeft: 14,
-              paddingRight: 14,
-              paddingTop: 8,
-              paddingBottom: 8,
-            }}
-            style={{ background: theme.card, borderColor: theme.border, cornerRadius: 16 }}
-          >
-            <Icon name="pause" size={14} color={muted} />
-            <Text
-              fontSize={13}
-              fontWeight="medium"
-              color={theme.foreground}
-              numberOfLines={2}
-              layout={{ flex: 1, minWidth: 0 }}
-            >
-              {only === null
+            control={control}
+            label={
+              only === null
                 ? m(msg`${{ environment: control.label }} is paused`)
-                : m(msg("Environment paused"))}
-            </Text>
-            {control.canOperate && control.connected ? (
-              <Pressable
-                onPress={() => void setEnvironmentPaused(control, false)}
-                layout={{ paddingTop: 8, paddingBottom: 8, paddingLeft: 8 }}
-              >
-                <Text fontSize={13} fontWeight="semibold" color={theme.foreground}>
-                  {m(msg("Resume"))}
-                </Text>
-              </Pressable>
-            ) : null}
-          </View>
+                : m(msg("Environment paused"))
+            }
+            muted={muted}
+          />
         ))}
       {offersPause(controls) ? (
         <View layout={{ flexDirection: "row", justifyContent: "flex-end" }}>
