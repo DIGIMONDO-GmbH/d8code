@@ -490,16 +490,18 @@ const make = Effect.gen(function* () {
     const approvedAtRevocationCount = yield* environmentAuth.otherSessionRevocationCount;
     let access = decision.access;
     // A hub member's code is a link's alone: no app or outside agent can redeem it.
-    const hubMemberId =
-      decision._tag === "pairing-code" && input.authorization.client.peerLink
-        ? Option.getOrUndefined(
-            yield* hub
-              .redeemCode(decision.code, decision.access)
-              .pipe(
-                Effect.mapError((error) => new McpOAuthPageError({ description: error.message })),
-              ),
-          )
-        : undefined;
+    const hubMemberId = input.authorization.client.peerLink
+      ? Option.getOrUndefined(
+          yield* hub
+            .redeemCode(
+              decision._tag === "pairing-code" ? decision.code : undefined,
+              decision.access,
+            )
+            .pipe(
+              Effect.mapError((error) => new McpOAuthPageError({ description: error.message })),
+            ),
+        )
+      : undefined;
     if (decision._tag === "pairing-code" && hubMemberId === undefined) {
       // An approval code is for one app's sign-in, never for linking another environment.
       if (input.authorization.client.peerLink && parseMcpApprovalCode(decision.code)) {

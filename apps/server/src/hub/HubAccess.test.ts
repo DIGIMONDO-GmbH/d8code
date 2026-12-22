@@ -7,6 +7,7 @@ import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import {
   type AuthMcpClientAccess,
+  AuthStandardClientScopes,
   CommandId,
   MessageId,
   type OrchestrationV2DomainEvent,
@@ -24,14 +25,14 @@ import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import * as FileSystem from "effect/FileSystem";
-import * as Path from "effect/Path";
 import * as Layer from "effect/Layer";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpBody from "effect/http/HttpBody";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { TestClock } from "effect/testing";
 
 import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
@@ -179,7 +180,10 @@ const otherEntryPoints = (peer: Box, token: string) =>
       resources: rpc("resources/list"),
       subscribe: rpc("events/subscribe"),
       events: rpc("events/stream"),
-      clientPairing: post("/api/peer-link/client-pairing", { scopes: [], clientLabel: "x" }),
+      clientPairing: post("/api/peer-link/client-pairing", {
+        scopes: AuthStandardClientScopes,
+        clientLabel: "x",
+      }),
       linkPairing: post("/api/peer-link/client-pairing", {
         scopes: [],
         clientLabel: "x",
@@ -193,10 +197,43 @@ const expectNothingElse = (peer: Box, token: string) =>
     Effect.map((responses) => {
       for (const [name, response] of Object.entries(responses)) {
         expect(response.status, name).toBe(403);
-        if (!name.endsWith("Pairing")) expect(response.text, name).toContain("hub_link_refused");
+        expect(response.text, name).toContain(
+          name.endsWith("Pairing") ? "on a server in hub mode" : "hub_link_refused",
+        );
       }
     }),
   );
+
+/** An outside agent, not a link, approving its sign-in with `code`. */
+const agentSignIn = (peer: Box, code: string) =>
+  Effect.gen(function* () {
+    const client = yield* HttpClient.HttpClient;
+    const post = (path: string, body: unknown) =>
+      client.execute(
+        HttpClientRequest.post(`${peer.url}${path}`, { body: HttpBody.jsonUnsafe(body) }),
+      );
+    const redirect = "http://localhost/callback";
+    const registered = yield* post("/oauth/mcp/register", {
+      client_name: "Outside agent",
+      redirect_uris: [redirect],
+    }).pipe(
+      Effect.flatMap(
+        HttpClientResponse.schemaBodyJson(Schema.Struct({ client_id: Schema.String })),
+      ),
+    );
+    const response = yield* post("/oauth/mcp/decision", {
+      authorization: {
+        client_id: registered.client_id,
+        redirect_uri: redirect,
+        response_type: "code",
+        code_challenge: "DeB41nTVkPwpbbYecrnqtVq7VXLezustdHAK4SWt13c",
+        code_challenge_method: "S256",
+        resource: `${peer.url}/mcp`,
+      },
+      decision: { _tag: "pairing-code", access: "read-only", code },
+    });
+    return { status: response.status, body: yield* response.text };
+  }).pipe(Effect.scoped, Effect.provide(FetchHttpClient.layer));
 
 const unboundLink = (peer: Box, access: AuthMcpClientAccess) =>
   peer.auth.issueMcpClientSession({
@@ -218,7 +255,21 @@ it.effect("gives a linked machine only the threads its member was given", () =>
         "read-only",
       );
       const ada = yield* linkWith(hub, code);
-      expect((yield* linkWith(hub, code).pipe(Effect.flip))._tag).toBe("PeerLinkError");
+      expect((yield* linkWith(hub, code).pipe(Effect.flip)).message).toContain("member's code");
+
+      const expiring = yield* hub.hub.issueCode("Ada", Duration.minutes(1));
+      yield* TestClock.adjust(Duration.minutes(2));
+      expect((yield* linkWith(hub, expiring.code).pipe(Effect.flip)).message).toContain(
+        "member's code",
+      );
+      // An ordinary link would read every thread once hub mode is off, so a hub makes none.
+      const ordinary = yield* hub.auth.issuePairingCredential({
+        access: "read-only",
+        purpose: "peer-link",
+      });
+      expect((yield* linkWith(hub, ordinary.credential).pipe(Effect.flip)).message).toContain(
+        "member's code",
+      );
 
       // Without access, an existing thread and a made-up one answer identically, everywhere.
       const unknown = yield* statuses(hub, ada.token, absent);
@@ -364,10 +415,11 @@ it.effect("keeps names unique, one owner per thread, and member codes for links 
         ["Jürgen", "follower"],
       ]);
 
-      // Not a pairing link, so no app login or outside-agent approval can spend it.
+      // An outside agent's session is never fenced by member, so its sign-in may not spend the code.
       const code = yield* memberCode(server, "Ada");
-      yield* server.auth.createBrowserSession(code, { deviceType: "desktop" }).pipe(Effect.flip);
-      yield* server.auth.consumeMcpApprovalCode(code, "read-only").pipe(Effect.flip);
+      const agent = yield* agentSignIn(server, code);
+      expect(agent.status).toBe(400);
+      expect(agent.body).toContain("unknown, expired, or already used");
       yield* linkWith(server, code);
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
@@ -402,20 +454,4 @@ it.effect("refuses to start an agent or link out from a hub", () =>
       expect(error.message).toBe(HubMode.HUB_NO_OUTGOING_LINKS_MESSAGE);
     }),
   ).pipe(Effect.provide(NodeHttpServer.layerTest)),
-);
-
-it.effect("admits thread reads only where the hub is asked", () =>
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const source = yield* path.fromFileUrl(new URL("..", import.meta.url));
-    const optIns: Array<string> = [];
-    for (const file of yield* fs.readDirectory(source, { recursive: true })) {
-      if (!file.endsWith(".ts") || file.includes(".test.")) continue;
-      const text = yield* fs.readFileString(path.join(source, file));
-      if (text.includes("threadRead: true")) optIns.push(file);
-    }
-    // A new opt-in must call `HubAccess.threadRead` and join the walk above.
-    expect(optIns).toEqual(["peer/linkThreadHttp.ts"]);
-  }).pipe(Effect.provide(NodeServices.layer)),
 );

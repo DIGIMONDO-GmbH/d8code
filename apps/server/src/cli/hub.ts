@@ -2,7 +2,7 @@
  * `t3 hub`: runs on the hub machine and works on its database, whether or not the server is
  * running. A running server reads members and access on every check, and the mode when it starts.
  */
-import { AuthSessionId, ThreadId } from "@t3tools/contracts";
+import { AuthAccessWriteScope, ThreadId } from "@t3tools/contracts";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -23,6 +23,7 @@ import {
   DurationFromString,
   resolveCliAuthConfig,
 } from "./config.ts";
+import * as RunningServer from "./runningServer.ts";
 
 const runWithHub = Effect.fn("hub.runWithHub")(function* <A, E, R>(
   flags: CliAuthLocationFlags,
@@ -34,7 +35,7 @@ const runWithHub = Effect.fn("hub.runWithHub")(function* <A, E, R>(
   return yield* HubAccess.HubAccess.pipe(
     Effect.flatMap(run),
     // A bad name or thread is an expected outcome: print its message, not a stack.
-    Effect.catchIf(Schema.is(HubAccess.HubError), (error) =>
+    Effect.catchIf(HubAccess.isHubError, (error) =>
       Effect.fail(new CliError.UserError({ cause: error, userMessage: error.message })),
     ),
     Effect.provide(
@@ -62,7 +63,7 @@ const ttlFlag = Flag.String("ttl").pipe(
 );
 const nameArgument = Argument.String("name").pipe(Argument.withDescription("The member's name."));
 const threadArgument = Argument.String("thread").pipe(
-  Argument.withDescription("Thread ID."),
+  Argument.withDescription("Thread ID, as `t3 thread list` shows it."),
   Argument.withSchema(ThreadId),
 );
 
@@ -74,18 +75,25 @@ const setMode = (flags: CliAuthLocationFlags, enabled: boolean) =>
   runWithHub(flags, (hub) =>
     Effect.gen(function* () {
       if (enabled) {
-        const policy = yield* ManagedPolicy.ManagedPolicy;
-        if (policy.document?.limits?.linkedEnvironments === false) {
+        const { document } = yield* ManagedPolicy.ManagedPolicy;
+        if (document?.limits?.linkedEnvironments === false) {
           return yield* userError(
-            `${policy.document.organization}'s policy turns linked environments off, so this machine cannot be a hub.`,
+            `${document.organization}'s policy turns linked environments off, so this machine cannot be a hub.`,
           );
         }
       }
       yield* hub.setSavedMode(enabled);
+      const running = yield* runningServer;
+      const applies =
+        running === undefined
+          ? "It applies when the server next starts."
+          : (running.hubMode === true) === enabled
+            ? "The running server already uses it."
+            : "Restart the server to apply it.";
       yield* Console.log(
         enabled
-          ? "Hub mode is on. Restart the server to apply it.\nFrom then on this server starts no agent or provider and links to no other environment."
-          : "Hub mode is off. Restart the server to apply it.\nMembers' links read nothing while it is off.",
+          ? `Hub mode is on. ${applies}\nA hub starts no agent or provider and links to no other environment.`
+          : `Hub mode is off. ${applies}\nMembers' links read nothing while it is off.`,
       );
     }),
   );
@@ -252,12 +260,31 @@ const memberRemoveCommand = Command.make("remove", {
       Effect.gen(function* () {
         const auth = yield* EnvironmentAuth.EnvironmentAuth;
         const removed = yield* hub.removeMember(flags.name);
-        yield* Effect.forEach(
-          removed.sessionIds,
-          (sessionId) => auth.revokeSession(AuthSessionId.make(sessionId)),
-          { discard: true },
+        // Without their member these sessions read nothing; ending them keeps the lists tidy.
+        const ended =
+          removed.sessionIds.length === 0 ||
+          (yield* RunningServer.changeState({
+            scopes: [AuthAccessWriteScope],
+            viaServer: (client) =>
+              Effect.forEach(
+                removed.sessionIds,
+                (sessionId) => client.auth.revokeClient({ headers: {}, payload: { sessionId } }),
+                { discard: true },
+              ),
+            locally: Effect.forEach(removed.sessionIds, auth.revokeClient, { discard: true }),
+          }).pipe(
+            Effect.as(true),
+            Effect.catch((cause) =>
+              Effect.logWarning("Could not end a removed member's links.", { cause }).pipe(
+                Effect.as(false),
+              ),
+            ),
+          ));
+        yield* Console.log(
+          ended
+            ? `Removed ${removed.name}.`
+            : `Removed ${removed.name}. Their links read nothing any more, but some may still be listed; end them with \`t3 auth session revoke\`.`,
         );
-        yield* Console.log(`Removed ${removed.name}.`);
       }),
     ),
   ),
