@@ -18,7 +18,7 @@ describe("connectCliAuth", () => {
       challenge: "challenge-1",
       loopbackPort: 34338,
     });
-    // J4 Code ships without T3 Connect, so no Clerk authorize URL is ever built.
+    // D8 Code ships without T3 Connect, so no Clerk authorize URL is ever built.
     expect(authorizeUrl).toBeNull();
   });
 });

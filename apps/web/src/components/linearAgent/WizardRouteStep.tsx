@@ -79,7 +79,7 @@ export function WizardRouteStep({
     <div className="space-y-4 text-sm">
       <p className="text-muted-foreground">
         <T>
-          Choose which Linear teams may start work, and which J4 project it runs in. Without a
+          Choose which Linear teams may start work, and which D8 Code project it runs in. Without a
           pipeline, a mention starts a chat.
         </T>
       </p>
@@ -228,7 +228,7 @@ function TeamRouteRow({
       </div>
       {current.enabled ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={gt`J4 project`} htmlFor={`${idPrefix}-project`}>
+          <Field label={gt`D8 Code project`} htmlFor={`${idPrefix}-project`}>
             <Select
               value={current.projectId ?? FROM_BINDING}
               disabled={saving}

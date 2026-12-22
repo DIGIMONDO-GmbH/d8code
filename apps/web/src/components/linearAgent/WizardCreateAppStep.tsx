@@ -11,7 +11,7 @@ import { Spinner } from "../ui/spinner";
 import { SecretInput } from "../settings/SecretInput";
 import { CopyRow, Field, linearAgentFailureText } from "./linearAgentShared";
 
-const DEFAULT_APP_NAME = "J4 Code";
+const DEFAULT_APP_NAME = "D8 Code";
 
 export function WizardCreateAppStep({
   environmentId,
@@ -111,7 +111,7 @@ export function WizardCreateAppStep({
         <p className="text-xs text-muted-foreground">
           <T>
             Turn on Webhooks and tick these events. Leave Public and Client credentials off. Linear
-            has no field for scopes: J4 Code requests <Var>{status.scopes.join(", ")}</Var> when you
+            has no field for scopes: D8 Code requests <Var>{status.scopes.join(", ")}</Var> when you
             install.
           </T>
         </p>

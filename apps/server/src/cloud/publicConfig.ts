@@ -96,7 +96,7 @@ function makeRelayUrlConfig(fallback = buildTimeRelayUrl) {
   );
 }
 
-// J4 Code ships without T3 Connect: no environment variable or stored value can turn it on.
+// D8 Code ships without T3 Connect: no environment variable or stored value can turn it on.
 const onlyWhenConnectAvailable = <A>(config: Config.Config<A>): Config.Config<A> =>
   config.pipe(
     Config.mapEffect((value) =>
@@ -106,7 +106,7 @@ const onlyWhenConnectAvailable = <A>(config: Config.Config<A>): Config.Config<A>
             new Config.ConfigError(
               new Schema.SchemaError(
                 new SchemaIssue.InvalidValue({
-                  message: "T3 Connect is not available in J4 Code.",
+                  message: "T3 Connect is not available in D8 Code.",
                 }),
               ),
             ),

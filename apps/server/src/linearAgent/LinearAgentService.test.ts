@@ -181,7 +181,7 @@ describe("LinearAgentService routes and project defaults", () => {
     organizationName: "Acme",
     urlKey: "acme",
     appUserId: "app-1",
-    appUserName: "J4 Code",
+    appUserName: "D8 Code",
     scopes: [],
     status: "connected",
     installedAt: "1970-01-01T00:00:00.000Z",

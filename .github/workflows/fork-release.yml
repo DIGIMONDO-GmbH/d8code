@@ -1,18 +1,26 @@
-name: J4 Code release
+name: Fork release
 
-# Fork-only release: builds main as "J4 Code" (see fork/rebrand.ts) and publishes a GitHub Release
+# Fork-only release: builds main under the repository's own brand (see fork/brand.ts) and publishes a GitHub Release
 # whose installers auto-update from this repository. Upstream's release.yml stays untouched and
 # skips itself outside pingdotgg/t3code. fork-update.yml starts it after merging upstream; by hand:
-#   gh workflow run fork-release.yml -R DIGIMONDO-GmbH/j4code
+#   gh workflow run fork-release.yml -R <owner/repo>
 
 on:
   # Sent by fork-update.yml.
   repository_dispatch:
-    types: [j4-release]
+    types: [fork-release]
+  # Pushed by fork-sync.yml.
+  push:
+    branches: [release-request]
   workflow_dispatch:
     inputs:
       force:
         description: "Release even if main has not changed since the last release"
+        required: false
+        default: false
+        type: boolean
+      draft:
+        description: "Keep the release a draft, so no installed app updates to it until you publish it"
         required: false
         default: false
         type: boolean
@@ -71,7 +79,7 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # Next patch over upstream's version, like upstream nightlies, under a "j4" prerelease tag that
+      # Next patch over upstream's version, like upstream nightlies, under the brand's prerelease tag, which
       # rises with every run. Not "-nightly.", so installs stay on the stable update channel.
       - id: version
         if: steps.changes.outputs.skip == 'false'
@@ -80,10 +88,10 @@ jobs:
           set -euo pipefail
           base="$(node -p "require('./apps/server/package.json').version")"
           IFS=. read -r major minor patch <<< "${base%%-*}"
-          version="${major}.${minor}.$((patch + 1))-j4.$(date -u +%Y%m%d).${GITHUB_RUN_NUMBER}"
+          version="${major}.${minor}.$((patch + $(node fork/brand.ts patchBump)))-$(node fork/brand.ts versionTag).$(date -u +%Y%m%d).${GITHUB_RUN_NUMBER}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "Releasing J4 Code $version"
+          echo "Releasing $(node fork/brand.ts name) $version"
 
       - id: tag
         if: steps.changes.outputs.skip == 'false'
@@ -95,7 +103,7 @@ jobs:
           node fork/rebrand.ts source
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet -am "release: J4 Code ${TAG#v}"
+          git commit --quiet -am "release: $(node fork/brand.ts name) ${TAG#v}"
           git tag "$TAG"
           git push origin "refs/tags/$TAG"
           echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -249,7 +257,7 @@ jobs:
           name: desktop-mac-arm64
           path: release-mac
 
-      - name: Re-sign with the J4 certificate
+      - name: Re-sign with the release certificate
         env:
           J4_MACOS_CERT_P12: ${{ secrets.J4_MACOS_CERT_P12 }}
           J4_MACOS_CERT_PASSWORD: ${{ secrets.J4_MACOS_CERT_PASSWORD }}
@@ -451,33 +459,36 @@ jobs:
           TAG: ${{ needs.prepare.outputs.tag }}
           VERSION: ${{ needs.prepare.outputs.version }}
           SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+          VISIBILITY: ${{ inputs.draft && '--draft' || '--latest' }}
         run: |
           set -euo pipefail
           rm -f release-assets/builder-debug.yml
+          name="$(node fork/brand.ts name)"
+          slug="$(node fork/brand.ts slug)"
           ls -la release-assets
           cat > notes.md <<EOF
-          **J4 Code is an unofficial fork** built from the [T3 Code](https://github.com/pingdotgg/t3code) source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
+          **${name} is an unofficial fork** built from the [T3 Code](https://github.com/pingdotgg/t3code) source code. It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
           Built from ${GITHUB_REPOSITORY}@${SOURCE_SHA}.
 
           ### Install
-          - **macOS (Apple Silicon):** download the \`-arm64.zip\`, unzip it, and move J4 Code into Applications. The app is not notarized by Apple, so the first launch is blocked: open **System Settings → Privacy & Security** and click **Open Anyway** (or run \`xattr -dr com.apple.quarantine "/Applications/J4 Code.app"\`). This is needed only once.
+          - **macOS (Apple Silicon):** download the \`-arm64.zip\`, unzip it, and move ${name} into Applications. The app is not notarized by Apple, so the first launch is blocked: open **System Settings → Privacy & Security** and click **Open Anyway** (or run \`xattr -dr com.apple.quarantine "/Applications/${name}.app"\`). This is needed only once.
           - **Linux:** download the \`.AppImage\` for your architecture, \`chmod +x\` it, and run it.
-          - **Headless server (Linux):** download the \`t3-…-linux-<arch>.tar.gz\`, unpack it, and run \`./t3 service install\`. Update it later from a connected J4 Code app, or with \`t3 update\`.
-          - **Android:** install the \`J4-Code-…-android-arm64.apk\` (allow installs from your browser when asked). For updates, add \`https://github.com/${GITHUB_REPOSITORY}\` in [Obtainium](https://obtainium.imranr.dev).
-          - **iPhone / iPad:** install [SideStore](https://sidestore.io), then add the source \`https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/sidestore-source.json\` and install J4 Code from it. SideStore signs it with your Apple ID and renews it every 7 days.
+          - **Headless server (Linux):** download the \`t3-…-linux-<arch>.tar.gz\`, unpack it, and run \`./t3 service install\`. Update it later from a connected ${name} app, or with \`t3 update\`.
+          - **Android:** install the \`${slug}-…-android-arm64.apk\` (allow installs from your browser when asked). For updates, add \`https://github.com/${GITHUB_REPOSITORY}\` in [Obtainium](https://obtainium.imranr.dev).
+          - **iPhone / iPad:** install [SideStore](https://sidestore.io), then add the source \`https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/sidestore-source.json\` and install ${name} from it. SideStore signs it with your Apple ID and renews it every 7 days.
 
           Installed desktop apps download and install later releases on their own; Obtainium and SideStore update the mobile apps.
           EOF
           # A re-run of failed jobs publishes into the release an earlier attempt created.
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md --latest
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md "$VISIBILITY"
           else
             gh release create "$TAG" release-assets/* \
               --repo "$GITHUB_REPOSITORY" \
               --verify-tag \
-              --title "J4 Code $VERSION" \
+              --title "$name $VERSION" \
               --notes-file notes.md \
-              --latest
+              "$VISIBILITY"
           fi

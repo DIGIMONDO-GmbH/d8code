@@ -42,7 +42,7 @@ export const JiraAgentWebhookMode = Schema.Literals(["none", "registered", "manu
 export type JiraAgentWebhookMode = typeof JiraAgentWebhookMode.Type;
 
 export const JiraAgentWebhook = Schema.Struct({
-  /** `registered`: J4 created it in Jira. `manual`: an admin pasted the values. `none`: polling only. */
+  /** `registered`: D8 Code created it in Jira. `manual`: an admin pasted the values. `none`: polling only. */
   mode: JiraAgentWebhookMode,
   /** Path under the public base URL, token included; null until one is minted. */
   hookPath: Schema.NullOr(Schema.String),
@@ -52,7 +52,7 @@ export const JiraAgentWebhook = Schema.Struct({
   registered: Schema.Boolean,
   /** The public URL changed since the webhook was set up; update it in Jira. */
   publicUrlChanged: Schema.Boolean,
-  /** The account holds global ADMINISTER, so J4 can register the webhook itself. */
+  /** The account holds global ADMINISTER, so D8 Code can register the webhook itself. */
   canRegister: Schema.NullOr(Schema.Boolean),
   lastDeliveryAt: Schema.NullOr(IsoDateTime),
 });
@@ -68,7 +68,7 @@ export const JiraAgentAccount = Schema.Struct({
   site: TrimmedNonEmptyString,
   /** Base URL of the site, for issue links. */
   siteUrl: Schema.NullOr(Schema.String),
-  /** Only used by J4: assignment and @mentions start work. Shared: labels and `/j4` only. */
+  /** Only used by D8 Code: assignment and @mentions start work. Shared: labels and `/j4` only. */
   botOnly: Schema.Boolean,
   status: JiraAgentAccountStatus,
   webhook: JiraAgentWebhook,
@@ -89,7 +89,7 @@ export const JiraAgentProjectRoute = Schema.Struct({
   projectKey: TrimmedNonEmptyString,
   projectName: Schema.String,
   enabled: Schema.Boolean,
-  /** The J4 project work runs in; null uses the issue tracker's project binding. */
+  /** The D8 Code project work runs in; null uses the issue tracker's project binding. */
   projectId: Schema.NullOr(ProjectId),
   /** Null starts a chat; a pipeline id starts that pipeline by default. */
   defaultPipelineId: Schema.NullOr(PipelineId),
@@ -221,7 +221,7 @@ export type JiraAgentAccountInput = typeof JiraAgentAccountInput.Type;
 export const JiraAgentSetEnabledInput = Schema.Struct({ enabled: Schema.Boolean });
 export type JiraAgentSetEnabledInput = typeof JiraAgentSetEnabledInput.Type;
 
-/** What an admin pastes into Jira's webhook form when J4 cannot register it. */
+/** What an admin pastes into Jira's webhook form when D8 Code cannot register it. */
 export const JiraAgentWebhookValues = Schema.Struct({
   name: Schema.String,
   url: Schema.String,

@@ -65,7 +65,7 @@ export function LinearAgentWizard({
       <WizardPopup size="wide">
         <WizardHeader
           title={gt`Set up the Linear agent`}
-          description={gt`Let people mention or assign J4 in Linear and watch it work there.`}
+          description={gt`Let people mention or assign D8 Code in Linear and watch it work there.`}
         >
           <WizardSteps
             steps={LINEAR_AGENT_WIZARD_STEPS.map((id) => linearAgentWizardStepLabel(id, m))}

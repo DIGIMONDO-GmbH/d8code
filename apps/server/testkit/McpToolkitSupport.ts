@@ -170,7 +170,7 @@ const layerLaunch = ThreadLaunch.layer.pipe(Layer.provideMerge(layerProjectOrche
  */
 export const layerMcpToolkitSupport = ScheduledTaskService.layer.pipe(
   Layer.provideMerge(layerLaunch),
-  // J4 Code's services, never called unless a test provides its own before this layer.
+  // D8 Code's services, never called unless a test provides its own before this layer.
   /* oxlint-disable t3code/no-mock-soup-in-tests -- fork services the shared graph only needs to build */
   Layer.provideMerge(
     Layer.mergeAll(

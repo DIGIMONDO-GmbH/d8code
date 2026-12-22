@@ -86,18 +86,18 @@ describe("comment texts", () => {
     assert.isTrue(spec.mention);
     assert.include(spec.markdown, "1. Review\n2. Chat instead");
     assert.include(spec.markdown, "Reply with the number");
-    assert.include(spec.markdown, "[Open in J4 Code](https://j4.example.com/t/1)");
+    assert.include(spec.markdown, "[Open in D8 Code](https://j4.example.com/t/1)");
   });
 
   it("cuts a final answer at 8,000 characters and keeps the J4 link", () => {
     const spec = finalSpec("x".repeat(FINAL_LIMIT * 2), "https://j4.example.com/t/1");
     assert.isBelow(spec.markdown.length, FINAL_LIMIT + 200);
-    assert.include(spec.markdown, "[Open in J4 Code](https://j4.example.com/t/1)");
+    assert.include(spec.markdown, "[Open in D8 Code](https://j4.example.com/t/1)");
   });
 
   it("writes error and stop comments under the J4 header", () => {
     assert.include(errorSpec("It broke.", null).markdown, "It broke.");
-    assert.isTrue(stoppedSpec("Stopped from Jira.").markdown.startsWith("**J4 Code**"));
+    assert.isTrue(stoppedSpec("Stopped from Jira.").markdown.startsWith("**D8 Code**"));
     assert.isFalse(infoSpec("Hello").mention);
   });
 

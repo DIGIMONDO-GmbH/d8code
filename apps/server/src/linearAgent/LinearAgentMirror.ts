@@ -1,5 +1,5 @@
 /**
- * Mirrors J4 thread and pipeline state to the Linear sessions that started them. Domain events
+ * Mirrors D8 Code thread and pipeline state to the Linear sessions that started them. Domain events
  * and pipeline run changes mark a session dirty, a one-second tick reconciles the dirty ones, and
  * a 30 second sweep (and a pass at startup) catches whatever an event missed. Every write carries
  * a mirror key, so a restart that replays old state writes nothing twice.
@@ -228,7 +228,7 @@ const make = Effect.gen(function* () {
     );
   });
 
-  /** Unlinking the issue in J4 ends the session: one final response, then no more mirroring. */
+  /** Unlinking the issue in D8 Code ends the session: one final response, then no more mirroring. */
   const endIfUnlinked = Effect.fn("LinearAgentMirror.endIfUnlinked")(function* (
     session: SessionRow,
     issueLinked: boolean,
@@ -240,7 +240,7 @@ const make = Effect.gen(function* () {
       (session.origin === "attached" &&
         !(yield* store.isMirrored(session.sessionId, LinearAgentSessions.OPENING_KEY)));
     if (!wasLinked) return false;
-    yield* outbox.activity(session.sessionId, response("Unlinked in J4 Code"), "unlinked");
+    yield* outbox.activity(session.sessionId, response("Unlinked in D8 Code"), "unlinked");
     yield* patch(session.sessionId, { state: "ended", pending: [] });
     return true;
   });
@@ -344,7 +344,7 @@ const make = Effect.gen(function* () {
       if (mirror.currentWork !== null) currentWork = mirror.currentWork;
     }
 
-    // A pause the user set in J4 Code is theirs to lift, so it asks nothing here.
+    // A pause the user set in D8 Code is theirs to lift, so it asks nothing here.
     if (run.status === "paused" && run.pauseReason !== null && !run.pausedByUser) {
       const index = run.currentStepIndex;
       const attempt = run.steps[index]?.attempt ?? 0;
@@ -366,7 +366,7 @@ const make = Effect.gen(function* () {
         state: "awaiting-input",
       });
     }
-    // Answered in J4 first: the run moved on while Linear still waits on the old question.
+    // Answered in D8 Code first: the run moved on while Linear still waits on the old question.
     const stillWaiting = (waiting: PendingElicitation) =>
       run.status === "paused" &&
       !run.pausedByUser &&
@@ -379,7 +379,7 @@ const make = Effect.gen(function* () {
       const attempt = run.steps[waiting.stepIndex ?? 0]?.attempt ?? 0;
       ops.push({
         key: `answered:${waiting.kind}:${run.id}:${waiting.stepIndex}:${attempt}`,
-        activity: thought("Answered in J4 Code"),
+        activity: thought("Answered in D8 Code"),
       });
     }
 
@@ -414,7 +414,7 @@ const make = Effect.gen(function* () {
       if (written) yield* patch(sessionId, { state: "done", pending: [] });
     } else if (run.status === "cancelled") {
       const key = `stopped:run:${run.id}`;
-      const written = yield* outbox.activity(sessionId, response("Stopped from J4 Code"), key);
+      const written = yield* outbox.activity(sessionId, response("Stopped from D8 Code"), key);
       keys.add(key);
       if (written) yield* patch(sessionId, { state: "stopped", pending: [] });
     } else {
@@ -449,7 +449,7 @@ const make = Effect.gen(function* () {
   });
 
   /**
-   * Points "Open in J4 Code" at the current address. Set at launch it can be missing (no address
+   * Points "Open in D8 Code" at the current address. Set at launch it can be missing (no address
    * yet) or dead (the address changed), so each address is sent once while the session is active.
    */
   const syncOpenUrl = Effect.fn("LinearAgentMirror.syncOpenUrl")(function* (session: SessionRow) {
@@ -470,7 +470,7 @@ const make = Effect.gen(function* () {
     const key = `open:${latest.seq + 1}:${url}`;
     // `set` replaces the whole list, so the pull requests already added go with it.
     const set = [
-      { label: "Open in J4 Code", url },
+      { label: "Open in D8 Code", url },
       ...session.prUrls.map((pr) => ({ label: "Pull request", url: pr })),
     ];
     yield* outbox.externalUrls(session.sessionId, { set }, key);

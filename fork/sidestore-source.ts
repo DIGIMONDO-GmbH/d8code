@@ -1,7 +1,7 @@
 // oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-console, effecttsgo/global-date -- Release script run by plain Node in CI, with no Effect runtime.
 // Writes the SideStore (AltStore format) source for a release's .ipa files. Users add
 //   https://github.com/<repo>/releases/latest/download/sidestore-source.json
-// once; SideStore then installs and updates J4 Code and J4 Code Nitro from each release.
+// once; SideStore then installs and updates the app and its Nitro client from each release.
 //
 // Usage: node fork/sidestore-source.ts <repo> <tag> <out.json> [--previous <source.json>]
 //          [<ios-info.json> <ipa>]...
@@ -11,6 +11,8 @@
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
+
+import { BRAND } from "./brand.ts";
 
 const USAGE =
   "usage: node fork/sidestore-source.ts <repo> <tag> <out> [--previous <source.json>] [<ios-info.json> <ipa>]...";
@@ -26,21 +28,21 @@ for (let index = 0; index < rest.length; index += 2) {
 }
 
 const iconUrl = (file: string) =>
-  `https://raw.githubusercontent.com/${repo}/${tag}/fork/branding/${file}`;
-const DISCLAIMER = `Built from github.com/${repo}. J4 Code is an unofficial fork of T3 Code and is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.`;
+  `https://raw.githubusercontent.com/${repo}/${tag}/fork/branding/${BRAND.assets}/${file}`;
+const DISCLAIMER = `Built from github.com/${repo}. ${BRAND.name} is an unofficial fork of T3 Code and is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.`;
 // Keyed by bundle id; the rest of each entry comes from the build.
 const APPS: Record<
   string,
   { readonly subtitle: string; readonly about: string; readonly icon: string }
 > = {
-  "de.digimondo.j4code": {
+  [BRAND.appId]: {
     subtitle: "Coding agents on your own machines",
     about: DISCLAIMER,
     icon: "ios-1024.png",
   },
-  "de.digimondo.j4code.nitro": {
-    subtitle: "J4 Code on Nitro UI, a native renderer",
-    about: `The Nitro UI client of J4 Code. It pairs with your computers by link over your network or Tailscale; it has no T3 Connect. ${DISCLAIMER}`,
+  [`${BRAND.appId}.nitro`]: {
+    subtitle: `${BRAND.name} on Nitro UI, a native renderer`,
+    about: `The Nitro UI client of ${BRAND.name}. It pairs with your computers by link over your network or Tailscale; it has no T3 Connect. ${DISCLAIMER}`,
     icon: "nitro-ios-1024.png",
   },
 };
@@ -59,7 +61,7 @@ function appEntry({ infoPath, ipaPath }: (typeof builds)[number]) {
   return {
     name,
     bundleIdentifier: bundleId,
-    developerName: "J4 Code (unofficial T3 Code fork)",
+    developerName: `${BRAND.name} (unofficial T3 Code fork)`,
     subtitle: app.subtitle,
     localizedDescription: app.about,
     iconURL: iconUrl(app.icon),
@@ -90,16 +92,16 @@ if (previousPath !== undefined && NodeFS.existsSync(previousPath)) {
 }
 if (apps.length === 0)
   throw new Error("sidestore-source: no app was built and no source came before");
-// Ordered like APPS, so J4 Code stays first.
+// Ordered like APPS, so the main app stays first.
 const order = Object.keys(APPS);
 apps.sort(
   (a, b) => order.indexOf(String(a.bundleIdentifier)) - order.indexOf(String(b.bundleIdentifier)),
 );
 
 const source = {
-  name: "J4 Code",
+  name: BRAND.name,
   // Fixed: SideStore treats a source with another identifier as a different source.
-  identifier: "de.digimondo.j4code.source",
+  identifier: `${BRAND.appId}.source`,
   subtitle: "Unofficial builds of the T3 Code fork",
   sourceURL: `https://github.com/${repo}/releases/latest/download/sidestore-source.json`,
   iconURL: iconUrl("ios-1024.png"),

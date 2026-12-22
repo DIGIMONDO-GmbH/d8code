@@ -147,7 +147,7 @@ export function useLinearAgentWorkspaceActions(
   };
 
   const confirmDisconnect = async (workspace: LinearAgentInstall) => {
-    const message = gt`Disconnect ${{ workspace: workspace.organizationName }}?\nThis revokes J4's access to the workspace, ends its active Linear sessions and deletes its team routes.`;
+    const message = gt`Disconnect ${{ workspace: workspace.organizationName }}?\nThis revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes.`;
     const confirmed =
       (await requestConfirmDialog(message, { variant: "destructive" })) ?? window.confirm(message);
     if (!confirmed) return;

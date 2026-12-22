@@ -11,7 +11,7 @@ export const memoryStore = JiraAgentStore.layer.pipe(
 
 export const accountRow = (overrides: Partial<AgentAccountRow> = {}): AgentAccountRow => ({
   accountId: null,
-  displayName: "J4 Bot",
+  displayName: "D8 Code Bot",
   jiraUserId: "bot-1",
   jiraUserName: null,
   jiraUserKey: null,

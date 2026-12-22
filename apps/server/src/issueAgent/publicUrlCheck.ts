@@ -15,7 +15,7 @@ const PING_MAX_BYTES = 4_096;
 const PingBody = Schema.Struct({ proof: Schema.String });
 const decodePing = Schema.decodeUnknownOption(Schema.fromJsonString(PingBody));
 
-// Per process: another J4 server behind the same tunnel cannot answer for this one.
+// Per process: another D8 Code server behind the same tunnel cannot answer for this one.
 const PING_KEY = NodeCrypto.randomBytes(32);
 
 /** What this server answers to a self-test nonce. */

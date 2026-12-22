@@ -33,7 +33,7 @@ export function trimNonEmpty(value: string | undefined): string | null {
   return value?.trim() || null;
 }
 
-// J4 Code ships without T3 Connect: ignore VITE_* and the desktop bridge so every Connect surface stays hidden.
+// D8 Code ships without T3 Connect: ignore VITE_* and the desktop bridge so every Connect surface stays hidden.
 function resolveConnectConfig() {
   return { clerkPublishableKey: null, clerkJwtTemplate: null, relayUrl: null };
 }

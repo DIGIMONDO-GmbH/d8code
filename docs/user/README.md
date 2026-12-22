@@ -58,7 +58,7 @@ T3 Code is an open-source control plane for coding agents. It gives the coding a
 - [Activity log](./activity-log.md) — Inspecting tool calls, hiding work logs / Zen mode, and screen reader announcements.
 - [Subagents and delegation](./subagents.md) — Parallel T3-delegated and provider-native subagents.
 - [Pipelines](./pipelines.md) — Saved chains of agent steps across providers, each feeding the next.
-- [Linear agent](./linear-agent.md) — Assign or @mention J4 Code in Linear to start a chat or pipeline and follow it in the issue.
+- [Linear agent](./linear-agent.md) — Assign or @mention D8 Code in Linear to start a chat or pipeline and follow it in the issue.
 - [Jira agent](./jira-agent.md) — Assign, label or `/j4`-comment a Jira issue to start a chat or pipeline and follow it in the issue.
 - [Voice updates](./voice-updates.md) — Let an agent say a short line out loud on the device you used last, per chat.
 - [Context in portable handoffs](./portable-handoffs.md) — How conversation context transfers across provider switches and forks.

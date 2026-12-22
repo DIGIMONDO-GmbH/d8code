@@ -75,14 +75,14 @@ describe("which run outcome ends the session", () => {
       name: "a failed run reports an error",
       runs: [run("r1", 1, "failed")],
       items: [],
-      activities: [["error", "The run failed. See the thread in J4 Code for details."]],
+      activities: [["error", "The run failed. See the thread in D8 Code for details."]],
       states: ["error"],
     },
     {
       name: "an interrupted run was stopped from J4",
       runs: [run("r1", 1, "interrupted")],
       items: [],
-      activities: [["response", "Stopped from J4 Code"]],
+      activities: [["response", "Stopped from D8 Code"]],
       states: ["stopped"],
     },
     {
@@ -177,7 +177,7 @@ describe("what a J4 user message adds", () => {
     );
     assert.deepStrictEqual(
       ops.map((op) => [op.key, op.activity?.content["body"]]),
-      [["item:m-typed", "**From J4 Code:**\n\nAlso check the tests"]],
+      [["item:m-typed", "**From D8 Code:**\n\nAlso check the tests"]],
     );
   });
 
