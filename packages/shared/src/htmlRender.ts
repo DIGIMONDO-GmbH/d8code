@@ -24,6 +24,7 @@ import {
   escape,
   nativeOpenImage,
   filePreviewScroll,
+  fullscreenLayout,
 } from "./htmlRender/assets.generated.ts";
 import { graphemeCutIndex } from "./String.ts";
 
@@ -295,8 +296,11 @@ export const HTML_RENDER_LAYOUT_GUIDE = [
 
 export const HTML_RENDER_FULLSCREEN_PARAM = "t3-fullscreen";
 
-// Served with the fullscreen document so previously published pages get the bridge too.
-export const HTML_RENDER_ESCAPE_SCRIPT = `<script>${escape}</script>`;
+// Served with the fullscreen document so previously published pages get the layout and bridge too.
+export const HTML_RENDER_ESCAPE_SCRIPT = `<script>${fullscreenLayout}</script><script>${escape}</script>`;
+
+/** Gives a render that fills a native WebView the web viewer's fullscreen layout. */
+export const HTML_RENDER_NATIVE_FULLSCREEN_SCRIPT = `${fullscreenLayout}true;`;
 
 export function readHtmlRenderContentHeight(data: unknown): number | undefined {
   if (typeof data !== "object" || data === null) return undefined;
