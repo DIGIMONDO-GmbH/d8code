@@ -382,6 +382,6 @@ const sessionCommand = Command.make("session").pipe(
 
 export const authCommand = Command.make("auth").pipe(
   Command.withDescription("Manage the local auth control plane for headless deployments."),
-  // `connect-device` is not listed: J4 Code ships without T3 Connect.
+  // `connect-device` is not listed: D8 Code ships without T3 Connect.
   Command.withSubcommands([pairingCommand, sessionCommand]),
 );

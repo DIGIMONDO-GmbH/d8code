@@ -310,7 +310,7 @@ const layerPeersAndHandoff = Layer.mergeAll(
   ThreadIssueService.layer,
 ).pipe(Layer.provideMerge(layerPeerForwarding));
 
-// J4 Code's services: registration only stores tool definitions, so these are never called.
+// D8 Code's services: registration only stores tool definitions, so these are never called.
 /* oxlint-disable t3code/no-mock-soup-in-tests -- never called while tools register */
 const layerForkServices = Layer.mergeAll(
   Layer.mock(PipelineService.PipelineService)({}),

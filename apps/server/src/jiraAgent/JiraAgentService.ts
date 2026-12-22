@@ -613,7 +613,7 @@ const make = Effect.gen(function* () {
     return {
       publicUrl,
       input: {
-        name: `J4 Code agent (${hostName()})`,
+        name: `D8 Code agent (${hostName()})`,
         url: `${publicUrl}${hookPathOf(token)}`,
         events: [...JIRA_AGENT_WEBHOOK_EVENTS],
         jql: webhookJql(routes.map((route) => route.projectKey)),

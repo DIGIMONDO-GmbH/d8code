@@ -99,7 +99,7 @@ const webhookLine = (account: Account) => {
   const hook = account.webhook;
   switch (hook.mode) {
     case "registered":
-      return `webhook registered by J4${hook.registered ? "" : " (not found in Jira, register it again)"}`;
+      return `webhook registered by D8 Code${hook.registered ? "" : " (not found in Jira, register it again)"}`;
     case "manual":
       return "webhook set up by hand";
     case "none":
@@ -158,7 +158,7 @@ export function formatStatus(
     lines.push(
       `  ${account.displayName} on ${account.site}: ${
         account.status === "connected" ? "Connected" : "Needs reconnect"
-      }; ${account.botOnly ? "only used by J4" : "shared account"}; ${webhookLine(account)}`,
+      }; ${account.botOnly ? "only used by D8 Code" : "shared account"}; ${webhookLine(account)}`,
     );
     if (account.status === "needs-reconnect") {
       lines.push(
@@ -169,7 +169,7 @@ export function formatStatus(
       lines.push(
         `    The public URL changed. ${
           account.webhook.mode === "registered"
-            ? "J4 updates the registered webhook when the server is running."
+            ? "D8 Code updates the registered webhook when the server is running."
             : "Update the webhook URL in Jira (`t3 jira setup` shows the values)."
         }`,
       );
@@ -356,7 +356,7 @@ const accountStep = Effect.fn("cli.jira.accountStep")(function* (api: JiraApi, s
     });
   }
   const chosen = yield* askChoice(
-    "Which saved Jira account does J4 act as?",
+    "Which saved Jira account does D8 Code act as?",
     usable.map((account) => ({
       title: `${account.displayName} on ${account.site}${account.selected ? " (already set up)" : ""}`,
       value: account,
@@ -364,7 +364,7 @@ const accountStep = Effect.fn("cli.jira.accountStep")(function* (api: JiraApi, s
   );
   const existing = status.accounts.find((account) => account.accountId === chosen.accountId);
   const botOnly = yield* askYesNo(
-    "Is this account only used by J4? (yes: assigning an issue or @mentioning it starts work; no: only the j4 label and /j4 comments do)",
+    "Is this account only used by D8 Code? (yes: assigning an issue or @mentioning it starts work; no: only the j4 label and /j4 comments do)",
     existing?.botOnly ?? false,
   );
   let next = yield* api.selectAccount(chosen.accountId, botOnly);
@@ -402,7 +402,7 @@ const webhookStep = Effect.fn("cli.jira.webhookStep")(function* (
   yield* Console.log(formatPublicUrlCheck(check));
   const fresh = yield* api.status;
   const choice = yield* askChoice(
-    "Webhook: Jira tells J4 about new work immediately; polling alone is slower and misses comment-only starts on new issues.",
+    "Webhook: Jira tells D8 Code about new work immediately; polling alone is slower and misses comment-only starts on new issues.",
     [
       { title: "Register it for me (needs Jira admin rights)", value: "register" as const },
       { title: "Show values to paste into Jira", value: "show" as const },
@@ -493,12 +493,12 @@ const routeStep = Effect.fn("cli.jira.routeStep")(function* (
       continue;
     }
     const enabled = yield* askYesNo(
-      `Let J4 work on ${project.key} (${project.name})?`,
+      `Let D8 Code work on ${project.key} (${project.name})?`,
       existing?.enabled ?? false,
     );
     if (!enabled && existing === undefined) continue;
     const projectId = enabled
-      ? yield* askChoice("J4 project", [
+      ? yield* askChoice("D8 Code project", [
           { title: "From issue tracker binding", value: null },
           ...projects.map((p) => ({ title: p.title, value: p.id })),
         ])

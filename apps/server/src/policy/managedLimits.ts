@@ -74,7 +74,7 @@ export const allowsRemoteClients = (policy: PolicyDocument) =>
   allowsAuthPolicy(policy, "remote-reachable");
 
 /**
- * J4 Code ships without T3 Connect, so this is false in every build. It is the chokepoint that
+ * D8 Code ships without T3 Connect, so this is false in every build. It is the chokepoint that
  * keeps CloudLink, the managed endpoint runtime and the relay client switched off at every layer.
  */
 export const allowsConnect = (policy: PolicyDocument) =>

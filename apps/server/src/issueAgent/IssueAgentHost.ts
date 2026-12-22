@@ -453,7 +453,7 @@ export const makeIssueAgentHost = Effect.fn("IssueAgentHost.make")(function* (
     }).selection;
     if (modelSelection === null || modelSelection === undefined) {
       return yield* hostError(
-        `Project ${project.value.title} has no default model. Pick one in J4 Code settings.`,
+        `Project ${project.value.title} has no default model. Pick one in D8 Code settings.`,
       );
     }
     const runtimeMode = yield* clampRuntimeMode(projectSettings, request.runtimeMode);

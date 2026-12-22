@@ -71,7 +71,7 @@ export function JiraAgentWizard({
       <WizardPopup size="wide">
         <WizardHeader
           title={gt`Set up the Jira agent`}
-          description={gt`Let people assign, label or comment on Jira issues to hand work to J4 and watch it there.`}
+          description={gt`Let people assign, label or comment on Jira issues to hand work to D8 Code and watch it there.`}
         >
           <WizardSteps
             steps={JIRA_AGENT_WIZARD_STEPS.map((id) => jiraAgentWizardStepLabel(id, m))}

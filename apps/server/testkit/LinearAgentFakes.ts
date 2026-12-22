@@ -36,7 +36,7 @@ export interface FakeState {
   runs: Map<string, PipelineRun>;
   threads: Map<string, LinearAgentHost.HostThreadSnapshot>;
   launchError: string | null;
-  /** The public address "Open in J4 Code" links use; null when there is none. */
+  /** The public address "Open in D8 Code" links use; null when there is none. */
   publicUrl: string | null;
   /** Runs while `createSessionOnIssue` is answering, such as the webhook that beats the answer. */
   duringCreateSession: ((sessionId: string) => Effect.Effect<void>) | null;
@@ -327,7 +327,7 @@ export const seedOrganization = Effect.fn("LinearAgentFakes.seedOrganization")(f
     organizationName: `Org ${organizationId}`,
     urlKey: organizationId,
     appUserId: `app-${organizationId}`,
-    appUserName: "J4 Code",
+    appUserName: "D8 Code",
     scopes: [],
     status: "connected",
     installedAt: "1970-01-01T00:00:00.000Z",

@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Builds the rebranded J4 Code Android app (arm64 release APK) and signs it with the fork's key.
+# Builds the rebranded Android app (arm64 release APK) and signs it with the fork's key.
 # Android installs an update only when it is signed with the same key as the installed app, so
 # losing the keystore means every user must uninstall once.
 #
 # Usage: fork/build-android.sh <version> <version-code> <out-dir>
-# Env:   J4_ANDROID_KEYSTORE (base64 PKCS12, alias j4code), J4_ANDROID_KEYSTORE_PASSWORD, ANDROID_HOME
+# Env:   J4_ANDROID_KEYSTORE (base64 PKCS12, alias j4code), J4_ANDROID_KEYSTORE_PASSWORD, ANDROID_HOME,
+#        GITHUB_REPOSITORY (picks the brand)
 set -euo pipefail
 
 version="$1"
 version_code="$2"
+slug="$(node "$(dirname "$0")/brand.ts" slug)"
 mkdir -p "$3"
 out="$(cd "$3" && pwd)"
 
@@ -43,7 +45,7 @@ work="$(mktemp -d "${RUNNER_TEMP:-/tmp}/j4-android.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 printf '%s' "$J4_ANDROID_KEYSTORE" | base64 --decode > "$work/release.keystore"
 build_tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-apk="$out/J4-Code-$version-android-arm64.apk"
+apk="$out/$slug-$version-android-arm64.apk"
 # The template signs release builds with the debug key; apksigner replaces that signature.
 "$build_tools/apksigner" sign \
   --ks "$work/release.keystore" --ks-key-alias j4code \

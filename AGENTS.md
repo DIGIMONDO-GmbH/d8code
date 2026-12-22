@@ -6,7 +6,7 @@ You can think of T3 Code as an open source "bring-your-own-subscription" alterna
 
 ## This is a fork
 
-This repository is J4 Code, a fork of T3 Code. Branch from `main` and open pull requests into `main` of `DIGIMONDO-GmbH/j4code`, never upstream. A weekly GitHub Action merges upstream into `main`, so keep changes to upstream's files small and never give a fork table a numbered migration. Changes here don't need to land in `apps/mobile-nitro`, whatever the parity rules below say. Before you branch, commit, or open a pull request, read [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
+This repository is D8 Code, a fork of T3 Code. Branch from `main` and open pull requests into `main` of `DIGIMONDO-GmbH/d8code`, never upstream. A weekly GitHub Action merges upstream into `main`, so keep changes to upstream's files small and never give a fork table a numbered migration. Changes here don't need to land in `apps/mobile-nitro`, whatever the parity rules below say. Before you branch, commit, or open a pull request, read [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## What makes T3 Code special?
 

@@ -1,5 +1,5 @@
 /**
- * Attaches a J4 thread the agent did not start to a Linear session on its linked issue; the
+ * Attaches a D8 Code thread the agent did not start to a Linear session on its linked issue; the
  * mirror then posts the history. The `created` webhook of that session may beat the creating call,
  * so an intent saved first tells it to adopt the thread, not launch work.
  */

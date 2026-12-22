@@ -1,4 +1,4 @@
-/** Pure mapping from J4 thread and pipeline state to Linear agent activities. */
+/** Pure mapping from D8 Code thread and pipeline state to Linear agent activities. */
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A stable activity id is a hash of session and sequence.
 import * as NodeCrypto from "node:crypto";
 import type {
@@ -12,7 +12,7 @@ import type { AgentPlanItem } from "@t3tools/issue-tracker-linear/server/LinearA
 import type { PendingElicitation } from "./LinearAgentStore.ts";
 
 // oxlint-disable-next-line t3code/no-em-dash-copy -- The brief fixes this exact text for Linear.
-const TRUNCATION_NOTE = "… (truncated — full transcript in J4 Code)";
+const TRUNCATION_NOTE = "… (truncated — full transcript in D8 Code)";
 const LIMITS = { parameter: 300, result: 2_000, thought: 2_000, response: 20_000 } as const;
 
 function truncate(text: string, max: number): string {

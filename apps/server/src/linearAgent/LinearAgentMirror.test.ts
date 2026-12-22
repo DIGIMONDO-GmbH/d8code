@@ -107,7 +107,7 @@ it.effect("writes each thread activity once, also across a restart", () => {
         row.payload.kind === "externalUrls" ? [row.payload.set ?? row.payload.added] : [],
       );
     assert.deepStrictEqual(links(), [
-      [{ label: "Open in J4 Code", url: "https://j4.example.com/env-1/thread-1" }],
+      [{ label: "Open in D8 Code", url: "https://j4.example.com/env-1/thread-1" }],
       [{ label: "Pull request", url: "https://github.com/a/b/pull/7" }],
     ]);
     const afterFirst = yield* store.getSession("s1");
@@ -125,7 +125,7 @@ it.effect("writes each thread activity once, also across a restart", () => {
     yield* reconcileAfterRestart("s1");
     assert.deepStrictEqual(links().slice(2), [
       [
-        { label: "Open in J4 Code", url: "https://two.example.com/env-1/thread-1" },
+        { label: "Open in D8 Code", url: "https://two.example.com/env-1/thread-1" },
         { label: "Pull request", url: "https://github.com/a/b/pull/7" },
       ],
     ]);
@@ -135,7 +135,7 @@ it.effect("writes each thread activity once, also across a restart", () => {
     yield* reconcileAfterRestart("s1");
     assert.deepStrictEqual(links().slice(3), [
       [
-        { label: "Open in J4 Code", url: "https://j4.example.com/env-1/thread-1" },
+        { label: "Open in D8 Code", url: "https://j4.example.com/env-1/thread-1" },
         { label: "Pull request", url: "https://github.com/a/b/pull/7" },
       ],
     ]);
@@ -151,7 +151,7 @@ it.effect("writes each thread activity once, also across a restart", () => {
     const notes = activities(state)
       .filter((a) => a.content["type"] === "thought")
       .map((a) => a.content["body"]);
-    assert.deepStrictEqual(notes, ["Thinking it over", "Answered in J4 Code"]);
+    assert.deepStrictEqual(notes, ["Thinking it over", "Answered in D8 Code"]);
     const cleared = yield* store.getSession("s1");
     assert.strictEqual(cleared?.pending.length, 0);
     assert.strictEqual(cleared?.state, "working");
@@ -174,7 +174,7 @@ it.effect("writes each thread activity once, also across a restart", () => {
       activities(state)
         .filter((a) => a.content["type"] === "response")
         .map((a) => a.content["body"]),
-      ["Unlinked in J4 Code"],
+      ["Unlinked in D8 Code"],
     );
     assert.notInclude(
       activities(state).map((a) => a.content["body"]),
@@ -413,7 +413,7 @@ describe("a new run in a finished chat session", () => {
         }),
       );
       assert.strictEqual((yield* store.getSession("s1"))?.state, "ended");
-      assert.deepStrictEqual(bodies(state), ["Answer one", "Unlinked in J4 Code"]);
+      assert.deepStrictEqual(bodies(state), ["Answer one", "Unlinked in D8 Code"]);
     }).pipe(Effect.provide(inEnvironment(state)));
   });
 
@@ -434,7 +434,7 @@ describe("a new run in a finished chat session", () => {
         activities(state)
           .filter((a) => a.content["type"] === "response" && a.content["body"] !== "Answer one")
           .map((a) => a.content["body"]),
-        ["Unlinked in J4 Code"],
+        ["Unlinked in D8 Code"],
       );
     }).pipe(Effect.provide(inEnvironment(state)));
   });

@@ -2300,7 +2300,7 @@ function ScheduledTaskEditorForm({
                 <p className="text-xs text-muted-foreground">
                   {gt`Each request runs the prompt. Use ${{ bodyPath: "{{body.path}}" }}, ${{ headerName: "{{headers.name}}" }}, ${{ queryName: "{{query.name}}" }}, ${{ body: "{{body}}" }} or ${{ request: "{{request}}" }} in the prompt; only what it names reaches the agent.`}
                 </p>
-                {/* Only applies to deliveries a relay held while offline; J4 Code has no relay. */}
+                {/* Only applies to deliveries a relay held while offline; D8 Code has no relay. */}
                 {hasCloudPublicConfig() ? (
                   <Field
                     label={gt`Skip requests older than`}

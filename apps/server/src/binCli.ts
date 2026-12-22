@@ -321,7 +321,7 @@ function makeSubcommandEntries(
         "Investigate a T3 Code problem on this machine with Claude Code, Codex, or Antigravity, and help file a good issue.",
       load: () => import("./cli/triage.ts").then((m) => m.triageCommand),
     },
-    // `cloudEnabled` is a seam for the dormant Connect tests: J4 Code never turns it on.
+    // `cloudEnabled` is a seam for the dormant Connect tests: D8 Code never turns it on.
     ...(cloudEnabled
       ? [
           {

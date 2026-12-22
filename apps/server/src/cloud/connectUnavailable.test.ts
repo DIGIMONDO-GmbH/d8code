@@ -31,7 +31,7 @@ it("reports no Connect configuration with the relay variables set", async () => 
   }
 });
 
-it.effect("J4 Code never turns T3 Connect on, whatever the environment holds", () =>
+it.effect("D8 Code never turns T3 Connect on, whatever the environment holds", () =>
   Effect.gen(function* () {
     const provider = ConfigProvider.fromUnknown(connectEnvironment);
     const relay = yield* relayUrlConfig.pipe(

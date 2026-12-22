@@ -112,7 +112,7 @@ only commits. `main` stays as it was.
     `package.json`; mobile `SettingsNotificationsRouteScreen.tsx` (says push is unavailable),
     `SettingsScheduledTasksRouteScreen.tsx` (field removed), `useCanShareWithGuest.ts` and
     `state/thread-row-permissions-atom.ts` (guest links hidden), and
-    `widgets/agentActivityWidgetTimeline.ts` (no sign-in prompt). `apps/mobile-nitro` gets the same at release time (see J4 Code Nitro).
+    `widgets/agentActivityWidgetTimeline.ts` (no sign-in prompt). `apps/mobile-nitro` gets the same at release time (see D8 Code Nitro).
   - New fork code (keep): `apps/server/src/publicAccess/` (service, tunnel helpers),
     `cli/publicAccess.ts` (`t3 environment public-url` and `tunnel`, `t3 pair --local`),
     `packages/contracts/src/publicAccess.ts`, `packages/shared/src/publicUrl.ts`,
@@ -222,8 +222,8 @@ only commits. `main` stays as it was.
     search target, wizard host, indicators), each with the Jira component next to the Linear one.
   - i18n catalogs: as for the Linear agent.
 
-- **J4 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
-- **J4 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
+- **D8 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
+- **D8 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
   for builds by hand (releases don't build it), with patterns that fail when upstream moves what they match. After the
   merge, run `node fork/rebrand.ts source` in a throwaway worktree (never in the checkout you
   commit) and update every pattern that fails. If upstream adds a new T3 Connect entry point

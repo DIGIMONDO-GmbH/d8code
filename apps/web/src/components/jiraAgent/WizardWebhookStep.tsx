@@ -107,7 +107,7 @@ export function WizardWebhookStep({
     if (account.webhook.mode !== "none") {
       const message =
         account.webhook.mode === "registered"
-          ? gt`Switch to polling only?\nThis deletes the webhook J4 registered in Jira. The agent then sees new work only when it polls.`
+          ? gt`Switch to polling only?\nThis deletes the webhook D8 Code registered in Jira. The agent then sees new work only when it polls.`
           : gt`Switch to polling only?\nJ4 forgets the webhook's URL and secret, so the webhook added in Jira stops working. Delete it in Jira as well.`;
       if (!(await confirmJiraAgentDestructive(message))) return;
     }
@@ -125,7 +125,7 @@ export function WizardWebhookStep({
 
   const remove = async () => {
     if (!account) return;
-    const message = gt`Remove the webhook?\nThis deletes the webhook J4 registered in Jira. The agent keeps polling.`;
+    const message = gt`Remove the webhook?\nThis deletes the webhook D8 Code registered in Jira. The agent keeps polling.`;
     if (!(await confirmJiraAgentDestructive(message))) return;
     await run(
       "remove",
@@ -252,9 +252,9 @@ export function WizardWebhookStep({
                 <p className="text-xs text-muted-foreground">
                   <T>
                     In Jira, open System → WebHooks (Jira administrator) and create a webhook with
-                    these values. Jira must sign deliveries with the secret; J4 rejects unsigned
-                    ones. If your Jira Data Center version cannot sign webhooks, use Skip, polling
-                    only.
+                    these values. Jira must sign deliveries with the secret; D8 Code rejects
+                    unsigned ones. If your Jira Data Center version cannot sign webhooks, use Skip,
+                    polling only.
                   </T>
                 </p>
                 <CopyRow label={gt`Name`} value={values.name} />

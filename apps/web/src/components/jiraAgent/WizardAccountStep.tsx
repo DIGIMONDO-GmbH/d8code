@@ -112,8 +112,8 @@ export function WizardAccountStep({
     <div className="space-y-4 text-sm">
       <p className="text-muted-foreground">
         <T>
-          J4 acts in Jira as one of the Jira accounts saved under Issue trackers. Pick the account
-          it should use.
+          D8 Code acts in Jira as one of the Jira accounts saved under Issue trackers. Pick the
+          account it should use.
         </T>
       </p>
       {options.kind === "loading" ? <Skeleton className="h-16 w-full" /> : null}
@@ -166,11 +166,11 @@ export function WizardAccountStep({
         </RadioGroup>
       ) : null}
       {chosenOption ? (
-        <Field label={gt`Is this account only used by J4?`}>
+        <Field label={gt`Is this account only used by D8 Code?`}>
           <RadioGroup
             value={effectiveBotOnly === null ? "" : effectiveBotOnly ? "yes" : "no"}
             onValueChange={(value) => setBotOnly(value === "yes")}
-            aria-label={gt`Is this account only used by J4?`}
+            aria-label={gt`Is this account only used by D8 Code?`}
           >
             <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border/60 px-3 py-2">
               <Radio value="yes" className="mt-0.5" />

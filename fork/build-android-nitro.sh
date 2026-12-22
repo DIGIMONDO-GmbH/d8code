@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Builds the rebranded J4 Code Nitro Android app (apps/mobile-nitro, arm64 release APK) and signs
-# it with the fork's key, like build-android.sh does for J4 Code. Same key, different
+# Builds the rebranded Nitro Android app (apps/mobile-nitro, arm64 release APK) and signs
+# it with the fork's key, like build-android.sh does for the main app. Same key, different
 # applicationId, so the two apps install side by side.
 #
 # Usage: fork/build-android-nitro.sh <version> <version-code> <out-dir>
-# Env:   J4_ANDROID_KEYSTORE (base64 PKCS12, alias j4code), J4_ANDROID_KEYSTORE_PASSWORD, ANDROID_HOME
+# Env:   J4_ANDROID_KEYSTORE (base64 PKCS12, alias j4code), J4_ANDROID_KEYSTORE_PASSWORD, ANDROID_HOME,
+#        GITHUB_REPOSITORY (picks the brand)
 #        Bun on PATH (Nitro's CLI and bundler run on it).
 set -euo pipefail
 
@@ -19,6 +20,7 @@ if [[ -z "${J4_ANDROID_KEYSTORE:-}" || -z "${J4_ANDROID_KEYSTORE_PASSWORD:-}" ]]
 fi
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+slug="$(node "$root/fork/brand.ts" slug)"
 cd "$root"
 vp run --filter @t3tools/mobile-nitro prepare:native
 cd apps/mobile-nitro
@@ -38,7 +40,7 @@ work="$(mktemp -d "${RUNNER_TEMP:-/tmp}/j4-nitro-android.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 printf '%s' "$J4_ANDROID_KEYSTORE" | base64 --decode > "$work/release.keystore"
 build_tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-apk="$out/J4-Code-Nitro-$version-android-arm64.apk"
+apk="$out/$slug-Nitro-$version-android-arm64.apk"
 # The project signs release builds with its debug key; apksigner replaces that signature.
 "$build_tools/apksigner" sign \
   --ks "$work/release.keystore" --ks-key-alias j4code \

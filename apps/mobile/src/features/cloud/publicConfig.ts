@@ -55,7 +55,7 @@ function normalizeSecureUrl(value: unknown): string | null {
   }
 }
 
-// J4 Code ships without T3 Connect: app config is never read, so no Clerk/relay/tracing key can leak in.
+// D8 Code ships without T3 Connect: app config is never read, so no Clerk/relay/tracing key can leak in.
 export function resolveCloudPublicConfig(extra?: ExpoExtra) {
   return {
     clerk: {
