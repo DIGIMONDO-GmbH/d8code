@@ -44,6 +44,8 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerConfig from "../config.ts";
+import * as HubAccess from "../hub/HubAccess.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import * as EnvironmentAuthPolicy from "./EnvironmentAuthPolicy.ts";
 import * as PairingGrantStore from "./PairingGrantStore.ts";
 import * as ServerSecretStore from "./ServerSecretStore.ts";
@@ -671,7 +673,15 @@ export class EnvironmentAuth extends Context.Service<
     ) => Effect.Effect<string, ServerAuthInternalError>;
     readonly authenticateMcpClient: (
       request: HttpServerRequest.HttpServerRequest,
-    ) => Effect.Effect<McpClientSession, ServerAuthCredentialError | ServerAuthInternalError>;
+      /**
+       * A hub, and a hub member's link anywhere, gets nothing unless the caller opts in here and
+       * then asks `HubAccess.threadRead`. Only the linked-thread reads do.
+       */
+      options?: { readonly threadRead?: boolean },
+    ) => Effect.Effect<
+      McpClientSession,
+      ServerAuthCredentialError | ServerAuthInternalError | HubAccess.HubLinkRefusedError
+    >;
     /** Ends the MCP client session `token` belongs to. False when it is no live MCP client token. */
     readonly revokeMcpClientToken: (
       token: string,
@@ -879,6 +889,8 @@ export const make = Effect.gen(function* () {
   const descriptor = yield* policy.getDescriptor();
   const config = yield* ServerConfig.ServerConfig;
   const managedPolicy = yield* ManagedPolicy.ManagedPolicy;
+  const hubMode = yield* HubMode.HubMode;
+  const hub = yield* HubAccess.HubAccess;
   const devAuth = resolveReusableDevAuth(config);
 
   const authenticateToken = (
@@ -1728,7 +1740,10 @@ export const make = Effect.gen(function* () {
     return current.value;
   });
 
-  const authenticateMcpClient: EnvironmentAuth["Service"]["authenticateMcpClient"] = (request) => {
+  const authenticateMcpClient: EnvironmentAuth["Service"]["authenticateMcpClient"] = (
+    request,
+    options,
+  ) => {
     const token = parseBearerToken(request);
     if (token === null) return Effect.fail(new ServerAuthMissingCredentialError({}));
     return sessions.verify(token).pipe(
@@ -1748,6 +1763,20 @@ export const make = Effect.gen(function* () {
               : "read-only",
             peerLink: session.peerLink === true,
           } satisfies McpClientSession;
+          if (
+            client.peerLink &&
+            options?.threadRead !== true &&
+            (hubMode ||
+              (yield* hub
+                .isMemberSession(session.sessionId)
+                .pipe(
+                  Effect.mapError(
+                    (cause) => new ServerAuthSessionCredentialValidationError({ cause }),
+                  ),
+                )))
+          ) {
+            return yield* new HubAccess.HubLinkRefusedError({});
+          }
           if (session.peerLink !== true || session.expiresAt === undefined) return client;
           return {
             ...client,
@@ -1932,6 +1961,7 @@ const revokePairedClientsThePolicyDisallows = Effect.fn(
 });
 
 export const layer = Layer.effect(EnvironmentAuth, make).pipe(
+  Layer.provideMerge(HubAccess.layer),
   Layer.provideMerge(PairingGrantStore.layer),
   Layer.provideMerge(SessionStore.layer),
   Layer.provideMerge(EnvironmentAuthPolicy.layer),

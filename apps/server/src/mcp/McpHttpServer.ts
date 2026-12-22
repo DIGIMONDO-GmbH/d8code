@@ -40,6 +40,7 @@ import { parseBearerToken } from "../auth/EnvironmentAuth.ts";
 import * as SessionStore from "../auth/SessionStore.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import type * as HubAccess from "../hub/HubAccess.ts";
 import * as DeviceService from "../device/DeviceService.ts";
 import * as HtmlRender from "../htmlRender/HtmlRender.ts";
 import * as MilestoneEvents from "../milestones/MilestoneEvents.ts";
@@ -179,7 +180,10 @@ export class McpClientAuthenticator extends Context.Service<
   {
     readonly authenticate: (
       request: HttpServerRequest.HttpServerRequest,
-    ) => Effect.Effect<McpInvocationContext.McpInvocationScope | undefined>;
+    ) => Effect.Effect<
+      McpInvocationContext.McpInvocationScope | undefined,
+      HubAccess.HubLinkRefusedError
+    >;
   }
 >()("t3/mcp/McpHttpServer/McpClientAuthenticator") {}
 
@@ -448,8 +452,18 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
     const invocation =
       (yield* registry.resolve(token)) ??
       (Option.isSome(clients) && token.length > 0
-        ? yield* clients.value.authenticate(request)
+        ? yield* clients.value.authenticate(request).pipe(
+            Effect.catchTags({
+              HubLinkRefusedError: (error) => Effect.succeed({ hubRefusal: error.message }),
+            }),
+          )
         : undefined);
+    if (invocation && "hubRefusal" in invocation) {
+      return HttpServerResponse.jsonUnsafe(
+        { error: "hub_link_refused", message: invocation.hubRefusal },
+        { status: 403, headers: { "cache-control": "no-store" } },
+      );
+    }
     if (!invocation) {
       yield* Effect.logWarning("rejected MCP request with an unusable credential", {
         reason:

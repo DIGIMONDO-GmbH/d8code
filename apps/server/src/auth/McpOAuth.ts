@@ -38,6 +38,7 @@ import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ManagedLimits from "../policy/managedLimits.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import * as HubAccess from "../hub/HubAccess.ts";
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
 import type * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as PayloadSigner from "./PayloadSigner.ts";
@@ -202,6 +203,8 @@ interface PendingCode {
   readonly resource: string;
   readonly access: AuthMcpClientAccess;
   readonly approvedAtRevocationCount: number;
+  /** The hub member whose code approved this link. */
+  readonly hubMemberId?: string;
   readonly expiresAtMs: number;
 }
 
@@ -267,6 +270,7 @@ export const redirectForError = (error: McpOAuthRedirectError, issuer: string) =
 
 const make = Effect.gen(function* () {
   const environmentAuth = yield* EnvironmentAuth.EnvironmentAuth;
+  const hub = yield* HubAccess.HubAccess;
   const secretStore = yield* ServerSecretStore.ServerSecretStore;
   const random = yield* SecureRandom.SecureRandom;
   const digester = yield* Digest.Digest;
@@ -453,6 +457,7 @@ const make = Effect.gen(function* () {
     authorization: AuthorizationRequest,
     access: AuthMcpClientAccess,
     approvedAtRevocationCount: number,
+    hubMemberId?: string,
   ) {
     const now = yield* Clock.currentTimeMillis;
     const code = Buffer.from(yield* random.randomBytes(32)).toString("base64url");
@@ -467,6 +472,7 @@ const make = Effect.gen(function* () {
         resource: authorization.resource,
         access,
         approvedAtRevocationCount,
+        ...(hubMemberId === undefined ? {} : { hubMemberId }),
         expiresAtMs: now + AUTHORIZATION_CODE_TTL_MS,
       });
       return next;
@@ -483,7 +489,18 @@ const make = Effect.gen(function* () {
     // it lands before the check or after the code is handed out.
     const approvedAtRevocationCount = yield* environmentAuth.otherSessionRevocationCount;
     let access = decision.access;
-    if (decision._tag === "pairing-code") {
+    // A hub member's code is a link's alone: no app or outside agent can redeem it.
+    const hubMemberId =
+      decision._tag === "pairing-code" && input.authorization.client.peerLink
+        ? Option.getOrUndefined(
+            yield* hub
+              .redeemCode(decision.code, decision.access)
+              .pipe(
+                Effect.mapError((error) => new McpOAuthPageError({ description: error.message })),
+              ),
+          )
+        : undefined;
+    if (decision._tag === "pairing-code" && hubMemberId === undefined) {
       // An approval code is for one app's sign-in, never for linking another environment.
       if (input.authorization.client.peerLink && parseMcpApprovalCode(decision.code)) {
         return yield* new McpOAuthPageError({
@@ -505,7 +522,7 @@ const make = Effect.gen(function* () {
             ),
           ),
         );
-    } else {
+    } else if (decision._tag !== "pairing-code") {
       const session = yield* approvingSession(input.request, input.authorization);
       if (
         session === undefined ||
@@ -517,7 +534,12 @@ const make = Effect.gen(function* () {
         });
       }
     }
-    const code = yield* mintCode(input.authorization, access, approvedAtRevocationCount);
+    const code = yield* mintCode(
+      input.authorization,
+      access,
+      approvedAtRevocationCount,
+      hubMemberId,
+    );
     yield* Effect.logInfo("Approved an MCP client sign-in.", {
       client: input.authorization.client.name,
       access,
@@ -596,6 +618,19 @@ const make = Effect.gen(function* () {
                 ),
           ),
         );
+      if (pending.hubMemberId !== undefined) {
+        const bound = yield* hub.bindSession(issued.sessionId, pending.hubMemberId).pipe(
+          Effect.tapError((cause) =>
+            Effect.logError("Could not bind a hub member link.", { cause }),
+          ),
+          Effect.orElseSucceed(() => false),
+        );
+        // Never handed out, so the session is unusable; revoking only keeps Connections tidy.
+        if (!bound) {
+          yield* environmentAuth.revokeSession(issued.sessionId).pipe(Effect.ignore({ log: true }));
+          return yield* fail("invalid_grant", "The authorization code is invalid or expired.");
+        }
+      }
       return {
         access_token: issued.token,
         token_type: "Bearer",
@@ -666,11 +701,13 @@ export const layerMcpClientAuthenticator = Layer.effect(
                 issuedAt,
               }),
             ),
-            Effect.catch((error) =>
-              (EnvironmentAuth.isServerAuthCredentialError(error)
-                ? Effect.void
-                : Effect.logWarning("MCP client authentication failed.", { cause: error })
-              ).pipe(Effect.as(undefined)),
+            Effect.catchIf(
+              (error) => error._tag !== "HubLinkRefusedError",
+              (error) =>
+                (EnvironmentAuth.isServerAuthCredentialError(error)
+                  ? Effect.void
+                  : Effect.logWarning("MCP client authentication failed.", { cause: error })
+                ).pipe(Effect.as(undefined)),
             ),
           );
         },
