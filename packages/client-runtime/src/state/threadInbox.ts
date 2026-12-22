@@ -19,6 +19,7 @@ type WorkingThreadInput = Pick<
   | "latestRun"
   | "runtime"
   | "remoteWorking"
+  | "pausedByEnvironment"
 >;
 
 export function isThreadWorking(thread: WorkingThreadInput): boolean {
@@ -31,6 +32,8 @@ export function isThreadRunWorking(thread: WorkingThreadInput): boolean {
   if (thread.hasPendingApprovals || thread.hasPendingUserInput) return false;
   if (thread.pendingSubagentRequest != null) return false;
   if (thread.remoteWorking) return true;
+  // Nothing runs while the environment is paused; the thread keeps its place.
+  if (thread.pausedByEnvironment) return false;
   if (!threadRuntimeIsActive(thread.runtime) && thread.runtime?.status !== "idle") return false;
   const run = thread.latestRun;
   const runSettled =
