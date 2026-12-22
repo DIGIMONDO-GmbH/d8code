@@ -438,11 +438,15 @@ export const make = Effect.gen(function* () {
           // A continuation or a restart the pause catches before its turn is sent again, not dropped.
           (neverStarted(run) || paused) &&
           !projection.providerTurns.some((turn) => turn.runAttemptId === run.activeAttemptId) &&
-          !projection.runtimeRequests.some(
-            (request) =>
-              request.status === "pending" &&
-              projection.nodes.some((node) => node.id === request.nodeId && node.runId === run.id),
-          ),
+          // The pause closes open requests, so one never keeps a message from being sent again.
+          (paused ||
+            !projection.runtimeRequests.some(
+              (request) =>
+                request.status === "pending" &&
+                projection.nodes.some(
+                  (node) => node.id === request.nodeId && node.runId === run.id,
+                ),
+            )),
       );
       const queuedRuns = projection.runs.filter((run) => run.status === "queued");
       const pendingRuns = [...unstartedRuns, ...queuedRuns];
@@ -604,6 +608,38 @@ export const make = Effect.gen(function* () {
             providerInstanceId: run.providerInstanceId,
             occurredAt: now,
             payload: { ...turn, status: "cancelled", completedAt: now },
+          });
+        }
+        for (const message of projection.messages.filter(
+          (candidate) => candidate.runId === run.id && candidate.streaming,
+        )) {
+          events.push({
+            id: yield* allocateEventId(),
+            type: "message.updated",
+            threadId: projection.thread.id,
+            runId: run.id,
+            ...(message.nodeId === null ? {} : { nodeId: message.nodeId }),
+            providerInstanceId: run.providerInstanceId,
+            occurredAt: now,
+            payload: { ...message, streaming: false, updatedAt: now },
+          });
+        }
+        // Text it was still writing; background work is closed with the rest of the thread's.
+        for (const item of projection.turnItems.filter(
+          (candidate) =>
+            candidate.runId === run.id &&
+            (candidate.type === "assistant_message" || candidate.type === "reasoning") &&
+            isNonterminalTurnItemStatus(candidate.status),
+        )) {
+          events.push({
+            id: yield* allocateEventId(),
+            type: "turn-item.updated",
+            threadId: projection.thread.id,
+            runId: run.id,
+            ...(item.nodeId === null ? {} : { nodeId: item.nodeId }),
+            providerInstanceId: run.providerInstanceId,
+            occurredAt: now,
+            payload: cancelledItem(item, now),
           });
         }
         for (const attempt of projection.attempts.filter(
@@ -1368,6 +1404,8 @@ export const make = Effect.gen(function* () {
   });
 
   const prepareForShutdown = Effect.gen(function* () {
+    // Resume continues this work. A second continuation for a held run would spend its one id.
+    if ((yield* currentPause) !== null) return;
     const enabled = yield* settings.getSettings.pipe(Effect.orElseSucceed(() => null));
     if (!enabled) return;
     const enabledProjects = Object.entries(enabled.projectSettingsOverrides)

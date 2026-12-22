@@ -4363,12 +4363,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
     }),
   );
 
-  /** Sends `key` and records that the provider took the prompt. */
-  const startAccepted = (thread: Effect.Success<ReturnType<typeof queueTestThread>>, key: string) =>
+  /** Records that the provider took this run's prompt. */
+  const accept = (run: OrchestrationV2Run) =>
     Effect.gen(function* () {
       const eventSink = yield* EventSink.EventSinkV2;
-      yield* thread.send(key, "user", true);
-      const run = yield* thread.runFor(key);
       const now = yield* DateTime.now;
       yield* eventSink.write({
         events: [
@@ -4380,7 +4378,6 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
             occurredAt: now,
             payload: { ...run, status: "running", startedAt: now },
           },
-          // The provider took the prompt, so this turn is cut rather than sent again.
           {
             id: EventId.make(`${run.id}:turn`),
             type: "provider-turn.updated",
@@ -4401,6 +4398,12 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           },
         ],
       });
+    });
+  const startAccepted = (thread: Effect.Success<ReturnType<typeof queueTestThread>>, key: string) =>
+    Effect.gen(function* () {
+      yield* thread.send(key, "user", true);
+      const run = yield* thread.runFor(key);
+      yield* accept(run);
       return run;
     });
 
@@ -4431,13 +4434,28 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         .pipe(Effect.ensuring(Effect.sync(() => getSession.mockRestore())));
     });
 
+  /** Resume waits for the continuations, so the worker runs once they are released. */
+  const resumeEnvironment = Effect.gen(function* () {
+    const pause = yield* EnvironmentPause.EnvironmentPause;
+    const state = yield* EnvironmentPauseState.EnvironmentPauseState;
+    const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
+    const resuming = yield* state.changes.pipe(
+      Stream.filter((snapshot) => snapshot?.phase === "resuming"),
+      Stream.runHead,
+      Effect.forkScoped({ startImmediately: true }),
+    );
+    const resume = yield* pause.setPaused(false).pipe(Effect.forkScoped);
+    yield* Fiber.join(resuming);
+    yield* worker.drain();
+    yield* Fiber.join(resume);
+  });
+
   it.effect("an environment pause holds every turn, and resume continues the cut ones once", () =>
     Effect.gen(function* () {
       const pause = yield* EnvironmentPause.EnvironmentPause;
       const state = yield* EnvironmentPauseState.EnvironmentPauseState;
       const recovery = yield* ProviderRuntimeRecoveryService.ProviderRuntimeRecoveryService;
       const orchestrator = yield* Orchestrator.OrchestratorV2;
-      const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
       const running = yield* queueTestThread(ThreadId.make("pause-running"));
       const redirected = yield* queueTestThread(ThreadId.make("pause-redirected"));
       const work = yield* startAccepted(running, "work");
@@ -4486,15 +4504,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       yield* recovery.recover;
       assert.equal((yield* state.current)?.phase, "paused");
 
-      const resuming = yield* state.changes.pipe(
-        Stream.filter((snapshot) => snapshot?.phase === "resuming"),
-        Stream.runHead,
-        Effect.forkScoped({ startImmediately: true }),
-      );
-      const resume = yield* pause.setPaused(false).pipe(Effect.forkScoped);
-      yield* Fiber.join(resuming);
-      yield* worker.drain();
-      yield* Fiber.join(resume);
+      yield* resumeEnvironment;
       yield* pause.setPaused(false);
       assert.isNull(yield* state.current);
 
@@ -4536,18 +4546,71 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
     () =>
       Effect.gen(function* () {
         const pause = yield* EnvironmentPause.EnvironmentPause;
+        const orchestrator = yield* Orchestrator.OrchestratorV2;
         const outbox = yield* EffectOutbox.EffectOutboxV2;
         const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
         const unsent = yield* queueTestThread(ThreadId.make("pause-unsent"));
         const restarted = yield* queueTestThread(ThreadId.make("pause-restarted"));
         const cut = yield* queueTestThread(ThreadId.make("pause-cut"));
         yield* unsent.send("first", "user", true);
-        yield* interject(yield* startAccepted(restarted, "work"), "restart_active");
+        const replaced = yield* startAccepted(restarted, "work");
+        yield* interject(replaced, "restart_active");
+        // The replaced turn was mid-answer and had asked something; neither keeps the message back.
+        const now = yield* DateTime.now;
+        const answerId = MessageId.make("pause-restarted:answer");
+        yield* (yield* EventSink.EventSinkV2).write({
+          events: [
+            {
+              id: EventId.make("pause-restarted:question"),
+              type: "runtime-request.updated",
+              threadId: replaced.threadId,
+              runId: replaced.id,
+              occurredAt: now,
+              payload: {
+                id: RuntimeRequestId.make("pause-restarted:question"),
+                nodeId: (yield* restarted.runFor("restart_active")).rootNodeId!,
+                providerTurnId: null,
+                nativeRequestRef: null,
+                kind: "user_input",
+                status: "pending",
+                responseCapability: { type: "message" },
+                createdAt: now,
+                resolvedAt: null,
+              },
+            },
+            {
+              id: EventId.make("pause-restarted:answer"),
+              type: "message.updated",
+              threadId: replaced.threadId,
+              runId: replaced.id,
+              occurredAt: now,
+              payload: {
+                id: answerId,
+                threadId: replaced.threadId,
+                runId: replaced.id,
+                nodeId: replaced.rootNodeId,
+                role: "assistant",
+                text: "Half an ans",
+                attachments: [],
+                streaming: true,
+                createdBy: "agent",
+                creationSource: "provider",
+                createdAt: now,
+                updatedAt: now,
+              },
+            },
+          ],
+        });
         const cutRun = yield* startAccepted(cut, "work");
         yield* TestClock.adjust("1 second");
 
         yield* pause.setPaused(true);
         yield* worker.drain();
+        assert.isFalse(
+          (yield* orchestrator.getThreadProjection(replaced.threadId)).messages.find(
+            (message) => message.id === answerId,
+          )?.streaming,
+        );
         // A continuation that failed once and waits for its next try does not hold up Resume.
         const retried = Option.getOrThrow(
           yield* outbox.claimNext({
@@ -4583,6 +4646,73 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           ],
         ]);
       }).pipe(Effect.provide(Layer.fresh(layerTest))),
+  );
+
+  it.effect("a delegated result whose turn a pause cut is not delivered a second time", () =>
+    Effect.gen(function* () {
+      const pause = yield* EnvironmentPause.EnvironmentPause;
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const eventSink = yield* EventSink.EventSinkV2;
+      const parentThreadId = ThreadId.make("pause-wake-parent");
+      const parent = yield* queueTestThread(parentThreadId);
+      const parentRun = yield* startAccepted(parent, "work");
+      yield* orchestrator.dispatch({
+        type: "delegated_task.request",
+        commandId: CommandId.make("pause-wake-delegate"),
+        parentThreadId,
+        parentRunId: parentRun.id,
+        parentNodeId: parentRun.rootNodeId!,
+        task: "Review the diff",
+        modelSelection,
+        runtimeMode: "full-access",
+        interactionMode: "default",
+        completionWake: "always",
+        createdBy: "agent",
+        creationSource: "mcp",
+      });
+      yield* parent.end("work", "completed");
+      const childThreadId = (yield* orchestrator.getThreadProjection(parentThreadId)).subagents[0]!
+        .childThreadId!;
+      const childRun = (yield* orchestrator.getThreadProjection(childThreadId)).runs[0]!;
+      const now = yield* DateTime.now;
+      yield* eventSink.write({
+        events: [
+          {
+            id: EventId.make(`${childRun.id}:completed`),
+            type: "run.updated",
+            threadId: childThreadId,
+            runId: childRun.id,
+            occurredAt: now,
+            payload: { ...childRun, status: "completed", startedAt: now, completedAt: now },
+          },
+        ],
+      });
+      const wake = yield* eventSink
+        .stream({ threadId: parentThreadId, afterSequence: 0, eventType: "run.created" })
+        .pipe(
+          Stream.filterMap(({ event }) =>
+            event.type === "run.created" && event.payload.id !== parentRun.id
+              ? Result.succeed(event.payload)
+              : Result.failVoid,
+          ),
+          Stream.runHead,
+          Effect.map(Option.getOrThrow),
+        );
+      yield* accept(wake);
+      yield* TestClock.adjust("1 second");
+
+      yield* pause.setPaused(true);
+      yield* resumeEnvironment;
+      const { runs, messages } = yield* orchestrator.getThreadProjection(parentThreadId);
+      assert.deepEqual(
+        runs.map((run) => run.restartContinuationOfRunId),
+        [undefined, undefined, wake.id],
+      );
+      assert.lengthOf(
+        messages.filter((message) => message.delegatedCompletion !== undefined),
+        1,
+      );
+    }).pipe(Effect.provide(Layer.fresh(layerTest))),
   );
 
   it.effect("[#60350] a planned restart sends the first message once, up to three attempts", () =>

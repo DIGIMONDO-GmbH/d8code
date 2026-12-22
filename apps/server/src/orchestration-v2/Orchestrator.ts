@@ -18696,7 +18696,12 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       const retryTask = retryPlan?.retryTaskIds.has(task.id) === true;
       if (retryTask) reopenedForRetry = true;
       nextTaskStates.set(task.id, {
-        state: deliveryRun.status === "cancelled" || retryTask ? "pending" : "delivered",
+        // A wake an environment pause cut goes on in its continuation, so it is not sent again.
+        state:
+          (deliveryRun.status === "cancelled" && deliveryRun.pausedByEnvironment !== true) ||
+          retryTask
+            ? "pending"
+            : "delivered",
         observedByRunId: null,
       });
     }
