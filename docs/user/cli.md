@@ -42,6 +42,36 @@ See [Install T3 Code](./install.md#command-line) for installation (`curl -fsSL h
 | `t3 theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                                                                                                                                                                                                                                                                                                                                             |
 | `t3 policy`      | Validate, inspect, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`).                                                                                                                                                                                                                                                                                                                                       |
 
+## Team hub
+
+A hub is a J4 Code server on a machine your team owns, where each person can read only the threads
+they were given. It never runs an agent and links to no other environment. Members reach it over
+`https` or a [Tailscale](./remote-access.md) address; plain `http` works only on the same machine or
+over Tailscale. Whoever runs the hub machine can read everything on it.
+
+Run these on the hub machine. `t3 hub on` stops that server from running agents, so don't use it on
+your everyday machine.
+
+| Command         | Description                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `t3 hub on`     | Turn hub mode on (`off` to turn it off). Restart the server to apply it. A policy that turns linked environments off refuses it.                                   |
+| `t3 hub status` | Show the saved setting and whether the running server is a hub.                                                                                                    |
+| `t3 hub member` | `add <name>` and `code <name>` print a one-time pairing code (needs hub mode on; lasts 5 minutes, or `--ttl 1h`); `list` shows members and links; `remove <name>`. |
+| `t3 hub access` | `set <thread> <name> --role owner\|member\|follower`, `remove <thread> <name>`, `list <thread>`. All roles can read.                                               |
+
+A member links their machine with the code and read-only access, under **Settings → Environments →
+Linked environments** or with `t3 environment link`. A new code for the same person restores their
+access after a re-link. Removing a member ends their links and their access for good. Only a member's
+code links a machine to a hub. Don't give members a code from `t3 auth pairing create` or **Sharing &
+access**: it signs them in as a full client that reads every thread.
+
+`t3 thread list --project <path>` shows thread IDs. Access covers one thread, not its forks or
+subagent threads, but a fork includes the messages from before it was forked.
+
+Before downgrading a hub to an older version, revoke its links: older versions let them read every
+thread. On a server that has been used before, check `t3 auth session list` for clients you don't
+want there.
+
 ## Diagnostics and maintenance
 
 | Command            | Description                                                                                                |

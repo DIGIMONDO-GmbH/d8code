@@ -10,6 +10,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
+import * as HubMode from "../hub/HubMode.ts";
 import type { ProviderAuthController } from "../provider/ProviderAuthService.ts";
 import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as ModelManifest from "../provider/ModelManifest.ts";
@@ -86,6 +87,16 @@ const openOn = Effect.fn("openOn")(function* (instance: ProviderInstance) {
     })
     .pipe(Effect.exit);
 });
+
+it.effect("starts no provider session on a hub", () =>
+  Effect.gen(function* () {
+    const opened = { ...personalAdapter, openSession: () => Effect.succeed({} as never) };
+    const refused = yield* openOn(makeInstance(personalId, opened)).pipe(
+      Effect.provideService(HubMode.HubMode, true),
+    );
+    assert.include(JSON.stringify(refused), HubMode.HUB_NO_PROVIDER_MESSAGE);
+  }),
+);
 
 it.effect("refuses a session only when a fresh probe still rates the version broken", () =>
   Effect.gen(function* () {

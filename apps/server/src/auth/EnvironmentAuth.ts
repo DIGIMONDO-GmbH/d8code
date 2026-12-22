@@ -19,6 +19,7 @@ import {
   authScopeResponse,
   type ServerAuthDescriptor,
   type ServerAuthSessionMethod,
+  type ThreadId,
   type AuthWebSocketTicketResult,
   type AuthWebSocketTicketUse,
   DpopFailureReason,
@@ -44,6 +45,7 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerConfig from "../config.ts";
+import * as HubAccess from "../hub/HubAccess.ts";
 import * as EnvironmentAuthPolicy from "./EnvironmentAuthPolicy.ts";
 import * as PairingGrantStore from "./PairingGrantStore.ts";
 import * as ServerSecretStore from "./ServerSecretStore.ts";
@@ -671,7 +673,21 @@ export class EnvironmentAuth extends Context.Service<
     ) => Effect.Effect<string, ServerAuthInternalError>;
     readonly authenticateMcpClient: (
       request: HttpServerRequest.HttpServerRequest,
-    ) => Effect.Effect<McpClientSession, ServerAuthCredentialError | ServerAuthInternalError>;
+    ) => Effect.Effect<
+      McpClientSession,
+      ServerAuthCredentialError | ServerAuthInternalError | HubAccess.HubLinkRefusedError
+    >;
+    /** `authenticateMcpClient` for a read of one thread, the only thing a hub lets a link do. */
+    readonly authenticateThreadRead: (
+      request: HttpServerRequest.HttpServerRequest,
+      threadId: ThreadId,
+    ) => Effect.Effect<
+      McpClientSession,
+      | ServerAuthCredentialError
+      | ServerAuthInternalError
+      | HubAccess.HubLinkRefusedError
+      | HubAccess.HubThreadDeniedError
+    >;
     /** Ends the MCP client session `token` belongs to. False when it is no live MCP client token. */
     readonly revokeMcpClientToken: (
       token: string,
@@ -879,6 +895,7 @@ export const make = Effect.gen(function* () {
   const descriptor = yield* policy.getDescriptor();
   const config = yield* ServerConfig.ServerConfig;
   const managedPolicy = yield* ManagedPolicy.ManagedPolicy;
+  const hub = yield* HubAccess.HubAccess;
   const devAuth = resolveReusableDevAuth(config);
 
   const authenticateToken = (
@@ -1728,7 +1745,10 @@ export const make = Effect.gen(function* () {
     return current.value;
   });
 
-  const authenticateMcpClient: EnvironmentAuth["Service"]["authenticateMcpClient"] = (request) => {
+  const authenticateMcpSession = <E>(
+    request: HttpServerRequest.HttpServerRequest,
+    admitLink: (sessionId: AuthSessionId) => Effect.Effect<void, E>,
+  ): Effect.Effect<McpClientSession, E | ServerAuthCredentialError | ServerAuthInternalError> => {
     const token = parseBearerToken(request);
     if (token === null) return Effect.fail(new ServerAuthMissingCredentialError({}));
     return sessions.verify(token).pipe(
@@ -1748,6 +1768,9 @@ export const make = Effect.gen(function* () {
               : "read-only",
             peerLink: session.peerLink === true,
           } satisfies McpClientSession;
+          if (client.peerLink) {
+            yield* admitLink(session.sessionId);
+          }
           if (session.peerLink !== true || session.expiresAt === undefined) return client;
           return {
             ...client,
@@ -1755,9 +1778,26 @@ export const make = Effect.gen(function* () {
           } satisfies McpClientSession;
         }),
       ),
-      Effect.withSpan("EnvironmentAuth.authenticateMcpClient"),
     );
   };
+
+  const hubCheckFailed = (cause: HubAccess.HubStorageError) =>
+    Effect.fail(new ServerAuthSessionCredentialValidationError({ cause }));
+
+  const authenticateMcpClient: EnvironmentAuth["Service"]["authenticateMcpClient"] = (request) =>
+    authenticateMcpSession(request, (sessionId) =>
+      hub.admitLink(sessionId).pipe(Effect.catchTags({ HubStorageError: hubCheckFailed })),
+    ).pipe(Effect.withSpan("EnvironmentAuth.authenticateMcpClient"));
+
+  const authenticateThreadRead: EnvironmentAuth["Service"]["authenticateThreadRead"] = (
+    request,
+    threadId,
+  ) =>
+    authenticateMcpSession(request, (sessionId) =>
+      hub
+        .admitThreadRead(sessionId, threadId)
+        .pipe(Effect.catchTags({ HubStorageError: hubCheckFailed })),
+    ).pipe(Effect.withSpan("EnvironmentAuth.authenticateThreadRead"));
 
   const revokeMcpClientToken: EnvironmentAuth["Service"]["revokeMcpClientToken"] = Effect.fn(
     "EnvironmentAuth.revokeMcpClientToken",
@@ -1864,6 +1904,7 @@ export const make = Effect.gen(function* () {
     issueWebSocketTicket,
     issueStartupPairingUrl,
     authenticateMcpClient,
+    authenticateThreadRead,
     revokeMcpClientToken,
     otherSessionRevocationCount: Ref.get(otherSessionRevocations),
     issueMcpClientSession,
@@ -1932,6 +1973,7 @@ const revokePairedClientsThePolicyDisallows = Effect.fn(
 });
 
 export const layer = Layer.effect(EnvironmentAuth, make).pipe(
+  Layer.provideMerge(HubAccess.layer),
   Layer.provideMerge(PairingGrantStore.layer),
   Layer.provideMerge(SessionStore.layer),
   Layer.provideMerge(EnvironmentAuthPolicy.layer),

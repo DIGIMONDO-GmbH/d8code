@@ -25,7 +25,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import { subscribeOrchestrationV2Thread } from "../ws.ts";
 import { linkedSnapshotHash } from "./linkedSnapshotHash.ts";
 
-/** How soon an open stream ends after its link is revoked here. */
+/** How soon an open stream ends after its link, or a hub member's access, is removed here. */
 const ACCESS_RECHECK_INTERVAL = Duration.seconds(30);
 const NO_STORE = { "cache-control": "no-store" };
 
@@ -42,23 +42,41 @@ const refusal = (status: number, error: string) =>
 /**
  * Admits a peer link's session, as `/mcp` does: no browser origin, the link's own bearer, and no
  * managed policy turning links off here. Every access level may read, as each reads through `/mcp`.
+ * On a hub only a member given the thread gets in; the answer is the same for any other ID.
  */
 const admitLink = Effect.gen(function* () {
   const request = yield* HttpServerRequest.HttpServerRequest;
   if (request.headers.origin !== undefined) return refusal(403, "origin_not_allowed");
   const auth = yield* EnvironmentAuth.EnvironmentAuth;
   const settings = yield* ServerSettings.ServerSettingsService;
-  // Verifying renews the link's session, as each `/mcp` call does.
-  const verify = auth.authenticateMcpClient(request).pipe(Effect.option);
-  const client = yield* verify;
-  if (client._tag === "None") return refusal(401, "unauthorized");
-  if (!client.value.peerLink) return refusal(403, "not_a_link_session");
-  if (settings.managedPolicy?.limits?.linkedEnvironments === false) {
-    return refusal(403, "linked_environments_off");
-  }
   const params = new URLSearchParams(request.url.split("?", 2)[1] ?? "");
   const threadId = params.get("thread");
   if (!threadId) return refusal(400, "invalid_request");
+  // Verifying renews the link's session, as each `/mcp` call does.
+  const verify = auth
+    .authenticateThreadRead(request, ThreadId.make(threadId))
+    .pipe(
+      Effect.tapError((error) =>
+        EnvironmentAuth.isServerAuthInternalError(error)
+          ? Effect.logWarning("Could not check a link's access to a thread.", { cause: error })
+          : Effect.void,
+      ),
+    );
+  const client = yield* verify.pipe(
+    Effect.catchTags({
+      HubLinkRefusedError: () => Effect.succeed(refusal(403, "hub_link_refused")),
+      HubThreadDeniedError: () => Effect.succeed(refusal(404, "thread_not_found")),
+    }),
+    Effect.catchIf(EnvironmentAuth.isServerAuthInternalError, () =>
+      Effect.succeed(refusal(500, "thread_read_failed")),
+    ),
+    Effect.orElseSucceed(() => refusal(401, "unauthorized")),
+  );
+  if (HttpServerResponse.isHttpServerResponse(client)) return client;
+  if (!client.peerLink) return refusal(403, "not_a_link_session");
+  if (settings.managedPolicy?.limits?.linkedEnvironments === false) {
+    return refusal(403, "linked_environments_off");
+  }
   const threads = yield* ThreadManagement.ThreadManagementService;
   const shell = yield* threads.getThreadShell(ThreadId.make(threadId)).pipe(Effect.option);
   if (shell._tag === "None") return refusal(500, "thread_read_failed");
@@ -68,9 +86,10 @@ const admitLink = Effect.gen(function* () {
   return {
     threadId: shell.value.id,
     params,
-    linkExpiresAt: client.value.linkExpiresAt,
-    /** Completes once the link's session no longer admits it. */
+    linkExpiresAt: client.linkExpiresAt,
+    /** Completes once the link's session, or its access to the thread, no longer admits it. */
     revoked: verify.pipe(
+      Effect.option,
       Effect.repeat({
         schedule: Schedule.spaced(ACCESS_RECHECK_INTERVAL),
         until: (current) => current._tag === "None",

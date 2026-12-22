@@ -14,6 +14,7 @@ import {
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
   formatDatabaseMigrationProgress,
 } from "@t3tools/shared/databaseMigrationLog";
+import { ensureHubSchema } from "./HubSchema.ts";
 import { ensurePipelineSchema } from "./PipelineSchema.ts";
 import { ensureJiraAgentSchema } from "./JiraAgentSchema.ts";
 import { ensureLinearAgentSchema } from "./LinearAgentSchema.ts";
@@ -683,6 +684,7 @@ export const ensureForkSchema = Effect.gen(function* () {
   yield* ensureLinearAgentSchema;
   yield* ensureJiraAgentSchema;
   yield* ensureVoiceUpdatesSchema;
+  yield* ensureHubSchema;
 });
 
 const run = Migrator.make({});

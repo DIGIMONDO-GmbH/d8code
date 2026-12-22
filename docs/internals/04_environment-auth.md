@@ -133,6 +133,17 @@ model.
   linked side enforces this itself, and the operation stays a human-triggered RPC/HTTP route rather
   than an MCP tool. The same route mints a code that links another environment at a chosen access
   level, and the linking side's RPC requires the caller to hold that level's scopes.
+- **A hub denies link sessions by default.** In [hub mode](./05_remote.md#hubs) a peer-link session
+  stands for one named member, bound by the pairing code the hub operator issued, never by anything
+  the linking side says. It can read a thread only if that member was given access to it; its access
+  level grants nothing.
+  [`EnvironmentAuth.authenticateMcpClient`](../../apps/server/src/auth/EnvironmentAuth.ts) refuses
+  it, so a new route that accepts link sessions gets the refusal for free. Only the thread relay uses
+  `authenticateThreadRead`, which takes the thread and checks the member's access to it. "No access"
+  and "no such thread" answer identically. A hub accepts no link without a member's code, and a
+  member-bound session is refused everywhere once hub mode is off, so switching it off never widens
+  what a link made on the hub sees. Access to a thread includes what its transcript carries about
+  others: IDs of its parent and subagents, and a fork's history from before the fork.
 
 ### Desktop frontend selection
 

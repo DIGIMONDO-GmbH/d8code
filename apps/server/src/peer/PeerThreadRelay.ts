@@ -115,7 +115,9 @@ const fromStatus = (status: number, code: string | undefined, label: string) => 
       message:
         code === "linked_environments_off"
           ? `${label} has linked environments turned off. If it runs an older T3 Code version, update it or turn them on in its Settings → Labs.`
-          : `${label} refused the read. Its link may have been revoked there; link it again.`,
+          : code === "hub_link_refused"
+            ? `${label} is not serving as a hub right now, so its threads cannot be read. Ask whoever runs it.`
+            : `${label} refused the read. Its link may have been revoked there; link it again.`,
     });
   }
   return unreachable(label, `HTTP ${status}`);

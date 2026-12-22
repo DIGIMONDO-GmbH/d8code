@@ -275,6 +275,30 @@ only commits. `main` stays as it was.
     playback in `readAloudPlayback(owner)` so a voice line never drives the read-aloud controller.
   - **i18n:** new keys are appended at the end of each catalog; keep both sides' keys.
 
+### Hub mode
+
+Fork-only: `hub/`, `cli/hub.ts`, `persistence/HubSchema.ts`. Keep these edits to upstream files on a
+conflict. They are all access control, and dropping one opens a hub silently.
+
+- `auth/EnvironmentAuth.ts`: `authenticateMcpClient` refuses a hub's link sessions. Any new upstream
+  route accepting a link session must go through it. `authenticateThreadRead` is for thread reads.
+- `auth/McpOAuth.ts`: redeems member codes, accepts no other approval for a link on a hub, and binds
+  the session to the member.
+- `mcp/McpHttpServer.ts` and `peer/http.ts`: answer 403 for the refusal.
+- `peer/linkThreadHttp.ts`: the only `authenticateThreadRead` caller, also while streaming.
+- `peer/PeerMcpClient.ts` and `peer/PeerThreadRelay.ts`: tell the linking side it was a hub's refusal.
+- `orchestration-v2/ProviderAdapterRegistry.ts`, `ThreadManagementService.ts` and
+  `textGeneration/TextGeneration.ts`: no agent session or text generation on a hub.
+- `peer/PeerLinks.ts` and `cli/environment.ts`: no outgoing links from a hub.
+- `server.ts`, `serverRuntimeState.ts`, `binCli.ts`, `persistence/Migrations.ts`: provide the mode,
+  report it, add the `hub` command, create the tables.
+  `HubMode` defaults to off, so every layer that reads it must stay above that provide in
+  `server.ts`. After a merge that moves layers there, start a server with hub mode on and check that
+  `t3 hub status` reports it and a message is refused.
+- `peer/PeerLinks.testkit.ts`: `servePeer` takes a shared database for `hub/HubAccess.test.ts`.
+- One hub case each in `ProviderAdapterRegistry.test.ts` and `TextGeneration.test.ts`, and the hub
+  sections of `docs/internals/04_environment-auth.md`, `05_remote.md` and `docs/user/cli.md`.
+
 ### Schema rule
 
 Fork tables and columns are never created by a numbered migration. The migrator would later treat an
@@ -282,7 +306,8 @@ upstream migration with the same id as already applied, and the app would refuse
 uses `apps/server/src/persistence/PipelineSchema.ts`. Multi-repo
 (`projection_projects.tracked_folders_json`, `task_folders`) uses `MultiRepoSchema.ts` next to it,
 which renames a `task_folders` table from an older port to `task_folders_fork_v1` and never drops it.
-The Linear agent uses `LinearAgentSchema.ts`, the Jira agent `JiraAgentSchema.ts`.
+The Linear agent uses `LinearAgentSchema.ts`, the Jira agent `JiraAgentSchema.ts`, hub mode
+`HubSchema.ts`.
 
 All of them run through `ensureForkSchema` in `Migrations.ts`, and `Sqlite.ts` calls it on every start,
 not only while a numbered migration is pending. A database already at the migration head gets a new
