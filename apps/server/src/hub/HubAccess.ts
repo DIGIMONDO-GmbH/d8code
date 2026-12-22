@@ -102,8 +102,8 @@ export class HubAccess extends Context.Service<
       threadId: ThreadId,
       name: string,
       role: HubRole,
-    ) => Effect.Effect<void, HubError>;
-    readonly removeAccess: (threadId: ThreadId, name: string) => Effect.Effect<void, HubError>;
+    ) => Effect.Effect<HubMember, HubError>;
+    readonly removeAccess: (threadId: ThreadId, name: string) => Effect.Effect<HubMember, HubError>;
     readonly listAccess: (
       threadId: ThreadId,
     ) => Effect.Effect<ReadonlyArray<HubMember & { readonly role: HubRole }>, HubError>;
@@ -334,6 +334,7 @@ const make = Effect.gen(function* () {
           ON CONFLICT (thread_id, member_id) DO UPDATE SET role = excluded.role
         `;
       }).pipe(sql.withTransaction, storage);
+      return member;
     }),
 
     removeAccess: Effect.fn("HubAccess.removeAccess")(function* (threadId: ThreadId, name: string) {
@@ -347,6 +348,7 @@ const make = Effect.gen(function* () {
       if (removed.length === 0) {
         return yield* new HubError({ message: `${member.name} has no access to this thread.` });
       }
+      return member;
     }),
 
     listAccess: Effect.fn("HubAccess.listAccess")(function* (threadId: ThreadId) {

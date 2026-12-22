@@ -107,11 +107,8 @@ const statusCommand = Command.make("status", { ...authLocationFlags, json: jsonF
       flags,
       (hub) =>
         Effect.gen(function* () {
-          const config = yield* ServerConfig.ServerConfig;
           const enabled = yield* hub.savedMode;
-          const running = Option.getOrUndefined(
-            yield* readLiveServerRuntimeState(config.serverRuntimeStatePath),
-          );
+          const running = yield* runningServer;
           const serving = running === undefined ? null : running.hubMode === true;
           const restartNeeded = serving !== null && serving !== enabled;
           yield* print(
@@ -129,6 +126,11 @@ const statusCommand = Command.make("status", { ...authLocationFlags, json: jsonF
   ),
 );
 
+const runningServer = Effect.gen(function* () {
+  const config = yield* ServerConfig.ServerConfig;
+  return Option.getOrUndefined(yield* readLiveServerRuntimeState(config.serverRuntimeStatePath));
+});
+
 const issueCode = Effect.fn("hub.issueCode")(function* (
   hub: HubAccess.HubAccess["Service"],
   name: string,
@@ -139,10 +141,18 @@ const issueCode = Effect.fn("hub.issueCode")(function* (
 ) {
   const issued = yield* hub.issueCode(name, Option.getOrUndefined(flags.ttl));
   const expiresAt = DateTime.formatIso(issued.expiresAt);
+  const running = yield* runningServer;
   yield* print(
     flags.json,
     { ...issued.member, code: issued.code, expiresAt },
-    `Pairing code for ${issued.member.name}: ${issued.code}\nIt works once, until ${expiresAt}. They link with it and choose read-only access.`,
+    [
+      `Pairing code for ${issued.member.name}: ${issued.code}`,
+      `It works once, until ${expiresAt}. They link with it and choose read-only access.`,
+      // A server that started before `t3 hub on` rejects every member code.
+      ...(running !== undefined && running.hubMode !== true
+        ? ["The running server is not a hub yet. Restart it before they use this code."]
+        : []),
+    ].join("\n"),
   );
 });
 
@@ -277,7 +287,9 @@ const accessSetCommand = Command.make("set", {
       hub
         .setAccess(flags.thread, flags.member, flags.role)
         .pipe(
-          Effect.andThen(Console.log(`${flags.member} is now ${flags.role} of ${flags.thread}.`)),
+          Effect.flatMap((member) =>
+            Console.log(`${member.name}'s role on ${flags.thread} is now ${flags.role}.`),
+          ),
         ),
     ),
   ),
@@ -294,7 +306,9 @@ const accessRemoveCommand = Command.make("remove", {
       hub
         .removeAccess(flags.thread, flags.member)
         .pipe(
-          Effect.andThen(Console.log(`${flags.member} no longer has access to ${flags.thread}.`)),
+          Effect.flatMap((member) =>
+            Console.log(`${member.name} no longer has access to ${flags.thread}.`),
+          ),
         ),
     ),
   ),

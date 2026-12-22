@@ -52,12 +52,12 @@ over Tailscale. Whoever runs the hub machine can read everything on it.
 Run these on the hub machine. `t3 hub on` stops that server from running agents, so don't use it on
 your everyday machine.
 
-| Command         | Description                                                                                                          |
-| --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `t3 hub on`     | Turn hub mode on (`off` to turn it off). Restart the server to apply it.                                             |
-| `t3 hub status` | Show the saved setting and whether the running server is a hub.                                                      |
-| `t3 hub member` | `add <name>` and `code <name>` print a one-time pairing code; `list` shows members and links; `remove <name>`.       |
-| `t3 hub access` | `set <thread> <name> --role owner\|member\|follower`, `remove <thread> <name>`, `list <thread>`. All roles can read. |
+| Command         | Description                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `t3 hub on`     | Turn hub mode on (`off` to turn it off). Restart the server to apply it. A policy that turns linked environments off refuses it.                                   |
+| `t3 hub status` | Show the saved setting and whether the running server is a hub.                                                                                                    |
+| `t3 hub member` | `add <name>` and `code <name>` print a one-time pairing code (needs hub mode on; lasts 5 minutes, or `--ttl 1h`); `list` shows members and links; `remove <name>`. |
+| `t3 hub access` | `set <thread> <name> --role owner\|member\|follower`, `remove <thread> <name>`, `list <thread>`. All roles can read.                                               |
 
 A member links their machine with the code and read-only access, under **Settings → Environments →
 Linked environments** or with `t3 environment link`. A new code for the same person restores their
