@@ -105,6 +105,10 @@
   "ccebb91c05069165": "Nie udało się zaimportować udostępnionej treści.",
   "d4e09351930b6f94": ["'", ["name"], "' jest pusty lub nie udało się go odczytać."],
   "6a83bbe00d8ace94": ["Pominięto '", ["name"], "', ponieważ ten serwer nie obsługuje plików."],
+  "61e5d1f33609b54b": ["Wstrzymać ", ["environment"], "?"],
+  "6fda86fcc53c76b5": "Wstrzymaj",
+  "6b1e4d9f06bb2f09": "Nie udało się wstrzymać środowiska",
+  "a32d03c1faf40f59": "Nie udało się wznowić środowiska",
   "24d9cbd49d4a3685": "Połączenie zerwało się, zanim to się zakończyło.",
   "78d84dfb70888176": "Żądanie środowiska nie powiodło się.",
   "f5367df81d216e89": "The request failed. Try again.",
@@ -625,6 +629,10 @@
     ]
   ],
   "1c4e9b198e796a3b": "List",
+  "7f9882de71f7acf1": "Wstrzymaj lub wznów agentów",
+  "c2efca6e73c88f04": "Wstrzymaj wszystkich agentów",
+  "6e9b35a4debfca43": [["environment"], " jest wstrzymane"],
+  "ac4ce3b5126264b6": "Środowisko wstrzymane",
   "ec7b0cdfbad3781b": "Ostatnie wyszukiwania",
   "864ca44018ff0359": "Wyczyść historię wyszukiwania",
   "9b5fb6b0463a9e37": "Środowisko",
@@ -1008,6 +1016,8 @@
   "9a9813c9ac981d18": "Triage zgłoszenia",
   "6c4164f24180e0ec": ["Na ", ["environment"]],
   "c994fd04f92ed6ed": "Na tej maszynie",
+  "1d4b9c865282f8bc": ["Wznów agentów w ", ["environment"]],
+  "20de8c34dd5695d2": ["Wstrzymaj wszystkich agentów w ", ["environment"]],
   "abd95723403df0ca": ["Nowy wątek w ", ["project"]],
   "8253bf01dd74b3f5": "Przejdź do pliku",
   "b0fa7077d63b1b71": "Otwórz terminal",
@@ -2969,6 +2979,9 @@
   "330452831840724c": "We wszystkich środowiskach",
   "3a974b8cdd5bd597": "Auto-settle defaults differ",
   "5c596848e31e0797": "Zastosuj domyślne automatyczne dokańczanie",
+  "3e07caf61ddef26e": "Praca agentów",
+  "778f9692a71f5ca4": "Wstrzymane. Żadna tura agenta nie ruszy, dopóki nie wznowisz.",
+  "76bfa11d8d9b26e2": "Zatrzymuje tu każdy czat i potok, dopóki nie wznowisz.",
   "c3634a39f8c033a6": "Cofnij zgodę",
   "fffe0c4762768026": "Resetuj wszystkie",
   "87fb3f6be3f8e816": ["Cofnij zgodę na użycie ", ["tool"]],
@@ -4823,6 +4836,31 @@
     ", zapisz token w Ustawieniach lub ustaw ",
     ["variable"],
     " na serwerze."
+  ],
+  "66c3a91cb761ae59": "Żadna tura nie jest uruchomiona. Praca w tle zostanie zatrzymana i nic nie ruszy, dopóki nie wznowisz.",
+  "d2e584fdfea470bd": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          ["count"],
+          " uruchomiona tura zostanie przerwana w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "few": [
+          ["count"],
+          " uruchomione tury zostaną przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "many": [
+          ["count"],
+          " uruchomionych tur zostanie przerwanych w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "other": [
+          ["count"],
+          " uruchomionej tury zostanie przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ]
+      }
+    ]
   ],
   "a279312cbf1d834e": "Oczekiwanie w oryginalnym wątku",
   "ba8d5d38bac36bdf": "Wysłano",
@@ -11346,6 +11384,9 @@
   "27b24e3e8eaada60": ["Przeczytano ", ["path"], " +", ["count"], " więcej"],
   "1eda8f0046341481": ["Przeczytano ", ["path"]],
   "15166c1be00d83be": "Niedostępne",
+  "ee3c9857d132b6d6": "Zatrzymaj czat",
+  "7043ae3b6fd36f0d": "Wstrzymane",
+  "cdd8e73822ccaa38": "Działa",
   "9934be8a15d616f3": [["amount"], " (częściowo)"],
   "730cbd27813906fc": [
     [
@@ -12615,6 +12656,8 @@
       ]
     }
   ],
+  "56cd2b3eddd331f8": "Wstrzymaj lub wznów agentów",
+  "9444b2efa9a71ae8": "Wstrzymaj wszystkich agentów",
   "da26d922c7e1895b": ["Wymuś zatrzymanie ", ["name"]],
   "c4664e872a13bbbb": "Filtruj wątki według środowiska",
   "52df2c66071357de": "Filtruj wątki według projektu",
@@ -15828,6 +15871,7 @@
     ". Rozpocznie się po połączeniu środowiska."
   ],
   "6310de4b0aa9e385": ["Rozpoczęto czat w ", ["project"], "."],
+  "12b3293d964e6a19": [["title"], " uruchomi się po wznowieniu środowiska."],
   "af14d98ea14638ce": ["Uruchomiono ", ["title"], "."],
   "96443cf98fb8d972": "T3 Code nie mógł tego zrobić.",
   "d1ff4e050cceab22": "Trwało to zbyt długo, więc T3 Code tego nie zrobił. Spróbuj ponownie.",
@@ -16236,6 +16280,7 @@
   "1a15e3a79d2a9a23": "Uwagi wysłane",
   "2398a809440c8c1c": "Najpierw popraw wyróżnione problemy.",
   "616b808061f76b56": "Wyślij",
+  "92764fa8109a58a3": "Wstrzymane: środowisko wstrzymane",
   "6c31bb19bccb685a": "Nie możesz pisać do tego potoku.",
   "a910c8ff89ae8d96": ["Krok ", ["name"], " czeka na pull request"],
   "5925b940c825ac47": "Planuj, buduj, przeglądaj",
@@ -16295,6 +16340,7 @@
   "254e8e77af3b85db": "Utwórz potok",
   "8a2c9613dd56bd10": ["Uruchamia krok ", ["name"]],
   "5112731a778f3eb0": "Otwórz potok",
+  "bcb69d65737b10a6": "To środowisko jest wstrzymane. Wznów je, aby kontynuować potok.",
   "7869ea067463c65c": [
     [
       "count",
@@ -16524,6 +16570,7 @@
   "ad461deedf57cba7": "Pace new turns by host load",
   "fcc33dabec2335ed": "Start now",
   "30f41c93c9685968": "Queued",
+  "8f2733db6deb1f71": "Wstrzymane",
   "9cee7c0cadf0390f": "Waiting for a free slot",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "704cbb9bff536463": "limit running turns",
@@ -16557,7 +16604,6 @@
   "b6f4d6bdc8b20709": "Maximum running turns",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "e0c314f08b01696d": "maximum running turns",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "6882a996f86c1b0f": [
     [
       "count",
@@ -16568,6 +16614,7 @@
     ]
   ],
   "e70e488b400ecb48": "Limit running turns",
+  "c2c6e8686dbefb73": "Kolejne tury czekają, aż któraś z uruchomionych się zakończy. Ten limit nigdy nie zatrzymuje uruchomionej tury.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "bb888bd0d817240b": "pace new turns",
@@ -16664,6 +16711,7 @@
   "f36b50e6fc0f9624": "Ten krok i wszystkie kolejne zostaną uruchomione ponownie. Wcześniejsze kroki zachowają swoje wyniki.",
   "a6c16751d3df53a9": "Uruchom ponownie od tego miejsca",
   "84ad523281a9b0bc": "Nie udało się ponownie uruchomić kroku",
+  "639e364722bd8a9f": "To środowisko jest wstrzymane. Wznów je, aby kontynuować potok.",
   "b3c69b7a1a376de3": "Prompt początkowy",
   "bd180bd46abc4b4b": "Ten krok czeka na Twoją odpowiedź",
   "c167a7c4d01eda3f": "Uwagi",

@@ -377,6 +377,7 @@ function sameQuietThreadShell(
     previous.connectionPhase === next.connectionPhase &&
     previous.pendingSubagentRequest === next.pendingSubagentRequest &&
     previous.remoteWorking === next.remoteWorking &&
+    previous.pausedByEnvironment === next.pausedByEnvironment &&
     sameQuietThread(previous.source, next.source, threadRuntimeIsActive(next.runtime))
   );
 }
@@ -501,6 +502,11 @@ export function selectThreadShell(
   return row;
 }
 
+interface ThreadOverlay {
+  readonly remoteWork: ReadonlySet<string>;
+  readonly paused: ReadonlySet<string>;
+}
+
 export function createEnvironmentThreadShellAtoms(input: {
   readonly catalogValueAtom: Atom.Atom<EnvironmentCatalogState>;
   readonly connectionPhaseAtom: (
@@ -524,6 +530,10 @@ export function createEnvironmentThreadShellAtoms(input: {
   ) => Atom.Atom<ReadonlyArray<string> | null>;
   /** The environment's Thread groups setting. While off, its threads read as having no group. */
   readonly threadGroupsEnabledAtom: (environmentId: EnvironmentId) => Atom.Atom<boolean>;
+  /** Threads an environment pause holds; null while the environment runs. */
+  readonly environmentPausedThreadsAtom?: (
+    environmentId: EnvironmentId,
+  ) => Atom.Atom<ReadonlyArray<ThreadId> | null>;
 }) {
   // Point reads and aggregate lists share values without keeping an atom alive
   // for every listed thread. Replaced source objects can be collected.
@@ -536,8 +546,9 @@ export function createEnvironmentThreadShellAtoms(input: {
     thread: OrchestrationV2ThreadShell,
     subagentRequests: ReadonlyMap<ThreadId, PendingSubagentRequest>,
     connectionPhase: EnvironmentConnectionPhase | undefined,
-    remoteWork?: ReadonlySet<string>,
+    overlay?: ThreadOverlay,
   ) => {
+    const remoteWork = overlay?.remoteWork;
     let byEnvironment = scopedThreads.get(thread);
     if (byEnvironment === undefined) {
       byEnvironment = new Map();
@@ -548,7 +559,12 @@ export function createEnvironmentThreadShellAtoms(input: {
       remoteWork !== undefined &&
       remoteWork.size > 0 &&
       remoteWork.has(threadKey({ environmentId, threadId: thread.id }));
-    const key = `${environmentId}:${request ?? ""}:${remote}`;
+    const pausedThreads = overlay?.paused;
+    const paused =
+      pausedThreads !== undefined &&
+      pausedThreads.size > 0 &&
+      pausedThreads.has(threadKey({ environmentId, threadId: thread.id }));
+    const key = `${environmentId}:${request ?? ""}:${remote}:${paused}`;
     let value = byEnvironment.get(key);
     if (value === undefined) {
       const shell = presentThreadShell(environmentId, thread, request);
@@ -557,7 +573,11 @@ export function createEnvironmentThreadShellAtoms(input: {
         threadRuntimeIsActive(shell.runtime) ||
         shell.runtime?.status === "idle" ||
         shell.runtime?.status === "failed";
-      value = { ...shell, remoteWorking: remote && !ownState };
+      value = {
+        ...shell,
+        remoteWorking: remote && !ownState,
+        ...(paused ? { pausedByEnvironment: true } : {}),
+      };
       byEnvironment.set(key, value);
     }
     // A reconnect flips the phase of every environment at once. Idle rows keep their
@@ -632,6 +652,32 @@ export function createEnvironmentThreadShellAtoms(input: {
     previousRemoteWork = next;
     return next;
   }).pipe(Atom.withLabel("environment-remote-work"));
+
+  const NOTHING_PAUSED: ReadonlySet<string> = new Set();
+  let previousOverlay: ThreadOverlay = { remoteWork: EMPTY_REMOTE_WORK, paused: NOTHING_PAUSED };
+  let previousPausedIds = "";
+  /** What list rows show that the thread's own shell does not say. */
+  const overlayAtom = Atom.make((get): ThreadOverlay => {
+    const remoteWork = get(remoteWorkAtom);
+    const paused: string[] = [];
+    const pausedThreads = input.environmentPausedThreadsAtom;
+    if (pausedThreads !== undefined) {
+      for (const environmentId of enabledEnvironmentIds(get(input.catalogValueAtom))) {
+        for (const threadId of get(pausedThreads(environmentId)) ?? []) {
+          paused.push(threadKey({ environmentId, threadId }));
+        }
+      }
+    }
+    const pausedIds = paused.join("\n");
+    if (remoteWork !== previousOverlay.remoteWork || pausedIds !== previousPausedIds) {
+      previousPausedIds = pausedIds;
+      previousOverlay = {
+        remoteWork,
+        paused: paused.length === 0 ? NOTHING_PAUSED : new Set(paused),
+      };
+    }
+    return previousOverlay;
+  }).pipe(Atom.withLabel("environment-thread-overlay"));
 
   const environmentThreadIndexAtom = Atom.family((environmentId: EnvironmentId) =>
     Atom.make((get): ReadonlyMap<ThreadId, OrchestrationV2ThreadShell> => {
@@ -925,7 +971,7 @@ export function createEnvironmentThreadShellAtoms(input: {
             source,
             get(pendingSubagentRequestsAtom(ref.environmentId)),
             get(input.connectionPhaseAtom(ref.environmentId)),
-            get(remoteWorkAtom),
+            get(overlayAtom),
           );
     }).pipe(Atom.withLabel(`environment-thread-shell:${key}`));
   });
@@ -1092,7 +1138,7 @@ export function createEnvironmentThreadShellAtoms(input: {
     let previous: ReadonlyArray<EnvironmentThreadShell> = [];
     return Atom.make((get) => {
       const next: EnvironmentThreadShell[] = [];
-      const remote = get(remoteWorkAtom);
+      const overlay = get(overlayAtom);
       const seen = new Set<string>();
       for (const projectRef of projectRefs) {
         const refs =
@@ -1112,7 +1158,7 @@ export function createEnvironmentThreadShellAtoms(input: {
           const thread = threads.get(ref.threadId);
           if (thread !== undefined) {
             next.push(
-              scopedThread(ref.environmentId, thread, subagentRequests, connectionPhase, remote),
+              scopedThread(ref.environmentId, thread, subagentRequests, connectionPhase, overlay),
             );
           }
         }
@@ -1140,12 +1186,12 @@ export function createEnvironmentThreadShellAtoms(input: {
 
   const threadShellsAtom = Atom.make((get): ReadonlyArray<EnvironmentThreadShell> => {
     const next: EnvironmentThreadShell[] = [];
-    const remote = get(remoteWorkAtom);
+    const overlay = get(overlayAtom);
     for (const environmentId of enabledEnvironmentIds(get(input.catalogValueAtom))) {
       const subagentRequests = get(pendingSubagentRequestsAtom(environmentId));
       const connectionPhase = get(input.connectionPhaseAtom(environmentId));
       for (const thread of get(environmentThreadsAtom(environmentId))) {
-        next.push(scopedThread(environmentId, thread, subagentRequests, connectionPhase, remote));
+        next.push(scopedThread(environmentId, thread, subagentRequests, connectionPhase, overlay));
       }
     }
     return next;
@@ -1300,7 +1346,7 @@ export function createEnvironmentThreadShellAtoms(input: {
     const underParent = get(delegatedUnderParentAtom);
     const hidden = get(hiddenThreadKeysAtom);
     const liveDestinationCopies = get(movedCopyKeysAtom);
-    const remote = get(remoteWorkAtom);
+    const overlay = get(overlayAtom);
     for (const environmentId of enabledEnvironmentIds(get(input.catalogValueAtom))) {
       const subagentRequests = get(pendingSubagentRequestsAtom(environmentId));
       const connectionPhase = get(input.connectionPhaseAtom(environmentId));
@@ -1314,7 +1360,7 @@ export function createEnvironmentThreadShellAtoms(input: {
         ) {
           continue;
         }
-        next.push(scopedThread(environmentId, thread, subagentRequests, connectionPhase, remote));
+        next.push(scopedThread(environmentId, thread, subagentRequests, connectionPhase, overlay));
       }
     }
     const movedCopies = movedThreadCopyKeys(next);

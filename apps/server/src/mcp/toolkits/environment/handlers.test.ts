@@ -166,6 +166,19 @@ const layerEnvironment = (
   );
 };
 
+it.effect("t3_environment_preferences_update pauses the environment, the caller included", () =>
+  Effect.gen(function* () {
+    const toolkit = yield* EnvironmentToolkit;
+    const call = <Name extends "t3_environment_preferences_update">(name: Name, paused: boolean) =>
+      toolkit.handle(name, { paused }).pipe(Stream.unwrap, Stream.runCollect);
+    const first = yield* call("t3_environment_preferences_update", true);
+    expect(first.at(-1)?.result).toMatchObject({ paused: true });
+    // Its own turn is over, so it can no longer write.
+    const again = yield* call("t3_environment_preferences_update", false);
+    expect(again.at(-1)?.result).toMatchObject({ code: "parent_not_active" });
+  }).pipe(Effect.provide(layerEnvironment())),
+);
+
 it.effect("t3_mcp_server_update saves a secretRef as a secret and never shows it back", () => {
   const ref = SecretRef.make("secret-ref:linear");
   const clientRef = SecretRef.make("secret-ref:linear-client");

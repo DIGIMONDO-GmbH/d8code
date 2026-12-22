@@ -16,7 +16,11 @@ import { Text, View } from "nitro-ui-renderer";
 import { useMessages } from "../../i18n/messages.ts";
 import { useIsFocused } from "../../lib/screenState.ts";
 import type { DetailRoutes } from "../../routes.ts";
-import { usePipelineRun, usePipelineStepWait } from "../../state/pipelineRuns.ts";
+import {
+  usePipelineRun,
+  usePipelineRunDuringPause,
+  usePipelineStepWait,
+} from "../../state/pipelineRuns.ts";
 import { environmentThreadDetails, environmentThreadShells } from "../../state/threads.ts";
 import { Button } from "../../ui/Button.tsx";
 import { Icon } from "../../ui/Icon.tsx";
@@ -52,7 +56,8 @@ export function PipelineRunBar(props: {
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const { run, error } = usePipelineRun(props.environmentId, props.runId);
   const { wait } = usePipelineStepWait(props.environmentId, run);
-  const tone = run === null ? null : pipelineRunTone(run, wait, m);
+  const shown = usePipelineRunDuringPause(props.environmentId, run);
+  const tone = shown === null ? null : pipelineRunTone(shown.run, wait, m);
   return (
     <Pressable
       onPress={() =>
@@ -79,7 +84,11 @@ export function PipelineRunBar(props: {
                 run,
                 Math.min(run.currentStepIndex, run.steps.length - 1),
                 m,
-              )} · ${pipelineRunStateLabel(run, wait, m)}`}
+              )} · ${
+                shown?.held
+                  ? m(msg("Paused: environment paused"))
+                  : pipelineRunStateLabel(run, wait, m)
+              }`}
         </Text>
       </View>
       {tone === null ? null : <PipelineStatusPill label={tone.label} tone={tone.tone} />}

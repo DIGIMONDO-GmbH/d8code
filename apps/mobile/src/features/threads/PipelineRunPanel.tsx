@@ -22,6 +22,7 @@ import {
   stepName,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
 import {
+  pipelineRunDuringPause,
   pipelineRunStepShells,
   possiblyStuckClock,
   threadBackgroundWait,
@@ -47,9 +48,14 @@ import type { MessageResolver } from "../../i18n/messages";
 import { formatMessageTime } from "../../lib/time";
 import { useNowMinuteMs } from "../../lib/clock";
 import { environmentPresentations } from "../../state/presentation";
-import { useQuietThreadShell, useQuietThreadShells } from "../../state/entities";
+import {
+  useQuietThreadShell,
+  useQuietThreadShells,
+  useQuietThreadShellSelector,
+} from "../../state/entities";
 import { resolveThreadListStatus, threadHasUnseenCompletion } from "./threadList";
 import { useEnvironmentQuery } from "../../state/query";
+import { useEnvironmentPaused } from "../environment-pause/useEnvironmentPause";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useQuietThreadVisibleTurnItems } from "../../state/use-thread-detail";
@@ -96,6 +102,17 @@ function useStepWait(environmentId: EnvironmentId, run: PipelineRun | null) {
     waitOf: (step: Parameters<typeof threadBackgroundWait>[0]) => threadBackgroundWait(step, clock),
     afterHours: clock?.afterHours,
   };
+}
+
+/** The run as its views show it. Actions and commands keep the raw run. */
+function useRunDuringPause(environmentId: EnvironmentId, run: PipelineRun | null) {
+  const environmentPaused = useEnvironmentPaused(environmentId);
+  const stepThreadId = run?.steps[run.currentStepIndex]?.childThreadId ?? null;
+  const stepHeld = useQuietThreadShellSelector(
+    stepThreadId === null ? null : { environmentId, threadId: stepThreadId },
+    (shell) => shell?.pausedByEnvironment === true,
+  );
+  return run === null ? null : pipelineRunDuringPause(run, environmentPaused, stepHeld);
 }
 
 function runTone(
@@ -199,8 +216,9 @@ export function PipelineRunSummaryHeader(props: {
   const run = runQuery.data?.run ?? null;
   const { wait } = useStepWait(props.environmentId, run);
   const resolve = useMessages();
-  if (run === null) return <View style={{ paddingTop: props.topInset }} />;
-  const tone = runTone(run, wait, resolve);
+  const shown = useRunDuringPause(props.environmentId, run);
+  if (run === null || shown === null) return <View style={{ paddingTop: props.topInset }} />;
+  const tone = runTone(shown.run, wait, resolve);
   const stepIndex = Math.min(run.currentStepIndex, run.steps.length - 1);
   return (
     <View
@@ -278,6 +296,7 @@ export function PipelineRunPanel(props: {
     serverEnvironment.pipelineRunLive({ environmentId, input: { runId: props.runId } }),
   );
   const run = runQuery.data?.run ?? null;
+  const shown = useRunDuringPause(environmentId, run);
   const { wait, waitOf, afterHours } = useStepWait(environmentId, run);
   const openThread = useOpenLinkedThread();
   const shells = useQuietThreadShells();
@@ -330,7 +349,7 @@ export function PipelineRunPanel(props: {
     </View>
   );
 
-  if (run === null) {
+  if (run === null || shown === null) {
     return wrap(
       <View className="gap-3 p-4">
         <Text textRole="body" className="text-foreground-muted">
@@ -345,14 +364,14 @@ export function PipelineRunPanel(props: {
 
   const actions = availablePipelineActions(run);
   const stepIndex = run.currentStepIndex;
-  const tone = runTone(run, wait, resolve);
+  const tone = runTone(shown.run, wait, resolve);
   const stepInput = { runId: run.id, stepIndex };
   const currentStepName = stepName(run, Math.min(stepIndex, run.steps.length - 1), resolve);
   const showPause = actions.pause && canPause;
   const actionsVisible =
     actions.continue || showPause || actions.retry || actions.skip || actions.cancel;
   const needsYou = pipelineRunNeedsYou(
-    run,
+    shown.run,
     pipelineRunStepShells(shells, environmentId, run.id),
     resolveThreadListStatus,
     waitOf,
@@ -389,9 +408,10 @@ export function PipelineRunPanel(props: {
         </View>
         <Text textRole="footnote" className="text-foreground-secondary" numberOfLines={1}>
           {runProgressLabel(run, resolve)} · {currentStepName} ·{" "}
-          {pipelineRunStateLabel(run, wait, resolve)}
+          {shown.held ? gt`Paused: environment paused` : pipelineRunStateLabel(run, wait, resolve)}
         </Text>
       </Pressable>
+      {shown.waitsForEnvironment ? <EnvironmentPausedNotice /> : null}
       {needsYou !== null ? (
         <View className="flex-row flex-wrap items-center gap-2 px-4">
           <Text textRole="footnote" className="min-w-0 flex-1 font-t3-medium text-foreground">
@@ -522,6 +542,15 @@ export function PipelineRunPanel(props: {
   );
 }
 
+/** A run cannot go on while its environment is paused; its own buttons do not lift that. */
+function EnvironmentPausedNotice() {
+  return (
+    <Text textRole="footnote" className="px-4 text-foreground-secondary">
+      <T>This environment is paused. Resume it to continue the pipeline.</T>
+    </Text>
+  );
+}
+
 /** The Run sheet's body: the run's steps, then its starting prompt and attachments. */
 export function PipelineRunDetails(props: {
   readonly environmentId: EnvironmentId;
@@ -556,8 +585,9 @@ export function PipelineRunDetails(props: {
   const contextChips = run.contextChips.filter(
     (chip) => chip.kind !== "image" && chip.kind !== "file",
   );
+  const { run: shownRun, waitsForEnvironment } = useRunDuringPause(environmentId, run)!;
   const needsYou = pipelineRunNeedsYou(
-    run,
+    shownRun,
     pipelineRunStepShells(shells, environmentId, run.id),
     resolveThreadListStatus,
     waitOf,
@@ -567,11 +597,12 @@ export function PipelineRunDetails(props: {
 
   return (
     <View className="gap-3">
-      {run.steps.map((step) => (
+      {waitsForEnvironment ? <EnvironmentPausedNotice /> : null}
+      {shownRun.steps.map((step) => (
         <PipelineStepRow
           key={step.stepId}
           environmentId={environmentId}
-          run={run}
+          run={shownRun}
           step={step}
           wait={step.index === stepIndex ? wait : null}
           current={step.index === stepIndex && run.status !== "completed"}

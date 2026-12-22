@@ -988,6 +988,8 @@ export const OrchestrationV2Run = Schema.Struct({
   steerWhenReadyRunId: Schema.optional(RunId),
   /** Why a queued run waits for the host instead of behind its thread's own work; set only on transitions. */
   admissionWait: Schema.optional(OrchestrationV2AdmissionWait),
+  /** An environment pause cut this run or its background work, which Resume continues. A completed run can carry it. */
+  pausedByEnvironment: Schema.optional(Schema.Boolean),
   requestedAt: Schema.DateTimeUtc,
   startedAt: Schema.NullOr(Schema.DateTimeUtc),
   completedAt: Schema.NullOr(Schema.DateTimeUtc),
@@ -4383,6 +4385,14 @@ const OrchestrationV2InternalCommand = Schema.Union([
     threadId: ThreadId,
     providerThreadId: ProviderThreadId,
     providerTurnId: ProviderTurnId,
+  }),
+  /** Resume delivers a message sent during an environment pause instead of its continuation. */
+  Schema.Struct({
+    type: Schema.Literal("queued-run.continue"),
+    commandId: CommandId,
+    threadId: ThreadId,
+    runId: RunId,
+    sourceRunId: RunId,
   }),
   Schema.Struct({
     type: Schema.Literal("thread.background-work.settle"),

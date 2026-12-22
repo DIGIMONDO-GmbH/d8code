@@ -153,6 +153,31 @@
     ["variable"],
     " na serwerze."
   ],
+  "66c3a91cb761ae59": "Żadna tura nie jest uruchomiona. Praca w tle zostanie zatrzymana i nic nie ruszy, dopóki nie wznowisz.",
+  "d2e584fdfea470bd": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          ["count"],
+          " uruchomiona tura zostanie przerwana w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "few": [
+          ["count"],
+          " uruchomione tury zostaną przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "many": [
+          ["count"],
+          " uruchomionych tur zostanie przerwanych w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ],
+        "other": [
+          ["count"],
+          " uruchomionej tury zostanie przerwane w trakcie, podobnie jak praca w tle. Nic nie ruszy, dopóki nie wznowisz."
+        ]
+      }
+    ]
+  ],
   "a279312cbf1d834e": "Oczekiwanie w pierwotnym wątku",
   "ba8d5d38bac36bdf": "Wysłano",
   "d9fb5f81e4193e31": "Nie wysłano",
@@ -237,6 +262,7 @@
   "883d489d2c10e9c0": ["Zaakceptowano dla ", ["machine"]],
   "9438f05ee269d191": "Odrzucono",
   "d507ee6caf81d7fd": "Zamknięto",
+  "ac4ce3b5126264b6": "Środowisko wstrzymane",
   "127f416f5b8ac336": "macOS może wliczać pamięć lokalnych agentów i ich narzędzi do pamięci używanej przez T3 Code.",
   "0720c6a62e83b5b4": [
     "Lokalni agenci i ich narzędzia używają około ",
@@ -7446,6 +7472,8 @@
   "571ffaa4bc0b1432": "Nowy wątek bez projektu",
   "9a9813c9ac981d18": "Klasyfikuj zgłoszenie",
   "e11e974339bb75ad": "Agent bada problem z T3 Code i pomaga utworzyć zgłoszenie",
+  "1d4b9c865282f8bc": ["Wznów agentów w ", ["environment"]],
+  "20de8c34dd5695d2": ["Wstrzymaj wszystkich agentów w ", ["environment"]],
   "f6386ab1adfc0f0a": "Znajdź w bieżącym wątku",
   "0a11016604287688": "Znajdź na stronie w przeglądarce",
   "1e4799a24780496c": "Skopiuj link do promptu",
@@ -13378,6 +13406,11 @@
   "da8a86d407f89058": "Rozwiń wszystkie foldery",
   "7e23a7462deca63c": "Usunięte",
   "9aea542ec6a53fc9": "Dodane",
+  "61e5d1f33609b54b": ["Wstrzymać ", ["environment"], "?"],
+  "6b1e4d9f06bb2f09": "Nie udało się wstrzymać środowiska",
+  "a32d03c1faf40f59": "Nie udało się wznowić środowiska",
+  "d638442bfe6ccbb2": "Środowisko wstrzymane",
+  "2e98a9818e789ead": "Zatrzymaj czat",
   "3f2254956e8df58c": "Pokaż źródło Mermaid",
   "c7734d64c9da374f": "Pokaż wyrenderowany diagram",
   "2677b2dcc81ecb76": "Pokaż źródło",
@@ -18947,6 +18980,7 @@
   "2f33fd4ba878579a": "Kolejka: Wyślij pierwszą wiadomość w kolejce",
   "f86dc7ceaa1160a9": "Kolejka: Edytuj ostatnią wiadomość w kolejce",
   "7becdc6f3255bcdb": "Panel boczny: Przełącz",
+  "f90c8a76c2b6128c": "Środowisko: wstrzymaj lub wznów agentów",
   "a18ad75272919742": "Ostatnie wątki: Następny",
   "ce5ca2a15e248983": "Ostatnie wątki: Poprzedni",
   "1f7a97cb2d7aeefd": "Nawigacja: Wstecz",
@@ -24031,6 +24065,12 @@
     ]
   ],
   "6595ad358d877e28": "Filtruj środowiska",
+  "6e9b35a4debfca43": [["environment"], " jest wstrzymane"],
+  "43eed633156ded4f": "Wznów agentów",
+  "c2efca6e73c88f04": "Wstrzymaj wszystkich agentów",
+  "7f9882de71f7acf1": "Wstrzymaj lub wznów agentów",
+  "7043ae3b6fd36f0d": "Wstrzymane",
+  "cdd8e73822ccaa38": "Działa",
   "05df841368f3c7ec": "Niektóre środowiska nie mogły raportować użycia",
   "d66fb5526257009b": "Skanowanie…",
   "9e0cde6ba449c59f": "Gotowe",
@@ -24579,6 +24619,7 @@
     }
   ],
   "3d9761e81798fcd8": "Wznów",
+  "56cd2b3eddd331f8": "Wstrzymaj lub wznów agentów",
   "8cebd63fc4c967d5": "Uruchamia się ponownie tylko nieudany krok; to, co zostało zakończone przed nim, jest zachowywane.",
   "bc1e0a2a0f1e9552": "Potrzebuje Ciebie",
   "baafd874834e2074": "Przejdź do decyzji",
@@ -25912,11 +25953,13 @@
     }
   ],
   "056fc5657820d5a4": "nieaktualne zawieszone utknięte praca w tle godziny monitor serwer deweloperski pasek boczny grupa stale stuck",
+  "367e66b51bd3b193": "wstrzymaj wznów zatrzymaj wszystkich agentów czaty potoki środowisko",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Nieznane",
   "2a14abbe1c18084b": "Przed zapisaniem połącz ponownie to środowisko z serwerem, który obsługuje potoki.",
   "3349b5d60cbee1b2": "Wyślij",
   "2fcf7d972977aab2": "Prompt początkowy",
+  "bcb69d65737b10a6": "To środowisko jest wstrzymane. Wznów je, aby kontynuować potok.",
   "e151db0963007008": "Najpierw zostanie zatrzymany krok, który jest teraz wykonywany.",
   "279e1bdab62da172": "Brak potoków",
   "6e4018cc6a01983a": "Wybierz lub wpisz nazwę umiejętności",
@@ -25936,6 +25979,10 @@
   "374bab9bfe6932ed": "Pokaż kroki i prompt uruchomienia",
   "3ab49faf31010c47": "Uruchamiaj kroki jeden po drugim, każdy we własnym wątku, z własnym modelem i promptem.",
   "f582e6adf2947066": "Liczba godzin, po której wątek jest oznaczany jako potencjalnie zawieszony",
+  "778f9692a71f5ca4": "Wstrzymane. Żadna tura agenta nie ruszy, dopóki nie wznowisz.",
+  "76bfa11d8d9b26e2": "Zatrzymuje tu każdy czat i potok, dopóki nie wznowisz.",
+  "201d23b39a70d0df": "Wznów",
+  "6fda86fcc53c76b5": "Wstrzymaj",
   "20654aab8d0c26d0": "Kontynuuj",
   "9591df8eac563cc8": "Wyślij uwagi",
   "570b3d70b0a25841": ["Krok ", ["name"], " zakończył się bez przekazania"],
@@ -26370,6 +26417,7 @@
   "09cc6879720aa926": "Potok",
   "0c00c926ff6cd387": "Zarządzaj potokami…",
   "2b70fd8b64d43b4d": "Brak przekazania",
+  "92764fa8109a58a3": "Wstrzymane: środowisko wstrzymane",
   "52526cf71920963d": "Potencjalnie zawieszone",
   "9dc1096e4d9e3481": "Ustawienia potoków",
   "fe1c5f37f12a4942": "Wstrzymuje przed tym krokiem",
@@ -26395,14 +26443,15 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
   "14782389558c1286": "Queued",
+  "8f2733db6deb1f71": "Wstrzymane",
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Kolejne tury czekają, aż któraś z uruchomionych się zakończy. Ten limit nigdy nie zatrzymuje uruchomionej tury.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

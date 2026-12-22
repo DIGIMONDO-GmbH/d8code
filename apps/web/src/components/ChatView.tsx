@@ -440,6 +440,7 @@ import { useProactivePanels } from "../hooks/useProactivePanels";
 import { useIncrementalTimelineEntries } from "../hooks/useIncrementalTimelineEntries";
 import { useRightPanelSurfaceClose } from "../hooks/useRightPanelSurfaceClose";
 import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/ComposerBannerStack";
+import { useEnvironmentPauseBannerItem } from "./environmentPause/useEnvironmentPauseBannerItem";
 import { modelFallbackBannerItem } from "./chat/ComposerUsageLimits";
 import { ComposerSurface } from "./chat/ComposerSurface";
 import { hasAvailableCompactionProvider } from "./chat/compaction.logic";
@@ -1971,17 +1972,23 @@ export default function ChatView(props: ChatViewProps) {
   const isCompacting =
     (isSendBusy || phase === "connecting" || phase === "running") &&
     (compactionRunning || compactCommandIsActive);
-  const canSteer = threadCanSteer(serverProjection, {
-    compactCommandIsActive,
-    compactionRunning,
-    activeRunId: activeRuntime?.activeRunId,
-  });
-  const isWorking = deriveTimelineWorking({
-    phase,
-    isSendBusy,
-    isCompacting,
-    runlessWorkStartedAt,
-  });
+  // A paused environment runs nothing, so a queued message is not work in progress.
+  const environmentPaused = useAtomValue(serverEnvironment.environmentPausedAtom(environmentId));
+  const canSteer =
+    !environmentPaused &&
+    threadCanSteer(serverProjection, {
+      compactCommandIsActive,
+      compactionRunning,
+      activeRunId: activeRuntime?.activeRunId,
+    });
+  const isWorking =
+    !environmentPaused &&
+    deriveTimelineWorking({
+      phase,
+      isSendBusy,
+      isCompacting,
+      runlessWorkStartedAt,
+    });
   const activeContextWindow = deriveLatestContextWindowSnapshot(
     serverVisibleTurnItems ?? [],
     activeThreadLiveTokenUsage,
@@ -1991,9 +1998,10 @@ export default function ChatView(props: ChatViewProps) {
     serverProjection,
     serverThreadShell,
   );
-  const activeWorkStartedAt =
-    deriveActiveWorkStartedAt(activeActivityRun, activeRuntime, localDispatchStartedAt) ??
-    runlessWorkStartedAt;
+  const activeWorkStartedAt = environmentPaused
+    ? null
+    : (deriveActiveWorkStartedAt(activeActivityRun, activeRuntime, localDispatchStartedAt) ??
+      runlessWorkStartedAt);
   // Until the server has the run, a send shows the provider it is starting, not the thinking brain.
   const dispatchedProviderEntry =
     providerInstanceEntries.find((entry) => entry.instanceId === localDispatchProviderInstanceId) ??
@@ -2427,6 +2435,7 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const onInterruptStable = useStableCallback(onInterrupt);
+  const environmentPauseBannerItem = useEnvironmentPauseBannerItem(routeThreadRef, onInterrupt);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window listener for the desktop snapshot event that focuses the composer
   useEffect(
     () => (embedded || poppedOut ? undefined : subscribeSnapShotComposerFocus(focusComposerStable)),
@@ -3309,6 +3318,7 @@ export default function ChatView(props: ChatViewProps) {
   const threadHandoffBannerItem = useThreadHandoffBannerItem(activeThreadShell);
   const composerBannerItems = (() => {
     const handoffItems = threadHandoffBannerItem === null ? [] : [threadHandoffBannerItem];
+    const pauseItems = environmentPauseBannerItem === null ? [] : [environmentPauseBannerItem];
     const fallbackSelection = draftFallback?.selection;
     const defaultSelection =
       draftDefaultModelSelection ??
@@ -3379,6 +3389,7 @@ export default function ChatView(props: ChatViewProps) {
       : [];
     if (!localCheckoutBranchMismatch || !showBranchMismatchBanner || !activeBranchMismatchKey) {
       return [
+        ...pauseItems,
         ...feedbackBannerItems,
         ...fallbackItems,
         ...limitRecoveryItems,
@@ -3392,6 +3403,7 @@ export default function ChatView(props: ChatViewProps) {
       ];
     }
     return [
+      ...pauseItems,
       ...feedbackBannerItems,
       ...fallbackItems,
       ...limitRecoveryItems,

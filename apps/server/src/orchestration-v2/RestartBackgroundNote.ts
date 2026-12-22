@@ -145,8 +145,8 @@ export function cancelledRosterTaskWork(task: OrchestrationV2PendingBackgroundTa
 
 const MAX_NOTE_ENTRIES = 10;
 
-/** Why background work stopped: a T3 server restart, or the provider process exiting under a live server. */
-export type BackgroundWorkLossCause = "server_restart" | "provider_exit";
+/** Why background work stopped: a T3 server restart, the provider process exiting under a live server, or an environment pause. */
+export type BackgroundWorkLossCause = "server_restart" | "provider_exit" | "environment_pause";
 
 /** Bounds entries and labels to protect the context budget. */
 export function restartCancelledBackgroundWorkNote(
@@ -155,7 +155,7 @@ export function restartCancelledBackgroundWorkNote(
 ): string {
   const omitted = work.length - MAX_NOTE_ENTRIES;
   return [
-    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : "the T3 server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
+    `Note: ${cause === "provider_exit" ? "the agent runtime process exited" : cause === "environment_pause" ? "the environment was paused" : "the T3 server restarted"}, and this background work was cancelled before it finished. It will not report back on its own, so resume or restart what you still need and wait for its result:`,
     ...work.slice(0, MAX_NOTE_ENTRIES).map((entry) => `- ${entry.kind}: ${entry.label}`),
     ...(omitted > 0 ? [`- and ${omitted} more`] : []),
   ].join("\n");
@@ -650,7 +650,10 @@ export function restartContinuationBlockReason(
     >;
     readonly turnItems: ReadonlyArray<OrchestrationV2TurnItem>;
   },
-  source: Pick<OrchestrationV2Run, "id" | "activeAttemptId" | "completedAt">,
+  source: Pick<
+    OrchestrationV2Run,
+    "id" | "activeAttemptId" | "completedAt" | "pausedByEnvironment"
+  >,
   now: DateTime.Utc,
   settled: boolean,
 ) {
@@ -667,6 +670,8 @@ export function restartContinuationBlockReason(
     (turn.status === "completed" || turn.status === "failed" || turn.status === "interrupted")
   )
     return "provider-turn-ended";
+  // Pause discards open questions; the continued agent may ask again.
+  if (source.pausedByEnvironment === true) return;
   const waitingRequest = projection.runtimeRequests.some(
     (request) =>
       request.kind !== "dynamic_tool_call" &&
@@ -798,8 +803,13 @@ export function pendingRestartCancelledBackgroundWork(input: {
   >;
 
   readonly attempts: ReadonlyArray<Attempt>;
+  /** A message the user wrote while paused continues the run but carries no note itself. */
+  readonly carriesOwnPrompt?: boolean;
 }): ReadonlyArray<Work> {
-  if (input.run.providerThreadId === null || input.run.restartContinuationOfRunId !== undefined)
+  if (
+    input.run.providerThreadId === null ||
+    (input.run.restartContinuationOfRunId !== undefined && input.carriesOwnPrompt !== true)
+  )
     return [];
   const providerThreadId = input.run.providerThreadId;
   const sameThread = input.runs.filter((run) => run.providerThreadId === providerThreadId);

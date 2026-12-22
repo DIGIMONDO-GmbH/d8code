@@ -14,7 +14,7 @@ import { msg, plural, part } from "gt-i18n";
 import { useNavigation, type StackNavigationProp } from "nitro-ui-navigation";
 import type { DetailRoutes } from "../../routes.ts";
 import { Platform } from "nitro-ui-core";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { Text, View } from "nitro-ui-renderer";
 
 import { useMessages } from "../../i18n/messages.ts";
@@ -568,6 +568,8 @@ export function HomeEmptyState(props: {
   readonly loading?: boolean;
   readonly action?: { readonly label: string; readonly onPress: () => void };
   readonly sidebarPane?: boolean;
+  /** Sits under the navigation bar, above the centered text. */
+  readonly header?: ReactNode;
 }) {
   const theme = useTheme();
   const insets = useSafeArea("top", "left", "right");
@@ -585,6 +587,13 @@ export function HomeEmptyState(props: {
       }}
       style={{ background: props.sidebarPane === true ? theme.drawer : theme.screen }}
     >
+      {props.header === undefined ? null : (
+        <View
+          layout={{ position: "absolute", top: insets.top, left: insets.left, right: insets.right }}
+        >
+          {props.header}
+        </View>
+      )}
       <View layout={{ alignSelf: "stretch", maxWidth: 430, alignItems: "center", padding: 32 }}>
         <Text
           fontSize={21}

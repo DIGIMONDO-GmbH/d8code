@@ -200,6 +200,8 @@ export function getUserQueuedThreadRuns(
 export function deriveThreadQueueWorkflowState(
   projection: Projection,
   resolve: M = mSource,
+  /** Nothing starts or steers while the environment is paused, so no message can go early. */
+  environmentPaused = false,
 ): ThreadQueueWorkflowState {
   const activeRun = resolveActiveThreadRun(projection);
   const session = resolveThreadProviderSession(projection, activeRun);
@@ -219,6 +221,7 @@ export function deriveThreadQueueWorkflowState(
     );
   const stopRequested = runStopRequested(projection, activeRun?.id) && !promoteSkipsCompaction;
   const canSendNow =
+    !environmentPaused &&
     activeRun === null &&
     projection.thread.archivedAt == null &&
     projection.thread.deletedAt == null;
@@ -249,10 +252,11 @@ export function deriveThreadQueueWorkflowState(
     isHeld: projection.runs.some((run) => run.status === "queued" && run.queueHeld === true),
     canSendNow,
     canPromoteToSteer:
-      promoteSkipsCompaction ||
-      ((activeRun?.status === "preparing" || activeRun?.status === "starting") &&
-        (capabilities === undefined || canSteer)) ||
-      (hasSteerableProviderTurn && canSteer),
+      !environmentPaused &&
+      (promoteSkipsCompaction ||
+        ((activeRun?.status === "preparing" || activeRun?.status === "starting") &&
+          (capabilities === undefined || canSteer)) ||
+        (hasSteerableProviderTurn && canSteer)),
     promoteSkipsCompaction,
   };
 }

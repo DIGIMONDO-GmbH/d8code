@@ -2855,6 +2855,8 @@ export function deriveMessagesTimelineRows(
     input.latestRun?.startedAt != null;
   const setupOwnsWorkingSlot =
     !setupHandedOff &&
+    // A queued run waits for the host or a paused environment; no agent is about to start.
+    input.latestRun?.status !== "queued" &&
     (input.worktreeSetup?.phase === "running" || input.worktreeSetup?.phase === "done");
   // A working row carries running background setup as a chip, so the card shows only without one.
   const workingRowCarriesSetup =

@@ -15,6 +15,7 @@ import * as FiberMap from "effect/FiberMap";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 import * as ScheduledTaskService from "../scheduledTasks/ScheduledTaskService.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -34,6 +35,7 @@ export const make = Effect.gen(function* () {
   const settings = yield* ServerSettings.ServerSettingsService;
   const scheduledTasks = yield* ScheduledTaskService.ScheduledTaskService;
   const backgroundCompactions = yield* BackgroundCompactions;
+  const currentPause = yield* environmentPauseReader;
 
   /** When the scheduled task that sent this run fires again in the same session, or null. */
   const nextScheduledRunMs = Effect.fn("IdleCompactionService.nextScheduledRunMs")(function* (
@@ -159,6 +161,8 @@ export const make = Effect.gen(function* () {
             .pipe(Effect.timeoutOption(Duration.millis(window.endMs - nowMs)));
           if (Option.isNone(waited) || waited.value) continue;
         }
+        // Held until Resume it would compact a cold thread, so a paused environment skips it.
+        if ((yield* currentPause) !== null) return;
         yield* orchestrator.dispatch({
           type: "message.dispatch",
           // One compaction per completed run, even across duplicate events.

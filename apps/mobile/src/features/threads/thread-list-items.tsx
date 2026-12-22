@@ -259,6 +259,12 @@ const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListStatus, StatusLabel>> = {
     className: "text-foreground-muted",
     iconTintClassName: "accent-foreground-muted",
   },
+  paused: {
+    label: msg({ context: "thread status" })`Paused`,
+    icon: "pause.fill",
+    className: "text-foreground-muted",
+    iconTintClassName: "accent-foreground-muted",
+  },
   waiting: {
     label: msg({ context: "thread status" })`Waiting`,
     icon: "circle.dashed.inset.filled",

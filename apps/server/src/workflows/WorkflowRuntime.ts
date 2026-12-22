@@ -36,6 +36,7 @@ import * as ServerSettings from "../serverSettings.ts";
 import { watchDirectoryPath } from "../watchDirectoryReplacements.ts";
 import { engineTag, text, type WorkflowDefinition } from "./workflow.ts";
 import type * as WorkflowEngine from "./WorkflowEngine.ts";
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import * as WorkflowAgentThreads from "./WorkflowAgentThreads.ts";
 import * as WorkflowForge from "./WorkflowForge.ts";
 import * as Workflows from "./Workflows.ts";
@@ -1087,14 +1088,24 @@ export const layer = Layer.effectContext(
       ),
       where,
     );
-    const enabled = yield* settings.getSettings.pipe(
-      Effect.map((current) => current.workflowsEnabled),
-      Effect.orElseSucceed(() => false),
+    const pauseState = yield* Effect.serviceOption(EnvironmentPauseState.EnvironmentPauseState);
+    // A paused environment treats workflows as off, so no run times out while it waits.
+    const apply = Effect.gen(function* () {
+      const paused = pauseState._tag === "Some" && (yield* pauseState.value.current) !== null;
+      const enabled = yield* settings.getSettings.pipe(
+        Effect.map((current) => current.workflowsEnabled),
+        Effect.orElseSucceed(() => false),
+      );
+      yield* gated.turn(enabled && !paused);
+    });
+    const pauses = pauseState._tag === "Some" ? pauseState.value.changes : Stream.empty;
+    yield* pauses.pipe(
+      Stream.runForEach(() => apply),
+      Effect.forkScoped({ startImmediately: true }),
     );
-    yield* gated.turn(enabled);
+    yield* apply;
     yield* changes.pipe(
-      Stream.map((current) => current.workflowsEnabled),
-      Stream.runForEach(gated.turn),
+      Stream.runForEach(() => apply),
       Effect.forkScoped,
     );
     return gated.context;

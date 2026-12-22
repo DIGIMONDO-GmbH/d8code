@@ -220,6 +220,7 @@ import type {
   ThreadTitleGenerationKind,
 } from "./EffectOutbox.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 import * as HostAdmission from "./HostAdmission.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import {
@@ -764,7 +765,10 @@ function wakeWorkStartedAt(
       (left, right) =>
         DateTime.Order(right.startedAt, left.startedAt) || right.run.ordinal - left.run.ordinal,
     )[0]?.run;
-  return previous === undefined ? {} : { workStartedAt: orchestrationV2RunWorkStartedAt(previous) };
+  // Time the environment was paused is not work, so the continuation starts its own clock.
+  return previous === undefined || previous.pausedByEnvironment === true
+    ? {}
+    : { workStartedAt: orchestrationV2RunWorkStartedAt(previous) };
 }
 
 const threadPullRequestLinksEqual = Schema.toEquivalence(Schema.NullOr(ThreadLinkedPullRequest));
@@ -851,6 +855,7 @@ function commandThreadId(command: OrchestrationV2ServerCommand): ThreadId {
     case "checkpoint.rollback.fail":
     case "thread.background-work.settle":
     case "thread.interrupt.unresponsive":
+    case "queued-run.continue":
     case "thread.stop":
     case "thread.handoff.update":
     case "thread.link-origin.adopt":
@@ -2004,6 +2009,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
   const messageIntake = yield* KeyedLock.make<ThreadId>();
   const nativeImportLocks = yield* KeyedLock.make<ProviderThreadId>();
   const hostAdmission = yield* HostAdmission.HostAdmission;
+  const currentPause = yield* environmentPauseReader;
   const decideAdmission = (runId: RunId, threadId: ThreadId, requestedAt: DateTime.Utc | null) =>
     hostAdmission.decide({ runId, threadId, requestedAt });
   const withAdmissionReservations = hostAdmission.scopedReservations;
@@ -3129,12 +3135,19 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       }
       // Admission runs after every hold above, so a run that cannot start for another reason
       // never takes a slot. A denial keeps the run queued; it never fails the start.
-      if (options?.bypassAdmission !== true) {
+      // "Start now" skips the host's limits, never an environment pause.
+      if (options?.bypassAdmission !== true || (yield* currentPause) !== null) {
         // A delivery can go ahead of the thread's own waiting run; the thread keeps that run's age.
+        // So does the continuation of a run the environment pause cut.
+        const cutRun = projection.runs.find(
+          (run) =>
+            run.id === storedQueuedRun.restartContinuationOfRunId &&
+            run.pausedByEnvironment === true,
+        );
         const admission = yield* decideAdmission(
           queuedRun.id,
           threadId,
-          [storedQueuedRun, ...admissionWaitingRuns]
+          [storedQueuedRun, ...admissionWaitingRuns, ...(cutRun === undefined ? [] : [cutRun])]
             .map((run) => run.requestedAt)
             .reduce((oldest, candidate) =>
               DateTime.isLessThan(candidate, oldest) ? candidate : oldest,
@@ -4020,7 +4033,13 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     const run = projection.runs.find((candidate) => candidate.id === runId);
     if (run === undefined) return;
     const delayMs = continuationStartRetryDelayMs(run, projection);
-    if (delayMs !== undefined) return { run, delayMs };
+    if (delayMs === undefined) return;
+    // A retry sends the generic prompt, which must not replace what the user wrote.
+    const message = (yield* projectionStore.getMessagesById(threadId, [run.userMessageId])).get(
+      run.userMessageId,
+    );
+    if (message?.createdBy === "user") return;
+    return { run, delayMs };
   });
 
   // Under load a resumed provider can time out before taking the prompt; the restart still owes the turn.
@@ -8737,6 +8756,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
           failure?.class !== "usage_limit" &&
           failure?.code !== WORKSPACE_MISSING_ERROR_CODE) ||
         latestExecutedRun(projection.runs)?.id !== source.id ||
+        projection.runs.some(
+          (run) => run.status === "queued" && run.manualContinuationOfRunId === source.id,
+        ) ||
         projection.thread.archivedAt !== null ||
         projection.thread.deletedAt !== null ||
         projection.runtimeRequests.some((request) => request.status === "pending")
@@ -9143,6 +9165,13 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         modelSelection,
         command.attachments.length > 0,
       )
+    ) {
+      dispatchMode = { type: "queue_after_active" };
+    }
+    // A pause is cutting that turn, so the message waits for Resume like any other.
+    if (
+      (dispatchMode.type === "steer_active" || dispatchMode.type === "restart_active") &&
+      (yield* currentPause) !== null
     ) {
       dispatchMode = { type: "queue_after_active" };
     }
@@ -9820,7 +9849,8 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         // Without admission this run would have started, held queue or not.
         ...(worktreeMissingRun !== undefined ||
         stoppedFollowUp ||
-        steerFollowUpSource?.status === "cancelled" ||
+        (steerFollowUpSource?.status === "cancelled" &&
+          steerFollowUpSource.pausedByEnvironment !== true) ||
         (queueBehindRun !== undefined &&
           heldRunsToRelease.length === 0 &&
           queueIsHeld &&
@@ -17171,6 +17201,43 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     },
   );
 
+  const dispatchQueuedRunContinue = Effect.fn("Orchestrator.dispatchQueuedRunContinue")(function* (
+    command: Extract<OrchestrationV2InternalCommand, { readonly type: "queued-run.continue" }>,
+    events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
+  ) {
+    const projection = yield* loadProjectionForCommand(command, ["runs"]);
+    const run = projection.runs.find((candidate) => candidate.id === command.runId);
+    if (run?.status !== "queued") {
+      return yield* new OrchestratorDispatchError({
+        commandId: command.commandId,
+        commandType: command.type,
+        cause: `Run ${command.runId} is no longer queued.`,
+      });
+    }
+    const source = projection.runs.find((candidate) => candidate.id === command.sourceRunId);
+    yield* emit(
+      events,
+      command,
+    )({
+      type: "run.updated",
+      threadId: command.threadId,
+      runId: run.id,
+      providerInstanceId: run.providerInstanceId,
+      occurredAt: yield* DateTime.now,
+      // The user asked for this message while the queue may have been held. It continues the cut
+      // run, so it still owes that run's result.
+      payload: {
+        ...run,
+        restartContinuationOfRunId: command.sourceRunId,
+        queueHeld: false,
+        ...(source?.outputSchema === undefined ? {} : { outputSchema: source.outputSchema }),
+        ...(source?.delegatedTaskId === undefined
+          ? {}
+          : { delegatedTaskId: source.delegatedTaskId }),
+      },
+    });
+  });
+
   const dispatchThreadStop = Effect.fn("Orchestrator.dispatchThreadStop")(function* (
     command: Extract<OrchestrationV2ServerCommand, { readonly type: "thread.stop" }>,
     events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
@@ -18629,7 +18696,12 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       const retryTask = retryPlan?.retryTaskIds.has(task.id) === true;
       if (retryTask) reopenedForRetry = true;
       nextTaskStates.set(task.id, {
-        state: deliveryRun.status === "cancelled" || retryTask ? "pending" : "delivered",
+        // A wake an environment pause cut goes on in its continuation, so it is not sent again.
+        state:
+          (deliveryRun.status === "cancelled" && deliveryRun.pausedByEnvironment !== true) ||
+          retryTask
+            ? "pending"
+            : "delivered",
         observedByRunId: null,
       });
     }
@@ -18913,6 +18985,17 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             commandId: command.commandId,
             commandType: command.type,
             cause: "The thread is waiting for a runtime request.",
+          });
+        }
+        // Settling would cancel work that only waits for Resume, such as a new delegated task.
+        if (
+          (yield* currentPause) !== null &&
+          runs.some((run) => run.status === "queued" && run.queueHeld !== true)
+        ) {
+          return yield* new OrchestratorDispatchError({
+            commandId: command.commandId,
+            commandType: command.type,
+            cause: "The thread has work waiting for the environment to resume.",
           });
         }
         const latest = latestExecutedRun(runs);
@@ -19312,6 +19395,13 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         });
         const projection = { thread, runs, messages };
         const selectedRunId = command.type === "queued-run.start" ? command.runId : undefined;
+        if (selectedRunId !== undefined && (yield* currentPause) !== null) {
+          return yield* new OrchestratorDispatchError({
+            commandId: command.commandId,
+            commandType: command.type,
+            cause: "This environment is paused. Resume it to send queued messages.",
+          });
+        }
         const selectedRun = queued.find((run) => run.id === selectedRunId);
         if (selectedRunId !== undefined) {
           const selectedMessage = projection.messages.find(
@@ -19429,6 +19519,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       }
       case "queued-run.reorder":
         yield* dispatchQueuedRunReorder(command, events);
+        break;
+      case "queued-run.continue":
+        yield* dispatchQueuedRunContinue(command, events);
         break;
       case "queued-run.cancel":
         yield* dispatchQueuedRunCancel(command, events);
@@ -19992,7 +20085,11 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       Effect.tap((result) => {
         if (result.replayed) return Effect.void;
         rewindStarts.delete(command.threadId);
-        return worktreeSetupTracker.stopWorkspaceRetries(command.threadId);
+        return worktreeSetupTracker.stopWorkspaceRetries(command.threadId).pipe(
+          Effect.andThen(currentPause),
+          // Stopping a run a pause already cut changes no run, and clients still list it as held.
+          Effect.flatMap((pause) => (pause === null ? Effect.void : hostAdmission.publishState)),
+        );
       }),
       Effect.uninterruptible,
     );

@@ -149,6 +149,23 @@
     ["variable"],
     " på servern."
   ],
+  "66c3a91cb761ae59": "Ingen tur körs. Bakgrundsarbete stoppas och inget startar förrän du återupptar.",
+  "d2e584fdfea470bd": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          ["count"],
+          " pågående tur avbryts mitt i, liksom bakgrundsarbete. Inget startar förrän du återupptar."
+        ],
+        "other": [
+          ["count"],
+          " pågående turer avbryts mitt i, liksom bakgrundsarbete. Inget startar förrän du återupptar."
+        ]
+      }
+    ]
+  ],
   "a279312cbf1d834e": "Väntar i den ursprungliga tråden",
   "ba8d5d38bac36bdf": "Skickat",
   "d9fb5f81e4193e31": "Inte skickat",
@@ -225,6 +242,7 @@
   "883d489d2c10e9c0": ["Godkänd för ", ["machine"]],
   "9438f05ee269d191": "Avböjd",
   "d507ee6caf81d7fd": "Stängd",
+  "ac4ce3b5126264b6": "Miljön är pausad",
   "127f416f5b8ac336": "macOS kan räkna in lokala agenter och deras verktyg i minnesanvändningen för T3 Code.",
   "0720c6a62e83b5b4": [
     "Lokala agenter och deras verktyg använder cirka ",
@@ -6653,6 +6671,8 @@
   "571ffaa4bc0b1432": "Ny tråd utan projekt",
   "9a9813c9ac981d18": "Triagera ett ärende",
   "e11e974339bb75ad": "En agent undersöker ett problem i T3 Code och hjälper till att skapa ett ärende",
+  "1d4b9c865282f8bc": ["Återuppta agenter på ", ["environment"]],
+  "20de8c34dd5695d2": ["Pausa alla agenter på ", ["environment"]],
   "f6386ab1adfc0f0a": "Sök i aktuell tråd",
   "0a11016604287688": "Sök på sidan i webbläsaren",
   "1e4799a24780496c": "Kopiera promptlänk",
@@ -12243,6 +12263,11 @@
   "da8a86d407f89058": "Fäll ut alla mappar",
   "7e23a7462deca63c": "Borttagen",
   "9aea542ec6a53fc9": "Tillagd",
+  "61e5d1f33609b54b": ["Pausa ", ["environment"], "?"],
+  "6b1e4d9f06bb2f09": "Det gick inte att pausa miljön",
+  "a32d03c1faf40f59": "Det gick inte att återuppta miljön",
+  "d638442bfe6ccbb2": "Miljön är pausad",
+  "2e98a9818e789ead": "Stoppa chatten",
   "3f2254956e8df58c": "Visa Mermaid-källa",
   "c7734d64c9da374f": "Visa renderat diagram",
   "2677b2dcc81ecb76": "Visa källa",
@@ -17397,6 +17422,7 @@
   "2f33fd4ba878579a": "Kö: skicka första köade meddelandet",
   "f86dc7ceaa1160a9": "Kö: redigera senaste köade meddelandet",
   "7becdc6f3255bcdb": "Sidofält: växla",
+  "f90c8a76c2b6128c": "Miljö: pausa eller återuppta agenter",
   "a18ad75272919742": "Senaste trådar: nästa",
   "ce5ca2a15e248983": "Senaste trådar: föregående",
   "1f7a97cb2d7aeefd": "Navigering: bakåt",
@@ -22210,6 +22236,12 @@
     ]
   ],
   "6595ad358d877e28": "Filtrera miljöer",
+  "6e9b35a4debfca43": [["environment"], " är pausad"],
+  "43eed633156ded4f": "Återuppta agenter",
+  "c2efca6e73c88f04": "Pausa alla agenter",
+  "7f9882de71f7acf1": "Pausa eller återuppta agenter",
+  "7043ae3b6fd36f0d": "Pausad",
+  "cdd8e73822ccaa38": "Körs",
   "05df841368f3c7ec": "Vissa miljöer kunde inte rapportera användning",
   "d66fb5526257009b": "Genomsöker…",
   "9e0cde6ba449c59f": "Klar",
@@ -22744,6 +22776,7 @@
     }
   ],
   "3d9761e81798fcd8": "Återuppta",
+  "56cd2b3eddd331f8": "Pausa eller återuppta agenter",
   "8cebd63fc4c967d5": "Bara det misslyckade steget körs igen; det som blev klart före det behålls.",
   "bc1e0a2a0f1e9552": "Behöver dig",
   "baafd874834e2074": "Gå till beslutet",
@@ -24042,11 +24075,13 @@
     }
   ],
   "056fc5657820d5a4": "inaktuell fastnat hängd bakgrundsarbete timmar övervaka utvecklingsserver dev server sidofält grupp stale stuck",
+  "367e66b51bd3b193": "pausa återuppta stoppa alla agenter chattar pipelines miljö",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Okänd",
   "2a14abbe1c18084b": "Återanslut miljön, på en server som stöder pipelines, innan du sparar.",
   "3349b5d60cbee1b2": "Skicka",
   "2fcf7d972977aab2": "Startprompt",
+  "bcb69d65737b10a6": "Den här miljön är pausad. Återuppta den för att fortsätta pipelinen.",
   "e151db0963007008": "Steget som körs nu stoppas först.",
   "279e1bdab62da172": "Inga pipelines",
   "6e4018cc6a01983a": "Välj eller skriv ett färdighetsnamn",
@@ -24066,6 +24101,10 @@
   "374bab9bfe6932ed": "Visa körningens steg och prompt",
   "3ab49faf31010c47": "Kör steg efter varandra, vart och ett i sin egen tråd med egen modell och prompt.",
   "f582e6adf2947066": "Timmar innan en tråd visas under Kan ha fastnat",
+  "778f9692a71f5ca4": "Pausad. Ingen agenttur startar förrän du återupptar.",
+  "76bfa11d8d9b26e2": "Stoppar alla chattar och pipelines här tills du återupptar.",
+  "201d23b39a70d0df": "Återuppta",
+  "6fda86fcc53c76b5": "Pausa",
   "20654aab8d0c26d0": "Fortsätt",
   "9591df8eac563cc8": "Skicka feedback",
   "570b3d70b0a25841": [["name"], " avslutades utan överlämning"],
@@ -24499,6 +24538,7 @@
   "09cc6879720aa926": "Pipeline",
   "0c00c926ff6cd387": "Hantera pipelines…",
   "2b70fd8b64d43b4d": "Ingen överlämning",
+  "92764fa8109a58a3": "Pausad: miljön är pausad",
   "52526cf71920963d": "Kan ha fastnat",
   "9dc1096e4d9e3481": "Inställningar för pipelines",
   "fe1c5f37f12a4942": "Pausar före det här steget",
@@ -24524,14 +24564,15 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
   "14782389558c1286": "Queued",
+  "8f2733db6deb1f71": "Pausad",
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Fler turer väntar tills en pågående är klar. Den här gränsen stoppar aldrig en pågående tur.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

@@ -74,6 +74,7 @@ import {
   Undo2Icon,
   UnplugIcon,
   XIcon,
+  PauseIcon,
 } from "lucide-react";
 import {
   memo,
@@ -854,6 +855,7 @@ const dropVerbBadge: Record<SidebarDropVerb, ReactNode> = {
 const TOP_STATUS_ICONS = {
   connection: UnplugIcon,
   queued: ClockIcon,
+  paused: PauseIcon,
   working: CircleDashedIcon,
   waiting: CircleDotDashedIcon,
   input: CircleHelpFilledIcon,
@@ -887,6 +889,13 @@ export function resolveThreadStatusPresentation(
     readonly unread: boolean;
   },
 ) {
+  if (input.status === "paused") {
+    return {
+      label: gt({ context: "thread status" })`Paused`,
+      icon: "paused" as const,
+      className: "text-muted-foreground",
+    };
+  }
   return input.status === "preparing" || input.status === "working"
     ? {
         label:

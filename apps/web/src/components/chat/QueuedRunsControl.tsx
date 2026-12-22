@@ -152,7 +152,10 @@ export function QueuedRunsControl({
     props.environmentId,
     queuedImageAttachmentResources,
   );
-  const workflow = projection ? deriveThreadQueueWorkflowState(projection, messages) : null;
+  const environmentPaused = hostAdmission?.environmentPause !== undefined;
+  const workflow = projection
+    ? deriveThreadQueueWorkflowState(projection, messages, environmentPaused)
+    : null;
   const queued = workflow?.queuedRuns ?? [];
   const activeRun = workflow?.activeRun ?? null;
   const canSendRun = (startsOwnTurn: boolean, stopBlocksPromotion = false) =>
@@ -458,7 +461,7 @@ export function QueuedRunsControl({
                     </SharedTooltipTrigger>
                   </>
                 ) : null}
-                {item.admissionWait ? (
+                {item.admissionWait || environmentPaused ? (
                   <span className="px-1">
                     {hostAdmissionWaitReason(item.admissionWait, hostAdmission, messages)}
                   </span>

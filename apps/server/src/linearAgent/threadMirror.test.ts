@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@t3tools/contracts";
+import * as DateTime from "effect/DateTime";
 
 import { computeThreadMirror, type ThreadSnapshot } from "./threadMirror.ts";
 
@@ -236,5 +237,50 @@ it("an answered request clears before the ending that follows it", () => {
   assert.deepStrictEqual(
     ops.map((op) => op.key),
     ["answered:req-1", "settle:r1", "end:r1", "items:r1"],
+  );
+});
+
+it.each([
+  ["another machine's, so unknown", undefined, []],
+  ["paused", true, []],
+  ["running again with no continuation", false, ["stopped"]],
+] as const)("a run a pause cut, its environment %s", (_, environmentPaused, states) => {
+  const cut = { ...run("r1", 1, "cancelled"), pausedByEnvironment: true };
+  const { ops } = computeThreadMirror(
+    { ...snapshot("chat", { runs: [cut] }), environmentPaused },
+    () => false,
+  );
+  assert.deepStrictEqual(
+    ops.flatMap((op) => (op.state === undefined ? [] : [op.state])),
+    [...states],
+  );
+});
+
+it("an approval the pause closed is not reported as answered", () => {
+  const at = (iso: string) => DateTime.makeUnsafe(iso);
+  // The session closes first, so the request resolves a moment before its run ends.
+  const cut = {
+    ...run("r1", 1, "cancelled"),
+    pausedByEnvironment: true,
+    requestedAt: at("2026-01-01T00:00:00.000Z"),
+    completedAt: at("2026-01-01T00:01:00.040Z"),
+  };
+  const request = {
+    id: "req-1",
+    status: "cancelled",
+    responseCapability: { type: "not_resumable", reason: "closed" },
+    resolvedAt: at("2026-01-01T00:01:00.000Z"),
+  } as never;
+  const { ops } = computeThreadMirror(
+    snapshot("chat", {
+      runs: [cut],
+      requests: [request],
+      pending: [{ kind: "approval", requestId: "req-1", threadId: "thread-1", options: [] }],
+    }),
+    () => false,
+  );
+  assert.strictEqual(
+    ops.find((op) => op.key === "answered:req-1")?.activity?.content["body"],
+    "Question closed: environment paused",
   );
 });

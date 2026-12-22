@@ -36,6 +36,7 @@ import {
   runNeedsItems,
   type MirrorOp,
 } from "./threadMirror.ts";
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 
 /** Silence on an active run longer than this earns a "still working" note. */
 const STALE_AFTER_MS = 20 * 60_000;
@@ -84,6 +85,7 @@ const make = Effect.gen(function* () {
   const host = yield* LinearAgentHost.LinearAgentHost;
   const remote = yield* LinearAgentRemoteHost.LinearAgentRemoteHost;
   const sessions = yield* LinearAgentSessions.LinearAgentSessions;
+  const currentPause = yield* environmentPauseReader;
   /** One subscription per active pipeline session, keyed by session id. */
   const runWatchers = yield* FiberMap.make<string>();
   /** One relay subscription per active chat on another machine, keyed by session id. */
@@ -217,13 +219,17 @@ const make = Effect.gen(function* () {
   const staleNote = Effect.fn("LinearAgentMirror.staleNote")(function* (
     session: SessionRow,
     work: string | null,
+    paused: boolean,
   ) {
     if (session.state !== "working") return;
     const now = yield* Clock.currentTimeMillis;
     if (now - Date.parse(session.lastActivityAt) < STALE_AFTER_MS) return;
     yield* outbox.activity(
       session.sessionId,
-      thought(`Still working: ${work ?? "waiting for the agent"}`, true),
+      thought(
+        paused ? "Paused: environment paused" : `Still working: ${work ?? "waiting for the agent"}`,
+        true,
+      ),
       `stale:${session.lastActivityAt}`,
     );
   });
@@ -269,6 +275,7 @@ const make = Effect.gen(function* () {
     const snapshot = read.success;
     if (snapshot === null) return;
     if (yield* endIfUnlinked(session, snapshot.issueLinked)) return;
+    const paused = session.environmentId === null ? (yield* currentPause) !== null : undefined;
     const mirror = computeThreadMirror(
       {
         threadId: session.threadId,
@@ -277,13 +284,15 @@ const make = Effect.gen(function* () {
         items: snapshot.items,
         requests: snapshot.requests,
         pending: session.pending,
+        environmentPaused: paused,
       },
       (key) => keys.has(key),
     );
     yield* apply(session.sessionId, mirror.ops);
     yield* syncPullRequests(session.sessionId, snapshot.pullRequestUrls);
     const fresh = yield* store.getSession(session.sessionId);
-    if (fresh !== null && mirror.activeRun) yield* staleNote(fresh, mirror.currentWork);
+    if (fresh !== null && (mirror.activeRun || paused === true))
+      yield* staleNote(fresh, mirror.currentWork, paused === true);
   });
 
   const mirrorPipeline = Effect.fn("LinearAgentMirror.mirrorPipeline")(function* (
@@ -299,6 +308,7 @@ const make = Effect.gen(function* () {
         : yield* host.readThread(session.threadId, session.issueIdentifier, () => false);
     if (parent !== null && (yield* endIfUnlinked(session, parent.issueLinked))) return;
     const keys = yield* keysOf(sessionId);
+    const paused = (yield* currentPause) !== null;
     const total = run.steps.length;
     const fingerprint = run.steps.map((step) => step.status).join(",");
     const ops: MirrorOp[] = [
@@ -336,6 +346,7 @@ const make = Effect.gen(function* () {
           items: snapshot.items,
           requests: snapshot.requests,
           pending: session.pending,
+          environmentPaused: paused,
         },
         (key) => keys.has(key),
       );
@@ -443,7 +454,7 @@ const make = Effect.gen(function* () {
       }
       const fresh = yield* store.getSession(sessionId);
       if (fresh !== null && (run.status === "running" || activeThread)) {
-        yield* staleNote(fresh, currentWork);
+        yield* staleNote(fresh, currentWork, paused);
       }
     }
   });

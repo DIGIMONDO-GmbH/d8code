@@ -51,6 +51,7 @@ import { Icon } from "../../ui/Icon.tsx";
 import { NavigationBar } from "../../ui/NavigationBar.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { useTheme } from "../../ui/theme.ts";
+import { setEnvironmentPaused, useEnvironmentPauseControls } from "../../state/environmentPause.ts";
 import { prompt } from "../../ui/uikit.ts";
 import { ChoiceRow, Note, SettingsPage, ToggleRow } from "./controls.tsx";
 import {
@@ -459,6 +460,9 @@ export function ServerSettingsScreen() {
   const projectMembers = projectSelected
     ? (selectedProject?.members.map((member) => member.project) ?? [])
     : null;
+  const pauseControls = useEnvironmentPauseControls().filter((control) =>
+    selectedTargets.some((target) => target.environmentId === control.environmentId),
+  );
   const targets = resolveMobileSettingsTargets(selectedTargets, projectMembers);
   const targetsKey = targets
     .map((target) => `${target.environment.environmentId}:${target.projectId ?? ""}`)
@@ -893,6 +897,30 @@ export function ServerSettingsScreen() {
                 </View>
               </GroupedSection>
             ) : null}
+            {pauseControls.length > 0 ? (
+              <GroupedSection title={m(msg("Agent work"))}>
+                {pauseControls.map((control) => (
+                  <ToggleRow
+                    key={control.environmentId}
+                    title={
+                      pauseControls.length > 1
+                        ? m(msg`Pause all agents on ${{ environment: control.label }}`)
+                        : m(msg("Pause all agents"))
+                    }
+                    description={
+                      !control.connected
+                        ? m(msg("Unavailable"))
+                        : control.paused
+                          ? m(msg("Paused. No agent turn starts until you resume."))
+                          : m(msg("Stops every chat and pipeline here until you resume."))
+                    }
+                    value={control.paused}
+                    disabled={!control.connected || !control.canOperate || control.busy}
+                    onChange={(value) => void setEnvironmentPaused(control, value)}
+                  />
+                ))}
+              </GroupedSection>
+            ) : null}
             {hostCapacity !== null ? (
               <GroupedSection title={m(msg("Host capacity"))}>
                 <ToggleRow
@@ -916,7 +944,7 @@ export function ServerSettingsScreen() {
                     hostCapacity.counts ??
                     m(
                       msg(
-                        "Further turns wait until a running one finishes. Running turns are never paused.",
+                        "Further turns wait until a running one finishes. This limit never stops a running turn.",
                       ),
                     )
                   }

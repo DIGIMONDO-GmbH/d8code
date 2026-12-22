@@ -1608,7 +1608,7 @@ export const ServerSettings = Schema.Struct({
   ),
   /** Per environment. On, new turns wait while the host is short on memory or busy. */
   paceNewTurnsByHostLoad: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
-  /** Per environment. Null is unlimited; running turns are never paused. */
+  /** Per environment. Null is unlimited; the limit never stops a running turn. */
   maxRunningTurns: Schema.NullOr(MaxRunningTurns).pipe(
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),

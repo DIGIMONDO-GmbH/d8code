@@ -17,7 +17,9 @@ export function HostAdmissionCard() {
   const messages = useMessages();
   const configs = useServerConfigs();
   const waiting = [...configs].flatMap(([environmentId, config]) =>
-    config.hostAdmission !== undefined && config.hostAdmission.waitingTurns > 0
+    config.hostAdmission !== undefined &&
+    config.hostAdmission.environmentPause === undefined &&
+    config.hostAdmission.waitingTurns > 0
       ? [{ environmentId, config, admission: config.hostAdmission }]
       : [],
   );

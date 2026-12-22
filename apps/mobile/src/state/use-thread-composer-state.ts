@@ -434,7 +434,8 @@ export function useThreadComposerState(input: {
     ? deriveRunlessWorkStartedAt(selectedThreadProjection.projection)
     : null;
   const activeWorkStartedAt = (() => {
-    if (!selectedThreadShell) {
+    // A paused environment runs nothing, so a queued message is not work in progress.
+    if (!selectedThreadShell || serverConfig?.hostAdmission?.environmentPause !== undefined) {
       return null;
     }
     return (

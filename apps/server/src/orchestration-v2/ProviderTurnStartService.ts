@@ -1965,6 +1965,7 @@ export const layer: Layer.Layer<
           projection.messages.filter(isSlashCommandMessage).map((candidate) => candidate.id),
         ));
       const restartCancelledWork = pendingRestartCancelledBackgroundWork({
+        carriesOwnPrompt: message.createdBy === "user" && message.notification === undefined,
         runs: projection.runs,
         providerTurns: projection.providerTurns,
         compactionMessageIds,

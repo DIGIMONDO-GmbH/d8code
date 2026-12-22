@@ -4,6 +4,7 @@ import {
   CommandId,
   isOrchestrationV2WorkActive,
   MessageId,
+  parseGoalCommand,
   type OrchestrationV2Run,
   type RunId,
   type ThreadId,
@@ -38,6 +39,9 @@ import {
 
 const CONTINUE_PROMPT =
   "Continue where you left off. Your last turn was cut short, so a command or other action it started may have finished or may still be running. Before you repeat one that changes state, confirm it did not take effect and is not still running; if you cannot tell, say so instead of repeating it.";
+
+const PAUSE_CONTINUE_PROMPT =
+  "Continue where you left off. The environment was paused, which cut your last turn short, so a command or other action it started may have finished or may still be running. A question or approval you were waiting on was discarded; ask again if you still need it. Before you repeat an action that changes state, confirm it did not take effect and is not still running; if you cannot tell, say so instead of repeating it.";
 
 const MAX_CONTINUATION_CHAIN = 3;
 const CONTINUATION_LOOP_WINDOW_MS = 5 * 60 * 1_000;
@@ -218,15 +222,21 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
       ["messages", "runs", "providerTurns", "attempts", "runtimeRequests", "turnItems"],
       { messageIds: [messageId], turnItemTypes: ["secret_request"] },
     );
+    const source = projection.runs.find((run) => run.id === input.sourceRunId);
+    if (!source) return yield* skip("source-not-found");
+    // Resume continues what Pause cut, whatever the server-update setting says.
+    const pausedByEnvironment = source.pausedByEnvironment === true;
     if (
+      !pausedByEnvironment &&
       !resolveProjectSettings(enabled, projection.thread.projectId).settings
         .continueThreadsAfterServerUpdate
     )
       return yield* skip("disabled");
-    if (projection.messages.some((message) => message.id === messageId))
+    if (
+      projection.messages.some((message) => message.id === messageId) ||
+      projection.runs.some((run) => run.restartContinuationOfRunId === source.id)
+    )
       return yield* skip("already-dispatched");
-    const source = projection.runs.find((run) => run.id === input.sourceRunId);
-    if (!source) return yield* skip("source-not-found");
     if (
       !isRestartContinuationSource(source, projection.providerTurns) &&
       !continuationFailedBeforePrompt(source, projection.providerTurns)
@@ -264,10 +274,12 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
       if (DateTime.toEpochMillis(run.requestedAt) < loopWindowStart) break;
       chainLength += 1;
     }
+    // Pausing and resuming repeatedly is not a crash loop.
     if (
-      input.processLossCount === undefined
+      !pausedByEnvironment &&
+      (input.processLossCount === undefined
         ? chainLength >= MAX_CONTINUATION_CHAIN
-        : input.processLossCount > MAX_CONTINUATION_CHAIN
+        : input.processLossCount > MAX_CONTINUATION_CHAIN)
     ) {
       return yield* Effect.logWarning("orchestration-v2.restart-continuation.skipped", {
         ...ids,
@@ -281,6 +293,41 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
     })).messages.find((message) => message.id === source.userMessageId);
     if (sourceMessage !== undefined && isNativeMaintenanceCommand(sourceMessage))
       return yield* skip("maintenance-command");
+    if (pausedByEnvironment) {
+      // A message the user sent while paused redirects the agent, so it replaces the prompt below.
+      const pausedAt = source.completedAt ?? source.requestedAt;
+      const queued = projection.runs.filter(
+        (run) => run.status === "queued" && !DateTime.isLessThan(run.requestedAt, pausedAt),
+      );
+      const { messages } = yield* threads.getThreadRecords(input.threadId, ["messages"], {
+        messageIds: queued.map((run) => run.userMessageId),
+      });
+      const redirect = queued
+        .filter((run) =>
+          messages.some(
+            (message) =>
+              message.id === run.userMessageId &&
+              message.createdBy === "user" &&
+              message.notification === undefined &&
+              message.delegatedCompletion === undefined &&
+              message.scheduledTaskId === undefined &&
+              // These run in place of a turn, so they follow the continued one.
+              !isNativeMaintenanceCommand(message) &&
+              parseGoalCommand(message) === null,
+          ),
+        )
+        .toSorted((a, b) => a.ordinal - b.ordinal)[0];
+      if (redirect !== undefined) {
+        yield* threads.dispatch({
+          type: "queued-run.continue",
+          commandId: CommandId.make(`command:restart-continuation:${input.sourceRunId}`),
+          threadId: input.threadId,
+          runId: redirect.id,
+          sourceRunId: source.id,
+        });
+        return;
+      }
+    }
     const note = restartContinuationNote(
       source,
       projection.runs,
@@ -290,13 +337,13 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
     const noteText =
       note.work.length === 0
         ? undefined
-        : restartCancelledBackgroundWorkNote(note.work, input.cause);
+        : restartCancelledBackgroundWorkNote(
+            note.work,
+            pausedByEnvironment ? "environment_pause" : input.cause,
+          );
+    const prompt = pausedByEnvironment ? PAUSE_CONTINUE_PROMPT : CONTINUE_PROMPT;
     const text =
-      noteText === undefined
-        ? CONTINUE_PROMPT
-        : note.settled
-          ? noteText
-          : `${noteText}\n\n${CONTINUE_PROMPT}`;
+      noteText === undefined ? prompt : note.settled ? noteText : `${noteText}\n\n${prompt}`;
     yield* threads
       .dispatch({
         type: "message.dispatch",
@@ -307,8 +354,9 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
         notification: {
           source: { kind: "system" },
           outcome: "updated",
-          summary:
-            input.cause === "provider_exit"
+          summary: pausedByEnvironment
+            ? "The environment was paused and resumed"
+            : input.cause === "provider_exit"
               ? "The agent runtime exited and stopped background work"
               : note.settled
                 ? "T3 Code restarted and stopped background work"

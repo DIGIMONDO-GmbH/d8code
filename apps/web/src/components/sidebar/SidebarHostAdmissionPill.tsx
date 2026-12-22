@@ -19,7 +19,9 @@ import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../ui/popov
 export const SidebarHostAdmissionPill = memo(function SidebarHostAdmissionPill() {
   const configs = useServerConfigs();
   const waiting = [...configs].flatMap(([environmentId, config]) =>
-    config.hostAdmission !== undefined && config.hostAdmission.waitingTurns > 0
+    config.hostAdmission !== undefined &&
+    config.hostAdmission.environmentPause === undefined &&
+    config.hostAdmission.waitingTurns > 0
       ? [{ environmentId, label: config.environment.label, admission: config.hostAdmission }]
       : [],
   );

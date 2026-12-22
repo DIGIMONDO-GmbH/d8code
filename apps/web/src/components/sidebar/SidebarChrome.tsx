@@ -40,6 +40,10 @@ import { readIssueListPreferences } from "../issue/issueListPreferences";
 import { IssueGlyph } from "../issue/issuePresentation";
 import { isSidebarUtilityPage, useNavigateToMainApp } from "./mainAppLocation";
 import { SidebarThreadUndoNotice } from "./SidebarThreadUndoNotice";
+import {
+  SidebarEnvironmentPauseBanner,
+  SidebarEnvironmentPauseButton,
+} from "./SidebarEnvironmentPause";
 import { SidebarHostAdmissionPill } from "./SidebarHostAdmissionPill";
 import { SidebarHostPressureWarning } from "./SidebarHostPressureWarning";
 import { SidebarProviderUpdatePill } from "./SidebarProviderUpdatePill";
@@ -333,6 +337,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
           ) : null}
         </>
       )}
+      {isOnUtilityPage ? null : <SidebarEnvironmentPauseButton />}
       <SidebarThreadUndoNotice />
       <SidebarUpdatePill />
       <SidebarHostPressureWarning />
@@ -349,6 +354,7 @@ export const SidebarChromeFooter = memo(function SidebarChromeFooter({
     <SidebarFooter className="@container">
       {/* Half the footer's gap: the icon buttons below already have space above their icons. */}
       <div className="-mb-1 flex flex-col gap-2 empty:hidden">
+        <SidebarEnvironmentPauseBanner />
         <SidebarHostAdmissionPill />
         <SidebarProviderUpdatePill />
         <SidebarUpdateArchitectureWarning />

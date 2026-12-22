@@ -25,6 +25,10 @@ import {
 import { hostAdmissionCounts } from "@t3tools/client-runtime/host-admission-presentation";
 import { useServerConfigs } from "../../state/entities";
 import { HostCapacityTurnsField } from "./components/HostCapacityTurnsField";
+import {
+  useEnvironmentPauseControls,
+  useSetEnvironmentPaused,
+} from "../environment-pause/useEnvironmentPause";
 import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
 import { AppText as Text } from "../../components/ui/AppText";
 import { useEnvironments } from "../../state/environments";
@@ -345,6 +349,43 @@ export function AutoSettleSettingsRows(props: {
   );
 }
 
+/** Pause or resume all agent work on each selected environment that can. */
+export function EnvironmentPauseSettingsRows() {
+  const gt = useGT();
+  const { selectedTargets } = useSettingsEnvironmentFilter();
+  const selected = new Set(selectedTargets.map((target) => target.environmentId));
+  const controls = useEnvironmentPauseControls().filter((control) =>
+    selected.has(control.environmentId),
+  );
+  const setPaused = useSetEnvironmentPaused();
+  if (controls.length === 0) return null;
+  return (
+    <SettingsSection title={gt`Agent work`}>
+      {controls.map((control) => (
+        <SettingsSwitchRow
+          key={control.environmentId}
+          icon="pause.fill"
+          label={
+            controls.length > 1
+              ? gt`Pause all agents on ${{ environment: control.label }}`
+              : gt`Pause all agents`
+          }
+          subtitle={
+            !control.connected
+              ? gt`Unavailable`
+              : control.paused
+                ? gt`Paused. No agent turn starts until you resume.`
+                : gt`Stops every chat and pipeline here until you resume.`
+          }
+          value={control.paused}
+          disabled={!control.connected || !control.canOperate || control.busy}
+          onValueChange={(value) => setPaused(control, value)}
+        />
+      ))}
+    </SettingsSection>
+  );
+}
+
 /**
  * The cap and pacing belong to one host, so they show only while exactly one environment that
  * supports them is selected.
@@ -395,7 +436,7 @@ export function HostCapacitySettingsRows(props: {
         subtitle={
           showCounts
             ? hostAdmissionCounts(admission, messages)
-            : gt`Further turns wait until a running one finishes. Running turns are never paused.`
+            : gt`Further turns wait until a running one finishes. This limit never stops a running turn.`
         }
         value={maxRunningTurns !== null}
         disabled={disabledFor("maxRunningTurns")}

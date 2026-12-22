@@ -8,6 +8,7 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { Activity, DurableDeferred } from "effect/workflow";
 
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import { checkOptions } from "./options.ts";
 import { stepReferences } from "./runReferences.ts";
 import {
@@ -138,7 +139,14 @@ export const settleTurn = Effect.fn("workflow.agent.settle")(function* ({
       return yield* resultOf(watch.quietMs);
     }
     const limit = Duration.millis(watch.timeoutMs);
-    const left = startedAt + watch.timeoutMs - (yield* Clock.currentTimeMillis);
+    // Time the environment was paused does not count against the step's limit.
+    const pauses = yield* Effect.serviceOption(EnvironmentPauseState.EnvironmentPauseState);
+    const pause = Option.isSome(pauses) ? yield* pauses.value.lastPause : null;
+    const pausedMs =
+      pause !== null && Date.parse(pause.until) > startedAt
+        ? Date.parse(pause.until) - Math.max(startedAt, Date.parse(pause.from))
+        : 0;
+    const left = startedAt + watch.timeoutMs + pausedMs - (yield* Clock.currentTimeMillis);
     if (left > 0) {
       const result = yield* resultOf(watch.quietMs).pipe(
         Effect.timeoutOption(Duration.millis(left)),

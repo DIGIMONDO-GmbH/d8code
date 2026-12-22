@@ -134,6 +134,23 @@
     ["variable"],
     " on the server."
   ],
+  "66c3a91cb761ae59": "No turn is running. Background work is stopped, and nothing starts until you resume.",
+  "d2e584fdfea470bd": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [
+          ["count"],
+          " running turn is stopped mid-turn, along with background work. Nothing starts until you resume."
+        ],
+        "other": [
+          ["count"],
+          " running turns are stopped mid-turn, along with background work. Nothing starts until you resume."
+        ]
+      }
+    ]
+  ],
   "a279312cbf1d834e": "Waiting in the original thread",
   "ba8d5d38bac36bdf": "Sent",
   "d9fb5f81e4193e31": "Not sent",
@@ -210,6 +227,7 @@
   "883d489d2c10e9c0": ["Accepted for ", ["machine"]],
   "9438f05ee269d191": "Declined",
   "d507ee6caf81d7fd": "Closed",
+  "ac4ce3b5126264b6": "Environment paused",
   "127f416f5b8ac336": "macOS can include local agents and their tools in T3 Code’s memory total.",
   "0720c6a62e83b5b4": [
     "Local agents and their tools use about ",
@@ -6580,6 +6598,8 @@
   "571ffaa4bc0b1432": "New thread without a project",
   "9a9813c9ac981d18": "Triage an issue",
   "e11e974339bb75ad": "An agent investigates a T3 Code problem and helps file an issue",
+  "1d4b9c865282f8bc": ["Resume agents on ", ["environment"]],
+  "20de8c34dd5695d2": ["Pause all agents on ", ["environment"]],
   "f6386ab1adfc0f0a": "Find in current thread",
   "0a11016604287688": "Find on page in browser",
   "1e4799a24780496c": "Copy prompt link",
@@ -12104,6 +12124,11 @@
   "da8a86d407f89058": "Expand all folders",
   "7e23a7462deca63c": "Removed",
   "9aea542ec6a53fc9": "Added",
+  "61e5d1f33609b54b": ["Pause ", ["environment"], "?"],
+  "6b1e4d9f06bb2f09": "Could not pause the environment",
+  "a32d03c1faf40f59": "Could not resume the environment",
+  "d638442bfe6ccbb2": "Environment paused",
+  "2e98a9818e789ead": "Stop chat",
   "3f2254956e8df58c": "Show Mermaid source",
   "c7734d64c9da374f": "Show rendered diagram",
   "2677b2dcc81ecb76": "Show source",
@@ -17286,6 +17311,7 @@
   "2f33fd4ba878579a": "Queue: Send First Queued Message",
   "f86dc7ceaa1160a9": "Queue: Edit Last Queued Message",
   "7becdc6f3255bcdb": "Sidebar: Toggle",
+  "f90c8a76c2b6128c": "Environment: Pause or resume agents",
   "a18ad75272919742": "Recent Threads: Next",
   "ce5ca2a15e248983": "Recent Threads: Previous",
   "1f7a97cb2d7aeefd": "Navigation: Back",
@@ -22078,6 +22104,12 @@
     ]
   ],
   "6595ad358d877e28": "Filter environments",
+  "6e9b35a4debfca43": [["environment"], " is paused"],
+  "43eed633156ded4f": "Resume agents",
+  "c2efca6e73c88f04": "Pause all agents",
+  "7f9882de71f7acf1": "Pause or resume agents",
+  "7043ae3b6fd36f0d": "Paused",
+  "cdd8e73822ccaa38": "Running",
   "05df841368f3c7ec": "Some environments could not report usage",
   "d66fb5526257009b": "Scanning…",
   "9e0cde6ba449c59f": "Ready",
@@ -22604,6 +22636,7 @@
     }
   ],
   "3d9761e81798fcd8": "Resume",
+  "56cd2b3eddd331f8": "Pause or resume agents",
   "8cebd63fc4c967d5": "Only the failed step runs again; what finished before it is kept.",
   "bc1e0a2a0f1e9552": "Needs you",
   "baafd874834e2074": "Go to decision",
@@ -23903,11 +23936,13 @@
     }
   ],
   "056fc5657820d5a4": "stale stuck background work hours monitor dev server sidebar group",
+  "367e66b51bd3b193": "pause resume stop all agents chats pipelines environment",
   "73bdc4322cf858f2": "Agent",
   "d03f21f91977522f": "Unknown",
   "2a14abbe1c18084b": "Reconnect this environment, on a server that supports pipelines, before saving.",
   "3349b5d60cbee1b2": "Send",
   "2fcf7d972977aab2": "Starting prompt",
+  "bcb69d65737b10a6": "This environment is paused. Resume it to continue the pipeline.",
   "e151db0963007008": "The step that is running now is stopped first.",
   "279e1bdab62da172": "No pipelines",
   "6e4018cc6a01983a": "Pick or type a skill name",
@@ -23927,6 +23962,10 @@
   "374bab9bfe6932ed": "Show the run's steps and prompt",
   "3ab49faf31010c47": "Run steps one after another, each in its own thread with its own model and prompt.",
   "f582e6adf2947066": "Hours before a thread is marked possibly stuck",
+  "778f9692a71f5ca4": "Paused. No agent turn starts until you resume.",
+  "76bfa11d8d9b26e2": "Stops every chat and pipeline here until you resume.",
+  "201d23b39a70d0df": "Resume",
+  "6fda86fcc53c76b5": "Pause",
   "20654aab8d0c26d0": "Continue",
   "9591df8eac563cc8": "Send feedback",
   "570b3d70b0a25841": [["name"], " ended without handing off"],
@@ -24354,6 +24393,7 @@
   "09cc6879720aa926": "Pipeline",
   "0c00c926ff6cd387": "Manage pipelines…",
   "2b70fd8b64d43b4d": "No handoff",
+  "92764fa8109a58a3": "Paused: environment paused",
   "52526cf71920963d": "Possibly stuck",
   "9dc1096e4d9e3481": "Pipelines settings",
   "fe1c5f37f12a4942": "Pauses before this step",
@@ -24379,14 +24419,15 @@
   "3cbe2c0085e80233": "Start now",
   "ab1b76fec5caef69": ["Waiting for a free slot (", ["running"], "/", ["max"], " running)"],
   "48d2a7f5ef1c224e": "host capacity memory cpu busy throttle admission queue",
-  "fd2e587af3e6074f": "Further turns wait until a running one finishes. Running turns are never paused.",
   "aa0b0f6686698c7f": "Host capacity",
   "bd590b2ae12decb2": "Maximum running turns",
   "6929d0e8bd340366": "host capacity concurrent parallel agents maximum cap queue waiting",
   "14782389558c1286": "Queued",
+  "8f2733db6deb1f71": "Paused",
   "35790b6951dd1e35": "host capacity concurrent parallel agents cap number",
   "63bd3f1fc9341e05": [["reason"], ". Start one now from its thread."],
   "ad461deedf57cba7": "Pace new turns by host load",
+  "c2c6e8686dbefb73": "Further turns wait until a running one finishes. This limit never stops a running turn.",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "5fd3e9d8430ef53c": "Queued",
   "defb0388a3fc96e7": "Waiting for the host: memory is critically low",

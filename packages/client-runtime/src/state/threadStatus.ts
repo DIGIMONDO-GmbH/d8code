@@ -16,6 +16,7 @@ export type ThreadListStatus =
   | "preparing"
   | "working"
   | "queued"
+  | "paused"
   | "waiting"
   | "failed"
   | "limited"
@@ -31,6 +32,7 @@ export type ThreadListStatusInput = Pick<
   | "blockedOnThreadWait"
   | "connectionPhase"
   | "remoteWorking"
+  | "pausedByEnvironment"
 > & {
   readonly pendingBackgroundTasks?: EnvironmentThreadShell["pendingBackgroundTasks"] | undefined;
   readonly source?: Pick<EnvironmentThreadShell["source"], "pendingRuntimeRequest"> | undefined;
@@ -92,6 +94,8 @@ export function resolveThreadListStatus(thread: ThreadListStatusInput): ThreadLi
   if (request) return request;
   const connectionStatus = resolveThreadConnectionStatus(thread);
   if (connectionStatus !== null) return connectionStatus;
+  // Ahead of the run's state: a cut or held turn is neither working nor failed.
+  if (thread.pausedByEnvironment) return "paused";
   if (thread.runtime?.status === "running" && thread.blockedOnThreadWait === true) {
     return "waiting";
   }

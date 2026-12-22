@@ -548,6 +548,11 @@ const STATUS_BY_STATUS: Partial<Record<ThreadRowStatus, StatusEntry>> = {
     icon: "clock",
     color: (theme) => theme.muted,
   },
+  paused: {
+    label: msg({ context: "thread status" })`Paused`,
+    icon: "pause",
+    color: (theme) => theme.muted,
+  },
   waiting: {
     label: msg({ context: "thread status" })`Waiting`,
     icon: "circle.dashed.inset.filled",

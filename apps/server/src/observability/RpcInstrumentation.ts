@@ -152,6 +152,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.pipelineRunsCancel]: "pipelines",
   [WS_METHODS.pipelineRunsSetPauseBefore]: "pipelines",
   [WS_METHODS.pipelineRunsPause]: "pipelines",
+  [WS_METHODS.serverSetEnvironmentPaused]: "server",
   [WS_METHODS.secretsAnswerRequest]: "secrets",
   [WS_METHODS.secretsStorePasted]: "secrets",
   [WS_METHODS.agentFeedbackAnswerRequest]: "agentFeedback",

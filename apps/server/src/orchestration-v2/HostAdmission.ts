@@ -17,6 +17,7 @@ import * as Ref from "effect/Ref";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import * as HostResources from "../resourceTelemetry/HostResources.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -73,13 +74,20 @@ export class HostAdmission extends Context.Service<
   }
 >()("t3/orchestration-v2/HostAdmission") {}
 
+const sameIds = (a: ReadonlyArray<ThreadId>, b: ReadonlyArray<ThreadId>) =>
+  a.length === b.length && a.every((id, index) => id === b[index]);
+
 const sameState = (a: HostAdmissionState, b: HostAdmissionState) =>
   a.runningTurns === b.runningTurns &&
   a.maxRunningTurns === b.maxRunningTurns &&
   a.waitingTurns === b.waitingTurns &&
   a.pacing === b.pacing &&
-  a.waitingThreadIds.length === b.waitingThreadIds.length &&
-  a.waitingThreadIds.every((id, index) => id === b.waitingThreadIds[index]);
+  sameIds(a.waitingThreadIds, b.waitingThreadIds) &&
+  a.environmentPause?.pausedAt === b.environmentPause?.pausedAt &&
+  sameIds(
+    a.environmentPause?.interruptedThreadIds ?? [],
+    b.environmentPause?.interruptedThreadIds ?? [],
+  );
 
 const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
@@ -100,6 +108,8 @@ const make = Effect.gen(function* () {
           readPressure: Effect.succeed(CALM_HOST_PRESSURE),
         });
   const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
+  const pauseState = yield* Effect.serviceOption(EnvironmentPauseState.EnvironmentPauseState);
+  const currentPause = yield* EnvironmentPauseState.environmentPauseReader;
   const layerScope = yield* Effect.scope;
 
   const gate = yield* Semaphore.make(1);
@@ -160,6 +170,13 @@ const make = Effect.gen(function* () {
     threadId,
     requestedAt,
   }) {
+    // The run queues and waits, like any run the host has no room for.
+    if ((yield* currentPause) !== null) {
+      yield* Ref.set(hasWaiters, true);
+      const paused = yield* Effect.serviceOption(DispatchReservations);
+      if (paused._tag === "Some") paused.value.touched = true;
+      return { admit: false, wait: "capacity" } as const;
+    }
     const settings = yield* serverSettings.getSettings.pipe(Effect.orDie);
     const max = settings.maxRunningTurns;
     const pace = settings.paceNewTurnsByHostLoad;
@@ -267,12 +284,21 @@ const make = Effect.gen(function* () {
           ? "paced"
           : null;
     const threadIds = [...new Set(snapshot.waiting.map((run) => run.threadId))];
+    const pause = yield* currentPause;
+    const environmentPause =
+      pause === null || pauseState._tag === "None"
+        ? undefined
+        : {
+            pausedAt: pause.pausedAt,
+            interruptedThreadIds: yield* pauseState.value.interruptedThreadIds,
+          };
     return {
       runningTurns: yield* runningCount(snapshot, null),
       maxRunningTurns: settings.maxRunningTurns,
       waitingTurns: snapshot.waiting.length,
       pacing,
       waitingThreadIds: threadIds,
+      ...(environmentPause === undefined ? {} : { environmentPause }),
     } satisfies HostAdmissionState;
   });
 
@@ -318,6 +344,12 @@ const make = Effect.gen(function* () {
     Stream.runDrain,
     Effect.forkIn(layerScope),
   );
+  if (pauseState._tag === "Some") {
+    yield* pauseState.value.changes.pipe(
+      Stream.runForEach(() => publishState.pipe(Effect.andThen(requestPump))),
+      Effect.forkIn(layerScope, { startImmediately: true }),
+    );
+  }
   return HostAdmission.of({
     decide,
     scopedReservations,
@@ -334,6 +366,11 @@ const make = Effect.gen(function* () {
     ),
     pumpNeeded: Effect.gen(function* () {
       if (!(yield* Ref.get(pumpEnabled))) return false;
+      // Nothing starts while paused, but clients still see what waits.
+      if ((yield* currentPause) !== null) {
+        yield* publishState;
+        return false;
+      }
       return (yield* settingsActive) || (yield* Ref.get(hasWaiters));
     }),
     setWaiters: Effect.fn("HostAdmission.setWaiters")((waiting: boolean) =>

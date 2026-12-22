@@ -147,6 +147,10 @@ import { PullRequestLinksOpenInAppSetting } from "./IntegrationsSettings";
 import { StorageCleanupSections } from "./StorageSettings";
 import { UpdateTrackSwitchDialog } from "./UpdateTrackSwitchDialog";
 import { environmentIdsKey } from "~/state/environmentAtomList";
+import {
+  useEnvironmentPauseControls,
+  useSetEnvironmentPaused,
+} from "../environmentPause/useEnvironmentPause";
 import { environmentSessionStatesAtom } from "~/state/session";
 import { useCheckProviderUpdates } from "../ProviderUpdatesAction";
 import { canUpdateServer } from "../ServerUpdateAction";
@@ -879,6 +883,38 @@ function PossiblyStuckHoursInput({
   );
 }
 
+function EnvironmentPauseRow(props: { readonly environmentId: EnvironmentId }) {
+  const gt = useGT();
+  const setting = useSearchableSetting();
+  const control = useEnvironmentPauseControls().find(
+    (candidate) => candidate.environmentId === props.environmentId,
+  );
+  const setPaused = useSetEnvironmentPaused();
+  if (control === undefined || !control.canOperate) return null;
+  return (
+    <SettingsRow
+      {...setting("pause-environment")}
+      description={
+        !control.connected
+          ? gt`Unavailable`
+          : control.paused
+            ? gt`Paused. No agent turn starts until you resume.`
+            : gt`Stops every chat and pipeline here until you resume.`
+      }
+      control={
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!control.connected || control.busy}
+          onClick={() => void setPaused(control, !control.paused)}
+        >
+          {control.paused ? gt`Resume` : gt({ context: "action" })`Pause`}
+        </Button>
+      }
+    />
+  );
+}
+
 function HostCapacitySettings(props: { readonly environmentId: EnvironmentId }) {
   const gt = useGT();
   const m = useMessages();
@@ -892,6 +928,7 @@ function HostCapacitySettings(props: { readonly environmentId: EnvironmentId }) 
     (settings.paceNewTurnsByHostLoad || settings.maxRunningTurns !== null);
   return (
     <SettingsSection id="host-capacity" title={gt`Host capacity`}>
+      <EnvironmentPauseRow environmentId={props.environmentId} />
       <SettingsRow
         serverScoped
         settingKeys={["paceNewTurnsByHostLoad"]}
@@ -915,7 +952,7 @@ function HostCapacitySettings(props: { readonly environmentId: EnvironmentId }) 
         description={
           showCounts
             ? hostAdmissionCounts(admission, m)
-            : gt`Further turns wait until a running one finishes. Running turns are never paused.`
+            : gt`Further turns wait until a running one finishes. This limit never stops a running turn.`
         }
         control={
           <ScopedSwitch

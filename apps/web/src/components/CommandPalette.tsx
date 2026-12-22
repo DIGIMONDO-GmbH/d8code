@@ -88,6 +88,8 @@ import {
   TextSearchIcon,
   UserPlusIcon,
   WorkflowIcon,
+  PauseIcon,
+  PlayIcon,
 } from "lucide-react";
 import { openPipelineCoordinator } from "./chat/openPipelineCoordinator";
 import { JiraIcon, LinearIcon } from "./Icons";
@@ -135,6 +137,10 @@ import {
 import { updateClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { readLocalApi } from "../localApi";
+import {
+  useEnvironmentPauseControls,
+  useSetEnvironmentPaused,
+} from "./environmentPause/useEnvironmentPause";
 import { desktopLocalBackendId } from "../connection/desktopLocal";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../state/filesystem";
 import { projectEnvironment } from "../state/projects";
@@ -513,6 +519,8 @@ function OpenCommandPaletteDialog(props: {
   const pathname = useLocation({ select: (location) => location.pathname });
   const { openChildSearch, setOpen } = props;
   const { environments } = useEnvironments();
+  const pauseControls = useEnvironmentPauseControls();
+  const setEnvironmentPaused = useSetEnvironmentPaused();
   const setEnvironmentPinned = useSetEnvironmentPinned();
   const [workspaceFolder] = useState(() =>
     props.openIntent?.kind === "change-workspace-folder" ? props.openIntent.target : null,
@@ -1768,6 +1776,26 @@ function OpenCommandPaletteDialog(props: {
       description: gt`An agent investigates a T3 Code problem and helps file an issue`,
       icon: <BugIcon className={ITEM_ICON_CLASS} />,
       run: () => startTriage(triageEnvironmentId),
+    });
+  }
+
+  for (const control of pauseControls) {
+    if (!control.canOperate || !control.connected || control.busy) continue;
+    const environment = control.label;
+    const title = control.paused
+      ? gt`Resume agents on ${{ environment }}`
+      : gt`Pause all agents on ${{ environment }}`;
+    actionItems.push({
+      kind: "action",
+      value: `action:environment-pause:${control.environmentId}`,
+      searchTerms: ["pause", "resume", "stop", "agents", "environment", control.label],
+      title,
+      icon: control.paused ? (
+        <PlayIcon className={ITEM_ICON_CLASS} />
+      ) : (
+        <PauseIcon className={ITEM_ICON_CLASS} />
+      ),
+      run: () => setEnvironmentPaused(control, !control.paused),
     });
   }
 

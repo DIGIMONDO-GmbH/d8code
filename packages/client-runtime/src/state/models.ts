@@ -91,6 +91,8 @@ export interface ThreadRunSummary {
   readonly startedAt: string | null;
   readonly completedAt: string | null;
   readonly assistantMessageId: MessageId | null;
+  /** An environment pause cut this run, not the user. */
+  readonly pausedByEnvironment?: boolean;
   /**
    * The run is still open, but its provider turn already ended, so nothing is
    * generating while the server settles it.
@@ -203,6 +205,8 @@ export interface EnvironmentThreadShell {
   readonly connectionPhase?: EnvironmentConnectionPhase | undefined;
   /** A task it delegated to a linked environment is at work while it has no state of its own. */
   readonly remoteWorking?: boolean | undefined;
+  /** An environment pause cut or holds this thread's work until Resume. */
+  readonly pausedByEnvironment?: boolean | undefined;
   readonly id: ThreadId;
   readonly projectId: ProjectId;
   readonly title: string;

@@ -1117,6 +1117,11 @@ export const ServerFeatureFlags = Schema.Struct({
 });
 export type ServerFeatureFlags = typeof ServerFeatureFlags.Type;
 
+export class EnvironmentPauseError extends Schema.TaggedError<EnvironmentPauseError>()(
+  "EnvironmentPauseError",
+  { message: Schema.String },
+) {}
+
 export const HostAdmissionState = Schema.Struct({
   runningTurns: NonNegativeInt,
   maxRunningTurns: Schema.NullOr(PositiveInt),
@@ -1125,6 +1130,14 @@ export const HostAdmissionState = Schema.Struct({
   pacing: Schema.NullOr(Schema.Literals(["severe", "paced"])),
   /** Threads with a turn waiting on admission, oldest request first. */
   waitingThreadIds: Schema.Array(ThreadId),
+  /** Present while the environment is paused: no agent turn starts until it resumes. */
+  environmentPause: Schema.optional(
+    Schema.Struct({
+      pausedAt: Schema.String,
+      /** Threads with work held for Resume: cut turns, queued messages, and parents of held delegated tasks. */
+      interruptedThreadIds: Schema.Array(ThreadId),
+    }),
+  ),
 });
 export type HostAdmissionState = typeof HostAdmissionState.Type;
 

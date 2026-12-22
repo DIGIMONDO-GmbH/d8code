@@ -93,6 +93,46 @@ export function indexPipelineLiveRuns(
   return index;
 }
 
+/**
+ * A run as every view shows it while its environment is paused, exactly like one the user paused:
+ * its current step stopped, asking for nothing. That covers a running run, and a paused one whose
+ * step was at work again when the pause cut it (`stepHeld`). Actions keep reading the raw run.
+ */
+export function pipelineRunDuringPause<
+  R extends Pick<
+    PipelineRunSummary,
+    "status" | "currentStepIndex" | "pauseReason" | "pausedByUser"
+  > & { readonly steps: ReadonlyArray<Pick<PipelineRunSummary["steps"][number], "status">> },
+>(
+  run: R,
+  environmentPaused: boolean,
+  stepHeld = false,
+): {
+  readonly run: R;
+  /** The environment's pause holds the run, not its own state. */
+  readonly held: boolean;
+  /** Only resuming the environment lets the run go on; its own buttons do not. */
+  readonly waitsForEnvironment: boolean;
+} {
+  const held =
+    environmentPaused && (run.status === "running" || (run.status === "paused" && stepHeld));
+  if (!held) {
+    return { run, held, waitsForEnvironment: environmentPaused && isPipelineRunPausedByUser(run) };
+  }
+  const shown = {
+    ...run,
+    status: "paused" as const,
+    pausedByUser: true,
+    pauseReason: null,
+    steps: run.steps.map((step, index) =>
+      index === run.currentStepIndex && step.status === "running"
+        ? { ...step, status: "stopped" as const }
+        : step,
+    ),
+  };
+  return { run: shown, held, waitsForEnvironment: true };
+}
+
 /** The live run a parent or step thread belongs to; undefined for a run that is over or unknown. */
 export function livePipelineRunOf(
   runs: PipelineLiveRuns | undefined,
@@ -189,6 +229,13 @@ function pausedRunCurrentStep<T extends PipelineNestable>(
 ): T | undefined {
   const childThreadId = run.steps[run.currentStepIndex]?.childThreadId;
   return childThreadId == null ? undefined : steps.find((step) => step.id === childThreadId);
+}
+
+/** Whether a paused run's current step was at work again when an environment pause cut it. */
+export function isPipelineRunStepHeld<
+  T extends PipelineNestable & { readonly pausedByEnvironment?: boolean | undefined },
+>(run: PausedRunInput | undefined, steps: readonly T[]): boolean {
+  return run?.status === "paused" && pausedRunCurrentStep(run, steps)?.pausedByEnvironment === true;
 }
 
 /**
@@ -321,8 +368,16 @@ export function pipelineStepLabel(
 const URGENT_STEP_STATUSES = ["approval", "input", "request", "stuck", "working"] as const;
 export type PipelineStepStatus = (typeof URGENT_STEP_STATUSES)[number];
 
-/** Thread statuses of a step that is queued, running or monitoring, so nothing waits on the user. */
-const BUSY_THREAD_STATUSES: ReadonlySet<string> = new Set(["queued", "working", "waiting"]);
+/**
+ * Thread statuses of a step that is queued, running, monitoring or held by an environment pause, so
+ * nothing waits on the user.
+ */
+const BUSY_THREAD_STATUSES: ReadonlySet<string> = new Set([
+  "queued",
+  "working",
+  "waiting",
+  "paused",
+]);
 
 /**
  * The most urgent status among a pipeline's steps (needs you before running), or null. A paused
@@ -364,7 +419,7 @@ export type PipelineProgressStatus =
   | "attention"
   | "failed"
   | "stopped"
-  /** The user paused the run at this step. */
+  /** The user paused the run at this step, or its environment is paused. */
   | "paused"
   | "skipped"
   | "pending";
@@ -427,7 +482,8 @@ export function pipelineProgressSegments<T extends PipelineNestable & { readonly
         (thread === null || !pausedStepIsBusy(run, thread, threadStatus, waitOf))) ||
       (thread !== null && ATTENTION_THREAD_STATUSES.has(threadStatus(thread)));
     const status: PipelineProgressStatus =
-      pausedByUserHere && (entry.status === "stopped" || entry.status === "pending")
+      (pausedByUserHere && (entry.status === "stopped" || entry.status === "pending")) ||
+      (entry.status === "running" && thread !== null && threadStatus(thread) === "paused")
         ? "paused"
         : entry.status === "stopped" || entry.status === "cancelled"
           ? "stopped"

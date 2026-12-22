@@ -30,6 +30,23 @@ export function isAutomaticCompletionRun(
 export function queuedRunsInDeliveryOrder(
   projection: Pick<OrchestrationV2ThreadProjection, "runs" | "messages">,
 ): ReadonlyArray<OrchestrationV2Run> {
+  const cut = new Set(
+    projection.runs.filter((run) => run.pausedByEnvironment === true).map((run) => run.id),
+  );
+  if (cut.size === 0) return laneOrder(projection);
+  // Work a pause cut finishes before anything that was queued behind it.
+  const resumes = (run: OrchestrationV2Run) =>
+    run.restartContinuationOfRunId !== undefined && cut.has(run.restartContinuationOfRunId);
+  const { runs, messages } = projection;
+  return [
+    ...laneOrder({ runs: runs.filter(resumes), messages }),
+    ...laneOrder({ runs: runs.filter((run) => !resumes(run)), messages }),
+  ];
+}
+
+function laneOrder(
+  projection: Pick<OrchestrationV2ThreadProjection, "runs" | "messages">,
+): ReadonlyArray<OrchestrationV2Run> {
   const queued = projection.runs.filter((run) => run.status === "queued");
   if (queued.length < 2) return queued;
 

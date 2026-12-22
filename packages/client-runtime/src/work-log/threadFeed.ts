@@ -336,6 +336,7 @@ export interface ThreadFeedLatestRun {
   readonly startedAt: string | null;
   readonly completedAt: string | null;
   readonly turnEnded?: boolean;
+  readonly pausedByEnvironment?: boolean;
   readonly providerStartingLabel?: string;
   readonly providerStartingLabelMsg?: string | Msg;
   readonly providerStarting?: { readonly driver: string };
@@ -1854,6 +1855,7 @@ function deriveThreadFeedRunFolds(
     const interrupted =
       stopped ||
       (latestRunMatches &&
+        latestRun.pausedByEnvironment !== true &&
         (latestRun.status === "interrupted" || latestRun.status === "cancelled"));
     const label = interrupted
       ? duration

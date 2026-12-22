@@ -3,6 +3,7 @@ import { DateTime } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
+  announcedRun,
   nextThreadAnnouncement,
   offeredPromptSuggestion,
   type ThreadActivitySnapshot,
@@ -57,6 +58,23 @@ describe("nextThreadAnnouncement", () => {
         idle(secondRun, "completed"),
       ]),
     ).toEqual(["Needs approval", "Needs your input", "Done"]);
+  });
+});
+
+describe("announcedRun", () => {
+  it("does not report a turn the environment pause cut as stopped", () => {
+    const announced = announcedRun(
+      { runId: secondRun, status: "cancelled", startedAt: "2026-01-01T00:00:00.000Z" },
+      [{ id: secondRun, pausedByEnvironment: true } as unknown as OrchestrationV2Run],
+    );
+    expect(
+      speak([
+        idle(firstRun, "completed"),
+        busy(),
+        idle(secondRun, announced?.status ?? null),
+        idle(secondRun, announced?.status ?? null),
+      ]),
+    ).toEqual(["Working"]);
   });
 });
 

@@ -32,6 +32,7 @@ import type { DetailRoutes } from "../../routes.ts";
 import {
   usePipelineRun,
   usePipelineRunCommands,
+  usePipelineRunDuringPause,
   usePipelineStepWait,
 } from "../../state/pipelineRuns.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
@@ -202,10 +203,11 @@ function PipelineRunDetails(props: {
   const stepIndex = run.currentStepIndex;
   const stepInput = { environmentId, input: { runId: run.id, stepIndex } };
   const currentStepName = stepName(run, Math.min(stepIndex, run.steps.length - 1), m);
-  const tone = pipelineRunTone(run, wait, m);
+  const shown = usePipelineRunDuringPause(environmentId, run)!;
+  const tone = pipelineRunTone(shown.run, wait, m);
   const showPause = actions.pause && canPause;
   const needsYou = pipelineRunNeedsYou(
-    run,
+    shown.run,
     pipelineRunStepShells(shells, environmentId, run.id),
     resolveThreadListStatus,
     waitOf,
@@ -316,10 +318,19 @@ function PipelineRunDetails(props: {
             iosRenderer="label"
             layout={{ flex: 1, minWidth: 0 }}
           >
-            {`${currentStepName} · ${pipelineRunStateLabel(run, wait, m)}`}
+            {`${currentStepName} · ${
+              shown.held
+                ? m(msg("Paused: environment paused"))
+                : pipelineRunStateLabel(run, wait, m)
+            }`}
           </Text>
           <PipelineStatusPill label={tone.label} tone={tone.tone} />
         </View>
+        {shown.waitsForEnvironment ? (
+          <Text fontSize={13} color={theme.secondary} numberOfLines={0}>
+            {m(msg("This environment is paused. Resume it to continue the pipeline."))}
+          </Text>
+        ) : null}
         {needsYou === null ? null : (
           <View layout={{ gap: 8, alignItems: "flex-start" }}>
             <Text fontSize={14} fontWeight="medium" color={theme.foreground} numberOfLines={0}>
@@ -415,11 +426,11 @@ function PipelineRunDetails(props: {
           </View>
         ) : null}
       </View>
-      {run.steps.map((step) => (
+      {shown.run.steps.map((step) => (
         <PipelineStepRow
           key={step.stepId}
           environmentId={environmentId}
-          run={run}
+          run={shown.run}
           step={step}
           wait={step.index === stepIndex ? wait : null}
           current={step.index === stepIndex && run.status !== "completed"}

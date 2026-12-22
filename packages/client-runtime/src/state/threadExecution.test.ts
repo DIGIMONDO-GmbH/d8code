@@ -333,6 +333,9 @@ describe("thread execution presentation", () => {
     });
     expect(deriveResumableRunId(projection, deriveThreadRuntime(projection))).toBe(interrupted.id);
 
+    const asked = { ...run("run-asked", 3, "queued"), manualContinuationOfRunId: interrupted.id };
+    expect(deriveResumableRunId({ ...projection, runs: [interrupted, asked] }, null)).toBeNull();
+
     const resumed = { ...projection, runs: [interrupted, { ...held, queueHeld: false }] };
     expect(deriveThreadRuntime(resumed)).toMatchObject({ status: "queued" });
 

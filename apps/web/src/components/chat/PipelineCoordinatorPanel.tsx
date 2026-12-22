@@ -1,3 +1,4 @@
+import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { useStepWait } from "../../hooks/useStepWait";
 import {
@@ -5,7 +6,10 @@ import {
   pipelineRunStateLabel,
   stepName,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
-import { pipelineProgressSegments } from "@t3tools/client-runtime/state/pipeline-nesting";
+import {
+  pipelineProgressSegments,
+  pipelineRunDuringPause,
+} from "@t3tools/client-runtime/state/pipeline-nesting";
 import type { PipelineRun, PipelineRunSummary, ScopedThreadRef } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -71,6 +75,7 @@ export const PipelineCoordinatorPanel = memo(function PipelineCoordinatorPanel(p
   const { waitOf } = useStepWait(environmentId);
   const parentRef = run === null ? null : scopeThreadRef(environmentId, run.parentThreadId);
   const parentExists = useQuietThreadShell(parentRef) !== null;
+  const environmentPaused = useAtomValue(serverEnvironment.environmentPausedAtom(environmentId));
   if (run === null || parentRef === null) {
     return (
       <p className="p-4 text-sm text-muted-foreground">
@@ -78,9 +83,14 @@ export const PipelineCoordinatorPanel = memo(function PipelineCoordinatorPanel(p
       </p>
     );
   }
+  const { run: shownRun } = pipelineRunDuringPause(
+    run,
+    environmentPaused,
+    awaitingShell?.pausedByEnvironment === true,
+  );
   // Only the current step's thread matters here: it waits on the user unless its own work holds it.
   const segments = pipelineProgressSegments(
-    summarizeRun(run),
+    summarizeRun(shownRun),
     awaitingShell === null ? [] : [awaitingShell],
     () => "ready",
     waitOf,
@@ -116,7 +126,7 @@ export const PipelineCoordinatorPanel = memo(function PipelineCoordinatorPanel(p
             <T>
               Step <Var>{currentIndex + 1}</Var>/<Var>{run.steps.length}</Var> ·{" "}
               <Var>{stepName(run, currentIndex, m)}</Var> ·{" "}
-              <Var>{pipelineRunStateLabel(run, waitOf(awaitingShell), m)}</Var>
+              <Var>{pipelineRunStateLabel(shownRun, waitOf(awaitingShell), m)}</Var>
             </T>
           </TooltipTrigger>
           <TooltipPopup side="left">

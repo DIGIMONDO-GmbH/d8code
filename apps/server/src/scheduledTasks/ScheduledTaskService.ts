@@ -67,6 +67,7 @@ import {
 import { userFacingDispatchErrorMessage } from "../orchestration-v2/UserFacingErrors.ts";
 import * as SecretRequests from "../secrets/SecretRequests.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import * as DueHint from "../scheduling/DueHint.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
@@ -571,6 +572,11 @@ export const layer = Layer.effect(
     const managedFolders = yield* ManagedProjectFolders.ManagedProjectFolders;
     const secretRequests = yield* SecretRequests.SecretRequests;
     const scheduler = yield* Scheduler.Scheduler;
+    const pauseState = yield* Effect.serviceOption(EnvironmentPauseState.EnvironmentPauseState);
+    const environmentPaused =
+      pauseState._tag === "Some"
+        ? Effect.map(pauseState.value.current, (pause) => pause !== null)
+        : Effect.succeed(false);
     const readWebhookOrigin = yield* ScheduledTaskWebhookOrigin;
     const webhookOriginChanges = yield* ScheduledTaskWebhookOriginChanges;
     const managedPolicy = yield* ManagedPolicy.ManagedPolicy;
@@ -1218,6 +1224,8 @@ export const layer = Layer.effect(
           continue;
         }
         if ((yield* readMessageRunId) !== runId) continue;
+        // An environment pause cut the turn; Resume continues it, so this is no failure.
+        if (run.pausedByEnvironment === true) return yield* finished;
         // A message steered into another run's turn is settled only once its delivery is. A
         // late fallback moves it to its own run, which this watch then follows.
         let undelivered = false;
@@ -1852,7 +1860,8 @@ export const layer = Layer.effect(
     const runDueTasks = Effect.fn("ScheduledTaskService.runDueTasks", { attributes: routineSpan })(
       function* () {
         const nowMs = yield* Clock.currentTimeMillis;
-        if (yield* dueTasks.isIdle(nowMs)) return;
+        // Due tasks stay due while paused, so each runs once after Resume.
+        if ((yield* environmentPaused) || (yield* dueTasks.isIdle(nowMs))) return;
         const now = DateTime.setZone(DateTime.makeUnsafe(nowMs), DateTime.zoneMakeLocal());
         const readVersion = yield* dueTasks.version;
         const [next] = yield* sql<{ next_run_at: string | null }>`
@@ -1880,14 +1889,21 @@ export const layer = Layer.effect(
         const due = tasks.flatMap((task) =>
           task.nextRunAt === null ? [] : [{ task, dueAt: DateTime.makeUnsafe(task.nextRunAt) }],
         );
+        const lastPause = pauseState._tag === "Some" ? yield* pauseState.value.lastPause : null;
+        // Not yet missed when the pause began, so only the pause kept it from running.
+        const heldByPause = (task: ScheduledTask, dueAt: DateTime.DateTime) =>
+          lastPause !== null &&
+          iso(dueAt) <= lastPause.until &&
+          !isMissedFixedTimeRun(task.schedule, dueAt, DateTime.makeUnsafe(lastPause.from));
         yield* Effect.forEach(
           due,
           ({ task, dueAt }) =>
             Effect.suspend(() => {
               // A missed slot does not skip a later one the server is back in time for.
-              const slot = isMissedFixedTimeRun(task.schedule, dueAt, now)
-                ? currentFixedTimeSlot(task.schedule, now)
-                : dueAt;
+              const slot =
+                !heldByPause(task, dueAt) && isMissedFixedTimeRun(task.schedule, dueAt, now)
+                  ? currentFixedTimeSlot(task.schedule, now)
+                  : dueAt;
               return slot === null
                 ? rescheduleMissedRun(
                     task,
@@ -2477,6 +2493,21 @@ export const layer = Layer.effect(
         return yield* taskError("Webhook tasks run when their URL receives a request.", {
           taskId: input.id,
         });
+      }
+      // While paused, Run now is the task's one pending occurrence.
+      if ((yield* environmentPaused) && task.enabled) {
+        const now = iso(yield* localNow);
+        yield* sql`
+          UPDATE scheduled_tasks SET next_run_at = ${now}
+          WHERE task_id = ${task.id} AND (next_run_at IS NULL OR next_run_at > ${now})
+        `.pipe(
+          Effect.mapError((cause) =>
+            taskError("Could not run schedule task.", { taskId: input.id, cause }),
+          ),
+        );
+        yield* dueTasks.invalidate;
+        yield* notifyChanged;
+        return { task: yield* loadTask(input.id), threadId: null };
       }
       return yield* runTask(task, "manual").pipe(
         Effect.mapError((cause) =>

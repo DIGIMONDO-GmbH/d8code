@@ -14,6 +14,7 @@ import {
   nestedPipelineStepLabel,
   nestPipelineSteps,
   pipelineAttentionTargets,
+  pipelineRunDuringPause,
   pipelineParentsOfSteps,
   pipelineProgressSegments,
   pipelineShownSteps,
@@ -343,6 +344,27 @@ describe("a paused run waiting on its step's background work", () => {
     const targets = pipelineAttentionTargets(awaiting, steps, ready, waitOf);
     expect(targets.target !== null).toBe(status !== null);
     expect([...targets.attentionThreads.values()][0] ?? null).toBe(status);
+  });
+
+  it.each([
+    { name: "a step at work again after no handoff", raw: run("awaiting_handoff") },
+    {
+      name: "a running step",
+      raw: { ...run("awaiting_handoff"), status: "running", pauseReason: null } as const,
+    },
+  ])("asks nothing of the user while an environment pause holds $name", ({ raw }) => {
+    const paused = () => "paused";
+    const { run: shown, held } = pipelineRunDuringPause(raw, true, true);
+    expect(held).toBe(true);
+    for (const candidate of [raw, shown]) {
+      expect(aggregatePipelineStepStatus(steps, paused, candidate, waitOn({}))).toBeNull();
+      expect(
+        pipelineAttentionTargets(candidate, steps, paused, waitOn({})).attentionThreads.size,
+      ).toBe(0);
+      expect(pipelineProgressSegments(candidate, steps, paused, waitOn({}))[0]?.status).toBe(
+        "paused",
+      );
+    }
   });
 
   it.each(["background_work", "possibly_stuck"] as const)(

@@ -211,7 +211,17 @@ async function perform(request: IntentRequest, expiresAt: number | undefined): P
       if (outcome._tag === "Failure") {
         return { ok: false, message: String(squashAtomCommandFailure(outcome)) };
       }
-      return { ok: true, message: m(msg`Started ${{ title: outcome.value.task.title }}.`) };
+      const { task } = outcome.value;
+      // A paused environment keeps an enabled task's run until it resumes.
+      const held =
+        task.enabled &&
+        appAtomRegistry.get(serverEnvironment.environmentPausedAtom(request.environmentId));
+      return {
+        ok: true,
+        message: held
+          ? m(msg`${{ title: task.title }} runs when the environment resumes.`)
+          : m(msg`Started ${{ title: task.title }}.`),
+      };
     }
   }
 }
