@@ -439,7 +439,7 @@ const withLinearServer = <A, E, R>(
       label: "t3 linear cli",
       missingServer: (baseDir) =>
         new LinearCliError({
-          detail: `No running T3 Code server uses ${baseDir}. Start it, then retry. The Linear agent runs inside the server.`,
+          detail: `No running J4 Code server uses ${baseDir}. Start it, then retry. The Linear agent runs inside the server.`,
         }),
       toError: toCliError,
       makeApi: makeLinearApi,

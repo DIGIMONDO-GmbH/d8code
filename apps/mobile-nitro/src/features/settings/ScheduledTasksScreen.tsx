@@ -1303,15 +1303,6 @@ function ScheduledTaskEditor(props: {
               signatureConfigured={draft.schedule.signature !== null}
               disabled={disabled}
             />
-            <Hairline key="max-age-separator" />
-            <FormField
-              key={`max-age:${base.schedule.maxDeliveryAgeMinutes}`}
-              label={m(msg("Skip requests older than (minutes)"))}
-              placeholder={m(msg("Run every request"))}
-              defaultValue={draft.schedule.maxDeliveryAgeMinutes}
-              disabled={disabled}
-              onChange={(maxDeliveryAgeMinutes) => updateSchedule({ maxDeliveryAgeMinutes })}
-            />
             <WebhookFilterRows
               key="filters"
               filters={draft.schedule.filters}
