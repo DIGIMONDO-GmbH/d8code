@@ -734,29 +734,19 @@ const make = Effect.gen(function* () {
         Effect.flatMap((receipt) =>
           Option.isSome(receipt)
             ? Effect.void
-            : hubMode
-              ? Effect.fail(
-                  new ThreadManagementProviderInstanceDisabledError({
-                    projectId: input.projectId,
-                    instanceId: input.instanceId,
-                    hub: true,
-                  }),
-                )
-              : serverSettings.getSettings.pipe(
-                  Effect.orDie,
-                  Effect.flatMap((current) =>
-                    resolveProjectProviderInstanceEnabled(
-                      current,
-                      input.projectId,
-                      input.instanceId,
-                    )
-                      ? Effect.void
-                      : new ThreadManagementProviderInstanceDisabledError({
-                          projectId: input.projectId,
-                          instanceId: input.instanceId,
-                        }),
-                  ),
+            : serverSettings.getSettings.pipe(
+                Effect.orDie,
+                Effect.flatMap((current) =>
+                  !hubMode &&
+                  resolveProjectProviderInstanceEnabled(current, input.projectId, input.instanceId)
+                    ? Effect.void
+                    : new ThreadManagementProviderInstanceDisabledError({
+                        projectId: input.projectId,
+                        instanceId: input.instanceId,
+                        ...(hubMode ? { hub: true } : {}),
+                      }),
                 ),
+              ),
         ),
       );
 
