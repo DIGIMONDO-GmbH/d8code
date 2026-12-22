@@ -143,15 +143,19 @@ export function computeThreadMirror(
     const request = runRequests.get(pending.requestId);
     if (request !== undefined && request.status !== "pending" && !answered.has(pending.requestId)) {
       answered.add(pending.requestId);
-      // Pausing the environment closes open questions; nobody answered them.
+      // Pausing the environment closes open questions just before it ends the run; nobody
+      // answered them.
+      const resolvedAt = request.resolvedAt;
       const closedByPause =
         request.status === "cancelled" &&
+        request.responseCapability.type === "not_resumable" &&
+        resolvedAt !== null &&
         runs.some(
           (run) =>
             run.pausedByEnvironment === true &&
             run.completedAt !== null &&
-            request.resolvedAt !== null &&
-            DateTime.toEpochMillis(run.completedAt) === DateTime.toEpochMillis(request.resolvedAt),
+            DateTime.isLessThanOrEqualTo(run.requestedAt, resolvedAt) &&
+            DateTime.isLessThanOrEqualTo(resolvedAt, run.completedAt),
         );
       emit({
         key: `answered:${pending.requestId}`,
