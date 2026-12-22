@@ -92,7 +92,12 @@ export function announcedRun(
   activityRun: (RunState & { readonly startedAt: string | null }) | null,
   runs: ReadonlyArray<OrchestrationV2Run>,
 ): RunState | null {
-  if (activityRun?.status !== "cancelled" || activityRun.startedAt !== null) return activityRun;
+  if (activityRun?.status !== "cancelled") return activityRun;
+  // A turn the environment pause cut goes on after Resume, so it is not announced as stopped.
+  if (runs.find((run) => run.id === activityRun.runId)?.pausedByEnvironment === true) {
+    return { runId: activityRun.runId, status: "rolled_back" };
+  }
+  if (activityRun.startedAt !== null) return activityRun;
   const run = latestExecutedRun(runs);
   return run === null ? null : { runId: run.id, status: run.status };
 }

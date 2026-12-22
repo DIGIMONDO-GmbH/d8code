@@ -60,7 +60,8 @@ export function resolveBackgroundThreadRunStatus(
   environmentPaused = false,
 ): OrchestrationV2RunStatus | null {
   const status = thread.latestRun?.status ?? null;
-  if (environmentPaused && status === "cancelled") return null;
+  // "rolled_back" is silent but settles the run, so Resume doesn't announce it late.
+  if (environmentPaused && status === "cancelled") return "rolled_back";
   if (
     status === "completed" &&
     (thread.source.latestRunStopRequested === true ||
