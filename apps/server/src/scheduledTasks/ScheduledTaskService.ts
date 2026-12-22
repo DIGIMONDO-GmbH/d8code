@@ -1890,15 +1890,18 @@ export const layer = Layer.effect(
           task.nextRunAt === null ? [] : [{ task, dueAt: DateTime.makeUnsafe(task.nextRunAt) }],
         );
         const lastPause = pauseState._tag === "Some" ? yield* pauseState.value.lastPause : null;
-        const heldByPause = (dueAt: DateTime.DateTime) =>
-          lastPause !== null && iso(dueAt) >= lastPause.from && iso(dueAt) <= lastPause.until;
+        // Not yet missed when the pause began, so only the pause kept it from running.
+        const heldByPause = (task: ScheduledTask, dueAt: DateTime.DateTime) =>
+          lastPause !== null &&
+          iso(dueAt) <= lastPause.until &&
+          !isMissedFixedTimeRun(task.schedule, dueAt, DateTime.makeUnsafe(lastPause.from));
         yield* Effect.forEach(
           due,
           ({ task, dueAt }) =>
             Effect.suspend(() => {
               // A missed slot does not skip a later one the server is back in time for.
               const slot =
-                !heldByPause(dueAt) && isMissedFixedTimeRun(task.schedule, dueAt, now)
+                !heldByPause(task, dueAt) && isMissedFixedTimeRun(task.schedule, dueAt, now)
                   ? currentFixedTimeSlot(task.schedule, now)
                   : dueAt;
               return slot === null

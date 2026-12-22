@@ -487,7 +487,10 @@ it.effect("a fixed-time slot missed while the server was off shows on the task",
   }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
 );
 
-it.effect("a task due during an environment pause runs once after Resume", () =>
+it.effect.each([
+  ["during an environment pause", 0],
+  ["just before one, with no time to start,", 60 * 60 + 2],
+] as const)("a task due %s runs once after Resume", ([, pausedAfterSeconds]) =>
   Effect.gen(function* () {
     const at = (hour: number, day = 1) =>
       DateTime.makeZonedUnsafe(
@@ -514,7 +517,12 @@ it.effect("a task due during an environment pause runs once after Resume", () =>
           interactionMode: "default",
         }),
       );
-      yield* pause.set({ phase: "paused", pausedAt: DateTime.formatIso(DateTime.toUtc(at(8))) });
+      yield* pause.set({
+        phase: "paused",
+        pausedAt: DateTime.formatIso(
+          DateTime.toUtc(DateTime.add(at(8), { seconds: pausedAfterSeconds })),
+        ),
+      });
       // Two slots pass, and Run now asks for the same pending occurrence.
       yield* TestClock.setTime(DateTime.toEpochMillis(at(10, 3)));
       yield* service.runNow({ id: task.id });
