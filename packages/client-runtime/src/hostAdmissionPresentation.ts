@@ -7,7 +7,8 @@ export function hostAdmissionWaitReason(
   admission: HostAdmissionState | undefined,
   resolve: M = mSource,
 ): string | null {
-  if (wait !== undefined && admission?.environmentPause !== undefined) {
+  // The server records a wait on the head of the queue only; a pause holds every message.
+  if (admission?.environmentPause !== undefined) {
     return resolve(msg("Environment paused"));
   }
   if (wait === "capacity") {

@@ -460,7 +460,7 @@ export function QueuedRunsControl({
                     </SharedTooltipTrigger>
                   </>
                 ) : null}
-                {item.admissionWait ? (
+                {item.admissionWait || hostAdmission?.environmentPause !== undefined ? (
                   <span className="px-1">
                     {hostAdmissionWaitReason(item.admissionWait, hostAdmission, messages)}
                   </span>

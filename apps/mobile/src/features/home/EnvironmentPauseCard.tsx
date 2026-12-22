@@ -27,7 +27,11 @@ function PausedRow(props: {
       <AppText textRole="footnote" className="min-w-0 flex-1 font-t3-medium text-foreground">
         {props.label}
       </AppText>
-      {props.control.canOperate && props.control.connected ? (
+      {!props.control.connected ? (
+        <AppText textRole="footnote" className="text-foreground-muted">
+          {gt`Unavailable`}
+        </AppText>
+      ) : props.control.canOperate ? (
         <Button size="compact" label={gt`Resume`} onPress={props.onResume} />
       ) : null}
     </View>

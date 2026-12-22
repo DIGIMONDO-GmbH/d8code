@@ -62,7 +62,11 @@ function PausedRow(props: {
       >
         {props.label}
       </Text>
-      {props.control.canOperate && props.control.connected ? (
+      {!props.control.connected ? (
+        <Text fontSize={13} color={props.muted}>
+          {m(msg("Unavailable"))}
+        </Text>
+      ) : props.control.canOperate ? (
         <Pressable
           onPress={() => void setEnvironmentPaused(props.control, false)}
           layout={{ paddingTop: 8, paddingBottom: 8, paddingLeft: 8 }}

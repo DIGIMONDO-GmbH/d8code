@@ -30,7 +30,9 @@ export const SidebarEnvironmentPauseBanner = memo(function SidebarEnvironmentPau
             ? gt`${{ environment: control.label }} is paused`
             : gt`Environment paused`}
         </span>
-        {control.canOperate && control.connected ? (
+        {!control.connected ? (
+          <span className="shrink-0 pr-1 text-muted-foreground">{gt`Unavailable`}</span>
+        ) : control.canOperate ? (
           <Button size="xs" variant="outline" onClick={() => void setPaused(control, false)}>
             <T>Resume</T>
           </Button>
