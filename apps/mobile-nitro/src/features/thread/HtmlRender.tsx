@@ -1,5 +1,6 @@
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import {
+  HTML_RENDER_NATIVE_FULLSCREEN_SCRIPT,
   htmlRenderFileName,
   htmlRenderFrameHeight,
   htmlRenderThemeFragment,
@@ -25,7 +26,6 @@ import { useHtmlRenderTheme } from "./htmlRenderTheme.ts";
 
 const ROW_BOTTOM_MARGIN = 8;
 const ACTION_ROW_HEIGHT = 32;
-const FULL_SCREEN_GUTTER = 16;
 const EXPAND_BUTTON_SIZE = 28;
 const STICKY_BUTTON_GAP = 8;
 
@@ -121,11 +121,7 @@ function HtmlRenderFrame(props: {
   };
   return (
     <View
-      layout={
-        props.nested
-          ? { flex: 1 }
-          : { flex: 1, paddingLeft: FULL_SCREEN_GUTTER, paddingRight: FULL_SCREEN_GUTTER }
-      }
+      layout={{ flex: 1 }}
       style={props.nested ? undefined : { background: theme.variables["--background"] }}
     >
       <WebView
@@ -135,7 +131,7 @@ function HtmlRenderFrame(props: {
         opensLinksExternally
         nested={props.nested}
         scrollEnabled={!props.nested || overflow.x || overflow.y}
-        {...(props.nested ? { injectedScript: OVERFLOW_SCRIPT } : {})}
+        injectedScript={props.nested ? OVERFLOW_SCRIPT : HTML_RENDER_NATIVE_FULLSCREEN_SCRIPT}
         onAttach={(send) => {
           post.current = send;
           return () => {

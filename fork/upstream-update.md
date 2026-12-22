@@ -232,7 +232,9 @@ only commits. `main` stays as it was.
   `t3nitro` scheme, `com.t3tools.nitrotrial` or the app group, strip or rename it there and say so in
   the report. A fork feature added to `apps/mobile` must also exist in `apps/mobile-nitro`.
 - **HTML full screen.** A chat link to an `.html` file opens in the HTML render's full screen dialog,
-  and the render's "Open full screen" button stays visible on long pages. Web and mobile.
+  and the render's "Open full screen" button stays visible on long pages. Web and mobile. A render
+  that paints its own background fills the full screen viewer like its file does
+  (`packages/shared/src/htmlRender/fullscreenLayout.js`), so the viewers add no padding of their own.
 - **README.** The root `README.md` is the fork's own, because upstream's
   [TRADEMARK.md](../TRADEMARK.md) forbids presenting a fork under the T3 Code name, logo or download
   links. On a conflict keep the fork's file whole. Take nothing from upstream's version, except to
