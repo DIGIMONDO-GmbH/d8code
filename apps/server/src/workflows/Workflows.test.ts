@@ -40,6 +40,7 @@ import {
   type WorkflowDefinition,
 } from "./workflow.ts";
 import { type AgentResult, WorkflowAgentError, WorkflowAgents } from "./WorkflowAgents.ts";
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import WorkflowsMigration from "../persistence/Migrations/110_Workflows.ts";
 import WorkflowSkippedRunsMigration from "../persistence/Migrations/113_WorkflowSkippedRuns.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -2265,6 +2266,46 @@ it.effect("honors the step deadline while a restarted agent turn is still runnin
     yield* TestClock.adjust("2 minutes");
     const end = Option.getOrUndefined(yield* Fiber.join(settling));
     expect(end && "result" in end ? end.result.ending : undefined).toBe("stopped");
+  }),
+);
+
+it.effect("does not count paused time against a step deadline", () =>
+  Effect.gen(function* () {
+    const started = yield* DateTime.now;
+    yield* TestClock.adjust("10 minutes");
+    const resumed = yield* DateTime.now;
+    const agents = WorkflowAgents.of({
+      start: () => Effect.die("the agent already started"),
+      result: () => Effect.succeed({ ending: "completed", detail: "", reply: "done" }),
+      interrupt: () => Effect.succeed("stopped"),
+    });
+    const end = yield* settleTurn({
+      agent: {
+        step: "write",
+        turn: { threadId: "thread-1", turnId: "original" },
+        startedAt: DateTime.toEpochMillis(started),
+        timeoutMs: 60_000,
+        owesOutput: false,
+        onFailure: "return",
+      },
+    }).pipe(
+      Effect.provideService(WorkflowAgents, agents),
+      Effect.provideService(
+        EnvironmentPauseState.EnvironmentPauseState,
+        EnvironmentPauseState.EnvironmentPauseState.of({
+          current: Effect.succeed(null),
+          set: () => Effect.void,
+          changes: Stream.empty,
+          lastPause: Effect.succeed({
+            from: DateTime.formatIso(DateTime.add(started, { seconds: 10 })),
+            until: DateTime.formatIso(resumed),
+          }),
+          heldContinuationIds: Effect.succeed([]),
+          interruptedThreadIds: Effect.succeed([]),
+        }),
+      ),
+    );
+    expect("result" in end ? end.result.ending : undefined).toBe("completed");
   }),
 );
 
