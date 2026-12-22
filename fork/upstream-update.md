@@ -275,6 +275,24 @@ only commits. `main` stays as it was.
     playback in `readAloudPlayback(owner)` so a voice line never drives the read-aloud controller.
   - **i18n:** new keys are appended at the end of each catalog; keep both sides' keys.
 
+### Hub mode
+
+Fork-only: `hub/`, `cli/hub.ts`, `persistence/HubSchema.ts`. Keep these edits to upstream files on a
+conflict. They are all access control, and dropping one opens a hub silently.
+
+- `auth/EnvironmentAuth.ts`: `authenticateMcpClient` refuses link sessions unless `threadRead`.
+  Any new upstream route accepting a link session must go through it, without `threadRead`.
+- `auth/McpOAuth.ts`: redeems member codes and binds the session to the member.
+- `mcp/McpHttpServer.ts` and `peer/http.ts`: answer 403 for the refusal.
+- `peer/linkThreadHttp.ts`: the only `threadRead` caller; checks the member's access per thread,
+  also while streaming.
+- `orchestration-v2/ProviderAdapterRegistry.ts`, `ThreadManagementService.ts` and
+  `textGeneration/TextGeneration.ts`: no agent session or text generation on a hub.
+- `peer/PeerLinks.ts` and `cli/environment.ts`: no outgoing links from a hub.
+- `server.ts`, `serverRuntimeState.ts`, `binCli.ts`, `persistence/Migrations.ts`: provide the mode,
+  report it, add the `hub` command, create the tables.
+- `peer/PeerLinks.testkit.ts`: `servePeer` takes a shared database for `hub/Hub.test.ts`.
+
 ### Schema rule
 
 Fork tables and columns are never created by a numbered migration. The migrator would later treat an
@@ -282,7 +300,8 @@ upstream migration with the same id as already applied, and the app would refuse
 uses `apps/server/src/persistence/PipelineSchema.ts`. Multi-repo
 (`projection_projects.tracked_folders_json`, `task_folders`) uses `MultiRepoSchema.ts` next to it,
 which renames a `task_folders` table from an older port to `task_folders_fork_v1` and never drops it.
-The Linear agent uses `LinearAgentSchema.ts`, the Jira agent `JiraAgentSchema.ts`.
+The Linear agent uses `LinearAgentSchema.ts`, the Jira agent `JiraAgentSchema.ts`, hub mode
+`HubSchema.ts`.
 
 All of them run through `ensureForkSchema` in `Migrations.ts`, and `Sqlite.ts` calls it on every start,
 not only while a numbered migration is pending. A database already at the migration head gets a new
