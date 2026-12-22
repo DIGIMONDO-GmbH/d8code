@@ -238,3 +238,19 @@ it("an answered request clears before the ending that follows it", () => {
     ["answered:req-1", "settle:r1", "end:r1", "items:r1"],
   );
 });
+
+it.each([
+  ["another machine's, so unknown", undefined, []],
+  ["paused", true, []],
+  ["running again with no continuation", false, ["stopped"]],
+] as const)("a run a pause cut, its environment %s", (_, environmentPaused, states) => {
+  const cut = { ...run("r1", 1, "cancelled"), pausedByEnvironment: true };
+  const { ops } = computeThreadMirror(
+    { ...snapshot("chat", { runs: [cut] }), environmentPaused },
+    () => false,
+  );
+  assert.deepStrictEqual(
+    ops.flatMap((op) => (op.state === undefined ? [] : [op.state])),
+    [...states],
+  );
+});

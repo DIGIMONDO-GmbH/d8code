@@ -6,6 +6,7 @@ import type {
   OrchestrationV2TurnItem,
 } from "@t3tools/contracts";
 import type { AgentPlanItem } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
+import * as DateTime from "effect/DateTime";
 
 import {
   actionFromItem,
@@ -31,8 +32,8 @@ export interface ThreadSnapshot {
   readonly requests: ReadonlyArray<OrchestrationV2RuntimeRequest>;
   /** What the session already waits on, to notice an answer given in J4. */
   readonly pending: ReadonlyArray<PendingElicitation>;
-  /** The thread's environment holds new turns until Resume. */
-  readonly environmentPaused?: boolean;
+  /** The thread's environment holds new turns until Resume; undefined when it is another machine's. */
+  readonly environmentPaused?: boolean | undefined;
 }
 
 export interface MirrorOp {
@@ -144,7 +145,14 @@ export function computeThreadMirror(
       answered.add(pending.requestId);
       // Pausing the environment closes open questions; nobody answered them.
       const closedByPause =
-        request.status === "cancelled" && runs.some((run) => run.pausedByEnvironment === true);
+        request.status === "cancelled" &&
+        runs.some(
+          (run) =>
+            run.pausedByEnvironment === true &&
+            run.completedAt !== null &&
+            request.resolvedAt !== null &&
+            DateTime.toEpochMillis(run.completedAt) === DateTime.toEpochMillis(request.resolvedAt),
+        );
       emit({
         key: `answered:${pending.requestId}`,
         activity: thought(
@@ -177,9 +185,10 @@ export function computeThreadMirror(
   // still ends it, and the ending never depends on whether a response was newly written.
   const newest = runs.at(-1);
   const latest = runs.findLast((run) => counted.has(run));
-  // A run the environment pause cut is continued on Resume, so it ends nothing.
+  // A run the environment pause cut is continued on Resume, so it ends nothing until then. Once
+  // the environment runs again, no newer run means the user ended the chat during the pause.
   const ending =
-    activeRun || latest?.pausedByEnvironment === true
+    activeRun || (latest?.pausedByEnvironment === true && snapshot.environmentPaused !== false)
       ? undefined
       : latest === undefined || latest.status === "completed"
         ? ("done" as const)
@@ -208,6 +217,8 @@ export function computeThreadMirror(
         emit({ key: `stopped:${run.id}`, activity: response("Stopped from J4 Code") });
       }
       if (run === newest && ending !== undefined) emit({ key: `end:${run.id}`, state: ending });
+    } else if (run.pausedByEnvironment === true) {
+      emit({ key: `paused:${run.id}`, activity: thought("Paused: environment paused") });
     }
     emit({ key: runMirroredKey(run.id) });
   };

@@ -270,6 +270,7 @@ const make = Effect.gen(function* () {
     const items: Array<AdaptedOp> = [];
     const prUrls: Array<string> = [...(parent?.pullRequestUrls ?? [])];
     const threadIds: Array<string> = [];
+    const paused = (yield* currentPause) !== null;
 
     for (const step of run.steps) {
       if (step.childThreadId === null) continue;
@@ -288,6 +289,7 @@ const make = Effect.gen(function* () {
           items: snapshot.items,
           requests: snapshot.requests,
           pending: session.pending,
+          environmentPaused: paused,
         },
         (key) => keys.has(key),
       );
