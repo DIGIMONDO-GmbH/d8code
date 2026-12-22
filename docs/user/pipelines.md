@@ -173,6 +173,8 @@ in **Settings → Threads**; the run picks up the resumed turn's result.
   stopped step; where **Retry from step start** is offered, it undoes the half-finished changes. A
   run that waits between steps, or whose step is still starting, pauses without stopping anything
   and **Resume** starts the next step.
+- **Pausing the whole environment** also holds every running pipeline until you resume the
+  environment. See [Pause the environment](host-capacity.md#pause-the-environment).
 - **Pause before** on a step that has not started yet stops the run before it runs, so you can check
   the previous result first. It is a setting for later steps; **Pause** acts on the step running now.
 

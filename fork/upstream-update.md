@@ -275,6 +275,15 @@ only commits. `main` stays as it was.
     playback in `readAloudPlayback(owner)` so a voice line never drives the read-aloud controller.
   - **i18n:** new keys are appended at the end of each catalog; keep both sides' keys.
 
+- **Environment pause.** Pause and resume all agent work on one server. Own files: server
+  `environmentPause/` and `persistence/EnvironmentPauseSchema.ts`, client-runtime
+  `environmentPause.ts`, web `components/environmentPause/` and `SidebarEnvironmentPause.tsx`, the
+  mobile apps' `useEnvironmentPause` / `environmentPause.ts` and `EnvironmentPauseCard.tsx`. Keep in
+  upstream files: the turn hold in `EffectWorker.ts` and `EffectOutbox.ts`, the denial in
+  `HostAdmission.ts`, `pauseThread` in `ProviderRuntimeRecoveryService.ts`, `queued-run.continue` in
+  `Orchestrator.ts`, `pausedByEnvironment` wherever a cancelled run is read, the gates in
+  `ScheduledTaskService.ts` and `WorkflowRuntime.ts`, and the "Start now" hiding in the queue views.
+
 ### Schema rule
 
 Fork tables and columns are never created by a numbered migration. The migrator would later treat an

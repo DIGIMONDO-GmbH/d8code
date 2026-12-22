@@ -93,7 +93,9 @@ When you **Pause** a pipeline run, it moves with its step threads into a collaps
 above Snoozed. **Resume** moves it back. While one of its threads asks you for an approval or an
 answer, it shows in Active instead. A run that stops on its own or at **Pause before** stays in
 Active, because it needs you. Pinned, snoozed and settled runs stay where they are. Ordinary threads
-have no paused state; use **Snooze** to set those aside.
+cannot be paused one by one; use **Snooze** to set those aside. While you
+[pause the environment](host-capacity.md#pause-the-environment), running runs move to **Paused** too,
+and interrupted chats show **Paused** where they are.
 
 ### Group threads by project (beta)
 

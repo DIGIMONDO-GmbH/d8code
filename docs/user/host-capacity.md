@@ -1,6 +1,6 @@
 # Host capacity
 
-Many parallel chats, scheduled runs, delegated tasks and pipeline steps can overload one machine. Host capacity lets an environment decide when a new turn may start. It never pauses or stops a turn that is already running.
+Many parallel chats, scheduled runs, delegated tasks and pipeline steps can overload one machine. Host capacity lets an environment decide when a new turn may start. It never stops a turn that is already running. To stop all agent work at once, [pause the environment](#pause-the-environment).
 
 ## Turn it on
 
@@ -26,4 +26,20 @@ Only turns that are preparing, starting or running count. A new thread or pipeli
 
 Steering a running turn, interrupting, and stopping are never held back. Neither are one-shot jobs such as thread titles and commit messages.
 
-Running turns are never paused. To stop one that is overloading the host, interrupt it.
+Capacity settings never stop a running turn. To stop one that is overloading the host, interrupt it, or pause the environment.
+
+## Pause the environment
+
+**Pause** stops all agent work on one environment until you **Resume**: every chat, delegated task and pipeline step, including their background commands and subagents. Running turns are stopped in the middle, so files may be half changed. You are asked to confirm first. Terminals and dev servers you started yourself keep running.
+
+Use the pause button in the sidebar footer, the command palette, or **Settings → Threads**; on web and desktop you can also give **Environment: Pause or resume agents** a keyboard shortcut. On mobile, use the control on the Home screen or the server's Threads settings. With several environments connected you choose which one.
+
+While an environment is paused:
+
+- New messages, scheduled tasks, webhooks and agent requests are accepted and wait as **Queued: environment paused**. Nothing can be started early.
+- Running pipeline runs show **Paused**. Their own **Resume** does not start work; resume the environment.
+- Interrupted chats show **Paused**. A message you send to one replaces the automatic "continue" when you resume.
+
+**Resume** continues what the pause interrupted, then works through what queued, within your capacity settings. Chats you stopped, archived, snoozed or deleted in the meantime stay that way, as do pipeline runs you had paused yourself. A question or approval that was open when you paused is discarded, and the agent may ask again. A scheduled task that came due several times runs once; every webhook delivery runs.
+
+Agents can pause or resume their environment when you ask them to.
