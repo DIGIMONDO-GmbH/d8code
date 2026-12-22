@@ -1,4 +1,5 @@
 import {
+  EnvironmentPauseError,
   AgentToolsListError,
   GitCommandError,
   OrchestrationDispatchCommandError,
@@ -155,6 +156,7 @@ import {
   HttpServerResponse,
 } from "effect/http";
 import { RpcGroup, RpcSerialization, RpcServer } from "effect/rpc";
+import * as EnvironmentPause from "./environmentPause/EnvironmentPause.ts";
 import * as HostAdmission from "./orchestration-v2/HostAdmission.ts";
 
 import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
@@ -1261,6 +1263,7 @@ const SERVER_CONFIG_WS_RPC_TAGS = [
   WS_METHODS.subscribeServerConfig,
   WS_METHODS.serverGetSettings,
   WS_METHODS.serverUpdateSettings,
+  WS_METHODS.serverSetEnvironmentPaused,
   WS_METHODS.serverUpsertKeybinding,
   WS_METHODS.serverRemoveKeybinding,
   WS_METHODS.serverRefreshProviders,
@@ -2305,6 +2308,7 @@ export const layerServerConfigWsRpc = (options: {
       const eventLoopMonitor = yield* EventLoopMonitor.EventLoopMonitor;
       const hostResources = yield* HostResources.HostResources;
       const hostAdmission = yield* Effect.serviceOption(HostAdmission.HostAdmission);
+      const environmentPause = yield* Effect.serviceOption(EnvironmentPause.EnvironmentPause);
       const deviceHostContext =
         yield* Effect.context<Effect.Services<ReturnType<typeof remoteSshDeviceHosts>>>();
       const canManageProviders = currentSession.scopes.includes(AuthProvidersManageScope);
@@ -2490,6 +2494,12 @@ export const layerServerConfigWsRpc = (options: {
           Effect.map(serverSettings.getSettings, (settings) =>
             ServerSettings.redactServerSettingsForClient(settings, settingsClient),
           ),
+        [WS_METHODS.serverSetEnvironmentPaused]: ({ paused }) =>
+          environmentPause._tag === "Some"
+            ? environmentPause.value.setPaused(paused).pipe(Effect.as({ paused }))
+            : Effect.fail(
+                new EnvironmentPauseError({ message: "This server cannot pause its environment." }),
+              ),
         [WS_METHODS.serverUpdateSettings]:
           /* Request instrumentation already owns the span; keep this helper in that context. */
           Effect.fnUntraced(function* ({

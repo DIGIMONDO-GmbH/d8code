@@ -17,6 +17,7 @@ import {
 import { ensurePipelineSchema } from "./PipelineSchema.ts";
 import { ensureJiraAgentSchema } from "./JiraAgentSchema.ts";
 import { ensureLinearAgentSchema } from "./LinearAgentSchema.ts";
+import { ensureEnvironmentPauseSchema } from "./EnvironmentPauseSchema.ts";
 import { ensureVoiceUpdatesSchema } from "./VoiceUpdatesSchema.ts";
 import { ensureMultiRepoSchema, setAsideForkTaskFolders } from "./MultiRepoSchema.ts";
 import {
@@ -683,6 +684,7 @@ export const ensureForkSchema = Effect.gen(function* () {
   yield* ensureLinearAgentSchema;
   yield* ensureJiraAgentSchema;
   yield* ensureVoiceUpdatesSchema;
+  yield* ensureEnvironmentPauseSchema;
 });
 
 const run = Migrator.make({});

@@ -24,6 +24,7 @@ import {
 import * as RunFinalizationService from "./RunFinalizationService.ts";
 import * as ResourceCleanupService from "./ResourceCleanupService.ts";
 import { DelegateLaunches, type LaunchSlot } from "./DelegateLaunches.ts";
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as ProjectionMaintenance from "./ProjectionMaintenance.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
@@ -852,6 +853,11 @@ export const layerWithOptions = (
     Effect.gen(function* () {
       const outbox = yield* EffectOutbox.EffectOutboxV2;
       const executor = yield* OrchestrationEffectExecutorV2;
+      const pauseState = yield* Effect.serviceOption(EnvironmentPauseState.EnvironmentPauseState);
+      const heldEffectTypes =
+        pauseState._tag === "Some"
+          ? pauseState.value.current.pipe(Effect.map(EnvironmentPauseState.heldEffectTypesFor))
+          : Effect.succeed([]);
       const workerId = options.workerId ?? `orchestration-v2:${process.pid}`;
       const maxAttempts = Math.max(1, options.maxAttempts ?? 5);
       const wasCancelled = (effectId: string) =>
@@ -949,7 +955,9 @@ export const layerWithOptions = (
       // The worker probes for work repeatedly, including when the outbox is empty.
       const runOnce = Effect.fnUntraced(
         function* ({ launchSlot, ...filter }: ClaimFilter = {}) {
-          const claimExit = yield* Effect.exit(outbox.claimNext({ workerId, ...filter }));
+          const claimExit = yield* Effect.exit(
+            outbox.claimNext({ workerId, ...filter, heldEffectTypes: yield* heldEffectTypes }),
+          );
           yield* increment(orchestrationEffectClaimsTotal, {
             result: Exit.isFailure(claimExit)
               ? "error"
@@ -1095,7 +1103,10 @@ export const layerWithOptions = (
         // Idle workers poll this; a span per poll would bury useful traces.
         nextClaimableAt: Effect.fnUntraced(
           function* (input) {
-            return yield* outbox.nextClaimableAt(input);
+            return yield* outbox.nextClaimableAt({
+              ...input,
+              heldEffectTypes: yield* heldEffectTypes,
+            });
           },
           Effect.mapError(
             (cause) =>

@@ -290,6 +290,7 @@ export const make = Effect.gen(function* () {
       pipelines: true,
       pipelineAttachments: true,
       pipelinePause: true,
+      environmentPause: true,
       ...(hostPlatform === "win32" ? {} : { localServerStop: true }),
       previewTunnelSetting: true,
       environmentIcon: true,

@@ -280,6 +280,8 @@ export const ExecutionEnvironmentCapabilities = Schema.Struct({
   pipelineAttachments: Schema.optionalKey(Schema.Boolean),
   /** Server answers pipelineRuns.pause and reports user pauses as `pausedByUser`. */
   pipelinePause: Schema.optionalKey(Schema.Boolean),
+  /** Server answers server.setEnvironmentPaused and reports the pause in `hostAdmission`. */
+  environmentPause: Schema.optionalKey(Schema.Boolean),
 });
 export type ExecutionEnvironmentCapabilities = typeof ExecutionEnvironmentCapabilities.Type;
 

@@ -220,6 +220,7 @@ import type {
   ThreadTitleGenerationKind,
 } from "./EffectOutbox.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 import * as HostAdmission from "./HostAdmission.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import {
@@ -851,6 +852,7 @@ function commandThreadId(command: OrchestrationV2ServerCommand): ThreadId {
     case "checkpoint.rollback.fail":
     case "thread.background-work.settle":
     case "thread.interrupt.unresponsive":
+    case "queued-run.continue":
     case "thread.stop":
     case "thread.handoff.update":
     case "thread.link-origin.adopt":
@@ -2004,6 +2006,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
   const messageIntake = yield* KeyedLock.make<ThreadId>();
   const nativeImportLocks = yield* KeyedLock.make<ProviderThreadId>();
   const hostAdmission = yield* HostAdmission.HostAdmission;
+  const currentPause = yield* environmentPauseReader;
   const decideAdmission = (runId: RunId, threadId: ThreadId, requestedAt: DateTime.Utc | null) =>
     hostAdmission.decide({ runId, threadId, requestedAt });
   const withAdmissionReservations = hostAdmission.scopedReservations;
@@ -3129,7 +3132,8 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       }
       // Admission runs after every hold above, so a run that cannot start for another reason
       // never takes a slot. A denial keeps the run queued; it never fails the start.
-      if (options?.bypassAdmission !== true) {
+      // "Start now" skips the host's limits, never an environment pause.
+      if (options?.bypassAdmission !== true || (yield* currentPause) !== null) {
         // A delivery can go ahead of the thread's own waiting run; the thread keeps that run's age.
         const admission = yield* decideAdmission(
           queuedRun.id,
@@ -9803,6 +9807,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
               .map((candidate) => candidate.queuePosition ?? candidate.ordinal),
           ) + 1;
       }
+      if (command.restartContinuationOfRunId !== undefined) {
+        yield* putFirstInQueue(command, events, projection, runId);
+      }
       const run: OrchestrationV2Run = {
         id: runId,
         threadId: command.threadId,
@@ -9831,7 +9838,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             ? {}
             : { admissionWait }),
         queuePosition:
-          queuedRunStop !== undefined
+          queuedRunStop !== undefined || command.restartContinuationOfRunId !== undefined
             ? 1
             : (steerFollowUpQueuePosition ??
               Math.max(
@@ -17171,6 +17178,73 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     },
   );
 
+  /** Puts a queued run ahead of the thread's other queued runs. */
+  const putFirstInQueue = Effect.fn("Orchestrator.putFirstInQueue")(function* (
+    command: OrchestrationV2ServerCommand,
+    events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
+    projection: Pick<OrchestrationV2ThreadProjection, "runs" | "messages">,
+    runId: RunId,
+  ) {
+    const now = yield* DateTime.now;
+    const others = queuedRunsInDeliveryOrder(projection).filter(
+      (run) => run.id !== runId && !isAutomaticCompletionRun(projection, run),
+    );
+    for (const [index, run] of others.entries()) {
+      const queuePosition = index + 2;
+      if (run.queuePosition === queuePosition) continue;
+      yield* emit(
+        events,
+        command,
+      )({
+        type: "run.updated",
+        threadId: run.threadId,
+        runId: run.id,
+        ...(run.rootNodeId === null ? {} : { nodeId: run.rootNodeId }),
+        providerInstanceId: run.providerInstanceId,
+        occurredAt: now,
+        payload: { ...run, queuePosition },
+      });
+    }
+  });
+
+  const dispatchQueuedRunContinue = Effect.fn("Orchestrator.dispatchQueuedRunContinue")(function* (
+    command: Extract<OrchestrationV2InternalCommand, { readonly type: "queued-run.continue" }>,
+    events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
+  ) {
+    const projection = yield* loadProjectionForCommand(command, ["runs"]);
+    const run = projection.runs.find((candidate) => candidate.id === command.runId);
+    if (run?.status !== "queued") {
+      return yield* new OrchestratorDispatchError({
+        commandId: command.commandId,
+        commandType: command.type,
+        cause: `Run ${command.runId} is no longer queued.`,
+      });
+    }
+    const { messages } = yield* loadProjectionForCommand(command, ["messages"], {
+      messageIds: projection.runs
+        .filter((candidate) => candidate.status === "queued")
+        .map((candidate) => candidate.userMessageId),
+    });
+    yield* putFirstInQueue(command, events, { runs: projection.runs, messages }, run.id);
+    yield* emit(
+      events,
+      command,
+    )({
+      type: "run.updated",
+      threadId: command.threadId,
+      runId: run.id,
+      providerInstanceId: run.providerInstanceId,
+      occurredAt: yield* DateTime.now,
+      // The user asked for this message while the queue may have been held.
+      payload: {
+        ...run,
+        restartContinuationOfRunId: command.sourceRunId,
+        queuePosition: 1,
+        queueHeld: false,
+      },
+    });
+  });
+
   const dispatchThreadStop = Effect.fn("Orchestrator.dispatchThreadStop")(function* (
     command: Extract<OrchestrationV2ServerCommand, { readonly type: "thread.stop" }>,
     events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
@@ -19312,6 +19386,13 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         });
         const projection = { thread, runs, messages };
         const selectedRunId = command.type === "queued-run.start" ? command.runId : undefined;
+        if (selectedRunId !== undefined && (yield* currentPause) !== null) {
+          return yield* new OrchestratorDispatchError({
+            commandId: command.commandId,
+            commandType: command.type,
+            cause: "This environment is paused. Resume it to send queued messages.",
+          });
+        }
         const selectedRun = queued.find((run) => run.id === selectedRunId);
         if (selectedRunId !== undefined) {
           const selectedMessage = projection.messages.find(
@@ -19429,6 +19510,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       }
       case "queued-run.reorder":
         yield* dispatchQueuedRunReorder(command, events);
+        break;
+      case "queued-run.continue":
+        yield* dispatchQueuedRunContinue(command, events);
         break;
       case "queued-run.cancel":
         yield* dispatchQueuedRunCancel(command, events);
