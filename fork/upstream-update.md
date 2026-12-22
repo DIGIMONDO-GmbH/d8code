@@ -280,18 +280,24 @@ only commits. `main` stays as it was.
 Fork-only: `hub/`, `cli/hub.ts`, `persistence/HubSchema.ts`. Keep these edits to upstream files on a
 conflict. They are all access control, and dropping one opens a hub silently.
 
-- `auth/EnvironmentAuth.ts`: `authenticateMcpClient` refuses link sessions unless `threadRead`.
-  Any new upstream route accepting a link session must go through it, without `threadRead`.
-- `auth/McpOAuth.ts`: redeems member codes and binds the session to the member.
+- `auth/EnvironmentAuth.ts`: `authenticateMcpClient` refuses a hub's link sessions. Any new upstream
+  route accepting a link session must go through it. `authenticateThreadRead` is for thread reads.
+- `auth/McpOAuth.ts`: redeems member codes, accepts no other approval for a link on a hub, and binds
+  the session to the member.
 - `mcp/McpHttpServer.ts` and `peer/http.ts`: answer 403 for the refusal.
-- `peer/linkThreadHttp.ts`: the only `threadRead` caller; checks the member's access per thread,
-  also while streaming.
+- `peer/linkThreadHttp.ts`: the only `authenticateThreadRead` caller, also while streaming.
+- `peer/PeerMcpClient.ts` and `peer/PeerThreadRelay.ts`: tell the linking side it was a hub's refusal.
 - `orchestration-v2/ProviderAdapterRegistry.ts`, `ThreadManagementService.ts` and
   `textGeneration/TextGeneration.ts`: no agent session or text generation on a hub.
 - `peer/PeerLinks.ts` and `cli/environment.ts`: no outgoing links from a hub.
 - `server.ts`, `serverRuntimeState.ts`, `binCli.ts`, `persistence/Migrations.ts`: provide the mode,
   report it, add the `hub` command, create the tables.
-- `peer/PeerLinks.testkit.ts`: `servePeer` takes a shared database for `hub/Hub.test.ts`.
+  `HubMode` defaults to off, so every layer that reads it must stay above that provide in
+  `server.ts`. After a merge that moves layers there, start a server with hub mode on and check that
+  `t3 hub status` reports it and a message is refused.
+- `peer/PeerLinks.testkit.ts`: `servePeer` takes a shared database for `hub/HubAccess.test.ts`.
+- One hub case each in `ProviderAdapterRegistry.test.ts` and `TextGeneration.test.ts`, and the hub
+  sections of `docs/internals/04_environment-auth.md`, `05_remote.md` and `docs/user/cli.md`.
 
 ### Schema rule
 

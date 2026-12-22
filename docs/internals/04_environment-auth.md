@@ -138,12 +138,12 @@ model.
   the linking side says. It can read a thread only if that member was given access to it; its access
   level grants nothing.
   [`EnvironmentAuth.authenticateMcpClient`](../../apps/server/src/auth/EnvironmentAuth.ts) refuses
-  it unless the route opts in with `threadRead` and then asks
-  [`HubAccess.threadRead`](../../apps/server/src/hub/HubAccess.ts) about the one thread. Only the
-  thread relay opts in: a new route that accepts link sessions gets the refusal for free and must
-  not opt in without that check. "No access" and "no such thread" answer identically. A
+  it, so a new route that accepts link sessions gets the refusal for free. Only the thread relay uses
+  `authenticateThreadRead`, which takes the thread and checks the member's access to it. "No access"
+  and "no such thread" answer identically. A hub accepts no link without a member's code, and a
   member-bound session is refused everywhere once hub mode is off, so switching it off never widens
-  what a member sees.
+  what a link made on the hub sees. Access to a thread includes what its transcript carries about
+  others: IDs of its parent and subagents, and a fork's history from before the fork.
 
 ### Desktop frontend selection
 

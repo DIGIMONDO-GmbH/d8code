@@ -55,7 +55,9 @@ setting or MCP tool can. Who may read what is in
 - A link to a hub is read-only. A link session gets the thread relay and nothing else: no `/mcp`
   and no client pairing.
 - A hub makes no outgoing links and never starts an agent session or provider-backed text
-  generation. Both are guarded where every start path converges, not per caller.
+  generation. The guards on opening a provider session and on text generation are the backstop for
+  every start path. Message dispatch and pipeline start also refuse earlier, so the person gets a
+  clear answer and no half-started thread or run is left behind; don't drop those as redundant.
 - A server older than hub mode treats member links as ordinary read-only links and reads every
   thread. Revoke links before downgrading a hub. A normal client that a full-access link paired
   before hub mode was on also stays an ordinary client.

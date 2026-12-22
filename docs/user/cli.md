@@ -61,7 +61,12 @@ your everyday machine.
 
 A member links their machine with the code and read-only access, under **Settings → Environments →
 Linked environments** or with `t3 environment link`. A new code for the same person restores their
-access after a re-link. Removing a member ends their links and their access for good.
+access after a re-link. Removing a member ends their links and their access for good. Only a member's
+code links a machine to a hub. Don't give members a code from `t3 auth pairing create` or **Sharing &
+access**: it signs them in as a full client that reads every thread.
+
+`t3 thread list --project <path>` shows thread IDs. Access covers one thread, not its forks or
+subagent threads, but a fork includes the messages from before it was forked.
 
 Before downgrading a hub to an older version, revoke its links: older versions let them read every
 thread. On a server that has been used before, check `t3 auth session list` for clients you don't
