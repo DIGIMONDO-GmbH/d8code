@@ -135,10 +135,13 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
     { openQuestionCount: pendingRequests?.userInputs.length ?? 0 },
     m,
   );
-  const offersSend = workflow?.canPromoteToSteer === true || workflow?.canSendNow === true;
   const hostAdmission = useAtomValue(
     serverEnvironment.configValueAtom(target.environmentId),
   )?.hostAdmission;
+  // A paused environment runs nothing, so there is no way to send a message early.
+  const environmentPaused = hostAdmission?.environmentPause !== undefined;
+  const offersSend =
+    !environmentPaused && (workflow?.canPromoteToSteer === true || workflow?.canSendNow === true);
 
   const hadQueuedRuns = useRef(queuedRuns.length > 0);
   // Closes the native sheet once the server-side queue empties after it had runs.
@@ -259,11 +262,16 @@ function ThreadQueue(props: { readonly target: QueueTarget }) {
         const isEditing = editing?.runId === run.id;
         const busy = resuming || busyRunId !== null;
         const canSteer =
+          !environmentPaused &&
           !workspaceMissing &&
           (workflow?.canPromoteToSteer ?? false) &&
           (!startsOwnTurn || workflow?.promoteSkipsCompaction === true);
         const canSend =
-          !busy && !workspaceMissing && (canSteer || (workflow?.canSendNow ?? false)) && !isEditing;
+          offersSend &&
+          !busy &&
+          !workspaceMissing &&
+          (canSteer || (workflow?.canSendNow ?? false)) &&
+          !isEditing;
         const canEdit =
           !busy &&
           !savingEdit &&

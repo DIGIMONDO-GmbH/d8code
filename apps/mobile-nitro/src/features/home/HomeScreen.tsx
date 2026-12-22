@@ -152,6 +152,8 @@ import {
 } from "../../ui/NavigationBar.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { impactHaptic, isListScrolling, waitForScrollIdle } from "../../ui/uikit.ts";
+import { useEnvironmentPauseControls } from "../../state/environmentPause.ts";
+import { EnvironmentPauseCard, environmentPauseSignature } from "./EnvironmentPauseCard.tsx";
 import { HostAdmissionCard, hostAdmissionSignature } from "./HostAdmissionCard.tsx";
 import { HostPressurePill } from "./HostPressurePill.tsx";
 import * as Actions from "./threadListActions.ts";
@@ -221,6 +223,11 @@ type Rows = {
   shelfGap: null;
   chips: { readonly groups: ReadonlyArray<FilterGroup | ChipButton> };
   admission: { readonly signature: string; readonly sidebarPane: boolean };
+  environmentPause: {
+    readonly signature: string;
+    readonly controls: ReturnType<typeof useEnvironmentPauseControls>;
+    readonly sidebarPane: boolean;
+  };
   group: Parameters<typeof ThreadGroupHeader>[0] & { readonly sidebarPane: boolean };
   thread: ThreadRowData;
   threadGroup: ThreadRowData;
@@ -276,6 +283,9 @@ const chatRenderers: ListRenderers<Rows> = {
   shelfGap: ({ item }) => <View layout={{ height: item.height }} />,
   chips: ({ item }) => <MenuChips groups={item.data.groups} inset={20} />,
   admission: ({ item }) => <HostAdmissionCard sidebarPane={item.data.sidebarPane} />,
+  environmentPause: ({ item }) => (
+    <EnvironmentPauseCard controls={item.data.controls} sidebarPane={item.data.sidebarPane} />
+  ),
   group: ({ item }) => <ThreadGroupHeader {...item.data} />,
   thread: ({ item }) => <ThreadListRow {...item.data} />,
   threadGroup: ({ item }) => <ThreadListRow {...item.data} />,
@@ -362,6 +372,7 @@ function measureChatRows(
     ...chatRenderers,
     chips: measured("chips"),
     admission: measured("admission"),
+    environmentPause: measured("environmentPause"),
     group: measured("group"),
     thread: measured("thread"),
     threadGroup: measured("threadGroup"),
@@ -398,6 +409,9 @@ const rowContent: NonNullable<ListDataSourceConfig<Rows>["isContentEqualByType"]
   shelfGap: () => true,
   chips: (left, right) => left.key === right.key,
   admission: (left, right) =>
+    left.data.signature === right.data.signature &&
+    left.data.sidebarPane === right.data.sidebarPane,
+  environmentPause: (left, right) =>
     left.data.signature === right.data.signature &&
     left.data.sidebarPane === right.data.sidebarPane,
   group: (left, right) =>
@@ -681,6 +695,8 @@ function ChatsContent() {
   const preferences = useAtomValueWhileVisible(preferencesAtom, focused);
   const connectionStatus = useConnectionStatus();
   const admissionSignature = useAtomValue(environmentServerConfigsAtom, hostAdmissionSignature);
+  const pauseControls = useEnvironmentPauseControls();
+  const pauseSignature = environmentPauseSignature(pauseControls);
   const changeQuery = useCallback((text: string) => {
     setActiveThreadSearch(text);
     setQuery(text);
@@ -1637,7 +1653,21 @@ function ChatsContent() {
         },
       });
     }
-    const next: ListItem<Rows>[] = [...admission, ...chips, ...listRows];
+    const pause =
+      pauseSignature === ""
+        ? []
+        : [
+            {
+              type: "environmentPause" as const,
+              key: "environmentPause",
+              data: {
+                signature: pauseSignature,
+                controls: pauseControls,
+                sidebarPane: inSidebar,
+              },
+            },
+          ];
+    const next: ListItem<Rows>[] = [...pause, ...admission, ...chips, ...listRows];
     if (gap > 0) {
       const firstShelf = next.findIndex((row) => row.type === "shelf");
       if (firstShelf >= 0) {
@@ -1696,6 +1726,8 @@ function ChatsContent() {
     showMoreSettled,
     rows,
     inSidebar,
+    pauseControls,
+    pauseSignature,
     admissionSignature,
   ]);
 

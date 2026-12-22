@@ -109,6 +109,10 @@
     ["name"],
     " » a été ignoré car ce serveur ne prend pas en charge les fichiers."
   ],
+  "61e5d1f33609b54b": ["Mettre ", ["environment"], " en pause ?"],
+  "6fda86fcc53c76b5": "Mettre en pause",
+  "6b1e4d9f06bb2f09": "Impossible de mettre l’environnement en pause",
+  "a32d03c1faf40f59": "Impossible de reprendre l’environnement",
   "24d9cbd49d4a3685": "La connexion a été interrompue avant la fin.",
   "78d84dfb70888176": "La requête à l’environnement a échoué.",
   "f5367df81d216e89": "La requête a échoué. Réessayez.",
@@ -604,6 +608,10 @@
     ]
   ],
   "1c4e9b198e796a3b": "Liste",
+  "7f9882de71f7acf1": "Mettre en pause ou reprendre les agents",
+  "c2efca6e73c88f04": "Mettre tous les agents en pause",
+  "6e9b35a4debfca43": [["environment"], " est en pause"],
+  "ac4ce3b5126264b6": "Environnement en pause",
   "ec7b0cdfbad3781b": "Recherches récentes",
   "864ca44018ff0359": "Effacer l'historique de recherche",
   "9b5fb6b0463a9e37": "Environnement",
@@ -937,6 +945,8 @@
   "9a9813c9ac981d18": "Trier un ticket",
   "6c4164f24180e0ec": ["Sur ", ["environment"]],
   "c994fd04f92ed6ed": "Sur cette machine",
+  "1d4b9c865282f8bc": ["Reprendre les agents sur ", ["environment"]],
+  "20de8c34dd5695d2": ["Mettre en pause tous les agents sur ", ["environment"]],
   "abd95723403df0ca": ["Nouveau fil dans ", ["project"]],
   "8253bf01dd74b3f5": "Aller au fichier",
   "b0fa7077d63b1b71": "Ouvrir le terminal",
@@ -2885,6 +2895,9 @@
   "330452831840724c": "Entre environnements",
   "3a974b8cdd5bd597": "Auto-settle defaults differ",
   "5c596848e31e0797": "Appliquer les valeurs par défaut de clôture automatique",
+  "3e07caf61ddef26e": "Travail des agents",
+  "778f9692a71f5ca4": "En pause. Aucun tour d’agent ne démarre avant la reprise.",
+  "76bfa11d8d9b26e2": "Arrête toutes les discussions et tous les pipelines ici jusqu’à la reprise.",
   "c3634a39f8c033a6": "Révoquer",
   "fffe0c4762768026": "Tout réinitialiser",
   "87fb3f6be3f8e816": ["Révoquer l’autorisation de ", ["tool"]],
@@ -4711,6 +4724,18 @@
     ", enregistrez un jeton dans Paramètres ou définissez ",
     ["variable"],
     " sur le serveur."
+  ],
+  "70b4a134e9205125": "Aucun tour n’est en cours. Rien ne démarre avant la reprise.",
+  "fea8eb100acd2212": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " tour en cours est arrêté en plein travail."],
+        "other": [["count"], " tours en cours sont arrêtés en plein travail."]
+      }
+    ],
+    " Rien ne démarre avant la reprise."
   ],
   "a279312cbf1d834e": "En attente dans le fil d'origine",
   "ba8d5d38bac36bdf": "Envoyé",
@@ -10610,6 +10635,8 @@
   "27b24e3e8eaada60": ["Lecture de ", ["path"], " +", ["count"], " autres"],
   "1eda8f0046341481": ["Lecture de ", ["path"]],
   "15166c1be00d83be": "Indisponible",
+  "7043ae3b6fd36f0d": "En pause",
+  "cdd8e73822ccaa38": "En cours",
   "9934be8a15d616f3": [["amount"], " (partiel)"],
   "730cbd27813906fc": [
     [
@@ -11678,6 +11705,8 @@
       ]
     }
   ],
+  "56cd2b3eddd331f8": "Mettre en pause ou reprendre les agents",
+  "9444b2efa9a71ae8": "Mettre tous les agents en pause",
   "da26d922c7e1895b": ["Forcer l’arrêt de ", ["name"]],
   "c4664e872a13bbbb": "Filtrer les fils par environnement",
   "52df2c66071357de": "Filtrer les fils par projet",
@@ -15166,6 +15195,7 @@
   "1a15e3a79d2a9a23": "Commentaire envoyé",
   "2398a809440c8c1c": "Corrigez d’abord les problèmes signalés.",
   "616b808061f76b56": "Envoyer",
+  "92764fa8109a58a3": "En pause : environnement en pause",
   "6c31bb19bccb685a": "Vous ne pouvez pas envoyer de message à ce pipeline.",
   "a910c8ff89ae8d96": [["name"], " attend une pull request"],
   "5925b940c825ac47": "Planifier, construire, relire",
@@ -15225,6 +15255,7 @@
   "254e8e77af3b85db": "Créer le pipeline",
   "8a2c9613dd56bd10": ["Exécute ", ["name"]],
   "5112731a778f3eb0": "Ouvrir le pipeline",
+  "bcb69d65737b10a6": "Cet environnement est en pause. Reprenez-le pour poursuivre le pipeline.",
   "7869ea067463c65c": [
     [
       "count",
@@ -15454,6 +15485,7 @@
   "ad461deedf57cba7": "Pace new turns by host load",
   "fcc33dabec2335ed": "Start now",
   "30f41c93c9685968": "Queued",
+  "8f2733db6deb1f71": "En pause",
   "9cee7c0cadf0390f": "Waiting for a free slot",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "704cbb9bff536463": "limit running turns",
@@ -15592,6 +15624,7 @@
   "f36b50e6fc0f9624": "Cette étape et toutes les suivantes sont relancées. Les étapes précédentes conservent leurs résultats.",
   "a6c16751d3df53a9": "Relancer à partir d’ici",
   "84ad523281a9b0bc": "Impossible de relancer l’étape",
+  "639e364722bd8a9f": "Cet environnement est en pause. Reprenez-le pour poursuivre le pipeline.",
   "b3c69b7a1a376de3": "Prompt de départ",
   "bd180bd46abc4b4b": "En attente de votre réponse dans cette étape",
   "c167a7c4d01eda3f": "Commentaire",

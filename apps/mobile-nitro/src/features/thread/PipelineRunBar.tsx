@@ -24,6 +24,7 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { threadLinkStep } from "./messageLinks.ts";
 import { PipelineStatusPill } from "./PipelineRunSheet.tsx";
+import { useEnvironmentPaused } from "../../state/environmentPause.ts";
 import { pipelineRunProgressLabel, pipelineRunTone } from "./pipelineRunView.ts";
 
 const NO_SHELL_ATOM = Atom.make(null);
@@ -52,7 +53,8 @@ export function PipelineRunBar(props: {
   const navigation = useNavigation<StackNavigationProp<DetailRoutes>>();
   const { run, error } = usePipelineRun(props.environmentId, props.runId);
   const { wait } = usePipelineStepWait(props.environmentId, run);
-  const tone = run === null ? null : pipelineRunTone(run, wait, m);
+  const environmentPaused = useEnvironmentPaused(props.environmentId);
+  const tone = run === null ? null : pipelineRunTone(run, wait, m, environmentPaused);
   return (
     <Pressable
       onPress={() =>
@@ -79,7 +81,11 @@ export function PipelineRunBar(props: {
                 run,
                 Math.min(run.currentStepIndex, run.steps.length - 1),
                 m,
-              )} · ${pipelineRunStateLabel(run, wait, m)}`}
+              )} · ${
+                environmentPaused && run.status === "running"
+                  ? m(msg("Paused: environment paused"))
+                  : pipelineRunStateLabel(run, wait, m)
+              }`}
         </Text>
       </View>
       {tone === null ? null : <PipelineStatusPill label={tone.label} tone={tone.tone} />}

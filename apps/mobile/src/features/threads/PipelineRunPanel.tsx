@@ -50,6 +50,7 @@ import { environmentPresentations } from "../../state/presentation";
 import { useQuietThreadShell, useQuietThreadShells } from "../../state/entities";
 import { resolveThreadListStatus, threadHasUnseenCompletion } from "./threadList";
 import { useEnvironmentQuery } from "../../state/query";
+import { useEnvironmentPaused } from "../environment-pause/useEnvironmentPause";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { useQuietThreadVisibleTurnItems } from "../../state/use-thread-detail";
@@ -102,9 +103,16 @@ function runTone(
   run: PipelineRun,
   wait: PipelineStepWait | null,
   resolve: MessageResolver = mSource,
+  environmentPaused = false,
 ): StatusTone {
   switch (run.status) {
     case "running":
+      if (environmentPaused) {
+        return {
+          label: resolve(msg({ context: "pipeline run status" })`Paused`),
+          ...STEP_TONES.muted,
+        };
+      }
       return {
         label: resolve(msg({ context: "pipeline run status" })`Running`),
         ...STEP_TONES.active,
@@ -199,8 +207,9 @@ export function PipelineRunSummaryHeader(props: {
   const run = runQuery.data?.run ?? null;
   const { wait } = useStepWait(props.environmentId, run);
   const resolve = useMessages();
+  const environmentPaused = useEnvironmentPaused(props.environmentId);
   if (run === null) return <View style={{ paddingTop: props.topInset }} />;
-  const tone = runTone(run, wait, resolve);
+  const tone = runTone(run, wait, resolve, environmentPaused);
   const stepIndex = Math.min(run.currentStepIndex, run.steps.length - 1);
   return (
     <View
@@ -278,6 +287,7 @@ export function PipelineRunPanel(props: {
     serverEnvironment.pipelineRunLive({ environmentId, input: { runId: props.runId } }),
   );
   const run = runQuery.data?.run ?? null;
+  const environmentPaused = useEnvironmentPaused(props.environmentId);
   const { wait, waitOf, afterHours } = useStepWait(environmentId, run);
   const openThread = useOpenLinkedThread();
   const shells = useQuietThreadShells();
@@ -345,7 +355,7 @@ export function PipelineRunPanel(props: {
 
   const actions = availablePipelineActions(run);
   const stepIndex = run.currentStepIndex;
-  const tone = runTone(run, wait, resolve);
+  const tone = runTone(run, wait, resolve, environmentPaused);
   const stepInput = { runId: run.id, stepIndex };
   const currentStepName = stepName(run, Math.min(stepIndex, run.steps.length - 1), resolve);
   const showPause = actions.pause && canPause;
@@ -389,9 +399,12 @@ export function PipelineRunPanel(props: {
         </View>
         <Text textRole="footnote" className="text-foreground-secondary" numberOfLines={1}>
           {runProgressLabel(run, resolve)} · {currentStepName} ·{" "}
-          {pipelineRunStateLabel(run, wait, resolve)}
+          {environmentPaused && run.status === "running"
+            ? gt`Paused: environment paused`
+            : pipelineRunStateLabel(run, wait, resolve)}
         </Text>
       </Pressable>
+      <EnvironmentPausedNotice environmentId={environmentId} run={run} />
       {needsYou !== null ? (
         <View className="flex-row flex-wrap items-center gap-2 px-4">
           <Text textRole="footnote" className="min-w-0 flex-1 font-t3-medium text-foreground">
@@ -523,6 +536,22 @@ export function PipelineRunPanel(props: {
 }
 
 /** The Run sheet's body: the run's steps, then its starting prompt and attachments. */
+/** A run cannot go on while its environment is paused; its own buttons do not lift that. */
+function EnvironmentPausedNotice(props: {
+  readonly environmentId: EnvironmentId;
+  readonly run: PipelineRun;
+}) {
+  const paused = useEnvironmentPaused(props.environmentId);
+  const waits =
+    props.run.status === "running" || (props.run.status === "paused" && props.run.pausedByUser);
+  if (!paused || !waits) return null;
+  return (
+    <Text textRole="footnote" className="px-4 text-foreground-secondary">
+      <T>This environment is paused. Resume it to continue the pipeline.</T>
+    </Text>
+  );
+}
+
 export function PipelineRunDetails(props: {
   readonly environmentId: EnvironmentId;
   readonly run: PipelineRun;
@@ -567,6 +596,7 @@ export function PipelineRunDetails(props: {
 
   return (
     <View className="gap-3">
+      <EnvironmentPausedNotice environmentId={environmentId} run={run} />
       {run.steps.map((step) => (
         <PipelineStepRow
           key={step.stepId}

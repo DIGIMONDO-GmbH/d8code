@@ -75,6 +75,10 @@ import { pickTriageEnvironment } from "../triage/triageTarget";
 import { useStartTriage } from "../triage/useStartTriage";
 import { useActiveNewTaskEnvironmentId } from "../../state/active-new-task";
 import {
+  useEnvironmentPauseControls,
+  useSetEnvironmentPaused,
+} from "../environment-pause/useEnvironmentPause";
+import {
   filterCommandPaletteItems,
   nextPaletteIndex,
   type CommandPaletteItem,
@@ -332,6 +336,8 @@ export function CommandPalette(props: {
       ),
     [search.matches],
   );
+  const pauseControls = useEnvironmentPauseControls();
+  const setEnvironmentPaused = useSetEnvironmentPaused();
   const items = useMemo(() => {
     const actions: CommandPaletteItem[] = [
       {
@@ -448,6 +454,18 @@ export function CommandPalette(props: {
             : gt`On this machine`,
         searchTerms: ["triage", "bug", "issue", "report", "broken", "debug", "help", "support"],
         run: () => void startTriage(triageEnvironmentId),
+      });
+    }
+    for (const control of pauseControls) {
+      if (!control.canOperate || !control.connected) continue;
+      actions.push({
+        key: `environmentPause:${control.environmentId}`,
+        kind: "action",
+        title: control.paused
+          ? gt`Resume agents on ${{ environment: control.label }}`
+          : gt`Pause all agents on ${{ environment: control.label }}`,
+        searchTerms: ["pause", "resume", "stop", "agents", "environment"],
+        run: () => setEnvironmentPaused(control, !control.paused),
       });
     }
     const projectByKey = new Map(
@@ -595,6 +613,8 @@ export function CommandPalette(props: {
     );
     return [...actions, ...projectItems, ...threadItems];
   }, [
+    pauseControls,
+    setEnvironmentPaused,
     selectTab,
     activeThread,
     activeThreadRef,

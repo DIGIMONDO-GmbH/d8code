@@ -112,6 +112,10 @@
     ["name"],
     "' wurde übersprungen, da dieser Server keine Dateien unterstützt."
   ],
+  "61e5d1f33609b54b": [["environment"], " pausieren?"],
+  "6fda86fcc53c76b5": "Pausieren",
+  "6b1e4d9f06bb2f09": "Umgebung konnte nicht pausiert werden",
+  "a32d03c1faf40f59": "Umgebung konnte nicht fortgesetzt werden",
   "24d9cbd49d4a3685": "Die Verbindung brach ab, bevor dies fertig war.",
   "78d84dfb70888176": "Die Anfrage an die Umgebung ist fehlgeschlagen.",
   "f5367df81d216e89": "Die Anfrage ist fehlgeschlagen. Versuche es erneut.",
@@ -612,6 +616,10 @@
     ]
   ],
   "1c4e9b198e796a3b": "Liste",
+  "7f9882de71f7acf1": "Agenten pausieren oder fortsetzen",
+  "c2efca6e73c88f04": "Alle Agenten pausieren",
+  "6e9b35a4debfca43": [["environment"], " ist pausiert"],
+  "ac4ce3b5126264b6": "Umgebung pausiert",
   "ec7b0cdfbad3781b": "Letzte Suchanfragen",
   "864ca44018ff0359": "Suchverlauf löschen",
   "9b5fb6b0463a9e37": "Umgebung",
@@ -945,6 +953,8 @@
   "9a9813c9ac981d18": "Ein Issue einordnen",
   "6c4164f24180e0ec": ["Auf ", ["environment"]],
   "c994fd04f92ed6ed": "Auf diesem Rechner",
+  "1d4b9c865282f8bc": ["Agenten auf ", ["environment"], " fortsetzen"],
+  "20de8c34dd5695d2": ["Alle Agenten auf ", ["environment"], " pausieren"],
   "abd95723403df0ca": ["Neuer Thread in ", ["project"]],
   "8253bf01dd74b3f5": "Gehe zu Datei",
   "b0fa7077d63b1b71": "Terminal öffnen",
@@ -2838,6 +2848,9 @@
   "330452831840724c": "Umgebungsübergreifend",
   "3a974b8cdd5bd597": "Auto-settle defaults differ",
   "5c596848e31e0797": "Standards für automatisches Erledigen anwenden",
+  "3e07caf61ddef26e": "Agentenarbeit",
+  "778f9692a71f5ca4": "Pausiert. Bis zum Fortsetzen startet kein Agenten-Turn.",
+  "76bfa11d8d9b26e2": "Hält hier jeden Chat und jede Pipeline an, bis du fortsetzt.",
   "c3634a39f8c033a6": "Widerrufen",
   "fffe0c4762768026": "Alle zurücksetzen",
   "87fb3f6be3f8e816": ["Genehmigung für ", ["tool"], " widerrufen"],
@@ -4670,6 +4683,18 @@
     " aus, speichere ein Token in den Einstellungen oder setze ",
     ["variable"],
     " auf dem Server."
+  ],
+  "70b4a134e9205125": "Es läuft kein Turn. Bis zum Fortsetzen startet nichts.",
+  "fea8eb100acd2212": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " laufender Turn wird mittendrin abgebrochen."],
+        "other": [["count"], " laufende Turns werden mittendrin abgebrochen."]
+      }
+    ],
+    " Bis zum Fortsetzen startet nichts."
   ],
   "a279312cbf1d834e": "Wartet im ursprünglichen Thread",
   "ba8d5d38bac36bdf": "Gesendet",
@@ -10601,6 +10626,8 @@
   "27b24e3e8eaada60": [["path"], " gelesen +", ["count"], " weitere"],
   "1eda8f0046341481": [["path"], " gelesen"],
   "15166c1be00d83be": "Nicht verfügbar",
+  "7043ae3b6fd36f0d": "Pausiert",
+  "cdd8e73822ccaa38": "Läuft",
   "9934be8a15d616f3": [["amount"], " (teilweise)"],
   "730cbd27813906fc": [
     [
@@ -11657,6 +11684,8 @@
       ]
     }
   ],
+  "56cd2b3eddd331f8": "Agenten pausieren oder fortsetzen",
+  "9444b2efa9a71ae8": "Alle Agenten pausieren",
   "da26d922c7e1895b": ["Stopp für ", ["name"], " erzwingen"],
   "c4664e872a13bbbb": "Threads nach Umgebung filtern",
   "52df2c66071357de": "Threads nach Projekt filtern",
@@ -15148,6 +15177,7 @@
   "1a15e3a79d2a9a23": "Feedback gesendet",
   "2398a809440c8c1c": "Behebe zuerst die markierten Probleme.",
   "616b808061f76b56": "Senden",
+  "92764fa8109a58a3": "Pausiert: Umgebung pausiert",
   "6c31bb19bccb685a": "Du kannst dieser Pipeline keine Nachricht senden.",
   "a910c8ff89ae8d96": [["name"], " wartet auf einen Pull Request"],
   "5925b940c825ac47": "Planen, bauen, prüfen",
@@ -15207,6 +15237,7 @@
   "254e8e77af3b85db": "Pipeline erstellen",
   "8a2c9613dd56bd10": ["Führt ", ["name"], " aus"],
   "5112731a778f3eb0": "Pipeline öffnen",
+  "bcb69d65737b10a6": "Diese Umgebung ist pausiert. Setze sie fort, um die Pipeline weiterzuführen.",
   "7869ea067463c65c": [
     [
       "count",
@@ -15436,6 +15467,7 @@
   "ad461deedf57cba7": "Pace new turns by host load",
   "fcc33dabec2335ed": "Start now",
   "30f41c93c9685968": "Queued",
+  "8f2733db6deb1f71": "Pausiert",
   "9cee7c0cadf0390f": "Waiting for a free slot",
   "37858d5238ee6966": [["environment"], ": ", ["status"]],
   "704cbb9bff536463": "limit running turns",
@@ -15573,6 +15605,7 @@
   "f36b50e6fc0f9624": "Dieser Schritt und alle folgenden laufen erneut. Frühere Schritte behalten ihre Ergebnisse.",
   "a6c16751d3df53a9": "Ab hier erneut ausführen",
   "84ad523281a9b0bc": "Schritt konnte nicht erneut ausgeführt werden",
+  "639e364722bd8a9f": "Diese Umgebung ist pausiert. Setze sie fort, um die Pipeline weiterzuführen.",
   "b3c69b7a1a376de3": "Start-Prompt",
   "bd180bd46abc4b4b": "Wartet in diesem Schritt auf deine Eingabe",
   "c167a7c4d01eda3f": "Feedback",

@@ -18,7 +18,9 @@ const MAX_LISTED_THREADS = 5;
 
 function waitingAdmissions(configs: ReadonlyMap<EnvironmentId, ServerConfig>) {
   return [...configs].flatMap(([environmentId, config]) =>
-    config.hostAdmission !== undefined && config.hostAdmission.waitingTurns > 0
+    config.hostAdmission !== undefined &&
+    config.hostAdmission.environmentPause === undefined &&
+    config.hostAdmission.waitingTurns > 0
       ? [{ environmentId, config, admission: config.hostAdmission }]
       : [],
   );

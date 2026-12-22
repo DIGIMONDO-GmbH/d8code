@@ -132,6 +132,7 @@ import {
   useWorkspaceTabControls,
   useWorkspaceTabsSelector,
 } from "../layout/workspace/WorkspaceTabsContext";
+import { EnvironmentPauseCard } from "./EnvironmentPauseCard";
 import { HostAdmissionCard } from "./HostAdmissionCard";
 import { ThreadListFilters } from "./ThreadListFilters";
 import { deriveHomeEmptyState } from "./home-empty-state";
@@ -1060,6 +1061,7 @@ export function HomeScreen(props: HomeScreenProps) {
   const listHeader = (
     <>
       {topSpacer}
+      <EnvironmentPauseCard />
       <HostAdmissionCard />
       {Platform.OS === "ios" && workspace ? (
         <ThreadListFilters

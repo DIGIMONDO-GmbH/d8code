@@ -87,6 +87,7 @@ import { useTheme } from "../../ui/theme.ts";
 import { useCanMoveThreadWorkspace } from "../thread/useThreadWorkspace.ts";
 import { pickTriageEnvironment } from "../triage/triageTarget.ts";
 import { startTriage } from "../triage/useStartTriage.ts";
+import { setEnvironmentPaused, useEnvironmentPauseControls } from "../../state/environmentPause.ts";
 import {
   type CommandPaletteItem,
   type CommandPaletteResult,
@@ -397,6 +398,7 @@ function OpenCommandPaletteContent() {
     [search.matches],
   );
 
+  const pauseControls = useEnvironmentPauseControls();
   const items = useMemo((): CommandPaletteItem[] => {
     const runCommand = (cmd: HardwareKeyboardCommand) => paletteCommandRunner?.(cmd);
     const actions: CommandPaletteItem[] = [
@@ -543,6 +545,19 @@ function OpenCommandPaletteContent() {
       });
     }
 
+    for (const control of pauseControls) {
+      if (!control.canOperate || !control.connected) continue;
+      actions.push({
+        key: `environmentPause:${control.environmentId}`,
+        kind: "action",
+        title: control.paused
+          ? m(msg`Resume agents on ${{ environment: control.label }}`)
+          : m(msg`Pause all agents on ${{ environment: control.label }}`),
+        searchTerms: ["pause", "resume", "stop", "agents", "environment"],
+        run: () => void setEnvironmentPaused(control, !control.paused),
+      });
+    }
+
     const projectByKey = new Map(
       projects.map((project) => [scopedKey(project.environmentId, project.id), project] as const),
     );
@@ -674,6 +689,7 @@ function OpenCommandPaletteContent() {
     canTriage,
     labelByEnvironmentId,
     m,
+    pauseControls,
     presentations.length,
     projectOrder,
     projects,

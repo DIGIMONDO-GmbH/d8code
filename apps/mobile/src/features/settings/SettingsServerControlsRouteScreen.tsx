@@ -51,7 +51,11 @@ import {
   type ScopedMobileSettingsTarget,
 } from "./settings-scoped-server";
 import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
-import { AutoSettleSettingsRows, HostCapacitySettingsRows } from "./ThreadSettingsSections";
+import {
+  AutoSettleSettingsRows,
+  EnvironmentPauseSettingsRows,
+  HostCapacitySettingsRows,
+} from "./ThreadSettingsSections";
 import {
   T3_TOOLS_TITLE,
   alwaysAllowedCount,
@@ -444,6 +448,7 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                   />
                 </SettingsSection>
                 <AutoSettleSettingsRows write={write} pending={pendingWrites > 0} />
+                <EnvironmentPauseSettingsRows />
                 <HostCapacitySettingsRows write={write} pending={pendingWrites > 0} />
                 {rememberedApprovals.length > 0 ? (
                   <SettingsSection>
