@@ -56,6 +56,8 @@ const make = Effect.gen(function* () {
       phase: "paused",
       pausedAt: current?.pausedAt ?? DateTime.formatIso(yield* DateTime.now),
     });
+    // Clients learn of the pause before runs end, so they do not report them as stopped.
+    yield* admission.publishState;
     // Processes go first, so nothing they still report lands on a stopped run.
     yield* sessions.shutdown;
     const threadIds = yield* projections.getRecoveryThreadIds("runtime");

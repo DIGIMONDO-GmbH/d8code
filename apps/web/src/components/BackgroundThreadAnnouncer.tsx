@@ -7,6 +7,7 @@ import type { AtomRegistry } from "effect/reactivity";
 import type { MessageResolver } from "../i18n/messages";
 import { useComposerDraftStore } from "../composerDraftStore";
 import { createLiveRegion } from "../hooks/useLiveRegion";
+import { serverEnvironment } from "../state/server";
 import { liveShellEnvironmentIdsAtom } from "../state/shell";
 import { environmentThreadShells } from "../state/threads";
 import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "../threadRoutes";
@@ -54,7 +55,11 @@ export function startBackgroundThreadAnnouncements(
         title: thread.title,
         ...resolveBackgroundThreadRequest(thread),
         runId: thread.latestRun?.runId ?? null,
-        runStatus: resolveBackgroundThreadRunStatus(thread),
+        runStatus: resolveBackgroundThreadRunStatus(
+          thread,
+          registry.get(serverEnvironment.environmentPausedThreadsAtom(thread.environmentId)) !==
+            null,
+        ),
         activeRunId: thread.runtime?.activeRunId ?? null,
         snoozed: effectiveSnoozed(thread, { now }),
       });
