@@ -224,13 +224,15 @@ only commits. `main` stays as it was.
 
 - **J4 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
 - **J4 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
-  at release time only, with patterns that fail when upstream moves what they match. After the
+  for builds by hand (releases don't build it), with patterns that fail when upstream moves what they match. After the
   merge, run `node fork/rebrand.ts source` in a throwaway worktree (never in the checkout you
   commit) and update every pattern that fails. If upstream adds a new T3 Connect entry point
   (sign-in, account, relay, notifications through the relay, guest links, a relay-only task
   setting) or a new place that names the
   `t3nitro` scheme, `com.t3tools.nitrotrial` or the app group, strip or rename it there and say so in
-  the report. A fork feature added to `apps/mobile` must also exist in `apps/mobile-nitro`.
+  the report. Fork features don't need to land in `apps/mobile-nitro`: keep the ones already there, but
+  don't port new ones. `AGENTS.md` and `docs/internals/18_client-parity.md` each say so in one
+  fork-only passage; keep both.
 - **HTML full screen.** A chat link to an `.html` file opens in the HTML render's full screen dialog,
   and the render's "Open full screen" button stays visible on long pages. Web and mobile. A render
   that paints its own background fills the full screen viewer like its file does
@@ -245,7 +247,7 @@ only commits. `main` stays as it was.
   in `packages/contracts/src/voiceUpdates.ts`, failure texts in `packages/shared/src/voiceUpdatesText.ts`
   (the server writes them, clients parse them back), the client side in
   `packages/client-runtime/src/voiceUpdates/`, and `apps/{web,mobile}/src/voice/`. The feature skips
-  `apps/mobile-nitro` on purpose, so the rule above has this one exception. Claude's own Agent-tool
+  `apps/mobile-nitro`. Claude's own Agent-tool
   subagents reach MCP under the parent thread and can speak; only `delegate_task` children are refused.
   On a conflict keep both sides; the fork lines are small and self-contained:
   - **Turn item `voice_consent_request`:** `orchestrationV2.ts` (item, status, record command),

@@ -14,7 +14,7 @@ import * as NodePath from "node:path";
 
 const USAGE =
   "usage: node fork/sidestore-source.ts <repo> <tag> <out> [--previous <source.json>] [<ios-info.json> <ipa>]...";
-const [repo, tag, outPath, ...rest] = process.argv.slice(2);
+const [repo, tag = "", outPath, ...rest] = process.argv.slice(2);
 if (!repo || !tag || !outPath) throw new Error(USAGE);
 let previousPath: string | undefined;
 const builds: Array<{ readonly infoPath: string; readonly ipaPath: string }> = [];

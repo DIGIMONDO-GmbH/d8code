@@ -116,11 +116,9 @@ function rebrandSource() {
   try {
     rebrandNitro();
   } catch (error) {
-    // Nitro is a second, non-blocking app: a moved pattern fails its jobs, not the release.
+    // Releases don't build Nitro, so a moved pattern must not fail them.
     NodeChildProcess.execFileSync("git", ["checkout", "--", NITRO], { cwd: root });
-    console.error(`::error::rebrand: J4 Code Nitro left out of this release. ${String(error)}`);
-    if (process.env.GITHUB_OUTPUT)
-      NodeFS.appendFileSync(process.env.GITHUB_OUTPUT, "nitro=failed\n");
+    console.error(`::warning::rebrand: J4 Code Nitro was not rebranded. ${String(error)}`);
   }
   rebrandCli();
 }
