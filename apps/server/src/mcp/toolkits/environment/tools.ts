@@ -79,6 +79,9 @@ const EnvironmentReadTool = Tool.make("t3_environment_read", {
     preferences: Schema.Struct(PreferenceFields),
     /** Absent from older servers. */
     machine: Schema.optionalKey(Machine),
+    paused: Schema.optionalKey(
+      Schema.Boolean.annotate({ description: "All agent work here is paused." }),
+    ),
   }),
 })
   .annotate(Tool.Readonly, true)
@@ -86,7 +89,7 @@ const EnvironmentReadTool = Tool.make("t3_environment_read", {
 const EnvironmentPreferencesTool = Tool.make("t3_environment_preferences_update", {
   ...shared,
   description:
-    "Update environment preferences. Live full-access or default caller only. Omitted fields stay; `''` clears.",
+    "Update environment preferences. Live full-access or default caller only. Omitted fields stay; `''` clears. Set `paused` (stops all agent work, yours too) only if the user's latest message asks.",
   parameters: Schema.Struct({
     environmentId: OrchestratorMcpEnvironmentTarget,
     environmentName: ServerSettingsPatch.fields.environmentName,
@@ -95,8 +98,9 @@ const EnvironmentPreferencesTool = Tool.make("t3_environment_preferences_update"
     enableProviderUpdateChecks: ServerSettingsPatch.fields.enableProviderUpdateChecks,
     backgroundActivity: Schema.optionalKey(Schema.Struct({ profile: BackgroundActivityProfile })),
     sourceControlWritingStyle: ServerSettingsPatch.fields.sourceControlWritingStyle,
+    paused: Schema.optionalKey(Schema.Boolean),
   }),
-  success: Schema.Struct(PreferenceFields),
+  success: Schema.Struct({ ...PreferenceFields, paused: Schema.optionalKey(Schema.Boolean) }),
 }).annotate(Tool.Destructive, true);
 // A secret is never a plain value: settings.json holds plain values as written.
 const McpValueRead = Schema.Union([Schema.String, Schema.Struct({ stored: Schema.Boolean })]);

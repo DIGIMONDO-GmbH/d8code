@@ -11,6 +11,8 @@ import {
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import * as EnvironmentPause from "../../../environmentPause/EnvironmentPause.ts";
+import * as EnvironmentPauseState from "../../../environmentPause/EnvironmentPauseState.ts";
 import * as Environment from "../../../environment/ServerEnvironment.ts";
 import * as HostResources from "../../../resourceTelemetry/HostResources.ts";
 import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
@@ -293,6 +295,25 @@ const machine = Effect.gen(function* () {
   };
 });
 
+const pausedField = Effect.gen(function* () {
+  const state = yield* Effect.serviceOption(EnvironmentPauseState.EnvironmentPauseState);
+  return state._tag === "Some" ? { paused: (yield* state.value.current) !== null } : {};
+});
+
+/** Outside the caller's thread lock: pausing takes every running thread's lock, this one too. */
+const setPaused = Effect.fn("EnvironmentToolkit.setPaused")(function* (paused: boolean) {
+  const pause = yield* Effect.serviceOption(EnvironmentPause.EnvironmentPause);
+  if (pause._tag === "None") return yield* invalid("This server cannot pause its environment.");
+  yield* pause.value
+    .setPaused(paused)
+    .pipe(
+      Effect.mapError(
+        (error) =>
+          new OrchestratorMcpFailure({ code: "orchestration_error", message: error.message }),
+      ),
+    );
+});
+
 const access = Effect.gen(function* () {
   const context = yield* readCaller();
   const environment = yield* Environment.ServerEnvironment;
@@ -316,25 +337,30 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
         platform: descriptor.platform,
         preferences: preferences(current),
         machine: yield* machine,
+        ...(yield* pausedField),
       };
     }),
   ),
-  t3_environment_preferences_update: McpToolAccess.writesEnvironment((patch, check) =>
-    Effect.gen(function* () {
-      const scope = yield* McpInvocationContext.McpInvocationContext;
-      const executor = yield* ThreadCommandExecutor.ThreadCommandExecutor;
-      const update = Effect.gen(function* () {
-        // The turn may have ended, or the thread's modes changed, while this waited for the lock.
-        yield* check;
-        const { settings } = yield* access;
-        return preferences(
-          yield* settings.updateSettings(patch).pipe(Effect.mapError(unavailable)),
-        );
-      });
-      return yield* scope.thread === undefined
-        ? update
-        : executor.withLock(scope.thread.threadId, update);
-    }),
+  t3_environment_preferences_update: McpToolAccess.writesEnvironment(
+    ({ paused, ...patch }, check) =>
+      Effect.gen(function* () {
+        const scope = yield* McpInvocationContext.McpInvocationContext;
+        const executor = yield* ThreadCommandExecutor.ThreadCommandExecutor;
+        const update = Effect.gen(function* () {
+          // The turn may have ended, or the thread's modes changed, while this waited for the lock.
+          yield* check;
+          const { settings } = yield* access;
+          return preferences(
+            yield* settings.updateSettings(patch).pipe(Effect.mapError(unavailable)),
+          );
+        });
+        const saved = yield* scope.thread === undefined
+          ? update
+          : executor.withLock(scope.thread.threadId, update);
+        // Last, since pausing also stops the caller.
+        if (paused !== undefined) yield* setPaused(paused);
+        return { ...saved, ...(yield* pausedField) };
+      }),
   ),
   t3_mcp_servers_read: McpToolAccess.reads(({ projectId }) =>
     Effect.gen(function* () {
