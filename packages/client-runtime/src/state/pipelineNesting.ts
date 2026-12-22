@@ -93,6 +93,23 @@ export function indexPipelineLiveRuns(
   return index;
 }
 
+/**
+ * While its environment is paused a running run is set aside like one the user paused: it asks
+ * for nothing and resumes with the environment.
+ */
+export function presentRunsDuringPause(
+  runs: ReadonlyArray<PipelineRunSummary>,
+  environmentPaused: boolean,
+): ReadonlyArray<PipelineRunSummary> {
+  return environmentPaused
+    ? runs.map((run) =>
+        run.status === "running"
+          ? { ...run, status: "paused" as const, pausedByUser: true, pauseReason: null }
+          : run,
+      )
+    : runs;
+}
+
 /** The live run a parent or step thread belongs to; undefined for a run that is over or unknown. */
 export function livePipelineRunOf(
   runs: PipelineLiveRuns | undefined,

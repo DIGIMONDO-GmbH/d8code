@@ -44,7 +44,7 @@ import {
   XCircleIcon,
   type LucideIcon,
 } from "lucide-react";
-import { T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { Atom } from "effect/reactivity";
 import { useState } from "react";
 
@@ -54,7 +54,7 @@ import { useClientSettings } from "../../hooks/useSettings";
 import { useStepWait } from "../../hooks/useStepWait";
 import { deriveProviderInstanceEntries } from "../../providerInstances";
 import { useEnvironmentQuery } from "../../state/query";
-import { useQuietThreadShell, useQuietThreadShells } from "../../state/entities";
+import { useQuietThreadShell, useQuietThreadShells, useServerConfigs } from "../../state/entities";
 import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
 import {
   EMPTY_SERVER_PROVIDERS,
@@ -306,6 +306,7 @@ function PipelineRunStatusBar(props: {
         </p>
         <LinearAgentRunIndicator environmentId={environmentId} runId={run.id} />
         <JiraAgentRunIndicator environmentId={environmentId} runId={run.id} />
+        <EnvironmentPausedNotice environmentId={environmentId} run={run} />
         {needsYouThreadId !== null && needsYou !== null ? (
           <Button size="xs" variant="outline" onClick={() => openThread(needsYouThreadId)}>
             <T>
@@ -516,6 +517,7 @@ function PipelineRunPanelBody(props: {
           </span>
           <span className="truncate text-xs text-muted-foreground">{statusLabel}</span>
         </div>
+        <EnvironmentPausedNotice environmentId={environmentId} run={run} />
 
         <section aria-label={gt`Pipeline steps`} className="flex flex-col gap-1">
           <div className="flex items-center gap-2 px-2 text-xs font-medium text-muted-foreground">
@@ -613,6 +615,26 @@ function PipelineRunPanelBody(props: {
 }
 
 /** Between steps the run reads `running` with the next step still `pending`. */
+function useEnvironmentPaused(environmentId: EnvironmentId): boolean {
+  return useServerConfigs().get(environmentId)?.hostAdmission?.environmentPause !== undefined;
+}
+
+/** A run cannot go on while its environment is paused; its own buttons do not lift that. */
+function EnvironmentPausedNotice(props: {
+  readonly environmentId: EnvironmentId;
+  readonly run: PipelineRun;
+}) {
+  const paused = useEnvironmentPaused(props.environmentId);
+  const waits =
+    props.run.status === "running" || (props.run.status === "paused" && props.run.pausedByUser);
+  if (!paused || !waits) return null;
+  return (
+    <p className="px-2 text-xs text-warning-foreground">
+      <T>This environment is paused. Resume it to continue the pipeline.</T>
+    </p>
+  );
+}
+
 function useRunStatusLabel(environmentId: EnvironmentId, run: PipelineRun | null): string | null {
   const m = useMessages();
   const feeding = run === null ? null : pipelineFeedingStep(run, m);
@@ -624,7 +646,9 @@ function useRunStatusLabel(environmentId: EnvironmentId, run: PipelineRun | null
     awaitingChildId === null ? null : scopeThreadRef(environmentId, awaitingChildId),
   );
   const { waitOf, stuckAfterHours } = useStepWait(environmentId);
+  const environmentPaused = useEnvironmentPaused(environmentId);
   if (run === null) return null;
+  if (environmentPaused && run.status === "running") return m(msg("Paused: environment paused"));
   return pipelineRunStatusLabel(
     run,
     feeding !== null && pipelineChildLiveState(shell) === "working",

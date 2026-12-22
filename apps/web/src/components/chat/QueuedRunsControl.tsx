@@ -155,7 +155,9 @@ export function QueuedRunsControl({
   const workflow = projection ? deriveThreadQueueWorkflowState(projection, messages) : null;
   const queued = workflow?.queuedRuns ?? [];
   const activeRun = workflow?.activeRun ?? null;
+  // A paused environment runs nothing, so there is no way to send one early.
   const canSendRun = (startsOwnTurn: boolean, stopBlocksPromotion = false) =>
+    hostAdmission?.environmentPause === undefined &&
     !props.workspaceMissing &&
     (workflow?.canSendNow === true ||
       (workflow?.canPromoteToSteer === true &&

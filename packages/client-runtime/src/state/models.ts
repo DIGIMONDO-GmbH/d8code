@@ -203,6 +203,8 @@ export interface EnvironmentThreadShell {
   readonly connectionPhase?: EnvironmentConnectionPhase | undefined;
   /** A task it delegated to a linked environment is at work while it has no state of its own. */
   readonly remoteWorking?: boolean | undefined;
+  /** An environment pause cut or holds this thread's work until Resume. */
+  readonly pausedByEnvironment?: boolean | undefined;
   readonly id: ThreadId;
   readonly projectId: ProjectId;
   readonly title: string;

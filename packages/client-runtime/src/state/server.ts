@@ -79,7 +79,7 @@ import {
   type EnvironmentRpcInput,
 } from "../rpc/client.ts";
 import type { RpcSession } from "../rpc/session.ts";
-import { indexPipelineLiveRuns } from "./pipelineNesting.ts";
+import { indexPipelineLiveRuns, presentRunsDuringPause } from "./pipelineNesting.ts";
 import { mSource, msg, select, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { bumpMcpGatewayRevision, mcpGatewayRevision } from "./mcpGatewayRevision.ts";
@@ -1456,13 +1456,26 @@ export function createServerEnvironmentAtoms<R, E>(
         (environmentIdsKey === "" ? [] : (environmentIdsKey.split("\n") as EnvironmentId[])).map(
           (environmentId) => ({
             environmentId,
-            runs:
+            runs: presentRunsDuringPause(
               AsyncResult.getOrElse(get(pipelineRunsLive({ environmentId, input: {} })), () => null)
                 ?.runs ?? [],
+              get(configValueAtom(environmentId))?.hostAdmission?.environmentPause !== undefined,
+            ),
           }),
         ),
       ),
     ).pipe(Atom.withLabel(`environment-data:server:pipeline-live-runs:${environmentIdsKey}`)),
+  );
+  const setEnvironmentPaused = createEnvironmentRpcCommand(runtime, {
+    label: "environment-data:server:set-environment-paused",
+    tag: WS_METHODS.serverSetEnvironmentPaused,
+  });
+  const environmentPausedThreadsAtom = Atom.family((environmentId: EnvironmentId) =>
+    Atom.make(
+      (get) =>
+        get(configValueAtom(environmentId))?.hostAdmission?.environmentPause
+          ?.interruptedThreadIds ?? null,
+    ).pipe(Atom.withLabel(`environment-data:server:paused-threads:${environmentId}`)),
   );
   const updateSettings = createEnvironmentRpcCommand(runtime, {
     label: "environment-data:server:update-settings",
@@ -1515,6 +1528,8 @@ export function createServerEnvironmentAtoms<R, E>(
   );
 
   return {
+    setEnvironmentPaused,
+    environmentPausedThreadsAtom,
     configValueAtom,
     skillMentionsAtom,
     runStorageCleanup: createEnvironmentRpcCommand(runtime, {

@@ -124,6 +124,7 @@ export const environmentThreadShells = createEnvironmentThreadShellAtoms({
   threadFamilyAtom: threadFamilies.familyAtom,
   hiddenThreadTagsAtom: () => NO_HIDDEN_TAGS,
   threadGroupsEnabledAtom: serverEnvironment.threadGroupsEnabledAtom,
+  environmentPausedThreadsAtom: serverEnvironment.environmentPausedThreadsAtom,
 });
 
 // Kept outside the atom, so a rebuild of it does not look like a return to the steady rows.
@@ -240,6 +241,7 @@ export const steadyNavigationThreadShellsAtom = createEnvironmentThreadShellAtom
   threadFamilyAtom: threadFamilies.familyAtom,
   hiddenThreadTagsAtom: () => NO_HIDDEN_TAGS,
   threadGroupsEnabledAtom: serverEnvironment.threadGroupsEnabledAtom,
+  environmentPausedThreadsAtom: serverEnvironment.environmentPausedThreadsAtom,
 }).navigationThreadShellsAtom;
 
 export const environmentProjects = createEnvironmentProjectAtoms({

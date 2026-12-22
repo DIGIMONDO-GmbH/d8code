@@ -566,6 +566,14 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("stale stuck background work hours monitor dev server sidebar group")],
   },
   {
+    id: "pause-environment",
+    title: msg("Pause agent work"),
+    to: "/settings/threads",
+    searchTerms: [msg("pause resume stop all agents chats pipelines environment")],
+    hostAdmissionOnly: true,
+    scope: "environment-defaults",
+  },
+  {
     id: "pace-new-turns-by-host-load",
     title: msg("Pace new turns by host load"),
     to: "/settings/threads",

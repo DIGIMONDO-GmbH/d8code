@@ -7,6 +7,9 @@ export function hostAdmissionWaitReason(
   admission: HostAdmissionState | undefined,
   resolve: M = mSource,
 ): string | null {
+  if (wait !== undefined && admission?.environmentPause !== undefined) {
+    return resolve(msg("Environment paused"));
+  }
   if (wait === "capacity") {
     return admission?.maxRunningTurns
       ? resolve(
@@ -27,6 +30,7 @@ export function hostAdmissionHoldReason(
   admission: HostAdmissionState,
   resolve: M = mSource,
 ): string | null {
+  if (admission.environmentPause !== undefined) return resolve(msg("Environment paused"));
   const atCap =
     admission.maxRunningTurns !== null && admission.runningTurns >= admission.maxRunningTurns;
   return hostAdmissionWaitReason(

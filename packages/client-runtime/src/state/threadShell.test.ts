@@ -52,6 +52,9 @@ function makeHarness(environmentIds: ReadonlyArray<EnvironmentId> = [environment
   const threadFamilyAtom = (familyEnvironmentId: EnvironmentId, threadId: ThreadId) =>
     familyAtom(JSON.stringify([familyEnvironmentId, threadId]));
   const threadGroupsEnabledAtom = Atom.family((_environmentId: EnvironmentId) => Atom.make(true));
+  const pausedThreadsAtom = Atom.family((_environmentId: EnvironmentId) =>
+    Atom.make<ReadonlyArray<ThreadId> | null>(null),
+  );
   const catalogValueAtom = Atom.make({
     isReady: true,
     entries: new Map(
@@ -86,7 +89,9 @@ function makeHarness(environmentIds: ReadonlyArray<EnvironmentId> = [environment
       threadFamilyAtom,
       hiddenThreadTagsAtom: () => Atom.make(null),
       threadGroupsEnabledAtom,
+      environmentPausedThreadsAtom: pausedThreadsAtom,
     }),
+    pausedThreadsAtom,
   };
 }
 
@@ -524,6 +529,22 @@ describe("v2 thread shell lists", () => {
     disposeNavigation();
     disposeInputs();
     disposeParent();
+    registry.dispose();
+  });
+
+  it("shows the threads an environment pause cut as paused until it is lifted", () => {
+    const { registry, threads, pausedThreadsAtom } = makeHarness();
+    const atom = threads.threadShellAtom({ environmentId, threadId: v2ThreadShell.id });
+    const dispose = registry.mount(atom);
+    const status = () => resolveThreadListStatus(registry.get(atom)!);
+    const before = status();
+
+    registry.set(pausedThreadsAtom(environmentId), [v2ThreadShell.id]);
+    expect(status()).toBe("paused");
+    registry.set(pausedThreadsAtom(environmentId), null);
+    expect(status()).toBe(before);
+
+    dispose();
     registry.dispose();
   });
 
