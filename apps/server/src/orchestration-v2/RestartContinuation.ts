@@ -4,6 +4,7 @@ import {
   CommandId,
   isOrchestrationV2WorkActive,
   MessageId,
+  parseGoalCommand,
   type OrchestrationV2Run,
   type RunId,
   type ThreadId,
@@ -309,7 +310,10 @@ export const continueRestartedRun = Effect.fn("RestartContinuation.continueResta
               message.createdBy === "user" &&
               message.notification === undefined &&
               message.delegatedCompletion === undefined &&
-              message.scheduledTaskId === undefined,
+              message.scheduledTaskId === undefined &&
+              // These run in place of a turn, so they follow the continued one.
+              !isNativeMaintenanceCommand(message) &&
+              parseGoalCommand(message) === null,
           ),
         )
         .toSorted((a, b) => a.ordinal - b.ordinal)[0];

@@ -4,6 +4,7 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
 
 import * as EffectOutbox from "../orchestration-v2/EffectOutbox.ts";
@@ -40,30 +41,41 @@ const make = Effect.gen(function* () {
   const lock = yield* Semaphore.make(1);
 
   const stopThread = (threadId: ThreadId) =>
-    threadDispatch
-      .withLock(threadId, recovery.pauseThread(threadId))
-      .pipe(
-        Effect.catchCause((cause) =>
-          Effect.logError("Could not stop a thread for the environment pause", { threadId, cause }),
-        ),
-      );
+    threadDispatch.withLock(threadId, recovery.pauseThread(threadId)).pipe(
+      // A thread left behind would read as running with no process, and Resume would skip it.
+      Effect.retry({ times: 2, schedule: Schedule.spaced("200 millis") }),
+      Effect.catchCause((cause) =>
+        Effect.logError("Could not stop a thread for the environment pause", { threadId, cause }),
+      ),
+    );
+
+  const stopThreads = projections
+    .getRecoveryThreadIds("runtime")
+    .pipe(
+      Effect.flatMap((threadIds) =>
+        Effect.forEach(threadIds, stopThread, { concurrency: 4, discard: true }),
+      ),
+    );
 
   const pause = Effect.gen(function* () {
     const current = yield* state.current;
-    if (current?.phase === "paused") return;
     // Block new turns before stopping the running ones, so none slips in between.
-    yield* state.set({
-      phase: "paused",
-      pausedAt: current?.pausedAt ?? DateTime.formatIso(yield* DateTime.now),
-    });
+    if (current?.phase !== "paused") {
+      yield* state.set({
+        phase: "paused",
+        pausedAt: current?.pausedAt ?? DateTime.formatIso(yield* DateTime.now),
+      });
+    }
     // Clients learn of the pause before runs end, so they do not report them as stopped.
     yield* admission.publishState;
+    // A start cut by its process ending would settle its run as failed; interrupted, it is sent again.
+    yield* outbox.interruptRunning(["provider-turn.start", "provider-turn.restart"]);
     // Processes go first, so nothing they still report lands on a stopped run.
     yield* sessions.shutdown;
-    const threadIds = yield* projections.getRecoveryThreadIds("runtime");
-    yield* Effect.forEach(threadIds, stopThread, { concurrency: 4, discard: true });
+    yield* stopThreads;
     // A start that was already under way may have opened a session meanwhile.
     yield* sessions.shutdown;
+    yield* stopThreads;
     yield* admission.publishState;
   });
 
@@ -77,6 +89,9 @@ const make = Effect.gen(function* () {
       concurrency: "unbounded",
       discard: true,
     }).pipe(Effect.timeoutOption(CONTINUATION_WAIT));
+    // The orchestrator reacts to no run the pause cut, so unread steers and the results of
+    // delegated tasks are picked up here, as after a restart. They queue behind the continuations.
+    yield* orchestrator.recoverDelegatedTasks;
     yield* state.set(null);
     yield* outbox.notifyAvailable();
     // Messages queued behind a turn the pause cut have no run-end left to start them.

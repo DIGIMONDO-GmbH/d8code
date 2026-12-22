@@ -326,6 +326,10 @@ export interface EffectOutboxV2Shape {
     readonly reason: string;
   }) => Effect.Effect<ReadonlyArray<string>, EffectOutboxError>;
   readonly signalCancellations: (effectIds: ReadonlyArray<string>) => Effect.Effect<void>;
+  /** Interrupts what the worker is executing now; the rows stay for the caller to cancel. */
+  readonly interruptRunning: (
+    effectTypes: ReadonlyArray<OrchestrationEffectRequestV2["type"]>,
+  ) => Effect.Effect<void, EffectOutboxError>;
   readonly awaitCancellation: (effectId: string) => Effect.Effect<void>;
   readonly clearCancellation: (effectId: string) => Effect.Effect<void>;
   /** Resolves once the effect is neither pending nor running, or right away when it does not exist. */
@@ -745,6 +749,21 @@ export const layer: Layer.Layer<EffectOutboxV2, never, SqlClient.SqlClient> = La
         yield* signalSettled(effectIds);
         if (effectIds.length > 0) yield* notifyAvailable(EFFECT_LANES, effectIds.length);
       }),
+      interruptRunning: Effect.fn("EffectOutbox.interruptRunning")(
+        function* (effectTypes) {
+          const rows = yield* sql<{ readonly effect_id: string }>`
+            SELECT effect_id FROM orchestration_v2_effect_outbox
+            WHERE status = 'running' AND effect_type IN ${sql.in(effectTypes)}
+          `;
+          for (const { effect_id } of rows) {
+            const signal = cancellationSignals.get(effect_id);
+            if (signal !== undefined) yield* Deferred.succeed(signal, undefined);
+          }
+        },
+        Effect.mapError(
+          (cause) => new EffectOutboxError({ operation: "interrupt-running", cause }),
+        ),
+      ),
       awaitCancellation: (effectId) => Deferred.await(cancellationSignal(effectId)),
       clearCancellation: (effectId) =>
         Effect.sync(() => {

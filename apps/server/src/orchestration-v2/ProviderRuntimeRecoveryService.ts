@@ -364,9 +364,8 @@ export const make = Effect.gen(function* () {
           item.type === "subagent" && isAppOwnedDelegation(item) ? [item.subagentId] : [],
         ),
       ]);
-      const detail = paused
-        ? "Stopped because the environment was paused."
-        : `Cancelled because the server ${trigger === "startup" ? "restarted" : "shut down"} before the provider work completed.`;
+      const serverDetail = `Cancelled because the server ${trigger === "startup" ? "restarted" : "shut down"} before the provider work completed.`;
+      const detail = paused ? "Stopped because the environment was paused." : serverDetail;
       const commandId = CommandId.make(
         `command:runtime-reconcile:${trigger}:${projection.thread.id}:${DateTime.formatIso(now)}`,
       );
@@ -436,8 +435,8 @@ export const make = Effect.gen(function* () {
       const unstartedRuns = runs.filter(
         (run) =>
           run.status === "starting" &&
-          // A continuation the pause catches before it started is sent again, not dropped.
-          (neverStarted(run) || (paused && run.startedAt === null)) &&
+          // A continuation or a restart the pause catches before its turn is sent again, not dropped.
+          (neverStarted(run) || paused) &&
           !projection.providerTurns.some((turn) => turn.runAttemptId === run.activeAttemptId) &&
           !projection.runtimeRequests.some(
             (request) =>
@@ -482,10 +481,10 @@ export const make = Effect.gen(function* () {
           .map((message) => message.id),
       );
       // A paused start is sent again on Resume, whoever wrote the prompt.
-      const resendCandidates = paused
-        ? unstartedRuns
-        : continueAfterRestart
+      const resendCandidates =
+        continueAfterRestart || paused
           ? unstartedRuns.filter((run) => {
+              if (paused) return true;
               if (retryableMessageIds.has(run.userMessageId)) {
                 // Only the first send, before even a speculative start that recovery rewound.
                 return (
@@ -586,6 +585,27 @@ export const make = Effect.gen(function* () {
           );
       const keptRuns = [...retryableRuns, ...resentRuns];
       for (const run of keptRuns) {
+        // The turn a restart was replacing ended with its process.
+        for (const turn of projection.providerTurns.filter(
+          (candidate) =>
+            candidate.runAttemptId !== null &&
+            candidate.runAttemptId !== run.activeAttemptId &&
+            projection.attempts.some(
+              (attempt) => attempt.id === candidate.runAttemptId && attempt.runId === run.id,
+            ) &&
+            (candidate.status === "pending" || candidate.status === "running"),
+        )) {
+          events.push({
+            id: yield* allocateEventId(),
+            type: "provider-turn.updated",
+            threadId: projection.thread.id,
+            runId: run.id,
+            nodeId: turn.nodeId,
+            providerInstanceId: run.providerInstanceId,
+            occurredAt: now,
+            payload: { ...turn, status: "cancelled", completedAt: now },
+          });
+        }
         for (const attempt of projection.attempts.filter(
           (candidate) => candidate.id === run.activeAttemptId && candidate.status === "running",
         )) {
@@ -781,7 +801,9 @@ export const make = Effect.gen(function* () {
             status: "cancelled",
             queuePosition: null,
             completedAt: now,
-            ...(paused && run.status !== "queued" ? { pausedByEnvironment: true } : {}),
+            ...(paused && run.status !== "queued" && run.status !== "preparing"
+              ? { pausedByEnvironment: true }
+              : {}),
           },
         });
         for (const attempt of projection.attempts.filter(
@@ -887,6 +909,8 @@ export const make = Effect.gen(function* () {
         }
         // Queued runs and unsent resumes leave no visible turn behind, so there is nothing to explain.
         if (run.status === "queued" || unsentResumeRunIds.includes(run.id)) continue;
+        // A pause leaves a run that is still preparing alone, so the server stopped this one.
+        const pauseCut = paused && run.status !== "preparing";
         events.push({
           id: yield* allocateEventId(),
           type: "turn-item.updated",
@@ -907,7 +931,7 @@ export const make = Effect.gen(function* () {
             // EventSink allocates the real position, after the run's existing items.
             ordinal: 0,
             status: "completed",
-            title: paused
+            title: pauseCut
               ? "Paused"
               : trigger === "startup"
                 ? "Server restarted"
@@ -916,7 +940,7 @@ export const make = Effect.gen(function* () {
             completedAt: now,
             updatedAt: now,
             type: "system_notice",
-            message: detail,
+            message: pauseCut ? detail : serverDetail,
           },
         });
       }
@@ -1151,6 +1175,8 @@ export const make = Effect.gen(function* () {
         threadId: projection.thread.id,
         request: { type: "provider-runtime.continue", sourceRunId: run.id, processLossCount },
       }));
+      // Startup sends its own after the outbox drain, which would cancel them.
+      if (trigger === "pause") effects.push(...resends.splice(0));
       const stoppedSessions = projection.providerSessions.filter(
         (candidate) => candidate.status !== "stopped" && candidate.status !== "error",
       ).length;
@@ -1220,9 +1246,6 @@ export const make = Effect.gen(function* () {
       const result = yield* reconcileProjection(projection, "pause", false);
       if (result.cancelledEffectIds.length > 0) {
         yield* outbox.signalCancellations(result.cancelledEffectIds);
-      }
-      if (result.resends.length > 0) {
-        yield* eventSink.writeWithEffects({ events: [], effects: result.resends });
       }
     },
     (effect, threadId) =>

@@ -2572,7 +2572,11 @@ export function threadShellFromProjection(
       ),
     latestRunBackgroundWake:
       latestRun != null && isBackgroundWakeRunForShell(latestRun, projection),
-    latestRunQuiet: latestRun != null && isQuietRunForShell(latestRun, projection),
+    // A settled run whose background work a pause cut goes on after Resume, so it is not news.
+    latestRunQuiet:
+      latestRun != null &&
+      ((latestRun.status === "completed" && latestRun.pausedByEnvironment === true) ||
+        isQuietRunForShell(latestRun, projection)),
     activeRunId: activeRun?.id ?? null,
     blockedOnThreadWait: deriveBlockedOnThreadWait({ activeRun, turnItems: projection.turnItems }),
     // Every run, silent and held ones too, as ThreadHandoff.start checks them.
@@ -9506,7 +9510,12 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
               readonly requested_at: string;
               readonly ready: number;
             }>`
-              SELECT run.run_id, run.thread_id, run.requested_at,
+              SELECT run.run_id, run.thread_id,
+                -- Work an environment pause cut keeps its age, so Resume starts the oldest first.
+                COALESCE((SELECT cut.requested_at FROM orchestration_v2_projection_runs AS cut
+                  WHERE cut.run_id = json_extract(run.payload_json, '$.restartContinuationOfRunId')
+                    AND json_extract(cut.payload_json, '$.pausedByEnvironment') IS 1),
+                  run.requested_at) AS requested_at,
                 json_extract(run.payload_json, '$.admissionWait') AS wait,
                 NOT EXISTS (SELECT 1 FROM orchestration_v2_projection_runs AS other
                   WHERE other.thread_id = run.thread_id
@@ -9518,7 +9527,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
                 AND json_extract(run.payload_json, '$.admissionWait') IS NOT NULL
                 AND json_extract(run.payload_json, '$.queueHeld') IS NOT 1
                 AND thread.archived_at IS NULL AND thread.deleted_at IS NULL
-              ORDER BY run.requested_at ASC, run.run_id ASC`;
+              ORDER BY requested_at ASC, run.run_id ASC`;
             return {
               live: live.map((row) => ({ runId: row.run_id, threadId: row.thread_id })),
               waiting: waiting.map((row) => ({
@@ -12515,7 +12524,9 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
                   AND stop_request.type = 'run_interrupt_request' AND stop_request.status <> 'cancelled'
               ) AS latest_run_stop_requested,
               ${isBackgroundWakeShellRun("presented")} AS latest_run_background_wake,
-              ${quietShellRunTools("presented")} AS latest_run_quiet_tools_json,
+              CASE WHEN presented.status = 'completed'
+                AND json_extract(presented.payload_json, '$.pausedByEnvironment') IS 1
+                THEN '[]' ELSE ${quietShellRunTools("presented")} END AS latest_run_quiet_tools_json,
               active.run_id AS active_run_id,
               active.status AS active_run_status,
               -- Mirrors ORCHESTRATION_V2_HANDOFF_BLOCKING_RUN_STATUSES over every run, held ones too.

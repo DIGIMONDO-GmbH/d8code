@@ -366,7 +366,7 @@ const make = Effect.gen(function* () {
     ),
     pumpNeeded: Effect.gen(function* () {
       if (!(yield* Ref.get(pumpEnabled))) return false;
-      // Nothing starts while paused; the pause and its Resume publish the state themselves.
+      // Nothing starts while paused, but clients still see what waits.
       if ((yield* currentPause) !== null) {
         yield* publishState;
         return false;

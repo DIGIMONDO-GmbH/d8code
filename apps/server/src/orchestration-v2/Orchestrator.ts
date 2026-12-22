@@ -3138,10 +3138,16 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       // "Start now" skips the host's limits, never an environment pause.
       if (options?.bypassAdmission !== true || (yield* currentPause) !== null) {
         // A delivery can go ahead of the thread's own waiting run; the thread keeps that run's age.
+        // So does the continuation of a run the environment pause cut.
+        const cutRun = projection.runs.find(
+          (run) =>
+            run.id === storedQueuedRun.restartContinuationOfRunId &&
+            run.pausedByEnvironment === true,
+        );
         const admission = yield* decideAdmission(
           queuedRun.id,
           threadId,
-          [storedQueuedRun, ...admissionWaitingRuns]
+          [storedQueuedRun, ...admissionWaitingRuns, ...(cutRun === undefined ? [] : [cutRun])]
             .map((run) => run.requestedAt)
             .reduce((oldest, candidate) =>
               DateTime.isLessThan(candidate, oldest) ? candidate : oldest,
@@ -4027,7 +4033,13 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     const run = projection.runs.find((candidate) => candidate.id === runId);
     if (run === undefined) return;
     const delayMs = continuationStartRetryDelayMs(run, projection);
-    if (delayMs !== undefined) return { run, delayMs };
+    if (delayMs === undefined) return;
+    // A retry sends the generic prompt, which must not replace what the user wrote.
+    const message = (yield* projectionStore.getMessagesById(threadId, [run.userMessageId])).get(
+      run.userMessageId,
+    );
+    if (message?.createdBy === "user") return;
+    return { run, delayMs };
   });
 
   // Under load a resumed provider can time out before taking the prompt; the restart still owes the turn.
@@ -9156,6 +9168,13 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     ) {
       dispatchMode = { type: "queue_after_active" };
     }
+    // A pause is cutting that turn, so the message waits for Resume like any other.
+    if (
+      (dispatchMode.type === "steer_active" || dispatchMode.type === "restart_active") &&
+      (yield* currentPause) !== null
+    ) {
+      dispatchMode = { type: "queue_after_active" };
+    }
     const freshContext = command.freshContext === true;
     // A result is asked of one whole turn, so a send that declares one never joins a running turn.
     // A run that continues one cut short still owes that run's result.
@@ -9813,9 +9832,6 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
               .map((candidate) => candidate.queuePosition ?? candidate.ordinal),
           ) + 1;
       }
-      if (command.restartContinuationOfRunId !== undefined) {
-        yield* putFirstInQueue(command, events, projection, runId);
-      }
       const run: OrchestrationV2Run = {
         id: runId,
         threadId: command.threadId,
@@ -9833,7 +9849,8 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         // Without admission this run would have started, held queue or not.
         ...(worktreeMissingRun !== undefined ||
         stoppedFollowUp ||
-        steerFollowUpSource?.status === "cancelled" ||
+        (steerFollowUpSource?.status === "cancelled" &&
+          steerFollowUpSource.pausedByEnvironment !== true) ||
         (queueBehindRun !== undefined &&
           heldRunsToRelease.length === 0 &&
           queueIsHeld &&
@@ -9844,7 +9861,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             ? {}
             : { admissionWait }),
         queuePosition:
-          queuedRunStop !== undefined || command.restartContinuationOfRunId !== undefined
+          queuedRunStop !== undefined
             ? 1
             : (steerFollowUpQueuePosition ??
               Math.max(
@@ -17184,35 +17201,6 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     },
   );
 
-  /** Puts a queued run ahead of the thread's other queued runs. */
-  const putFirstInQueue = Effect.fn("Orchestrator.putFirstInQueue")(function* (
-    command: OrchestrationV2ServerCommand,
-    events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
-    projection: Pick<OrchestrationV2ThreadProjection, "runs" | "messages">,
-    runId: RunId,
-  ) {
-    const now = yield* DateTime.now;
-    const others = queuedRunsInDeliveryOrder(projection).filter(
-      (run) => run.id !== runId && !isAutomaticCompletionRun(projection, run),
-    );
-    for (const [index, run] of others.entries()) {
-      const queuePosition = index + 2;
-      if (run.queuePosition === queuePosition) continue;
-      yield* emit(
-        events,
-        command,
-      )({
-        type: "run.updated",
-        threadId: run.threadId,
-        runId: run.id,
-        ...(run.rootNodeId === null ? {} : { nodeId: run.rootNodeId }),
-        providerInstanceId: run.providerInstanceId,
-        occurredAt: now,
-        payload: { ...run, queuePosition },
-      });
-    }
-  });
-
   const dispatchQueuedRunContinue = Effect.fn("Orchestrator.dispatchQueuedRunContinue")(function* (
     command: Extract<OrchestrationV2InternalCommand, { readonly type: "queued-run.continue" }>,
     events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
@@ -17226,12 +17214,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         cause: `Run ${command.runId} is no longer queued.`,
       });
     }
-    const { messages } = yield* loadProjectionForCommand(command, ["messages"], {
-      messageIds: projection.runs
-        .filter((candidate) => candidate.status === "queued")
-        .map((candidate) => candidate.userMessageId),
-    });
-    yield* putFirstInQueue(command, events, { runs: projection.runs, messages }, run.id);
+    const source = projection.runs.find((candidate) => candidate.id === command.sourceRunId);
     yield* emit(
       events,
       command,
@@ -17241,12 +17224,16 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       runId: run.id,
       providerInstanceId: run.providerInstanceId,
       occurredAt: yield* DateTime.now,
-      // The user asked for this message while the queue may have been held.
+      // The user asked for this message while the queue may have been held. It continues the cut
+      // run, so it still owes that run's result.
       payload: {
         ...run,
         restartContinuationOfRunId: command.sourceRunId,
-        queuePosition: 1,
         queueHeld: false,
+        ...(source?.outputSchema === undefined ? {} : { outputSchema: source.outputSchema }),
+        ...(source?.delegatedTaskId === undefined
+          ? {}
+          : { delegatedTaskId: source.delegatedTaskId }),
       },
     });
   });

@@ -4363,57 +4363,87 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
     }),
   );
 
+  /** Sends `key` and records that the provider took the prompt. */
+  const startAccepted = (thread: Effect.Success<ReturnType<typeof queueTestThread>>, key: string) =>
+    Effect.gen(function* () {
+      const eventSink = yield* EventSink.EventSinkV2;
+      yield* thread.send(key, "user", true);
+      const run = yield* thread.runFor(key);
+      const now = yield* DateTime.now;
+      yield* eventSink.write({
+        events: [
+          {
+            id: EventId.make(`${run.id}:running`),
+            type: "run.updated",
+            threadId: run.threadId,
+            runId: run.id,
+            occurredAt: now,
+            payload: { ...run, status: "running", startedAt: now },
+          },
+          // The provider took the prompt, so this turn is cut rather than sent again.
+          {
+            id: EventId.make(`${run.id}:turn`),
+            type: "provider-turn.updated",
+            threadId: run.threadId,
+            runId: run.id,
+            occurredAt: now,
+            payload: {
+              id: ProviderTurnId.make(`${run.id}:turn`),
+              providerThreadId: run.providerThreadId!,
+              nodeId: run.rootNodeId!,
+              runAttemptId: run.activeAttemptId,
+              nativeTurnRef: null,
+              ordinal: run.ordinal,
+              status: "running",
+              startedAt: now,
+              completedAt: null,
+            },
+          },
+        ],
+      });
+      return run;
+    });
+
+  /** Sends a message into a running turn whose session is live and confirms what it reads. */
+  const interject = (run: OrchestrationV2Run, type: "restart_active" | "steer_active") =>
+    Effect.gen(function* () {
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const sessions = yield* ProviderSessionManager.ProviderSessionManagerV2;
+      const getSession = vi.spyOn(sessions, "get").mockReturnValue(
+        Effect.succeedSome({
+          providerSession: { capabilities: CodexProviderCapabilities },
+          reportsSteerAcceptance: true,
+        } as unknown as ProviderAdapter.ProviderAdapterSessionRuntime),
+      );
+      yield* orchestrator
+        .dispatch({
+          type: "message.dispatch",
+          createdBy: "user",
+          creationSource: "web",
+          commandId: CommandId.make(`${run.threadId}:message:${type}`),
+          threadId: run.threadId,
+          messageId: MessageId.make(`${run.threadId}:message:${type}`),
+          text: type,
+          attachments: [],
+          modelSelection,
+          dispatchMode: { type, targetRunId: run.id },
+        })
+        .pipe(Effect.ensuring(Effect.sync(() => getSession.mockRestore())));
+    });
+
   it.effect("an environment pause holds every turn, and resume continues the cut ones once", () =>
     Effect.gen(function* () {
       const pause = yield* EnvironmentPause.EnvironmentPause;
       const state = yield* EnvironmentPauseState.EnvironmentPauseState;
       const recovery = yield* ProviderRuntimeRecoveryService.ProviderRuntimeRecoveryService;
       const orchestrator = yield* Orchestrator.OrchestratorV2;
-      const eventSink = yield* EventSink.EventSinkV2;
       const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
       const running = yield* queueTestThread(ThreadId.make("pause-running"));
       const redirected = yield* queueTestThread(ThreadId.make("pause-redirected"));
-      const start = (thread: typeof running) =>
-        Effect.gen(function* () {
-          yield* thread.send("work", "user", true);
-          const run = yield* thread.runFor("work");
-          const now = yield* DateTime.now;
-          yield* eventSink.write({
-            events: [
-              {
-                id: EventId.make(`${run.id}:running`),
-                type: "run.updated",
-                threadId: run.threadId,
-                runId: run.id,
-                occurredAt: now,
-                payload: { ...run, status: "running", startedAt: now },
-              },
-              // The provider took the prompt, so this turn is cut rather than sent again.
-              {
-                id: EventId.make(`${run.id}:turn`),
-                type: "provider-turn.updated",
-                threadId: run.threadId,
-                runId: run.id,
-                occurredAt: now,
-                payload: {
-                  id: ProviderTurnId.make(`${run.id}:turn`),
-                  providerThreadId: run.providerThreadId!,
-                  nodeId: run.rootNodeId!,
-                  runAttemptId: run.activeAttemptId,
-                  nativeTurnRef: null,
-                  ordinal: run.ordinal,
-                  status: "running",
-                  startedAt: now,
-                  completedAt: null,
-                },
-              },
-            ],
-          });
-          return run;
-        });
-      const work = yield* start(running);
-      const stale = yield* start(redirected);
+      const work = yield* startAccepted(running, "work");
+      const stale = yield* startAccepted(redirected, "work");
       yield* running.send("later", "user", false);
+      yield* interject(work, "steer_active");
       yield* TestClock.adjust("1 second");
 
       yield* pause.setPaused(true);
@@ -4478,6 +4508,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       // Its work timer starts over, and what was queued before the pause still waits behind it.
       assert.isUndefined(continued[0]?.workStartedAt);
       assert.equal((yield* running.runFor("later")).status, "queued");
+      // The agent never read this steer, so it follows the continuation as its own message.
+      assert.equal((yield* running.runFor("steer_active")).status, "queued");
       // The message sent during the pause takes the generic continuation's place.
       const after = yield* runsOf(stale.threadId);
       assert.lengthOf(after, 2);
@@ -4497,6 +4529,60 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       assert.equal((yield* redirected.runFor("instead")).status, "starting");
       assert.include(yield* state.interruptedThreadIds, work.threadId);
     }).pipe(Effect.provide(Layer.fresh(layerTest))),
+  );
+
+  it.effect(
+    "a pause keeps unsent starts and restarts, and a retrying continuation does not block resume",
+    () =>
+      Effect.gen(function* () {
+        const pause = yield* EnvironmentPause.EnvironmentPause;
+        const outbox = yield* EffectOutbox.EffectOutboxV2;
+        const worker = yield* EffectWorker.OrchestrationEffectWorkerV2;
+        const unsent = yield* queueTestThread(ThreadId.make("pause-unsent"));
+        const restarted = yield* queueTestThread(ThreadId.make("pause-restarted"));
+        const cut = yield* queueTestThread(ThreadId.make("pause-cut"));
+        yield* unsent.send("first", "user", true);
+        yield* interject(yield* startAccepted(restarted, "work"), "restart_active");
+        const cutRun = yield* startAccepted(cut, "work");
+        yield* TestClock.adjust("1 second");
+
+        yield* pause.setPaused(true);
+        yield* worker.drain();
+        // A continuation that failed once and waits for its next try does not hold up Resume.
+        const retried = Option.getOrThrow(
+          yield* outbox.claimNext({
+            workerId: "retry",
+            lane: "turns",
+            heldEffectTypes: ["provider-turn.start", "provider-turn.restart"],
+          }),
+        );
+        assert.include(retried.request, {
+          type: "provider-runtime.continue",
+          sourceRunId: cutRun.id,
+        });
+        yield* outbox.retry({
+          effectId: retried.id,
+          workerId: "retry",
+          error: "busy",
+          delayMs: 1_000,
+        });
+        yield* pause.setPaused(false);
+
+        // The worker left both alone while paused, so these are their first attempts.
+        const starts = [];
+        for (;;) {
+          const next = yield* outbox.claimNext({ workerId: "resumed", lane: "turns" });
+          if (Option.isNone(next)) break;
+          starts.push([next.value.request, next.value.attemptCount]);
+        }
+        assert.sameDeepMembers(starts, [
+          [{ type: "provider-turn.start", runId: (yield* unsent.runFor("first")).id }, 1],
+          [
+            { type: "provider-turn.start", runId: (yield* restarted.runFor("restart_active")).id },
+            1,
+          ],
+        ]);
+      }).pipe(Effect.provide(Layer.fresh(layerTest))),
   );
 
   it.effect("[#60350] a planned restart sends the first message once, up to three attempts", () =>

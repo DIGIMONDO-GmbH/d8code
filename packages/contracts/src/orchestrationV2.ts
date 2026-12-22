@@ -988,7 +988,7 @@ export const OrchestrationV2Run = Schema.Struct({
   steerWhenReadyRunId: Schema.optional(RunId),
   /** Why a queued run waits for the host instead of behind its thread's own work; set only on transitions. */
   admissionWait: Schema.optional(OrchestrationV2AdmissionWait),
-  /** An environment pause cut this run short; Resume continues it. */
+  /** An environment pause cut this run or its background work, which Resume continues. A completed run can carry it. */
   pausedByEnvironment: Schema.optional(Schema.Boolean),
   requestedAt: Schema.DateTimeUtc,
   startedAt: Schema.NullOr(Schema.DateTimeUtc),

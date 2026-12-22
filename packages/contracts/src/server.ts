@@ -1134,7 +1134,7 @@ export const HostAdmissionState = Schema.Struct({
   environmentPause: Schema.optional(
     Schema.Struct({
       pausedAt: Schema.String,
-      /** Threads whose work the pause interrupted and Resume continues. */
+      /** Threads with work held for Resume: cut turns, queued messages, and parents of held delegated tasks. */
       interruptedThreadIds: Schema.Array(ThreadId),
     }),
   ),
