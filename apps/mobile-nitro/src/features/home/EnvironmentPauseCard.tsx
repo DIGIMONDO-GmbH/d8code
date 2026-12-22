@@ -51,14 +51,16 @@ export function EnvironmentPauseCard(props: {
         paddingBottom: 4,
       }}
     >
-      <Icon name="pause.fill" size={12} color={muted} />
+      <Icon name="pause" size={12} color={muted} />
       <Text fontSize={12} color={muted}>
         {label}
       </Text>
     </View>
   );
   return (
-    <View layout={{ gap: 8, paddingLeft: inset, paddingRight: inset, paddingBottom: 8 }}>
+    <View
+      layout={{ gap: 8, paddingLeft: inset, paddingRight: inset, paddingTop: 8, paddingBottom: 8 }}
+    >
       {controls
         .filter((control) => control.paused)
         .map((control) => (
@@ -76,7 +78,7 @@ export function EnvironmentPauseCard(props: {
             }}
             style={{ background: theme.card, borderColor: theme.border, cornerRadius: 16 }}
           >
-            <Icon name="pause.fill" size={14} color={muted} />
+            <Icon name="pause" size={14} color={muted} />
             <Text
               fontSize={13}
               fontWeight="medium"
@@ -89,7 +91,10 @@ export function EnvironmentPauseCard(props: {
                 : m(msg("Environment paused"))}
             </Text>
             {control.canOperate && control.connected ? (
-              <Pressable onPress={() => void setEnvironmentPaused(control, false)}>
+              <Pressable
+                onPress={() => void setEnvironmentPaused(control, false)}
+                layout={{ paddingTop: 8, paddingBottom: 8, paddingLeft: 8 }}
+              >
                 <Text fontSize={13} fontWeight="semibold" color={theme.foreground}>
                   {m(msg("Resume"))}
                 </Text>

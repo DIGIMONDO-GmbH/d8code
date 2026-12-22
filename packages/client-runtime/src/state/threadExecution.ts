@@ -256,6 +256,7 @@ function summarizeThreadRun(
           : providerStarting(run, session, phase, providers)
         : { turnEnded: true }),
     ...(run.sourcePlanRef === undefined ? {} : { sourcePlanRef: run.sourcePlanRef }),
+    ...(run.pausedByEnvironment === true ? { pausedByEnvironment: true } : {}),
   };
 }
 

@@ -347,6 +347,26 @@ it("folds a stopped run once a newer run has finished after it", () => {
   });
 });
 
+it("does not say the user stopped a run an environment pause cut", () => {
+  const rows = deriveThreadFeedPresentation(
+    buildThreadFeed([
+      projected(userMessage(), 0),
+      projected(command(), 1),
+      projected(assistantMessage(), 2),
+    ]),
+    {
+      runId: base("run", "2026-06-20T00:00:00.000Z", 0).runId!,
+      status: "cancelled",
+      startedAt: "2026-06-20T00:00:00.000Z",
+      completedAt: "2026-06-20T00:00:03.000Z",
+      pausedByEnvironment: true,
+    },
+    new Set(),
+  );
+
+  expect(rows.find((entry) => entry.type === "run-fold")).toMatchObject({ label: "Worked for 3s" });
+});
+
 it("folds settled subagent wakes into the response that launched them", () => {
   const at = (second: number) => `2026-06-20T00:00:${String(second).padStart(2, "0")}.000Z`;
   const inRun = (run: string, item: OrchestrationV2TurnItem) => ({
