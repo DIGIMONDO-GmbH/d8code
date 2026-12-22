@@ -40,6 +40,7 @@ import {
   makeScheduledTaskServiceLayer,
   makeStubLaunchResult,
 } from "../../testkit/ScheduledTaskHarness.ts";
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import * as ScheduledTaskService from "./ScheduledTaskService.ts";
 
 const decodeUpsertInput = Schema.decodeUnknownEffect(ScheduledTaskUpsertInput);
@@ -483,6 +484,64 @@ it.effect("a fixed-time slot missed while the server was off shows on the task",
 
     expect(yield* Ref.get(launches)).toBe(3);
     expect(recovered?.nextRunAt).toBe(DateTime.formatIso(DateTime.toUtc(at(9, 0, 6))));
+  }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
+);
+
+it.effect("a task due during an environment pause runs once after Resume", () =>
+  Effect.gen(function* () {
+    const at = (hour: number, day = 1) =>
+      DateTime.makeZonedUnsafe(
+        { year: 2026, month: 7, day, hour, minute: 0, second: 0, millisecond: 0 },
+        { timeZone: DateTime.zoneMakeLocal(), adjustForTimeZone: true },
+      );
+    yield* TestClock.setTime(DateTime.toEpochMillis(at(8)));
+    const launches = yield* Ref.make(0);
+    const sql = yield* SqlClient.SqlClient;
+
+    yield* Effect.gen(function* () {
+      const service = yield* ScheduledTaskService.ScheduledTaskService;
+      const pause = yield* EnvironmentPauseState.EnvironmentPauseState;
+      const { task } = yield* service.upsert(
+        yield* decodeUpsertInput({
+          title: "Morning bookkeeping",
+          prompt: "Update yesterday's notes.",
+          enabled: true,
+          schedule: { type: "fixed_time", timeOfDay: "09:00" },
+          projectId: "project-paused-slot",
+          workspaceStrategy: { type: "root" },
+          modelSelection: { instanceId: "codex", model: "gpt-5.4" },
+          runtimeMode: "full-access",
+          interactionMode: "default",
+        }),
+      );
+      yield* pause.set({ phase: "paused", pausedAt: DateTime.formatIso(DateTime.toUtc(at(8))) });
+      // Two slots pass, and Run now asks for the same pending occurrence.
+      yield* TestClock.setTime(DateTime.toEpochMillis(at(10, 3)));
+      yield* service.runNow({ id: task.id });
+      yield* TestClock.adjust("6 seconds");
+      expect(yield* Ref.get(launches)).toBe(0);
+
+      yield* pause.set(null);
+      yield* TestClock.adjust("6 seconds");
+      yield* TestClock.adjust("60 seconds");
+      expect(yield* Ref.get(launches)).toBe(1);
+    }).pipe(
+      Effect.provide(
+        Layer.fresh(
+          makeScheduledTaskServiceLayer({
+            sql,
+            decorateLaunch: (real) => ({
+              ...real,
+              isNonGitProject: () => Effect.succeed(false),
+              launch: (input) =>
+                Ref.update(launches, (count) => count + 1).pipe(
+                  Effect.as(makeStubLaunchResult(ThreadId.make("thread-paused-slot"), input)),
+                ),
+            }),
+          }),
+        ),
+      ),
+    );
   }).pipe(Effect.provide(SqlitePersistence.layerMemory)),
 );
 

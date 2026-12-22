@@ -31,6 +31,8 @@ export interface ThreadSnapshot {
   readonly requests: ReadonlyArray<OrchestrationV2RuntimeRequest>;
   /** What the session already waits on, to notice an answer given in J4. */
   readonly pending: ReadonlyArray<PendingElicitation>;
+  /** The thread's environment holds new turns until Resume. */
+  readonly environmentPaused?: boolean;
 }
 
 export interface MirrorOp {
@@ -140,9 +142,14 @@ export function computeThreadMirror(
     const request = runRequests.get(pending.requestId);
     if (request !== undefined && request.status !== "pending" && !answered.has(pending.requestId)) {
       answered.add(pending.requestId);
+      // Pausing the environment closes open questions; nobody answered them.
+      const closedByPause =
+        request.status === "cancelled" && runs.some((run) => run.pausedByEnvironment === true);
       emit({
         key: `answered:${pending.requestId}`,
-        activity: thought("Answered in J4 Code"),
+        activity: thought(
+          closedByPause ? "Question closed: environment paused" : "Answered in J4 Code",
+        ),
         clearPending: pending.requestId,
         state: "working",
       });
@@ -170,15 +177,17 @@ export function computeThreadMirror(
   // still ends it, and the ending never depends on whether a response was newly written.
   const newest = runs.at(-1);
   const latest = runs.findLast((run) => counted.has(run));
-  const ending = activeRun
-    ? undefined
-    : latest === undefined || latest.status === "completed"
-      ? ("done" as const)
-      : latest.status === "failed"
-        ? ("error" as const)
-        : latest.status === "interrupted" || latest.status === "cancelled"
-          ? ("stopped" as const)
-          : undefined;
+  // A run the environment pause cut is continued on Resume, so it ends nothing.
+  const ending =
+    activeRun || latest?.pausedByEnvironment === true
+      ? undefined
+      : latest === undefined || latest.status === "completed"
+        ? ("done" as const)
+        : latest.status === "failed"
+          ? ("error" as const)
+          : latest.status === "interrupted" || latest.status === "cancelled"
+            ? ("stopped" as const)
+            : undefined;
 
   /** What a run that is no longer active owes: its ending, then the key that marks it read. */
   const endRun = (run: OrchestrationV2Run) => {
@@ -193,6 +202,8 @@ export function computeThreadMirror(
           key: `runfail:${run.id}`,
           activity: errorActivity("The run failed. See the thread in J4 Code for details."),
         });
+      } else if (run.pausedByEnvironment === true) {
+        emit({ key: `paused:${run.id}`, activity: thought("Paused: environment paused") });
       } else if (run.status === "interrupted" || run.status === "cancelled") {
         emit({ key: `stopped:${run.id}`, activity: response("Stopped from J4 Code") });
       }
@@ -335,7 +346,11 @@ export function computeThreadMirror(
 
   for (const run of runs) {
     if (run.status === "queued" && run.admissionWait !== undefined) {
-      emit({ key: `queued:${run.id}`, activity: thought("Queued: host is busy") });
+      emit(
+        snapshot.environmentPaused === true
+          ? { key: `queued-paused:${run.id}`, activity: thought("Queued: environment paused") }
+          : { key: `queued:${run.id}`, activity: thought("Queued: host is busy") },
+      );
     }
   }
   return { ops, activeRun, currentWork };

@@ -20,6 +20,7 @@ import {
   GATE_OPTIONS,
   planFromPipelineRun,
 } from "../linearAgent/activityMapping.ts";
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 import { computeThreadMirror, runNeedsItems, type MirrorOp } from "../linearAgent/threadMirror.ts";
 import * as JiraAgentHost from "./JiraAgentHost.ts";
 import * as JiraAgentOutbox from "./JiraAgentOutbox.ts";
@@ -99,6 +100,7 @@ const make = Effect.gen(function* () {
   const store = yield* JiraAgentStore;
   const outbox = yield* JiraAgentOutbox.JiraAgentOutbox;
   const host = yield* JiraAgentHost.JiraAgentHost;
+  const currentPause = yield* environmentPauseReader;
   const sessions = yield* JiraAgentSessions.JiraAgentSessions;
   /** One subscription per active pipeline session, keyed by session id. */
   const runWatchers = yield* FiberMap.make<string>();
@@ -236,6 +238,7 @@ const make = Effect.gen(function* () {
         items: snapshot.items,
         requests: snapshot.requests,
         pending: session.pending,
+        environmentPaused: (yield* currentPause) !== null,
       },
       (key) => keys.has(key),
     );

@@ -322,6 +322,7 @@ const layerThreadImportProvided = ThreadImportService.layer.pipe(
 const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
+      EnvironmentPauseState.layer,
       layerThreadLaunchProvided,
       layerThreadManagementProvided,
       ThreadIssueService.layer.pipe(Layer.provide(layerOrchestratorProvided)),
@@ -344,6 +345,7 @@ const layerVoiceUpdatesProvided = VoiceUpdates.layer.pipe(
 const layerScheduledTaskProvided = ScheduledTaskService.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
+      EnvironmentPauseState.layer,
       layerThreadLaunchProvided,
       layerThreadManagementProvided,
       layerManagedProjectFoldersProvided,

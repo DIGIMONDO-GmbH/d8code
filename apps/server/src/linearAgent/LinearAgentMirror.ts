@@ -36,6 +36,7 @@ import {
   runNeedsItems,
   type MirrorOp,
 } from "./threadMirror.ts";
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 
 /** Silence on an active run longer than this earns a "still working" note. */
 const STALE_AFTER_MS = 20 * 60_000;
@@ -84,6 +85,7 @@ const make = Effect.gen(function* () {
   const host = yield* LinearAgentHost.LinearAgentHost;
   const remote = yield* LinearAgentRemoteHost.LinearAgentRemoteHost;
   const sessions = yield* LinearAgentSessions.LinearAgentSessions;
+  const currentPause = yield* environmentPauseReader;
   /** One subscription per active pipeline session, keyed by session id. */
   const runWatchers = yield* FiberMap.make<string>();
   /** One relay subscription per active chat on another machine, keyed by session id. */
@@ -277,6 +279,7 @@ const make = Effect.gen(function* () {
         items: snapshot.items,
         requests: snapshot.requests,
         pending: session.pending,
+        environmentPaused: session.environmentId === null && (yield* currentPause) !== null,
       },
       (key) => keys.has(key),
     );

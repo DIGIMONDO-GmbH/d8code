@@ -1,5 +1,6 @@
 import { ThreadId } from "@t3tools/contracts";
 import * as Context from "effect/Context";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as PubSub from "effect/PubSub";
@@ -32,6 +33,8 @@ export class EnvironmentPauseState extends Context.Service<
     readonly current: Effect.Effect<EnvironmentPauseSnapshot | null>;
     readonly set: (snapshot: EnvironmentPauseSnapshot | null) => Effect.Effect<void>;
     readonly changes: Stream.Stream<EnvironmentPauseSnapshot | null>;
+    /** The last pause this process saw end, for work that came due during it. */
+    readonly lastPause: Effect.Effect<{ readonly from: string; readonly until: string } | null>;
     /** The continuations Resume still has to queue. */
     readonly heldContinuationIds: Effect.Effect<ReadonlyArray<string>>;
     /** Threads whose interrupted work is held for Resume. */
@@ -51,6 +54,7 @@ const make = Effect.gen(function* () {
       : { phase: row.phase === "resuming" ? "resuming" : "paused", pausedAt: row.paused_at },
   );
   const changes = yield* PubSub.unbounded<EnvironmentPauseSnapshot | null>();
+  const lastPause = yield* Ref.make<{ readonly from: string; readonly until: string } | null>(null);
 
   return EnvironmentPauseState.of({
     current: Ref.get(state),
@@ -64,10 +68,17 @@ const make = Effect.gen(function* () {
               ON CONFLICT (id) DO UPDATE SET phase = excluded.phase, paused_at = excluded.paused_at
             `
       ).pipe(Effect.orDie);
-      yield* Ref.set(state, snapshot);
+      const previous = yield* Ref.getAndSet(state, snapshot);
+      if (snapshot === null && previous !== null) {
+        yield* Ref.set(lastPause, {
+          from: previous.pausedAt,
+          until: DateTime.formatIso(yield* DateTime.now),
+        });
+      }
       yield* PubSub.publish(changes, snapshot);
     }),
     changes: Stream.fromPubSub(changes),
+    lastPause: Ref.get(lastPause),
     heldContinuationIds: sql<{ readonly effect_id: string }>`
       SELECT effect_id FROM orchestration_v2_effect_outbox
       WHERE status IN ('pending', 'running') AND effect_type = 'provider-runtime.continue'
