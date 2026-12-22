@@ -11,6 +11,7 @@ import {
 } from "@t3tools/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
+import type { Tool } from "effect/ai";
 import * as EnvironmentPause from "../../../environmentPause/EnvironmentPause.ts";
 import * as EnvironmentPauseState from "../../../environmentPause/EnvironmentPauseState.ts";
 import * as Environment from "../../../environment/ServerEnvironment.ts";
@@ -300,6 +301,11 @@ const pausedField = Effect.gen(function* () {
   return state._tag === "Some" ? { paused: (yield* state.value.current) !== null } : {};
 });
 
+type PreferencesUpdate = Omit<
+  Tool.Parameters<(typeof EnvironmentToolkit.tools)["t3_environment_preferences_update"]>,
+  "environmentId"
+>;
+
 /** Outside the caller's thread lock: pausing takes every running thread's lock, this one too. */
 const setPaused = Effect.fn("EnvironmentToolkit.setPaused")(function* (paused: boolean) {
   const pause = yield* Effect.serviceOption(EnvironmentPause.EnvironmentPause);
@@ -341,8 +347,8 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
       };
     }),
   ),
-  t3_environment_preferences_update: McpToolAccess.writesEnvironment(
-    ({ paused, ...patch }, check) =>
+  t3_environment_preferences_update: McpToolAccess.afterForwarding(
+    McpToolAccess.writesEnvironment(({ paused, ...patch }: PreferencesUpdate, check) =>
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;
         const executor = yield* ThreadCommandExecutor.ThreadCommandExecutor;
@@ -361,6 +367,12 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
         if (paused !== undefined) yield* setPaused(paused);
         return { ...saved, ...(yield* pausedField) };
       }),
+    ),
+    // A server from before the pause drops the field and answers without it.
+    ({ paused }, _environmentId, result) =>
+      paused !== undefined && result.paused === undefined
+        ? invalid("That environment's J4 Code is too old to pause. Update it first.")
+        : Effect.succeed(result),
   ),
   t3_mcp_servers_read: McpToolAccess.reads(({ projectId }) =>
     Effect.gen(function* () {
