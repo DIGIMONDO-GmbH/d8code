@@ -70,7 +70,6 @@ export async function setEnvironmentPaused(
       title: m(msg`Pause ${{ environment: target.label }}?`),
       message: environmentPauseConfirmation(running, m),
       confirmText: m(msg({ context: "action" })`Pause`),
-      destructive: true,
     });
     if (!confirmed) return;
   }

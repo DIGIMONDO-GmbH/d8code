@@ -22,14 +22,14 @@ export function EnvironmentPauseCard() {
   const chooseEnvironment = () =>
     void choose(
       gt`Pause or resume agents`,
-      controls.map((control) => ({
+      operable.map((control) => ({
         text: !control.connected
           ? gt`${{ environment: control.label }} is unavailable`
           : control.paused
             ? gt`Resume agents on ${{ environment: control.label }}`
             : gt`Pause all agents on ${{ environment: control.label }}`,
         onPress: () => {
-          if (control.connected && control.canOperate) setPaused(control, !control.paused);
+          if (control.connected) setPaused(control, !control.paused);
         },
       })),
     );

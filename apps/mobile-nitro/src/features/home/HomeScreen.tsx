@@ -1653,21 +1653,12 @@ function ChatsContent() {
         },
       });
     }
-    const pause =
-      pauseSignature === ""
-        ? []
-        : [
-            {
-              type: "environmentPause" as const,
-              key: "environmentPause",
-              data: {
-                signature: pauseSignature,
-                controls: pauseControls,
-                sidebarPane: inSidebar,
-              },
-            },
-          ];
-    const next: ListItem<Rows>[] = [...pause, ...admission, ...chips, ...listRows];
+    const pause = {
+      type: "environmentPause" as const,
+      key: "environmentPause",
+      data: { signature: pauseSignature, controls: pauseControls, sidebarPane: inSidebar },
+    };
+    const next: ListItem<Rows>[] = [pause, ...admission, ...chips, ...listRows];
     if (gap > 0) {
       const firstShelf = next.findIndex((row) => row.type === "shelf");
       if (firstShelf >= 0) {
@@ -1917,6 +1908,7 @@ function ChatsContent() {
         chatsList
       ) : (
         <HomeEmptyState
+          header={<EnvironmentPauseCard controls={pauseControls} sidebarPane={inSidebar} />}
           title={emptyState.title}
           detail={emptyState.detail}
           loading={emptyState.loading}

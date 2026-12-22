@@ -39,6 +39,8 @@ export function EnvironmentPauseCard(props: {
   const { controls } = props;
   const muted = props.sidebarPane ? theme.drawerForegroundMuted : theme.muted;
   const inset = props.sidebarPane ? 8 : 16;
+  // Always a row in the list: one inserted later lands above the scroll position, out of view.
+  if (environmentPauseSignature(controls) === "") return <View layout={{ height: 1 }} />;
   const only = controls.length === 1 ? controls[0]! : null;
   const label = only === null ? m(msg("Pause or resume agents")) : m(msg("Pause all agents"));
   const chip = (
@@ -112,8 +114,10 @@ export function EnvironmentPauseCard(props: {
                 items={controls.map((control) => ({
                   id: control.environmentId,
                   group: "environments",
-                  on: control.paused,
-                  title: control.label,
+                  on: false,
+                  title: control.paused
+                    ? m(msg`Resume agents on ${{ environment: control.label }}`)
+                    : m(msg`Pause all agents on ${{ environment: control.label }}`),
                   subtitle: !control.connected
                     ? m(msg("Unavailable"))
                     : control.paused

@@ -1004,6 +1004,14 @@ export function HomeScreen(props: HomeScreenProps) {
     />
   );
 
+  // An empty list draws no header, so the pause card sits over the empty state instead.
+  const emptyStatePauseCard = (
+    <View className="absolute inset-x-0" style={{ top: emptyTopInset }}>
+      {Platform.OS === "android" ? <HomeTopContentSpacer /> : null}
+      <EnvironmentPauseCard />
+    </View>
+  );
+
   if (!hasAnyThreads) {
     return (
       <View className={containerClassName}>
@@ -1048,6 +1056,7 @@ export function HomeScreen(props: HomeScreenProps) {
                 ) : null}
               </View>
             </View>
+            {emptyStatePauseCard}
             {recentSearchesOverlay}
           </View>
         </ScreenContent>
@@ -1143,6 +1152,7 @@ export function HomeScreen(props: HomeScreenProps) {
             >
               {listEmpty}
             </View>
+            {emptyStatePauseCard}
             {recentSearchesOverlay}
           </View>
         </ScreenContent>
