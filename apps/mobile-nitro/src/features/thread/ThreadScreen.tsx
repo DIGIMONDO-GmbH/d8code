@@ -88,6 +88,7 @@ import {
   useOptionalSplitView,
 } from "../../navigation/splitView.ts";
 import type { DetailRoutes } from "../../routes.ts";
+import { useEnvironmentPaused } from "../../state/environmentPause.ts";
 import { useDeviceSupportEnabled, useThreadDevicePreviewCount } from "../../state/device.ts";
 import { orchestrationEnvironment } from "../../state/orchestration.ts";
 import { usePromptSuggestion } from "./usePromptSuggestion.ts";
@@ -1212,6 +1213,7 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
       : []),
   ];
 
+  const environmentPaused = useEnvironmentPaused(environmentId);
   const { latestRun, runlessWorkStartedAt, activeWorkStartedAt, providerSubagentStatus } =
     useMemo(() => {
       if (projection === null) {
@@ -1228,11 +1230,13 @@ export function ThreadScreen(props?: { readonly inspectorPreview?: ThreadInspect
       return {
         latestRun,
         runlessWorkStartedAt,
-        activeWorkStartedAt:
-          resolveThreadWorkingStartedAt({ latestRun, runtime }) ?? runlessWorkStartedAt,
+        // A paused environment runs nothing, so a queued message is not work in progress.
+        activeWorkStartedAt: environmentPaused
+          ? null
+          : (resolveThreadWorkingStartedAt({ latestRun, runtime }) ?? runlessWorkStartedAt),
         providerSubagentStatus: deriveProviderSubagentStatus(projection),
       };
-    }, [projection, providers]);
+    }, [environmentPaused, projection, providers]);
 
   const providerSubagentProvider =
     isProviderSubagent && shell

@@ -1976,12 +1976,17 @@ export default function ChatView(props: ChatViewProps) {
     compactionRunning,
     activeRunId: activeRuntime?.activeRunId,
   });
-  const isWorking = deriveTimelineWorking({
-    phase,
-    isSendBusy,
-    isCompacting,
-    runlessWorkStartedAt,
-  });
+  // A paused environment runs nothing, so a queued message is not work in progress.
+  const environmentPaused =
+    useAtomValue(serverEnvironment.environmentPausedThreadsAtom(environmentId)) !== null;
+  const isWorking =
+    !environmentPaused &&
+    deriveTimelineWorking({
+      phase,
+      isSendBusy,
+      isCompacting,
+      runlessWorkStartedAt,
+    });
   const activeContextWindow = deriveLatestContextWindowSnapshot(
     serverVisibleTurnItems ?? [],
     activeThreadLiveTokenUsage,
@@ -1991,9 +1996,10 @@ export default function ChatView(props: ChatViewProps) {
     serverProjection,
     serverThreadShell,
   );
-  const activeWorkStartedAt =
-    deriveActiveWorkStartedAt(activeActivityRun, activeRuntime, localDispatchStartedAt) ??
-    runlessWorkStartedAt;
+  const activeWorkStartedAt = environmentPaused
+    ? null
+    : (deriveActiveWorkStartedAt(activeActivityRun, activeRuntime, localDispatchStartedAt) ??
+      runlessWorkStartedAt);
   // Until the server has the run, a send shows the provider it is starting, not the thinking brain.
   const dispatchedProviderEntry =
     providerInstanceEntries.find((entry) => entry.instanceId === localDispatchProviderInstanceId) ??
