@@ -1,7 +1,7 @@
 import { ThreadGroupTint } from "./ThreadGroupEditSheet.tsx";
 import { toServerClock } from "@t3tools/client-runtime/clock";
 import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
+const canShareWithGuest = (..._args: ReadonlyArray<unknown>) => false;
 import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
