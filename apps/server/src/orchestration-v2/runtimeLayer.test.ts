@@ -4413,6 +4413,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         });
       const work = yield* start(running);
       const stale = yield* start(redirected);
+      yield* running.send("later", "user", false);
+      yield* TestClock.adjust("1 second");
 
       yield* pause.setPaused(true);
       yield* pause.setPaused(true);
@@ -4433,6 +4435,22 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         })
         .pipe(Effect.flip);
       assert.include(String(startNow.cause), "paused");
+
+      // A chat with only a queued message is held like the cut ones, and is not settled away.
+      const idleId = ThreadId.make("pause-idle");
+      const idle = yield* queueTestThread(idleId);
+      yield* idle.send("waits", "user", false);
+      assert.include(yield* state.interruptedThreadIds, idleId);
+      const idleThread = (yield* orchestrator.getThreadProjection(idleId)).thread;
+      const settle = yield* orchestrator
+        .dispatch({
+          type: "thread.auto-settle",
+          commandId: CommandId.make("pause-auto-settle"),
+          threadId: idleId,
+          snapshotAt: idleThread.updatedAt,
+        })
+        .pipe(Effect.flip);
+      assert.include(String(settle.cause), "resume");
 
       // A restart while paused comes back paused and queues nothing a second time.
       yield* recovery.recover;
@@ -4457,6 +4475,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
       );
       assert.lengthOf(continued, 1);
       assert.equal(continued[0]?.status, "starting");
+      // Its work timer starts over, and what was queued before the pause still waits behind it.
+      assert.isUndefined(continued[0]?.workStartedAt);
+      assert.equal((yield* running.runFor("later")).status, "queued");
       // The message sent during the pause takes the generic continuation's place.
       const after = yield* runsOf(stale.threadId);
       assert.lengthOf(after, 2);
@@ -4464,6 +4485,17 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         status: "starting",
         restartContinuationOfRunId: stale.id,
       });
+      // Pausing again before the continuations started holds those same ones.
+      yield* TestClock.adjust("1 second");
+      yield* pause.setPaused(true);
+      assert.deepEqual(
+        (yield* runsOf(work.threadId))
+          .filter((run) => run.restartContinuationOfRunId === work.id)
+          .map((run) => run.status),
+        ["starting"],
+      );
+      assert.equal((yield* redirected.runFor("instead")).status, "starting");
+      assert.include(yield* state.interruptedThreadIds, work.threadId);
     }).pipe(Effect.provide(Layer.fresh(layerTest))),
   );
 

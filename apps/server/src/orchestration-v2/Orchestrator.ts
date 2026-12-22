@@ -765,7 +765,10 @@ function wakeWorkStartedAt(
       (left, right) =>
         DateTime.Order(right.startedAt, left.startedAt) || right.run.ordinal - left.run.ordinal,
     )[0]?.run;
-  return previous === undefined ? {} : { workStartedAt: orchestrationV2RunWorkStartedAt(previous) };
+  // Time the environment was paused is not work, so the continuation starts its own clock.
+  return previous === undefined || previous.pausedByEnvironment === true
+    ? {}
+    : { workStartedAt: orchestrationV2RunWorkStartedAt(previous) };
 }
 
 const threadPullRequestLinksEqual = Schema.toEquivalence(Schema.NullOr(ThreadLinkedPullRequest));
@@ -8741,6 +8744,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
           failure?.class !== "usage_limit" &&
           failure?.code !== WORKSPACE_MISSING_ERROR_CODE) ||
         latestExecutedRun(projection.runs)?.id !== source.id ||
+        projection.runs.some(
+          (run) => run.status === "queued" && run.manualContinuationOfRunId === source.id,
+        ) ||
         projection.thread.archivedAt !== null ||
         projection.thread.deletedAt !== null ||
         projection.runtimeRequests.some((request) => request.status === "pending")
@@ -18987,6 +18993,17 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
             commandId: command.commandId,
             commandType: command.type,
             cause: "The thread is waiting for a runtime request.",
+          });
+        }
+        // Settling would cancel work that only waits for Resume, such as a new delegated task.
+        if (
+          (yield* currentPause) !== null &&
+          runs.some((run) => run.status === "queued" && run.queueHeld !== true)
+        ) {
+          return yield* new OrchestratorDispatchError({
+            commandId: command.commandId,
+            commandType: command.type,
+            cause: "The thread has work waiting for the environment to resume.",
           });
         }
         const latest = latestExecutedRun(runs);

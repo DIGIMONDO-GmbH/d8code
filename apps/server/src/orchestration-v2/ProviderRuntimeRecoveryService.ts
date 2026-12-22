@@ -365,7 +365,7 @@ export const make = Effect.gen(function* () {
         ),
       ]);
       const detail = paused
-        ? "Paused because the environment was paused."
+        ? "Stopped because the environment was paused."
         : `Cancelled because the server ${trigger === "startup" ? "restarted" : "shut down"} before the provider work completed.`;
       const commandId = CommandId.make(
         `command:runtime-reconcile:${trigger}:${projection.thread.id}:${DateTime.formatIso(now)}`,
@@ -436,7 +436,8 @@ export const make = Effect.gen(function* () {
       const unstartedRuns = runs.filter(
         (run) =>
           run.status === "starting" &&
-          neverStarted(run) &&
+          // A continuation the pause catches before it started is sent again, not dropped.
+          (neverStarted(run) || (paused && run.startedAt === null)) &&
           !projection.providerTurns.some((turn) => turn.runAttemptId === run.activeAttemptId) &&
           !projection.runtimeRequests.some(
             (request) =>

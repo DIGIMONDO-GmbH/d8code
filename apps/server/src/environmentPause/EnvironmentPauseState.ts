@@ -86,21 +86,36 @@ const make = Effect.gen(function* () {
       Effect.map((found) => found.map((entry) => entry.effect_id)),
       Effect.orDie,
     ),
-    // A chat the user stopped during the pause keeps its held effect but is not revived.
+    // A chat the user stopped during the pause keeps its held effect but is not revived. A chat
+    // with only a queued message waits too, as does a parent waiting on a held delegated task.
     interruptedThreadIds: sql<{ readonly thread_id: string }>`
-      SELECT DISTINCT effect.thread_id AS thread_id
-      FROM orchestration_v2_effect_outbox AS effect
-      WHERE effect.status IN ('pending', 'running')
-        AND effect.effect_type IN ('provider-turn.start', 'provider-runtime.continue')
-        AND NOT EXISTS (
-          SELECT 1 FROM orchestration_v2_projection_turn_items AS item
-          WHERE item.run_id = COALESCE(
-              json_extract(effect.payload_json, '$.sourceRunId'),
-              json_extract(effect.payload_json, '$.runId')
-            )
-            AND item.type = 'run_interrupt_request'
-        )
-      ORDER BY effect.thread_id
+      WITH held(thread_id) AS (
+        SELECT effect.thread_id
+        FROM orchestration_v2_effect_outbox AS effect
+        WHERE effect.status IN ('pending', 'running')
+          AND effect.effect_type IN ('provider-turn.start', 'provider-runtime.continue')
+          AND NOT EXISTS (
+            SELECT 1 FROM orchestration_v2_projection_turn_items AS item
+            WHERE item.run_id = COALESCE(
+                json_extract(effect.payload_json, '$.sourceRunId'),
+                json_extract(effect.payload_json, '$.runId')
+              )
+              AND item.type = 'run_interrupt_request'
+          )
+        UNION
+        SELECT run.thread_id
+        FROM orchestration_v2_projection_runs AS run
+        WHERE run.status IN ('queued', 'preparing', 'starting', 'running', 'waiting')
+          AND run.status = 'queued'
+          AND json_extract(run.payload_json, '$.queueHeld') IS NOT 1
+      )
+      SELECT thread_id FROM held
+      UNION
+      SELECT task.thread_id
+      FROM orchestration_v2_projection_subagents AS task
+      JOIN held ON held.thread_id = task.child_thread_id
+      WHERE task.status NOT IN ('completed', 'failed', 'cancelled', 'interrupted')
+      ORDER BY thread_id
     `.pipe(
       Effect.map((found) => found.map((entry) => ThreadId.make(entry.thread_id))),
       Effect.orDie,
