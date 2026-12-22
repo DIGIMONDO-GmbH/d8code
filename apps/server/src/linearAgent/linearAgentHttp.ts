@@ -30,7 +30,7 @@ const errorPage = (status: number, message: string) =>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#222}</style></head>
 <body><h1>The install did not finish</h1><p>${escapeHtml(message)}</p>
-<p>Close this page and start the install again from J4 Code.</p></body></html>`,
+<p>Close this page and start the install again from D8 Code.</p></body></html>`,
     { status, contentType: "text/html; charset=utf-8", headers: PAGE_HEADERS },
   );
 

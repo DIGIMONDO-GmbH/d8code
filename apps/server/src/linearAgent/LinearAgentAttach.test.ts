@@ -79,7 +79,7 @@ it.effect(
         assert.deepInclude(row, { threadId: THREAD, kind: "thread", origin: "attached" });
         assert.isTrue(yield* store.isMirrored("session-attached", "linked"));
         assert.strictEqual(calls(state, "host.launchChat").length, 0);
-        assert.deepStrictEqual(openingThoughts(state), ["Mirroring the J4 Code thread on ENG-1…"]);
+        assert.deepStrictEqual(openingThoughts(state), ["Mirroring the D8 Code thread on ENG-1…"]);
         assert.deepStrictEqual((calls(state, "api.updateIssue")[0] as { input: unknown }).input, {
           stateId: "state-doing",
           delegateId: "app-org-1",
@@ -110,7 +110,7 @@ it.effect("makes the same single session when the created webhook beats the answ
       assert.strictEqual(rows.length, 1);
       assert.strictEqual(rows[0]?.threadId, THREAD);
       assert.strictEqual(calls(state, "host.launchChat").length, 0);
-      assert.deepStrictEqual(openingThoughts(state), ["Mirroring the J4 Code thread on ENG-1…"]);
+      assert.deepStrictEqual(openingThoughts(state), ["Mirroring the D8 Code thread on ENG-1…"]);
       assert.strictEqual(calls(state, "api.updateIssue").length, 1);
     }),
   );
@@ -127,7 +127,7 @@ it.effect("ignores the created webhook that arrives after the answer", () => {
 
       assert.strictEqual((yield* store.listSessions({})).length, 1);
       assert.strictEqual(calls(state, "host.launchChat").length, 0);
-      assert.deepStrictEqual(openingThoughts(state), ["Mirroring the J4 Code thread on ENG-1…"]);
+      assert.deepStrictEqual(openingThoughts(state), ["Mirroring the D8 Code thread on ENG-1…"]);
     }),
   );
 });

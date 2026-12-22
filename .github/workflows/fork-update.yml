@@ -1,6 +1,6 @@
 name: Fork weekly update
 
-# Merges upstream into main by running Claude Code on fork/upstream-update.md, then starts the J4 Code
+# Merges upstream into main by running Claude Code on fork/upstream-update.md, then starts the D8 Code
 # release. If the merge or its checks fail, main stays as it is, the attempt is pushed to
 # upstream-update/<run id>, the run fails and, when the Pushover secrets are set, notifies.
 #
@@ -25,7 +25,7 @@ permissions:
 jobs:
   update:
     name: Merge upstream into main
-    if: github.repository != 'pingdotgg/t3code'
+    if: github.repository == 'DIGIMONDO-GmbH/d8code'
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     steps:
@@ -131,12 +131,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Start the J4 Code release
+      - name: Start the release
         if: success()
         env:
           # Not github.token: completing a run it started never triggers fork-release-retry.yml.
           GH_TOKEN: ${{ secrets.FORK_PUSH_TOKEN }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=j4-release
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=fork-release
 
       - name: Notify via Pushover
         if: failure()

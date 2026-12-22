@@ -25,5 +25,5 @@ export const buildTimeClerkCliOAuthClientId = readBuildTimeValue(
     : __T3CODE_BUILD_CLERK_CLI_OAUTH_CLIENT_ID__,
 );
 
-/** Never true in J4 Code, whatever the environment or the build holds. */
+/** Never true in D8 Code, whatever the environment or the build holds. */
 export const hasCloudPublicConfig = false;

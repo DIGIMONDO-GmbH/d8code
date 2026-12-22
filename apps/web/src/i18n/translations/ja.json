@@ -23817,14 +23817,14 @@
   "cdd6b5a6b7106bce": "Issue トラッカーの紐付けから",
   "e13121c85b52f04a": "不明なプロジェクト",
   "e5e12e49b3757c24": "Linear agent",
-  "c20c6a3e66ee26e9": "Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the issue.",
+  "f5efd5654bd5ce5d": "Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in the issue.",
   "2a3dab505c1cd970": "Linear agent enabled",
   "ba654f1f6a637e4d": "Public URL",
   "becbf56243478f2f": "Save the app's client ID and secrets first.",
   "0f1322e08ff7a022": "Install the app in a workspace first.",
   "77f7242a67d02268": "Allow at least one team first.",
   "830f5c6fa494a8a2": "Set up the Linear agent",
-  "cc4217184335904b": "Let people mention or assign J4 in Linear and watch it work there.",
+  "b2f1e1b4c8af3f88": "Let people mention or assign D8 Code in Linear and watch it work there.",
   "8d7a2877c3100bf7": "This connection can't change settings, so the setup is read-only.",
   "33a2b84d08be3775": "Could not save the app.",
   "f2b0930d0a0ba74f": "Application name",
@@ -23850,13 +23850,12 @@
   "f08345b98fd4b90d": "Could not load the teams from Linear.",
   "7db50cc801cf392a": "Could not save the route.",
   "6af1c7df16b379cd": ["Allow ", ["team"]],
-  "d520f4c47200f792": "J4 project",
   "f386aa9779a47857": "Default pipeline",
   "7109fb22bb25a604": "None, start a chat",
   "9054f2807c272f50": "Server default",
   "c1d5597472baf2e7": "Allowed Linear user ids",
   "22cc5199841c2a16": "Empty: everyone on the team",
-  "172979fafd2c30a6": "Choose which Linear teams may start work, and which J4 project it runs in. Without a pipeline, a mention starts a chat.",
+  "8c36b3366358431f": "Choose which Linear teams may start work, and which D8 Code project it runs in. Without a pipeline, a mention starts a chat.",
   "5c54a8818269caaa": "Install the app in a workspace first.",
   "39279913e06463a0": "Linear removed access",
   "83127923b9246d86": "Issue トラッカーの紐付けから",
@@ -23879,10 +23878,10 @@
   "e7b5344534d47730": "Linear may have disabled the webhook. Re-enable it in the app's settings in Linear.",
   "ebb50771585d17b6": ["Copy ", ["name"]],
   "35a14232f7984d39": "Could not start the install.",
-  "f59c537bdd1889e8": [
+  "83ad5fc9ad118a90": [
     "Disconnect ",
     ["workspace"],
-    "?\nThis revokes J4's access to the workspace, ends its active Linear sessions and deletes its team routes."
+    "?\nThis revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes."
   ],
   "d27d57c4091296cc": "Could not disconnect the workspace.",
   "d0af690fb0910d26": "Revoked: reconnect",
@@ -23893,12 +23892,21 @@
   "3c8b0cbdacf1cb70": "No public URL is set and no tunnel is running.",
   "ebd6b71d8c252f84": "I updated the Linear app",
   "143d060b363f1047": "Check the public URL in step 1 to get the webhook URL.",
+  "083a26481e2aaefb": [
+    "Turn on Webhooks and tick these events. Leave Public and Client credentials off. Linear has no field for scopes: D8 Code requests ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " when you install."
+  ],
   "2c0a752f6ec22046": "The tunnel is starting. The Linear agent receives events again once it is up.",
   "439d08ade802061e": [
     ["reason"],
     " Linear cannot reach this host. Fix the tunnel in Settings → Sharing & access on desktop or web."
   ],
   "27cc568d321f904e": "This host has no public URL, so Linear cannot reach it. Set it in Settings → Sharing & access on desktop or web.",
+  "68a4eb468645bac8": "The public URL changed. Update the webhook URL and redirect URIs in your Linear OAuth app; D8 Code on desktop or web shows the new ones.",
   "50163bb2bfe8a7fb": [
     "Linear app set up for",
     " ",
@@ -23932,19 +23940,10 @@
     },
     ", update the Linear app."
   ],
-  "9490880e381f1b95": "The public URL changed. Update the webhook URL and redirect URIs in your Linear OAuth app; J4 Code on desktop or web shows the new ones.",
   "f8b057cfdb5b61c1": "Redirect URIs",
   "e433700aa49ee828": "App events",
   "8be288c1ec251134": "Authorization events",
   "5048205e65c0e511": "Create an OAuth application in Linear with the values below. Developer name, Developer URL and Description can be anything. Linear shows the webhook signing secret on the form, and the client ID and client secret after you click Create. Paste all three here.",
-  "7473a4ec267e11ea": [
-    "Turn on Webhooks and tick these events. Leave Public and Client credentials off. Linear has no field for scopes: J4 Code requests ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " when you install."
-  ],
   "e12eb863d7d52549": [
     "The Linear app still points at ",
     {
@@ -24007,13 +24006,13 @@
     " Jira がこのホストに接続できません。デスクトップまたは Web の設定 → 共有とアクセスでトンネルを修復してください。"
   ],
   "281e5f5fb215e00b": "このホストには公開 URL がないため、Jira は Webhook を送信できません。エージェントはポーリングを続けます。デスクトップまたは Web の設定 → 共有とアクセスで設定してください。",
-  "8ef1a2fe8d902d0e": "公開 URL が変更されました。Jira の Webhook URL を更新してください。新しい URL はデスクトップまたは Web の J4 Code に表示されます。",
+  "b4077c1bcb8516f4": "公開 URL が変更されました。Jira の Webhook URL を更新してください。新しい URL はデスクトップまたは Web の D8 Code に表示されます。",
   "e1f90da55e713712": "Jira エージェントを設定",
   "7324cd1ad3e8101a": ["Jira で ", ["issue"], " を開く。", ["state"]],
   "0cb21bae2cedfa5f": "Jira で開く",
-  "8be39702f8df4dcb": [
+  "c6d1e995145d9c3c": [
     ["account"],
-    " を Jira エージェントから削除しますか？\nアクティブな Jira セッションは停止コメントとともに終了し、プロジェクトのルートは削除され、J4 が作成した Webhook は登録解除されます。Issue トラッカーに保存されたアカウントは残ります。"
+    " を Jira エージェントから削除しますか？\nアクティブな Jira セッションは停止コメントとともに終了し、プロジェクトのルートは削除され、D8 Code が作成した Webhook は登録解除されます。Issue トラッカーに保存されたアカウントは残ります。"
   ],
   "f48f05b57002e6fb": "Jira エージェントのアカウントを削除できませんでした。",
   "8a0ccef5c300a446": "追加または編集",
@@ -24028,30 +24027,31 @@
   "588f7020995b8816": "先にアカウントを選択して保存してください。",
   "f8c30e268a055011": "先に少なくとも 1 つのプロジェクトを許可してください。",
   "4ddae0069817c12c": "Jira エージェントを設定",
-  "c747abfff638abde": "Jira の Issue への割り当て、ラベル付け、コメントで J4 に作業を任せ、Jira 上で進捗を確認できるようにします。",
+  "4e85d4d2b12c1d97": "Jira の Issue への割り当て、ラベル付け、コメントで D8 Code に作業を任せ、Jira 上で進捗を確認できるようにします。",
   "640d665300757d99": "このアカウントを使用できませんでした。",
   "27630f858120afae": "Jira アカウントを読み込めませんでした。",
   "ca38947cf50eae85": "Jira アカウント",
-  "4558954cea98c333": "このアカウントは J4 専用ですか？",
+  "24e732c670fbf85c": "このアカウントは D8 Code 専用ですか？",
   "c8b0051538df22c3": "このアカウントを使用",
-  "ce58ce2b04ec6353": "J4 は、Issue トラッカーに保存された Jira アカウントのいずれかとして Jira 上で動作します。使用するアカウントを選択してください。",
+  "46ae33d9080b4c3c": "D8 Code は、Issue トラッカーに保存された Jira アカウントのいずれかとして Jira 上で動作します。使用するアカウントを選択してください。",
   "150c22bfad778d10": "API トークンが保存された Jira アカウントがまだありません。",
   "6b7802a27fdff62d": "Issue トラッカーでアカウントを追加",
   "d6dc407d2bbd5075": "はい、専用のボットアカウントです",
   "b64fc7640bd85b1a": "Issue をこのアカウントに割り当てる、@メンションする、ラベル j4、j4:chat、j4:pipeline/名前 を付ける、/j4 で始まるコメントを書くと、作業が始まります。",
   "17b55b0d4c894ba4": "いいえ、人も使っています",
-  "5be0e923d444c7d3": "ラベルと /j4 で始まるコメントだけが作業を開始します。割り当てと @メンションは J4 を意図せずに行われることもあるため、無視されます。",
+  "5be0e923d444c7d3": "ラベルと /j4 で始まるコメントだけが作業を開始します。割り当てと @メンションは D8 Code を意図せずに行われることもあるため、無視されます。",
   "daf5a3df4d6d1001": "先に Issue トラッカーで新しい API トークンを保存してください。",
   "d3ce2f3676cf530b": "Jira からプロジェクトを読み込めませんでした。",
   "ef965d5837c7f8f5": "Jira プロジェクトを検索",
   "89bd755b2b2a9f3c": [["project"], " のルートを削除"],
   "f754d66c56127db3": [["project"], " を許可"],
+  "c6662eff6e8f4106": "D8 Code project",
   "1887646752153533": "Jira ユーザーを検索できませんでした。",
   "da29f5dae732ce6a": "許可されたユーザー",
   "28434824f17accd9": "空の場合: 課題にアクセスできる全員（ポータルの顧客とアプリを除く）",
   "2dc7c1f6a466850b": [["person"], " を削除"],
   "5a5b1fa37e598f5c": "Jira ユーザーを検索",
-  "898deda6f8ca3feb": "作業を開始できる Jira プロジェクトと、その作業を実行する J4 プロジェクトを選択します。パイプラインがない場合、トリガーはチャットを開始します。1 つの Jira プロジェクトをルーティングできるエージェントアカウントは 1 つだけです。",
+  "5056b68273637d50": "作業を開始できる Jira プロジェクトと、その作業を実行する D8 Code プロジェクトを選択します。パイプラインがない場合、トリガーはチャットを開始します。1 つの Jira プロジェクトをルーティングできるエージェントアカウントは 1 つだけです。",
   "692c37ab8c565ffd": "先にアカウントを選択してください。",
   "99a11dd4538e30b6": "プロジェクトを読み込むには、このアカウントの再接続が必要です。",
   "4a45da9223b056f7": "このアカウントには Jira プロジェクトが表示されません。",
@@ -24071,8 +24071,10 @@
   ],
   "fec09a894c47026f": "Jira を待機中…",
   "b909c5bda3ea9ef2": "Webhook の値を読み込めませんでした。",
+  "5db59e2677b857fa": "ポーリングのみに切り替えますか？\nD8 Code が Jira に登録した Webhook を削除します。エージェントは以降、ポーリング時にのみ新しい作業を検出します。",
   "75b0556d6168c74a": "Webhook を登録できませんでした。",
   "3743fc12cdceb47f": "選択を保存できませんでした。",
+  "fb4bdb602ab61543": "Webhook を削除しますか？\nD8 Code が Jira に登録した Webhook を削除します。エージェントはポーリングを続けます。",
   "066f57300923c16b": "Webhook を削除できませんでした。",
   "0a03aee5a90c3c98": "イベント",
   "8170e198fd5cba3a": "JQL フィルター",
@@ -24084,6 +24086,7 @@
   "cfb8ef1d9927741d": "スキップ（ポーリングのみ）",
   "e8adc8937945749a": "Webhook を削除",
   "d3939c3ca29fe017": "Webhook には公開 URL が必要です。上で設定するか、スキップしてください。",
+  "0c4ff87e661edfb8": "Jira で System → WebHooks（Jira 管理者）を開き、次の値で Webhook を作成します。Jira はシークレットで配信に署名する必要があり、署名のない配信は D8 Code が拒否します。お使いの Jira Data Center のバージョンが Webhook に署名できない場合は、「スキップ（ポーリングのみ）」を使用してください。",
   "835e4591d93d2f62": "Jira に Webhook を追加しました",
   "3b7b26650f75f302": "固定名のないトンネルがこの公開 URL を提供します。トンネルを再起動すると変わり、そのたびに Jira の Webhook も新しい URL に更新する必要があります。",
   "55ad40da5d1244c9": "公開 URL が設定されておらず、トンネルも実行されていません。エージェントはポーリングのみを行います。",
@@ -24099,12 +24102,9 @@
     ["project"],
     " のルートを削除しますか？\nこの Jira プロジェクトの Issue からは、ここで作業が開始されなくなります。"
   ],
-  "84ab3ca0a863612c": "ポーリングのみに切り替えますか？\nJ4 が Jira に登録した Webhook を削除します。エージェントは以降、ポーリング時にのみ新しい作業を検出します。",
-  "cb7478a9742c188a": "ポーリングのみに切り替えますか？\nJ4 は Webhook の URL とシークレットを破棄するため、Jira に追加した Webhook は機能しなくなります。Jira でも削除してください。",
-  "4c2c83eb3896d070": "Webhook を削除しますか？\nJ4 が Jira に登録した Webhook を削除します。エージェントはポーリングを続けます。",
+  "cb7478a9742c188a": "ポーリングのみに切り替えますか？\nD8 Code は Webhook の URL とシークレットを破棄するため、Jira に追加した Webhook は機能しなくなります。Jira でも削除してください。",
   "0aebc4c32b5ce5af": "再登録",
   "907d4da673ed9a2a": "ポーリングのみに切り替え",
-  "90d19ff02df0fa41": "Jira で System → WebHooks（Jira 管理者）を開き、次の値で Webhook を作成します。Jira はシークレットで配信に署名する必要があり、署名のない配信は J4 が拒否します。お使いの Jira Data Center のバージョンが Webhook に署名できない場合は、「スキップ（ポーリングのみ）」を使用してください。",
   "e2b2bab52f80383f": "Jira の Webhook を更新しました",
   "880cba2800c61616": "Linear にミラーする",
   "c75072179cc91384": ["ミラー先: ", ["identifier"]],

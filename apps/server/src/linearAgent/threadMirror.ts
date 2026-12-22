@@ -108,9 +108,9 @@ const typedInJ4 = (item: Extract<OrchestrationV2TurnItem, { type: "user_message"
   item.workflowScript !== true &&
   item.idleCompaction === undefined;
 
-/** A message typed in J4, shown in Linear with its source; `thought` clips a long one with a note. */
+/** A message typed in D8 Code, shown in Linear with its source; `thought` clips a long one with a note. */
 const userMessageActivity = (text: string): MappedActivity =>
-  thought(`**From J4 Code:**\n\n${text.trim()}`);
+  thought(`**From D8 Code:**\n\n${text.trim()}`);
 
 function questionBody(item: Extract<OrchestrationV2TurnItem, { type: "user_input_request" }>) {
   return item.questions
@@ -136,7 +136,7 @@ export function computeThreadMirror(
   const runs = [...snapshot.runs].toSorted((a, b) => a.ordinal - b.ordinal);
   const activeRun = runs.some((run) => ACTIVE.has(run.status));
 
-  // Answered in J4 first: its state change must not land after a later ending.
+  // Answered in D8 Code first: its state change must not land after a later ending.
   const answered = new Set<string>();
   for (const pending of snapshot.pending) {
     if (pending.requestId === undefined || pending.threadId !== snapshot.threadId) continue;
@@ -160,7 +160,7 @@ export function computeThreadMirror(
       emit({
         key: `answered:${pending.requestId}`,
         activity: thought(
-          closedByPause ? "Question closed: environment paused" : "Answered in J4 Code",
+          closedByPause ? "Question closed: environment paused" : "Answered in D8 Code",
         ),
         clearPending: pending.requestId,
         state: "working",
@@ -213,12 +213,12 @@ export function computeThreadMirror(
       } else if (run.status === "failed") {
         emit({
           key: `runfail:${run.id}`,
-          activity: errorActivity("The run failed. See the thread in J4 Code for details."),
+          activity: errorActivity("The run failed. See the thread in D8 Code for details."),
         });
       } else if (run.pausedByEnvironment === true) {
         emit({ key: `paused:${run.id}`, activity: thought("Paused: environment paused") });
       } else if (run.status === "interrupted" || run.status === "cancelled") {
-        emit({ key: `stopped:${run.id}`, activity: response("Stopped from J4 Code") });
+        emit({ key: `stopped:${run.id}`, activity: response("Stopped from D8 Code") });
       }
       if (run === newest && ending !== undefined) emit({ key: `end:${run.id}`, state: ending });
     } else if (run.pausedByEnvironment === true) {

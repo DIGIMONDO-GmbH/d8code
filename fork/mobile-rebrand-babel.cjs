@@ -1,13 +1,14 @@
-// Replaces the product name in the mobile app's compiled strings for J4 Code releases. It runs on
+// Replaces the product name in the mobile app's compiled strings for fork releases. It runs on
 // Program exit, after GT's precomputeMessages has hashed every message from its English text, so
 // translation lookups still find their catalog entries.
-const OLD_NAME = "T3 Code";
-const NEW_NAME = "J4 Code";
+const OLD_NAME = /(?:T3|D8) Code/g;
+// rebrand.ts writes the brand's name here.
+const NEW_NAME = "Unbranded";
 
 module.exports = function rebrandProductName() {
-  const swap = (value) => (value.includes(OLD_NAME) ? value.replaceAll(OLD_NAME, NEW_NAME) : value);
+  const swap = (value) => value.replace(OLD_NAME, NEW_NAME);
   return {
-    name: "j4-rebrand-product-name",
+    name: "fork-rebrand-product-name",
     visitor: {
       Program: {
         exit(program) {
@@ -21,7 +22,7 @@ module.exports = function rebrandProductName() {
             },
             TemplateElement(path) {
               const { raw, cooked } = path.node.value;
-              if (raw.includes(OLD_NAME)) {
+              if (raw.search(OLD_NAME) !== -1) {
                 path.node.value = {
                   raw: swap(raw),
                   cooked: cooked == null ? cooked : swap(cooked),

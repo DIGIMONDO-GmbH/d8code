@@ -84,8 +84,8 @@ it.effect("posts a chat's final answer once, truncated, and ends the session don
     assert.strictEqual(finals.length, 1);
     const final = finals[0]!.spec.markdown;
     assert.notInclude(final, "TAIL");
-    assert.include(final, "(truncated, full text in J4 Code)");
-    assert.include(final, "[Open in J4 Code](https://j4.example.com/env-1/thread-1)");
+    assert.include(final, "(truncated, full text in D8 Code)");
+    assert.include(final, "[Open in D8 Code](https://j4.example.com/env-1/thread-1)");
     assert.isAtMost(/a+/u.exec(final)![0].length, FINAL_LIMIT);
     assert.strictEqual((yield* store.getSession("s1"))?.state, "done");
     assert.strictEqual(state.calls.filter((call) => call.name === "api.transition").length, 0);

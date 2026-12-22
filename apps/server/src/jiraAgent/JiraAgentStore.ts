@@ -42,7 +42,7 @@ export interface AgentAccountRow {
   readonly hookToken: string | null;
   /** HMAC secret; null means deliveries are not signed. */
   readonly webhookSecret: string | null;
-  /** Jira's id of the webhook J4 registered. */
+  /** Jira's id of the webhook D8 Code registered. */
   readonly webhookId: string | null;
   readonly webhookRegistered: boolean;
   /** The public URL the webhook was last set up with, to notice a change. */
@@ -57,7 +57,7 @@ export interface AgentAccountRow {
 
 export interface PendingQuestion {
   readonly kind: "approval" | "input" | "gate" | "escalation" | "project" | "pipeline" | "disabled";
-  /** The J4 runtime request, for approvals and agent questions. */
+  /** The D8 Code runtime request, for approvals and agent questions. */
   readonly requestId?: string | undefined;
   readonly threadId?: string | undefined;
   readonly runId?: string | undefined;

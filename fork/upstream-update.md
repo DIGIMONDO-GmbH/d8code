@@ -112,7 +112,7 @@ only commits. `main` stays as it was.
     `package.json`; mobile `SettingsNotificationsRouteScreen.tsx` (says push is unavailable),
     `SettingsScheduledTasksRouteScreen.tsx` (field removed), `useCanShareWithGuest.ts` and
     `state/thread-row-permissions-atom.ts` (guest links hidden), and
-    `widgets/agentActivityWidgetTimeline.ts` (no sign-in prompt). `apps/mobile-nitro` gets the same at release time (see J4 Code Nitro).
+    `widgets/agentActivityWidgetTimeline.ts` (no sign-in prompt). `apps/mobile-nitro` gets the same at release time (see D8 Code Nitro).
   - New fork code (keep): `apps/server/src/publicAccess/` (service, tunnel helpers),
     `cli/publicAccess.ts` (`t3 environment public-url` and `tunnel`, `t3 pair --local`),
     `packages/contracts/src/publicAccess.ts`, `packages/shared/src/publicUrl.ts`,
@@ -222,17 +222,21 @@ only commits. `main` stays as it was.
     search target, wizard host, indicators), each with the Jira component next to the Linear one.
   - i18n catalogs: as for the Linear agent.
 
-- **J4 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
-- **J4 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
-  at release time only, with patterns that fail when upstream moves what they match. After the
+- **D8 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
+- **D8 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
+  for builds by hand (releases don't build it), with patterns that fail when upstream moves what they match. After the
   merge, run `node fork/rebrand.ts source` in a throwaway worktree (never in the checkout you
   commit) and update every pattern that fails. If upstream adds a new T3 Connect entry point
   (sign-in, account, relay, notifications through the relay, guest links, a relay-only task
   setting) or a new place that names the
   `t3nitro` scheme, `com.t3tools.nitrotrial` or the app group, strip or rename it there and say so in
-  the report. A fork feature added to `apps/mobile` must also exist in `apps/mobile-nitro`.
+  the report. Fork features don't need to land in `apps/mobile-nitro`: keep the ones already there, but
+  don't port new ones. `AGENTS.md` and `docs/internals/18_client-parity.md` each say so in one
+  fork-only passage; keep both.
 - **HTML full screen.** A chat link to an `.html` file opens in the HTML render's full screen dialog,
-  and the render's "Open full screen" button stays visible on long pages. Web and mobile.
+  and the render's "Open full screen" button stays visible on long pages. Web and mobile. A render
+  that paints its own background fills the full screen viewer like its file does
+  (`packages/shared/src/htmlRender/fullscreenLayout.js`), so the viewers add no padding of their own.
 - **README.** The root `README.md` is the fork's own, because upstream's
   [TRADEMARK.md](../TRADEMARK.md) forbids presenting a fork under the T3 Code name, logo or download
   links. On a conflict keep the fork's file whole. Take nothing from upstream's version, except to
@@ -243,7 +247,7 @@ only commits. `main` stays as it was.
   in `packages/contracts/src/voiceUpdates.ts`, failure texts in `packages/shared/src/voiceUpdatesText.ts`
   (the server writes them, clients parse them back), the client side in
   `packages/client-runtime/src/voiceUpdates/`, and `apps/{web,mobile}/src/voice/`. The feature skips
-  `apps/mobile-nitro` on purpose, so the rule above has this one exception. Claude's own Agent-tool
+  `apps/mobile-nitro`. Claude's own Agent-tool
   subagents reach MCP under the parent thread and can speak; only `delegate_task` children are refused.
   On a conflict keep both sides; the fork lines are small and self-contained:
   - **Turn item `voice_consent_request`:** `orchestrationV2.ts` (item, status, record command),

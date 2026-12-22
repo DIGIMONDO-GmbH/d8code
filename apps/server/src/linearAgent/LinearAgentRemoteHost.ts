@@ -344,7 +344,7 @@ const make = Effect.gen(function* () {
       respondApproval: Effect.fn("LinearAgentRemoteHost.respondApproval")(function* () {
         const label = (yield* labelOf(id)) ?? id;
         return yield* new IssueAgentHostError({
-          message: `${label} runs this chat, and a permission request can only be approved in J4 Code there.`,
+          message: `${label} runs this chat, and a permission request can only be approved in D8 Code there.`,
         });
       }),
       respondInput: Effect.fn("LinearAgentRemoteHost.respondInput")(function* (input) {

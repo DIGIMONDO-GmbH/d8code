@@ -24574,14 +24574,14 @@
   "cdd6b5a6b7106bce": "From issue tracker binding",
   "e13121c85b52f04a": "Unknown project",
   "e5e12e49b3757c24": "Linear agent",
-  "c20c6a3e66ee26e9": "Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the issue.",
+  "f5efd5654bd5ce5d": "Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in the issue.",
   "2a3dab505c1cd970": "Linear agent enabled",
   "ba654f1f6a637e4d": "Public URL",
   "becbf56243478f2f": "Save the app's client ID and secrets first.",
   "0f1322e08ff7a022": "Install the app in a workspace first.",
   "77f7242a67d02268": "Allow at least one team first.",
   "830f5c6fa494a8a2": "Set up the Linear agent",
-  "cc4217184335904b": "Let people mention or assign J4 in Linear and watch it work there.",
+  "b2f1e1b4c8af3f88": "Let people mention or assign D8 Code in Linear and watch it work there.",
   "8d7a2877c3100bf7": "This connection can't change settings, so the setup is read-only.",
   "33a2b84d08be3775": "Could not save the app.",
   "f2b0930d0a0ba74f": "Application name",
@@ -24607,13 +24607,12 @@
   "f08345b98fd4b90d": "Could not load the teams from Linear.",
   "7db50cc801cf392a": "Could not save the route.",
   "6af1c7df16b379cd": ["Allow ", ["team"]],
-  "d520f4c47200f792": "J4 project",
   "f386aa9779a47857": "Default pipeline",
   "7109fb22bb25a604": "None, start a chat",
   "9054f2807c272f50": "Server default",
   "c1d5597472baf2e7": "Allowed Linear user ids",
   "22cc5199841c2a16": "Empty: everyone on the team",
-  "172979fafd2c30a6": "Choose which Linear teams may start work, and which J4 project it runs in. Without a pipeline, a mention starts a chat.",
+  "8c36b3366358431f": "Choose which Linear teams may start work, and which D8 Code project it runs in. Without a pipeline, a mention starts a chat.",
   "5c54a8818269caaa": "Install the app in a workspace first.",
   "39279913e06463a0": "Linear removed access",
   "83127923b9246d86": "From issue tracker binding",
@@ -24636,10 +24635,10 @@
   "e7b5344534d47730": "Linear may have disabled the webhook. Re-enable it in the app's settings in Linear.",
   "ebb50771585d17b6": ["Copy ", ["name"]],
   "35a14232f7984d39": "Could not start the install.",
-  "f59c537bdd1889e8": [
+  "83ad5fc9ad118a90": [
     "Disconnect ",
     ["workspace"],
-    "?\nThis revokes J4's access to the workspace, ends its active Linear sessions and deletes its team routes."
+    "?\nThis revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes."
   ],
   "d27d57c4091296cc": "Could not disconnect the workspace.",
   "d0af690fb0910d26": "Revoked: reconnect",
@@ -24650,12 +24649,21 @@
   "3c8b0cbdacf1cb70": "No public URL is set and no tunnel is running.",
   "ebd6b71d8c252f84": "I updated the Linear app",
   "143d060b363f1047": "Check the public URL in step 1 to get the webhook URL.",
+  "083a26481e2aaefb": [
+    "Turn on Webhooks and tick these events. Leave Public and Client credentials off. Linear has no field for scopes: D8 Code requests ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " when you install."
+  ],
   "2c0a752f6ec22046": "The tunnel is starting. The Linear agent receives events again once it is up.",
   "439d08ade802061e": [
     ["reason"],
     " Linear cannot reach this host. Fix the tunnel in Settings → Sharing & access on desktop or web."
   ],
   "27cc568d321f904e": "This host has no public URL, so Linear cannot reach it. Set it in Settings → Sharing & access on desktop or web.",
+  "68a4eb468645bac8": "The public URL changed. Update the webhook URL and redirect URIs in your Linear OAuth app; D8 Code on desktop or web shows the new ones.",
   "50163bb2bfe8a7fb": [
     "Linear app set up for",
     " ",
@@ -24689,19 +24697,10 @@
     },
     ", update the Linear app."
   ],
-  "9490880e381f1b95": "The public URL changed. Update the webhook URL and redirect URIs in your Linear OAuth app; J4 Code on desktop or web shows the new ones.",
   "f8b057cfdb5b61c1": "Redirect URIs",
   "e433700aa49ee828": "App events",
   "8be288c1ec251134": "Authorization events",
   "5048205e65c0e511": "Create an OAuth application in Linear with the values below. Developer name, Developer URL and Description can be anything. Linear shows the webhook signing secret on the form, and the client ID and client secret after you click Create. Paste all three here.",
-  "7473a4ec267e11ea": [
-    "Turn on Webhooks and tick these events. Leave Public and Client credentials off. Linear has no field for scopes: J4 Code requests ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " when you install."
-  ],
   "e12eb863d7d52549": [
     "The Linear app still points at ",
     {
@@ -24762,14 +24761,14 @@
     " Jira cannot reach this host. Fix the tunnel in Settings → Sharing & access on desktop or web."
   ],
   "281e5f5fb215e00b": "This host has no public URL, so Jira cannot send webhooks. The agent still polls. Set it in Settings → Sharing & access on desktop or web.",
-  "8ef1a2fe8d902d0e": "The public URL changed. Update the webhook URL in Jira; J4 Code on desktop or web shows the new one.",
+  "b4077c1bcb8516f4": "The public URL changed. Update the webhook URL in Jira; D8 Code on desktop or web shows the new one.",
   "e1f90da55e713712": "Set up Jira agent",
   "7324cd1ad3e8101a": ["Open ", ["issue"], " in Jira. ", ["state"]],
   "0cb21bae2cedfa5f": "Open in Jira",
-  "8be39702f8df4dcb": [
+  "c6d1e995145d9c3c": [
     "Remove ",
     ["account"],
-    " as a Jira agent?\nThis ends its active Jira sessions with a stop comment, deletes its project routes and unregisters a webhook J4 created. The saved account under Issue trackers stays."
+    " as a Jira agent?\nThis ends its active Jira sessions with a stop comment, deletes its project routes and unregisters a webhook D8 Code created. The saved account under Issue trackers stays."
   ],
   "f48f05b57002e6fb": "Could not remove the Jira agent account.",
   "8a0ccef5c300a446": "Add or edit",
@@ -24784,13 +24783,13 @@
   "588f7020995b8816": "Choose and save an account first.",
   "f8c30e268a055011": "Allow at least one project first.",
   "4ddae0069817c12c": "Set up the Jira agent",
-  "c747abfff638abde": "Let people assign, label or comment on Jira issues to hand work to J4 and watch it there.",
+  "4e85d4d2b12c1d97": "Let people assign, label or comment on Jira issues to hand work to D8 Code and watch it there.",
   "640d665300757d99": "Could not use this account.",
   "27630f858120afae": "Could not load the Jira accounts.",
   "ca38947cf50eae85": "Jira account",
-  "4558954cea98c333": "Is this account only used by J4?",
+  "24e732c670fbf85c": "Is this account only used by D8 Code?",
   "c8b0051538df22c3": "Use this account",
-  "ce58ce2b04ec6353": "J4 acts in Jira as one of the Jira accounts saved under Issue trackers. Pick the account it should use.",
+  "46ae33d9080b4c3c": "D8 Code acts in Jira as one of the Jira accounts saved under Issue trackers. Pick the account it should use.",
   "150c22bfad778d10": "No Jira account with a saved API token yet.",
   "6b7802a27fdff62d": "Add an account in Issue trackers",
   "d6dc407d2bbd5075": "Yes, a dedicated bot account",
@@ -24802,12 +24801,13 @@
   "ef965d5837c7f8f5": "Find a Jira project",
   "89bd755b2b2a9f3c": ["Delete the route for ", ["project"]],
   "f754d66c56127db3": ["Allow ", ["project"]],
+  "c6662eff6e8f4106": "D8 Code project",
   "1887646752153533": "Could not search Jira users.",
   "da29f5dae732ce6a": "Allowed people",
   "28434824f17accd9": "Empty: anyone with access to the issue, except portal customers and apps",
   "2dc7c1f6a466850b": ["Remove ", ["person"]],
   "5a5b1fa37e598f5c": "Search Jira users",
-  "898deda6f8ca3feb": "Choose which Jira projects may start work, and which J4 project it runs in. Without a pipeline, a trigger starts a chat. A Jira project can be routed by one agent account only.",
+  "5056b68273637d50": "Choose which Jira projects may start work, and which D8 Code project it runs in. Without a pipeline, a trigger starts a chat. A Jira project can be routed by one agent account only.",
   "692c37ab8c565ffd": "Choose an account first.",
   "99a11dd4538e30b6": "This account needs to reconnect before its projects can be loaded.",
   "4a45da9223b056f7": "This account sees no Jira projects.",
@@ -24827,8 +24827,10 @@
   ],
   "fec09a894c47026f": "Waiting for Jira…",
   "b909c5bda3ea9ef2": "Could not load the webhook values.",
+  "5db59e2677b857fa": "Switch to polling only?\nThis deletes the webhook D8 Code registered in Jira. The agent then sees new work only when it polls.",
   "75b0556d6168c74a": "Could not register the webhook.",
   "3743fc12cdceb47f": "Could not save the choice.",
+  "fb4bdb602ab61543": "Remove the webhook?\nThis deletes the webhook D8 Code registered in Jira. The agent keeps polling.",
   "066f57300923c16b": "Could not remove the webhook.",
   "0a03aee5a90c3c98": "Events",
   "8170e198fd5cba3a": "JQL filter",
@@ -24840,6 +24842,7 @@
   "cfb8ef1d9927741d": "Skip, polling only",
   "e8adc8937945749a": "Remove webhook",
   "d3939c3ca29fe017": "A webhook needs a public URL. Set one above, or skip.",
+  "0c4ff87e661edfb8": "In Jira, open System → WebHooks (Jira administrator) and create a webhook with these values. Jira must sign deliveries with the secret; D8 Code rejects unsigned ones. If your Jira Data Center version cannot sign webhooks, use Skip, polling only.",
   "835e4591d93d2f62": "I added the webhook in Jira",
   "3b7b26650f75f302": "A tunnel without a fixed name provides this public URL. It changes when the tunnel restarts, and the Jira webhook then needs the new one.",
   "55ad40da5d1244c9": "No public URL is set and no tunnel is running. The agent will only poll.",
@@ -24856,12 +24859,9 @@
     ["project"],
     "?\nIssues in this Jira project no longer start work here."
   ],
-  "84ab3ca0a863612c": "Switch to polling only?\nThis deletes the webhook J4 registered in Jira. The agent then sees new work only when it polls.",
   "cb7478a9742c188a": "Switch to polling only?\nJ4 forgets the webhook's URL and secret, so the webhook added in Jira stops working. Delete it in Jira as well.",
-  "4c2c83eb3896d070": "Remove the webhook?\nThis deletes the webhook J4 registered in Jira. The agent keeps polling.",
   "0aebc4c32b5ce5af": "Register again",
   "907d4da673ed9a2a": "Switch to polling only",
-  "90d19ff02df0fa41": "In Jira, open System → WebHooks (Jira administrator) and create a webhook with these values. Jira must sign deliveries with the secret; J4 rejects unsigned ones. If your Jira Data Center version cannot sign webhooks, use Skip, polling only.",
   "e2b2bab52f80383f": "I updated the webhook in Jira",
   "880cba2800c61616": "Mirror to Linear",
   "c75072179cc91384": ["Mirrored to ", ["identifier"]],

@@ -36,7 +36,7 @@ const base = {
   appUrl: "https://j4.example.com",
   publicUrlChanged: false,
   publicUrlCheck: null,
-  appName: "J4 Code",
+  appName: "D8 Code",
   clientId: "client-id",
   clientSecretHint: "••••1234",
   webhookSecretHint: "••••abcd",

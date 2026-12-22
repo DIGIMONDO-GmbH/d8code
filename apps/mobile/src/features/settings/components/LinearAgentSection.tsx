@@ -112,7 +112,7 @@ function LinearAgentBlock(props: {
   const confirmDisconnect = (organizationId: string, organizationName: string) =>
     Dialog.confirm({
       title: gt`Disconnect ${{ workspace: organizationName }}?`,
-      message: gt`This revokes J4's access to the workspace, ends its active Linear sessions and deletes its team routes.`,
+      message: gt`This revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes.`,
       confirmText: gt`Disconnect workspace`,
       destructive: true,
       onConfirm: () => {
@@ -138,7 +138,7 @@ function LinearAgentBlock(props: {
   const footer = [
     blocked
       ? linearAgentBlockedText(status, messages)
-      : gt`Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the issue.`,
+      : gt`Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in the issue.`,
     status.state === "setup-needed" ? gt`Finish setup on desktop or with t3 linear setup.` : null,
     blocked ? null : linearAgentPublicUrlWarning(status, publicAccess, messages),
     failure,
@@ -258,7 +258,7 @@ function WorkspaceRoutes(props: {
       ? gt`Loading teams…`
       : teams.kind === "failed"
         ? teams.message || gt`Could not load the teams from Linear.`
-        : gt`Choose which Linear teams may start work, and which J4 project it runs in. Without a pipeline, a mention starts a chat.`;
+        : gt`Choose which Linear teams may start work, and which D8 Code project it runs in. Without a pipeline, a mention starts a chat.`;
   return (
     <>
       <SettingsSection
@@ -414,7 +414,7 @@ function TeamRoute(props: {
         <>
           <SelectRow
             borderTop
-            label={gt`J4 project`}
+            label={gt`D8 Code project`}
             value={
               current.projectId === null
                 ? gt`From issue tracker binding`

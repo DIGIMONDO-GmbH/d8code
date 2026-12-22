@@ -83,7 +83,7 @@ function JiraAgentBlock(props: {
       title: m(msg`Remove ${{ account: account.displayName }}?`),
       message: m(
         msg(
-          "This ends its active Jira sessions, deletes its project routes and removes a webhook J4 created. The saved account under Issue trackers stays.",
+          "This ends its active Jira sessions, deletes its project routes and removes a webhook D8 Code created. The saved account under Issue trackers stays.",
         ),
       ),
       confirmTitle: m(msg("Remove agent account")),
@@ -115,7 +115,7 @@ function JiraAgentBlock(props: {
       ? jiraAgentBlockedText(status, m)
       : m(
           msg(
-            "Assign J4 in Jira, add the j4 label or comment /j4 to start a chat or pipeline here and follow it in the issue.",
+            "Assign D8 Code in Jira, add the j4 label or comment /j4 to start a chat or pipeline here and follow it in the issue.",
           ),
         ),
     status.state === "setup-needed"
@@ -211,7 +211,7 @@ function AccountRoutes(props: {
           "\n" +
           m(
             msg(
-              "Choose which J4 project each Jira project runs in. Without a pipeline, a start comment or label starts a chat. Add projects on web, desktop or with t3 jira setup.",
+              "Choose which D8 Code project each Jira project runs in. Without a pipeline, a start comment or label starts a chat. Add projects on web, desktop or with t3 jira setup.",
             ),
           )}
       </Note>
@@ -284,7 +284,7 @@ function ProjectRoute(props: {
   ];
   const pickProject = () =>
     void chooseOption(
-      m(msg("J4 project")),
+      m(msg("D8 Code project")),
       projectOptions.map((option) => ({
         title: option.title,
         selected: option.id === current.projectId,
@@ -351,7 +351,7 @@ function ProjectRoute(props: {
       {current.enabled ? (
         <>
           <GroupedRow
-            title={m(msg("J4 project"))}
+            title={m(msg("D8 Code project"))}
             detail={
               current.projectId === null
                 ? m(msg("From issue tracker binding"))

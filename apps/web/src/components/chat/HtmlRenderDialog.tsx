@@ -117,7 +117,7 @@ export function HtmlRenderDialog(props: {
   };
   const [contentHeight, setContentHeight] = useState<number>();
   // Zoom divides the page's layout width, so the page reflows to fill the card
-  // at every level, and the frame is as tall as the page so only the card scrolls.
+  // at every level. A render's frame is as tall as its page, up to the dialog's height.
   const height =
     htmlRender === undefined
       ? boxHeight === undefined
@@ -144,10 +144,10 @@ export function HtmlRenderDialog(props: {
           </div>
         </div>
       ) : (
-        // Keep the measured width fixed when a page reflows just enough to toggle the scrollbar.
-        <div className="max-h-[min(86vh,calc(100vh-160px))] scrollbar-gutter-stable overflow-y-auto overscroll-contain rounded-lg bg-background p-4 shadow-2xl ring-1 ring-border/70">
+        // The page scrolls inside its frame and brings its own gutter, as a linked HTML file does.
+        <div className="overflow-hidden rounded-lg bg-background shadow-2xl ring-1 ring-border/70">
           <div ref={measureBox}>
-            <div style={{ zoom, height }}>
+            <div style={{ zoom, height, maxHeight: `calc(min(86vh, 100vh - 160px) / ${zoom})` }}>
               <HtmlRenderDocument
                 frameRef={previewRef}
                 src={props.src}

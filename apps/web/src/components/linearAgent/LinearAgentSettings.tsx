@@ -164,8 +164,8 @@ function LinearAgentBlock({
       ) : (
         <p className="text-xs text-muted-foreground">
           <T>
-            Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the
-            issue.
+            Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in
+            the issue.
           </T>
         </p>
       )}

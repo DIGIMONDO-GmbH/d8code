@@ -670,12 +670,12 @@ const routeStep = Effect.fn("cli.linear.routeStep")(function* (
       (route) => route.organizationId === install.organizationId && route.teamId === team.id,
     );
     const enabled = yield* askYesNo(
-      `Let J4 work on ${team.key} (${team.name})?`,
+      `Let D8 Code work on ${team.key} (${team.name})?`,
       existing?.enabled ?? false,
     );
     if (!enabled && existing === undefined) continue;
     const projectId = enabled
-      ? yield* askChoice("J4 project", [
+      ? yield* askChoice("D8 Code project", [
           { title: "From issue tracker binding", value: null },
           ...projects.map((p) => ({ title: p.title, value: p.id })),
         ])

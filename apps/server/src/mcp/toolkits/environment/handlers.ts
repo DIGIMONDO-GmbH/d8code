@@ -371,7 +371,7 @@ export const layer = McpToolAccess.toLayer(EnvironmentToolkit, {
     // A server from before the pause drops the field and answers without it.
     ({ paused }, _environmentId, result) =>
       paused !== undefined && result.paused === undefined
-        ? invalid("That environment's J4 Code is too old to pause. Update it first.")
+        ? invalid("That environment's D8 Code is too old to pause. Update it first.")
         : Effect.succeed(result),
   ),
   t3_mcp_servers_read: McpToolAccess.reads(({ projectId }) =>

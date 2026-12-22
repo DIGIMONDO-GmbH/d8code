@@ -1,5 +1,5 @@
 /**
- * Turns the events read from a Jira issue into J4 work: start, answer, steer, stop. Each person's
+ * Turns the events read from a Jira issue into D8 Code work: start, answer, steer, stop. Each person's
  * change is checked in order: managed policy, master switch, a route for the project, allowed people.
  * A project no route of this account names is another account's or nobody's: it is ignored quietly.
  */
@@ -36,10 +36,10 @@ import { errorSpec, infoSpec, questionSpec, stoppedSpec } from "./mirrorPlan.ts"
 import { patchTestProgress } from "./testProgress.ts";
 
 const REFUSED_ROUTE = (project: string) =>
-  `J4 Code isn't enabled for the project ${project}. Ask a J4 Code admin to allow it.`;
+  `D8 Code isn't enabled for the project ${project}. Ask a D8 Code admin to allow it.`;
 const REFUSED_PERSON =
-  "You are not on the list of people who may start J4 Code work in this project.";
-const REFUSED_SWITCH = "The J4 Code Jira agent is switched off. Ask a J4 Code admin to turn it on.";
+  "You are not on the list of people who may start D8 Code work in this project.";
+const REFUSED_SWITCH = "The D8 Code Jira agent is switched off. Ask a D8 Code admin to turn it on.";
 const CHAT_INSTEAD = { label: "Chat instead", value: "chat" } as const;
 const MAX_SELECT_OPTIONS = 10;
 const MAX_PROJECT_OPTIONS = 5;
@@ -344,7 +344,7 @@ const make = Effect.gen(function* () {
     if (projects.length === 0) {
       yield* fail(
         session,
-        `I couldn't tell which J4 Code project ${session.issueKey} belongs to. Pick a J4 Code project for ${session.projectKey} in the Jira agent settings, then ask me again.`,
+        `I couldn't tell which D8 Code project ${session.issueKey} belongs to. Pick a D8 Code project for ${session.projectKey} in the Jira agent settings, then ask me again.`,
       );
       return null;
     }

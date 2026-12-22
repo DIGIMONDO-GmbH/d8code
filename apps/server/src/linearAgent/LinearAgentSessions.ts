@@ -1,5 +1,5 @@
 /**
- * Turns Linear agent webhook events into J4 work: a session starts a chat or a pipeline,
+ * Turns Linear agent webhook events into D8 Code work: a session starts a chat or a pipeline,
  * replies answer what the session waits on, and a stop signal stops the work. Everything it
  * learns about the work later (progress, answers, results) is the mirror's job.
  */
@@ -41,8 +41,8 @@ import {
 import { patchTestProgress, readTestProgress } from "./testProgress.ts";
 import type { LinearWebhookPayload } from "./webhookEvent.ts";
 
-const DISABLED_TEXT = "J4 Code isn't enabled for this team. Ask a J4 Code admin to allow it.";
-const ENDED_TEXT = "This session has ended in J4 Code. Mention me again to start new work.";
+const DISABLED_TEXT = "D8 Code isn't enabled for this team. Ask a D8 Code admin to allow it.";
+const ENDED_TEXT = "This session has ended in D8 Code. Mention me again to start new work.";
 const CHAT_INSTEAD = { label: "Chat instead", value: "chat" } as const;
 const MAX_SELECT_OPTIONS = 10;
 const MAX_PROJECT_OPTIONS = 5;
@@ -63,7 +63,7 @@ export class LinearAgentSessions extends Context.Service<
     /** Moves on whenever work starts, so the mirror knows a new thread is worth watching. */
     readonly revision: Effect.Effect<number>;
     /**
-     * Makes a session that J4 created for an existing thread: the row, the opening thought, the
+     * Makes a session that D8 Code created for an existing thread: the row, the opening thought, the
      * link marker and the issue update. Safe to run twice for one session, whichever of the
      * `createSessionOnIssue` answer and the `created` webhook comes first. Null when the session
      * id already belongs to other work.
@@ -290,7 +290,7 @@ const make = Effect.gen(function* () {
     if (ordered.length === 0) {
       yield* fail(
         session,
-        `I couldn't tell which J4 Code project ${issue.identifier} belongs to. Bind the ${issue.team.key} team to a project in the J4 Code Linear agent settings, then mention me again.`,
+        `I couldn't tell which D8 Code project ${issue.identifier} belongs to. Bind the ${issue.team.key} team to a project in the D8 Code Linear agent settings, then mention me again.`,
       );
       return null;
     }
@@ -438,7 +438,7 @@ const make = Effect.gen(function* () {
     yield* outbox.activity(
       session.sessionId,
       thought(
-        `Running on the main J4 Code machine because ${machine.label} could not start it.`,
+        `Running on the main D8 Code machine because ${machine.label} could not start it.`,
         true,
       ),
     );
@@ -574,7 +574,7 @@ const make = Effect.gen(function* () {
         : ({ _tag: "Success" } as const);
     if (linked._tag === "Success") yield* store.markMirrored(session.sessionId, "linked");
     else yield* Effect.logWarning("Could not link the thread to its Linear issue", linked.failure);
-    // "Open in J4 Code" is the mirror's: it follows the public address while the session runs.
+    // "Open in D8 Code" is the mirror's: it follows the public address while the session runs.
     yield* markStarted(session, issue, context);
   });
 
@@ -626,7 +626,7 @@ const make = Effect.gen(function* () {
     if (session === null || session.threadId !== intent.threadId) return null;
     yield* outbox.activity(
       session.sessionId,
-      thought(`Mirroring the J4 Code thread on ${intent.issueIdentifier}…`),
+      thought(`Mirroring the D8 Code thread on ${intent.issueIdentifier}…`),
       OPENING_KEY,
     );
     if (session.state === "done") {
@@ -666,10 +666,10 @@ const make = Effect.gen(function* () {
     const organizationId = payload.organizationId;
     const issue = linear?.issue;
     if (!linear || !organizationId || !issue) return;
-    // A session J4 made for an existing thread: the thread is the work, nothing is launched, and
+    // A session D8 Code made for an existing thread: the thread is the work, nothing is launched, and
     // whichever of this webhook and the creating call ran first has already made the row.
     if ((yield* store.getSession(linear.id))?.origin === "attached") return;
-    // Only a session without a comment can be the one J4 is creating: a mention made meanwhile
+    // Only a session without a comment can be the one D8 Code is creating: a mention made meanwhile
     // on the same issue is launched as usual.
     const intent =
       prompter === undefined && (linear.comment?.body ?? "").trim() === ""
@@ -862,7 +862,7 @@ const make = Effect.gen(function* () {
       }
     } else if (session.environmentId !== null) {
       const label = (yield* remote.label(session.environmentId)) ?? session.environmentId;
-      summary = `${label} may have started the chat before its answer was lost; check J4 Code there.`;
+      summary = `${label} may have started the chat before its answer was lost; check D8 Code there.`;
     }
     yield* outbox.activity(
       session.sessionId,

@@ -1,6 +1,7 @@
 import {
   FILE_PREVIEW_SCROLL_SCRIPT,
   HTML_RENDER_ESCAPE_SCRIPT,
+  type HtmlRenderReference,
   injectHtmlRenderBootstrap,
   readFilePreviewScroll,
 } from "@t3tools/shared/htmlRender";
@@ -84,6 +85,43 @@ describe("HtmlRenderDocument", () => {
 
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  });
+
+  it("lays out a page with its own background full screen as its linked file does", async () => {
+    const html = `<!doctype html><html><head><style>
+      body { margin: 0; background: #f6f7f8; }
+      h1 { margin: 0; font-size: 1.7rem; }
+      p { height: 3000px; }
+    </style></head><body><h1>Guide</h1><p>Walkthrough</p><script>
+      addEventListener("load", () => setTimeout(() => {
+        const { x, y, width, height } = document.querySelector("h1").getBoundingClientRect();
+        parent.postMessage({ layout: { x, y, width, height, viewport: innerHeight } }, "*");
+      }, 100));
+    </script></body></html>`;
+    const layoutOf = async (document: string, htmlRender?: HtmlRenderReference) => {
+      const src = URL.createObjectURL(new Blob([document], { type: "text/html" }));
+      using _url = { [Symbol.dispose]: () => URL.revokeObjectURL(src) };
+      const layout = new Promise<unknown>((resolve) => {
+        const onMessage = (event: MessageEvent) => {
+          if (event.data?.layout === undefined) return;
+          window.removeEventListener("message", onMessage);
+          resolve(event.data.layout);
+        };
+        window.addEventListener("message", onMessage);
+      });
+      await using _screen = await render(
+        <HtmlRenderDialog src={src} title="Guide" htmlRender={htmlRender} onClose={vi.fn()} />,
+      );
+      return await layout;
+    };
+
+    const inline = await layoutOf(injectHtmlRenderBootstrap(html) + HTML_RENDER_ESCAPE_SCRIPT, {
+      attachmentId: "guide",
+      title: "Guide",
+      height: 2000,
+    });
+    expect(inline).toMatchObject({ x: 0, y: 0 });
+    expect(inline).toEqual(await layoutOf(html));
   });
 
   it("reports a fractional page height rounded up and ignores messages from other windows", async () => {

@@ -1,6 +1,6 @@
 /**
  * Wire contracts for the Linear agent: a Linear OAuth app installed per workspace, whose
- * sessions run J4 chats and pipelines. Fork file; see `docs/user/linear-agent.md`.
+ * sessions run D8 Code chats and pipelines. Fork file; see `docs/user/linear-agent.md`.
  *
  * @module linearAgent
  */
@@ -77,7 +77,7 @@ export const LinearAgentTeamRoute = Schema.Struct({
   /** Linear took the app's access to this team away; the route is disabled. */
   accessRemoved: Schema.Boolean,
   /**
-   * Linking a J4 thread to an issue of this team starts an agent session there that mirrors the
+   * Linking a D8 Code thread to an issue of this team starts an agent session there that mirrors the
    * thread. On unless switched off; a host that predates it reads it as on.
    */
   mirrorLinkedThreads: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
@@ -85,7 +85,7 @@ export const LinearAgentTeamRoute = Schema.Struct({
 export type LinearAgentTeamRoute = typeof LinearAgentTeamRoute.Type;
 
 /**
- * The pipeline sessions on issues of one Linear project (not a J4 project) start by default. A
+ * The pipeline sessions on issues of one Linear project (not a D8 Code project) start by default. A
  * label or a command in the mention still wins; see `chooseMode`.
  */
 export const LinearAgentProjectDefault = Schema.Struct({

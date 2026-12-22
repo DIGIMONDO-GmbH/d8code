@@ -113,7 +113,7 @@ function JiraAgentBlock(props: {
   const confirmRemove = (account: JiraAgentAccount) =>
     Dialog.confirm({
       title: gt`Remove ${{ account: account.displayName }}?`,
-      message: gt`This ends its active Jira sessions, deletes its project routes and removes a webhook J4 created. The saved account under Issue trackers stays.`,
+      message: gt`This ends its active Jira sessions, deletes its project routes and removes a webhook D8 Code created. The saved account under Issue trackers stays.`,
       confirmText: gt`Remove agent account`,
       destructive: true,
       onConfirm: () => {
@@ -141,7 +141,7 @@ function JiraAgentBlock(props: {
   const footer = [
     blocked
       ? jiraAgentBlockedText(status, messages)
-      : gt`Assign J4 in Jira, add the j4 label or comment /j4 to start a chat or pipeline here and follow it in the issue.`,
+      : gt`Assign D8 Code in Jira, add the j4 label or comment /j4 to start a chat or pipeline here and follow it in the issue.`,
     status.state === "setup-needed" ? gt`Finish setup on desktop or with t3 jira setup.` : null,
     status.state === "needs-reconnect"
       ? gt`Jira rejected an account's token. Save a fresh token under Issue trackers, then reconnect on web, desktop or with t3 jira setup.`
@@ -229,7 +229,7 @@ function AccountRoutes(props: {
     <>
       <SettingsSection
         title={gt`Projects · ${{ account: jiraAgentAccountSummary(account) }}`}
-        footer={gt`Choose which J4 project each Jira project runs in. Without a pipeline, a start comment or label starts a chat. Add projects on web, desktop or with t3 jira setup.`}
+        footer={gt`Choose which D8 Code project each Jira project runs in. Without a pipeline, a start comment or label starts a chat. Add projects on web, desktop or with t3 jira setup.`}
       >
         {null}
       </SettingsSection>
@@ -355,7 +355,7 @@ function ProjectRoute(props: {
         <>
           <SelectRow
             borderTop
-            label={gt`J4 project`}
+            label={gt`D8 Code project`}
             value={
               current.projectId === null
                 ? gt`From issue tracker binding`

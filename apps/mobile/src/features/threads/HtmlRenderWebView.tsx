@@ -2,6 +2,7 @@ import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { useNavigation } from "@react-navigation/native";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
 import {
+  HTML_RENDER_NATIVE_FULLSCREEN_SCRIPT,
   HTML_RENDER_NATIVE_OPEN_IMAGE_SCRIPT,
   htmlRenderFileName,
   htmlRenderFrameHeight,
@@ -34,7 +35,6 @@ import { webViewDecelerationRate } from "../../lib/webViewDecelerationRate";
 
 const ROW_BOTTOM_MARGIN = 8;
 const ACTION_ROW_HEIGHT = 32;
-const FULL_SCREEN_GUTTER = 16;
 const EXPAND_BUTTON_SIZE = 28;
 const STICKY_BUTTON_GAP = 8;
 
@@ -152,7 +152,6 @@ export function HtmlRenderWebView(props: {
           ? { flex: 1 }
           : {
               flex: 1,
-              paddingHorizontal: FULL_SCREEN_GUTTER,
               backgroundColor: theme.variables["--background"],
             }
       }
@@ -194,7 +193,7 @@ export function HtmlRenderWebView(props: {
         injectedJavaScript={
           props.nested
             ? OVERFLOW_SCRIPT + HTML_RENDER_NATIVE_OPEN_IMAGE_SCRIPT
-            : HTML_RENDER_NATIVE_OPEN_IMAGE_SCRIPT
+            : HTML_RENDER_NATIVE_FULLSCREEN_SCRIPT + HTML_RENDER_NATIVE_OPEN_IMAGE_SCRIPT
         }
         onMessage={(event: WebViewMessageEvent) => {
           const message = parseMessage(event.nativeEvent.data);

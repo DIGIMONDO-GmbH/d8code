@@ -1,5 +1,5 @@
 /**
- * Mirrors J4 thread and pipeline state to the Jira issues of the sessions that started them. Domain
+ * Mirrors D8 Code thread and pipeline state to the Jira issues of the sessions that started them. Domain
  * events and run changes mark a session dirty, a one-second tick reconciles the dirty ones, and a
  * 30 second sweep (and a pass at startup) catches whatever an event missed. What a pass owes is
  * decided by `mirrorPlan`; every comment carries a mirror key, so a restart writes nothing twice.
@@ -206,13 +206,13 @@ const make = Effect.gen(function* () {
     if (fresh.length > 0) yield* patchMeta(sessionId, { prUrls: [...have, ...fresh] });
   });
 
-  /** Unlinking the issue in J4 ends the session: one last comment, then no more mirroring. */
+  /** Unlinking the issue in D8 Code ends the session: one last comment, then no more mirroring. */
   const endIfUnlinked = Effect.fn("JiraAgentMirror.endIfUnlinked")(function* (
     sessionId: string,
     issueLinked: boolean,
   ) {
     if (issueLinked || !(yield* store.isMirrored(sessionId, "linked"))) return false;
-    yield* outbox.comment(sessionId, infoSpec("Unlinked in J4 Code."), "unlinked");
+    yield* outbox.comment(sessionId, infoSpec("Unlinked in D8 Code."), "unlinked");
     yield* patch(sessionId, { state: "ended", pending: [] });
     return true;
   });
@@ -296,7 +296,7 @@ const make = Effect.gen(function* () {
       items.push(...adaptOps(mirror.ops, openUrl).items);
     }
 
-    // A pause the user set in J4 Code is theirs to lift, so it asks nothing here.
+    // A pause the user set in D8 Code is theirs to lift, so it asks nothing here.
     if (run.status === "paused" && run.pauseReason !== null && !run.pausedByUser) {
       const index = run.currentStepIndex;
       const attempt = run.steps[index]?.attempt ?? 0;
@@ -319,7 +319,7 @@ const make = Effect.gen(function* () {
         op: { key, pending, state: "awaiting-input" } satisfies MirrorOp,
       });
     }
-    // Answered in J4 first: the run moved on while Jira still waits on the old question.
+    // Answered in D8 Code first: the run moved on while Jira still waits on the old question.
     const stillWaiting = (waiting: PendingQuestion) =>
       run.status === "paused" &&
       !run.pausedByUser &&
@@ -353,7 +353,7 @@ const make = Effect.gen(function* () {
       const key = `stopped:run:${run.id}`;
       items.push({
         key,
-        spec: stoppedSpec("Stopped from J4 Code."),
+        spec: stoppedSpec("Stopped from D8 Code."),
         op: { key, state: "stopped" } satisfies MirrorOp,
       });
     } else {
