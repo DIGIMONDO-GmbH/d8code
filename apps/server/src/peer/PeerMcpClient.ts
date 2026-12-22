@@ -153,7 +153,7 @@ const linkedEnvironmentsOffThere = new OrchestratorMcpFailure({
 const decodeHubRefusal = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Struct({ error: Schema.Literal("hub_link_refused") })),
 );
-/** Why the peer's `/mcp` answered 403: it is a team's hub, or its links are off. */
+/** Why the peer's `/mcp` answered 403: the link is a hub's, or links are off there. */
 const forbiddenThere = (response: HttpClientResponse.HttpClientResponse) =>
   response.text.pipe(
     Effect.orElseSucceed(() => ""),
@@ -163,7 +163,7 @@ const forbiddenThere = (response: HttpClientResponse.HttpClientResponse) =>
           ? new OrchestratorMcpFailure({
               code: "capability_denied",
               message:
-                "The linked environment is a team hub. Its shared threads open only in T3 Code's linked-thread view, so agents cannot use it. Do not retry.",
+                "This link to a team hub only opens shared threads in T3 Code's linked-thread view, so agents cannot use it. Do not retry.",
             })
           : linkedEnvironmentsOffThere,
       ),
