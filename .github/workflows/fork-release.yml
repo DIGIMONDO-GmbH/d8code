@@ -19,6 +19,11 @@ on:
         required: false
         default: false
         type: boolean
+      draft:
+        description: "Keep the release a draft, so no installed app updates to it until you publish it"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: fork-release
@@ -454,6 +459,7 @@ jobs:
           TAG: ${{ needs.prepare.outputs.tag }}
           VERSION: ${{ needs.prepare.outputs.version }}
           SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
+          VISIBILITY: ${{ inputs.draft && '--draft' || '--latest' }}
         run: |
           set -euo pipefail
           rm -f release-assets/builder-debug.yml
@@ -477,12 +483,12 @@ jobs:
           # A re-run of failed jobs publishes into the release an earlier attempt created.
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" release-assets/* --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md --latest
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md "$VISIBILITY"
           else
             gh release create "$TAG" release-assets/* \
               --repo "$GITHUB_REPOSITORY" \
               --verify-tag \
               --title "$name $VERSION" \
               --notes-file notes.md \
-              --latest
+              "$VISIBILITY"
           fi

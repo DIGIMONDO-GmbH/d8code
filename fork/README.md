@@ -27,7 +27,7 @@ If not, the run fails, leaves `main` as it was and sends a Pushover notification
 
 ## Release
 
-[`fork-release.yml`](../.github/workflows/fork-release.yml) skips the release when `main` has not changed since the last one (`-f force=true` overrides). Otherwise it:
+[`fork-release.yml`](../.github/workflows/fork-release.yml) skips the release when `main` has not changed since the last one (`-f force=true` overrides). `-f draft=true` keeps the release a draft to try first; publish it with `gh release edit <tag> --draft=false --latest`. Otherwise it:
 
 1. Commits [`rebrand.ts source`](rebrand.ts) on top of `main` and pushes it as tag `vX.Y.Z-d8.<date>.<run>`. It also points the CLI's release lookup at this repository, so `t3 update`, `t3 service install` and remote server updates install D8 Code.
 2. Builds the JS bundle and runs `rebrand.ts dist` on it.
