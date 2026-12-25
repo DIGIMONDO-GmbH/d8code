@@ -13,9 +13,13 @@ Define pipelines in **Settings → Pipelines**. Choose **New pipeline** and star
 from a template:
 
 - **Feature delivery**: a full feature-delivery flow from requirements to merge and follow-through.
-  Its last step waits until you start it, then merges the pull request and does the post-merge
-  work. Each step stops the dev servers, containers and other temporary resources it started once no
-  later step needs them, and the last step sweeps up anything left over from QA.
+  Its last step waits until you start it, then merges the pull request and does the post-merge work.
+  The review closes what earlier steps left open and asks you about open decisions before you get
+  the review guide. It keeps changes lean: it reuses what is there, removes what the change makes
+  obsolete, and adds a test only when a realistic mistake would make it fail. The review checks this
+  too, along with what the change adds to build, test and CI time. Steps are told to run heavy
+  commands one at a time. Each step stops the dev servers, containers and other temporary resources
+  it started once no later step needs them, and the last step sweeps up anything left over from QA.
 - **PR visual review**: for reviewing someone else's work. Start it with a pull request link or
   number. It reads the change, captures before and after screenshots, and builds a visual review
   guide that ends with questions and concerns you can turn into review comments. Its steps are told
@@ -35,11 +39,16 @@ from a template:
 - **Repo care**: for cleaning up and improving a repository. Start it with an empty message to
   survey everything, or name the areas you care about. It grades the repository's health in twelve
   areas, such as dependencies, tests, docs and security, in plain language. You pick every area you
-  want worked on, and it audits each one and splits the work into small packages. It files a ticket
+  want worked on, and it audits each one and splits the work into small packages, ranked by win and
+  risk. It measures before it proposes: how long CI and the tests take, how often CI fails for no
+  good reason, how many lines of clutter can go, and where work was held up by CPU or memory. For
+  that it also reads the last 30 days of agent chats and session logs about this repository on the
+  machine it runs on, and takes only commands, durations and failures from them. It files a ticket
   for every package you keep, in whatever issue tracker your agent has tools for, so nothing gets
   lost. Then it asks which tickets to build now, and starts the delivery pipeline you pick in a new
-  worktree for each one. The rest stay filed for later. It keeps a record of its runs in
-  `docs/repo-care.md` in the repository.
+  worktree for each one. The rest stay filed for later. Pull requests for measured wins start with
+  the numbers before and after. It keeps a record of its runs in `docs/repo-care.md` in the
+  repository, so you can compare them over time.
 
 T3 Code adds each template once. If you delete one, it stays deleted, and you can recreate it from
 the template. While you have not edited a pipeline made from a template, it is updated to the
@@ -113,6 +122,12 @@ commands still run, so a step whose agent leaves a dev server running cannot fin
 a short instruction to every step's prompt: hand off with the `handoff_pipeline_step` tool when
 the work is done, and ask you when something it builds on is missing, such as an earlier step's
 work or the branch it stacks on. Open a step's thread to steer it like any other chat.
+
+Steps are also told to finish what they find instead of reporting it for later: what belongs to your
+request, what the change caused, and small fixes in what it already touches. They ask you when they
+need a decision or access. What is left comes in two lists: what only you can do, and follow-up
+tickets for separate work. The last step asks which of those tickets to file, files the ones you pick
+in your issue tracker, and never files one you did not pick.
 
 If you ask a step for something outside its role, for example to change code in a review step, or
 to fix what an earlier step got wrong, it does not do it itself: the work would skip the steps

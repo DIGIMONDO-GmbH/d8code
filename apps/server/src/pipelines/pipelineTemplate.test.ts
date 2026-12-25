@@ -144,6 +144,16 @@ describe("revision messages", () => {
   });
 });
 
+describe("leftovers", () => {
+  it("has only the last step ask which follow-up tickets to file", () => {
+    const text = (stepNumber: number) =>
+      pipelineHandoffInstructions({ stepNumber, stepCount: 3, stepName: "Review" });
+    for (const stepNumber of [1, 2, 3]) assert.include(text(stepNumber), "Follow-up tickets");
+    assert.notInclude(text(2), "which ones to file");
+    assert.include(text(3), "which ones to file");
+  });
+});
+
 describe("escalation", () => {
   it("offers every step, the last included, the coordinator for out-of-scope requests", () => {
     for (const stepNumber of [1, 3]) {
