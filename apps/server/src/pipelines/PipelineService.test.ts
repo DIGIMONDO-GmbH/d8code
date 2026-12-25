@@ -341,16 +341,20 @@ it("every shipped starter's previous step lists are recorded before its steps ch
   // previousFingerprints, so unedited copies upgrade, then update it here. A new starter adds its
   // current fingerprint here.
   const pinned: Record<string, string> = {
-    "feature-delivery": "wjb0zw042k",
+    "feature-delivery": "110rl66tf7j",
     "pr-visual-review": "ad08gmz1rc",
-    "backlog-triage": "1olbbdi2255",
-    "repo-care": "1yzbo0r0gx3",
+    "backlog-triage": "1874okuje86",
+    "repo-care": "udg0vsqae6",
   };
   assert.deepStrictEqual(
     PIPELINE_STARTERS.map((starter) => starter.key).toSorted(),
     Object.keys(pinned).toSorted(),
   );
   for (const starter of PIPELINE_STARTERS) {
+    // Releases rebrand the product name, so a prompt naming it gets a fingerprint nobody recorded.
+    for (const { id, promptTemplate } of starter.steps) {
+      assert.notMatch(promptTemplate, /(?:T3|D8) Code/, `${starter.key}/${id}`);
+    }
     const current = pipelineStarterFingerprint(starter.steps);
     assert.strictEqual(current, pinned[starter.key]);
     for (const other of PIPELINE_STARTERS) {
