@@ -26,7 +26,7 @@ export function compareAntigravityVersions(
 // `agy acp` 1.5.1 offers every model to every ACP client; older runtimes allowlist editors.
 export const OPEN_MODEL_ACCESS_RELEASE = [1, 5, 1] as const;
 
-/** Whether a runtime that reported its version serves T3 Code, not only allowlisted editors. */
+/** Whether a runtime that reported its version serves D8 Code, not only allowlisted editors. */
 export const antigravityServesT3Code = (version: string) => {
   const parsed = parseAntigravityVersion(version);
   return parsed === undefined || compareAntigravityVersions(parsed, OPEN_MODEL_ACCESS_RELEASE) >= 0;

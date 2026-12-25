@@ -187,21 +187,6 @@ function settingsSections(input: {
       title: m(msg("Connections")),
       rows: [
         {
-          id: "account",
-          icon: "person.crop.circle",
-          title: m(msg("T3 Account")),
-          detail: input.accountLabel,
-          disabled: !input.accountLoaded,
-          terms: [
-            msg({ context: "settings search keyword" })`sign in`,
-            msg({ context: "settings search keyword" })`sign out`,
-            msg({ context: "settings search keyword" })`login`,
-            "clerk",
-            msg({ context: "settings search keyword" })`connect`,
-          ],
-          open: () => openAccount(),
-        },
-        {
           id: "environments",
           icon: "desktopcomputer",
           title: m(msg("Environments")),
@@ -215,18 +200,6 @@ function settingsSections(input: {
             "tailscale",
           ],
           open: openPage("Environments"),
-        },
-        {
-          id: "notifications",
-          icon: "bell.badge",
-          title: m(msg("Notifications")),
-          terms: [
-            msg({ context: "settings search keyword" })`push`,
-            msg({ context: "settings search keyword" })`alerts`,
-            msg({ context: "settings search keyword" })`live activity`,
-            msg({ context: "settings search keyword" })`agent activity`,
-          ],
-          open: openPage("Notifications"),
         },
       ],
     },

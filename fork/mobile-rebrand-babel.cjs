@@ -3,7 +3,7 @@
 // translation lookups still find their catalog entries.
 const OLD_NAME = /(?:T3|D8) Code/g;
 // rebrand.ts writes the brand's name here.
-const NEW_NAME = "Unbranded";
+const NEW_NAME = "D8 Code";
 
 module.exports = function rebrandProductName() {
   const swap = (value) => value.replace(OLD_NAME, NEW_NAME);

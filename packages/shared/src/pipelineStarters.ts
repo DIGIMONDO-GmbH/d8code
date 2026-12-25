@@ -9,7 +9,7 @@ import {
 /** A starter step has no runtime mode: each server seeds the one its owner configured. */
 type PipelineStarterStep = Omit<PipelineStep, "runtimeMode">;
 
-/** A pipeline shipped with T3 Code. Servers seed each one once; editors offer them as templates. */
+/** A pipeline shipped with D8 Code. Servers seed each one once; editors offer them as templates. */
 export interface PipelineStarter {
   /** Stable forever: seeding records it so a deleted starter never comes back on its own. */
   readonly key: string;

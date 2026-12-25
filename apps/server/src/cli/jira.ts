@@ -320,7 +320,7 @@ const withJiraServer = <A, E, R>(
       label: "t3 jira cli",
       missingServer: (baseDir) =>
         new JiraCliError({
-          detail: `No running T3 Code server uses ${baseDir}. Start it, then retry. The Jira agent runs inside the server.`,
+          detail: `No running D8 Code server uses ${baseDir}. Start it, then retry. The Jira agent runs inside the server.`,
         }),
       toError: toCliError,
       makeApi: makeJiraApi,
