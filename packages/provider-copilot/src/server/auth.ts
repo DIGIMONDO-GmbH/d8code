@@ -64,7 +64,7 @@ function failedStepDetail({ reason, message }: FailedStep): string {
 
 /**
  * Sign-in for the login Copilot keeps itself. Each flow runs its own short-lived CLI, which saves
- * the login, so T3 Code never sees a GitHub token.
+ * the login, so D8 Code never sees a GitHub token.
  */
 export const makeCopilotAuth = Effect.fn("makeCopilotAuth")(function* (options: {
   readonly instanceId: ProviderInstanceId;

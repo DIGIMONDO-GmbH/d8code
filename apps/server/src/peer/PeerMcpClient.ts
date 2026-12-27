@@ -19,7 +19,7 @@ import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as McpInvocationContext from "../mcp/McpInvocationContext.ts";
 import * as PeerLinks from "./PeerLinks.ts";
 
-/** The only MCP protocol version a T3 Code `/mcp` registers. */
+/** The only MCP protocol version a D8 Code `/mcp` registers. */
 const PROTOCOL_VERSION = "2025-06-18";
 
 /** A title can be any length; the header carrying it stays well under HTTP header limits. */
@@ -102,7 +102,7 @@ const diagnose = (loss: TransportLoss) => {
     case "replyLost":
       return `The connection to the linked environment dropped before its reply arrived. ${MAY_HAVE_RUN}`;
     case "gateway":
-      return `The linked environment's address answered HTTP ${loss.status} instead of T3 Code. That is usually a tunnel or proxy in front of it reporting that T3 Code there is down, restarting, or took too long. ${loss.toolRequestSent ? MAY_HAVE_RUN : NOT_RUN}`;
+      return `The linked environment's address answered HTTP ${loss.status} instead of D8 Code. That is usually a tunnel or proxy in front of it reporting that D8 Code there is down, restarting, or took too long. ${loss.toolRequestSent ? MAY_HAVE_RUN : NOT_RUN}`;
   }
 };
 

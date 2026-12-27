@@ -96,7 +96,7 @@ export function pipelineHandoffInstructions(input: {
       : "; the last step asks me about them."
   }
 - If I tell you to stop, end your turn without handing off.
-- If this step's work waits on a pull request (checks, reviews, merge) and you have the T3 tool \`watch_pull_request\`, push first, call it, and end your turn without handing off: T3 Code wakes you when the pull request changes. Do not sleep or poll. Unwatch before you hand off. This overrides any general rule that agents you launch never watch: a pipeline step is not a delegated child.
+- If this step's work waits on a pull request (checks, reviews, merge) and you have the T3 tool \`watch_pull_request\`, push first, call it, and end your turn without handing off: D8 Code wakes you when the pull request changes. Do not sleep or poll. Unwatch before you hand off. This overrides any general rule that agents you launch never watch: a pipeline step is not a delegated child.
 - If I ask you for a change or other work that does not belong to this step's role (for example, you are not the implementation step and I ask you to change code, or I point out that an earlier step's result was wrong), do not do it yourself: the steps after it would never check it. Ask me with your question tool whether to pass the request to the run's coordinator. Only after I say yes, call \`${PIPELINE_ESCALATE_TOOL}\`, then end your turn without handing off and say briefly that the coordinator has the request. If I say no, or insist that you do it, do what I say. Work inside your own role needs no question. This is only for requests I make, not for what you find yourself.`;
 }
 

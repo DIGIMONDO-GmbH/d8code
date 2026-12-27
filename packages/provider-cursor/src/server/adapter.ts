@@ -265,7 +265,7 @@ export function makeCursorAgentOptions(input: {
   const policy = cursorRuntimeAgentPolicy(input.runtimePolicy, input.platform);
   return {
     model: cursorSdkModelSelection(input.modelSelection, input.models, input.sdkModels),
-    name: `T3 Code ${input.threadId}`,
+    name: `D8 Code ${input.threadId}`,
     mode: input.runtimePolicy.interactionMode === "plan" ? "plan" : "agent",
     ...(input.apiKey === undefined ? {} : { apiKey: input.apiKey }),
     local: {
@@ -302,7 +302,7 @@ function cursorBlockedMcpServersNotice(servers: ReadonlyArray<string>): string {
   return [
     ...(servers.includes(T3_MCP_SERVER)
       ? [
-          "Your Grok Build team's MCP policy blocks T3 Code's MCP server, so Grok Build runs in this thread without T3 Code tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the t3-code server.",
+          "Your Grok Build team's MCP policy blocks D8 Code's MCP server, so Grok Build runs in this thread without D8 Code tools such as delegation, thread tools, and device control. A Grok Build team admin can allow the t3-code server.",
         ]
       : []),
     ...(others.length === 0
@@ -323,7 +323,7 @@ class CursorSandboxUnavailableError extends Schema.TaggedError<CursorSandboxUnav
   override get message(): string {
     return this.platform === "win32"
       ? "Grok Build has no command sandbox on Windows, and this thread's access mode needs one. Switch the thread to Supervised, Auto, or Full access."
-      : 'Grok Build could not start its command sandbox on this host. On Ubuntu 23.10 and later, AppArmor blocks it until you add a profile: follow "Sandbox blocked on Ubuntu" in https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-grok.md, then restart T3 Code. Full access runs without the sandbox.';
+      : 'Grok Build could not start its command sandbox on this host. On Ubuntu 23.10 and later, AppArmor blocks it until you add a profile: follow "Sandbox blocked on Ubuntu" in https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-grok.md, then restart D8 Code. Full access runs without the sandbox.';
   }
 }
 

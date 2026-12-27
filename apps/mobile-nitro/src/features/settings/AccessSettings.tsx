@@ -52,7 +52,7 @@ const settingsAtom = createAccessSettingsAtom({
   preparedConnectionValueAtom: environmentSession.preparedConnectionValueAtom,
   linkStateAtom,
   relayDiscoveryAtom: relayEnvironmentDiscovery.stateValueAtom,
-  cloudConfigured: () => true,
+  cloudConfigured: () => false,
 });
 
 const {

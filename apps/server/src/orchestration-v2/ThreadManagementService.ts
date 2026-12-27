@@ -124,7 +124,7 @@ function withOwnLostWork(
       };
 }
 
-/** A wake for the provider's own background work, not one of T3 Code's notices. */
+/** A wake for the provider's own background work, not one of D8 Code's notices. */
 function reportsBackgroundWork(
   message: Pick<OrchestrationV2ConversationMessage, "creationSource" | "notification">,
 ): boolean {
@@ -266,7 +266,7 @@ export interface ThreadManagementWaitInput {
    */
   readonly untilOutput?: boolean;
   /**
-   * With `untilDelegatedWorkSettled`: a run that failed on a usage limit T3 Code will
+   * With `untilDelegatedWorkSettled`: a run that failed on a usage limit D8 Code will
    * auto-resume is not the answer yet; the resumed run's is.
    */
   readonly throughUsageLimitResume?: boolean;

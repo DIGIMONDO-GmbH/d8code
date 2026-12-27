@@ -205,7 +205,7 @@ export interface WrappedReport {
     readonly launchedAt: number;
     readonly triedAt: number;
   }>;
-  /** API-price USD from T3 Code's own turns, only when at least $20 was priced. */
+  /** API-price USD from D8 Code's own turns, only when at least $20 was priced. */
   readonly spend?: {
     /** Earliest priced day (`YYYY-MM-DD`). */
     readonly since: string;
@@ -216,7 +216,7 @@ export interface WrappedReport {
     readonly models: ReadonlyArray<{ readonly model: WrappedModel; readonly usd: number }>;
     /** Everything beyond the top 3 models (including unlisted models). */
     readonly restUsd: number;
-    /** What the compared days cost, and its place among everyone's T3 Code spend if in the top 10%. */
+    /** What the compared days cost, and its place among everyone's D8 Code spend if in the top 10%. */
     readonly recentUsd: number;
     readonly topPercent?: number;
     /** Single highest-spend day across all machines. */
@@ -539,7 +539,7 @@ const launchId = ({ name, family }: WrappedModel) => {
 
 function launches(prompts: ReadonlyArray<Sent>): WrappedReport["launches"] {
   const tried = new Map<string, { readonly model: WrappedModel; readonly triedAt: number }>();
-  // T3 Code did not always store which model a prompt went to.
+  // D8 Code did not always store which model a prompt went to.
   let knownFrom = Infinity;
   for (const { model, sentAt } of prompts) {
     if (model === undefined) continue;

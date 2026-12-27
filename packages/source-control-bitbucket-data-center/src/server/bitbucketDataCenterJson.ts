@@ -390,7 +390,7 @@ export const toCommit = (commit: typeof Commit.Type, baseUrl: string): PullReque
   ],
 });
 
-/** Bitbucket's emoticon shortcuts for the reactions T3 Code offers. */
+/** Bitbucket's emoticon shortcuts for the reactions D8 Code offers. */
 export const REACTION_EMOTICON: Readonly<Record<PullRequestReactionContent, string>> = {
   "thumbs-up": "thumbsup",
   "thumbs-down": "thumbsdown",

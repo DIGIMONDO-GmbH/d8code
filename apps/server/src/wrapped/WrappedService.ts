@@ -29,7 +29,7 @@ const LIVE_CACHE_TTL_MS = 60_000;
 export class WrappedService extends Context.Service<
   WrappedService,
   {
-    /** This machine's year, from T3 Code's own history. Reads no provider files. */
+    /** This machine's year, from D8 Code's own history. Reads no provider files. */
     readonly read: () => Effect.Effect<WrappedHistory, WrappedReadError>;
   }
 >()("t3/wrapped/WrappedService") {}

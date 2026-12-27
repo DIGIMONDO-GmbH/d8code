@@ -366,8 +366,8 @@ export const make = Effect.gen(function* () {
   const hostEnvironment = yield* HostProcess.Environment;
   const hostPlatform = yield* HostProcess.Platform;
 
-  // Without them usage still adds up, only not how much of it T3 Code ran. An imported session ran
-  // elsewhere until T3 Code resumes it, and then a run attempt names it.
+  // Without them usage still adds up, only not how much of it D8 Code ran. An imported session ran
+  // elsewhere until D8 Code resumes it, and then a run attempt names it.
   const readT3Sessions = sql<{ readonly sessionId: string; readonly driver: string | null }>`
     SELECT json_extract(payload_json, '$.nativeThreadRef.nativeId') AS "sessionId", driver
     FROM orchestration_v2_projection_provider_threads
@@ -404,7 +404,7 @@ export const make = Effect.gen(function* () {
       return { t3Sessions, t3ProviderSessions };
     }),
     Effect.catchCause((cause) =>
-      Effect.logWarning("Could not read which sessions T3 Code ran", cause).pipe(Effect.as({})),
+      Effect.logWarning("Could not read which sessions D8 Code ran", cause).pipe(Effect.as({})),
     ),
     Effect.withSpan("UsageService.readT3Sessions"),
   );

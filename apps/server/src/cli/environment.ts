@@ -248,7 +248,7 @@ const environmentLinkCommand = Command.make("link", {
   ),
 }).pipe(
   Command.withDescription(
-    "Link another T3 Code environment, so agents here can work there. It shows up there under Clients in Settings → Sharing & access, where it can be revoked.",
+    "Link another D8 Code environment, so agents here can work there. It shows up there under Clients in Settings → Sharing & access, where it can be revoked.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -403,7 +403,7 @@ const environmentNameCommand = Command.make("name", {
 
 export const environmentCommand = Command.make("environment").pipe(
   Command.withDescription(
-    "Name this environment, set how outside services reach it, or link other T3 Code environments so agents here can work there.",
+    "Name this environment, set how outside services reach it, or link other D8 Code environments so agents here can work there.",
   ),
   Command.withSubcommands([
     environmentNameCommand,

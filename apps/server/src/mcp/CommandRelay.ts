@@ -1,4 +1,4 @@
-// Starts T3 Code's command servers for agents that connect to them over HTTP, each on its first
+// Starts D8 Code's command servers for agents that connect to them over HTTP, each on its first
 // call. Claude's adapter prepares its own, since Claude's settings decide what they inherit.
 import { mcpServerVariableRecord, type ResolvedMcpServer } from "@t3tools/contracts/agentTools";
 import type {

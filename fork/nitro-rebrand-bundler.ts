@@ -4,7 +4,7 @@
 
 const PRODUCT_NAME = /(?<!Written by )(?:T3|D8) Code/g;
 // rebrand.ts writes the brand's name here.
-const NEW_NAME = "Unbranded";
+const NEW_NAME = "D8 Code";
 const FORBIDDEN = [
   // The T3 mark's path.
   "M33.4509",
