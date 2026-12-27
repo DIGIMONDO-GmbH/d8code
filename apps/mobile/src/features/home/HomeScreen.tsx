@@ -6,8 +6,8 @@ import {
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadGroupHeadingPermissions,
-  threadListRowsAreEqual,
 } from "@t3tools/client-runtime/state/thread-list";
+import { pipelineThreadListRowsAreEqual } from "@t3tools/client-runtime/state/pipeline-thread-list-layout";
 import { useGT, useMessages } from "gt-react-native";
 
 import { useContentTopInset } from "../../components/ui/useBarInset";
@@ -705,7 +705,7 @@ export function HomeScreen(props: HomeScreenProps) {
       return true;
     }
     if (isThreadListRowItem(previous) && isThreadListRowItem(item)) {
-      return threadListRowsAreEqual(previous, item);
+      return pipelineThreadListRowsAreEqual(previous, item);
     }
     return false;
   };

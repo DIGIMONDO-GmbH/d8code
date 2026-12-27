@@ -125,6 +125,7 @@ import {
   runStateSelector,
   selectCompactionRows,
   selectConversationRows,
+  selectEscalationRows,
   selectHasDeferredTurnWork,
   selectPendingBackgroundTasks,
   selectPendingHandoffSource,
@@ -1225,8 +1226,7 @@ export default function ChatView(props: ChatViewProps) {
       )
     : null;
   const originRef =
-    pipelineParentThreadRef ??
-    (origin === null || origin.kind === "workflow" ? null : origin.ref);
+    pipelineParentThreadRef ?? (origin === null || origin.kind === "workflow" ? null : origin.ref);
   const originTitle = useThreadTitle(originRef, environmentId);
   // Named beside the thread when it is on another machine.
   const originEnvironmentId =
@@ -1324,17 +1324,21 @@ export default function ChatView(props: ChatViewProps) {
     if (activeThreadRef) openPipelineCoordinator(activeThreadRef);
   });
   const [watchEscalation] = useState(createPipelineEscalationWatcher);
+  const escalationRows = useQuietThreadVisibleTurnItemsValue(
+    pipelineStepId === null || embedded ? null : activeThreadRef,
+    selectEscalationRows,
+  );
   const escalationThreadKey =
     pipelineStepId !== null && !embedded && activeThreadRef !== null
       ? scopedThreadKey(activeThreadRef)
       : null;
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- opens the coordinator panel when the step's agent hands the user's request to it, a live event from the thread's stream
   useEffect(() => {
-    if (watchEscalation(escalationThreadKey, serverVisibleTurnItems) && activeThreadRef) {
+    if (watchEscalation(escalationThreadKey, escalationRows) && activeThreadRef) {
       // Not openPipelineCoordinator: an automatic open must not take focus from the step's composer.
       useRightPanelStore.getState().open(activeThreadRef, "pipeline-coordinator");
     }
-  }, [watchEscalation, escalationThreadKey, activeThreadRef, serverVisibleTurnItems]);
+  }, [watchEscalation, escalationThreadKey, activeThreadRef, escalationRows]);
   const [feedbackQuote, setFeedbackQuote] = useState<string | null>(null);
   const activeThreadKey = activeThreadRef ? scopedThreadKey(activeThreadRef) : null;
   const activeEnvironmentServerBrowser = useEnvironmentSupportsServerBrowser(

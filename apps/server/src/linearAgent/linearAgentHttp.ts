@@ -1,5 +1,8 @@
 /** The two plain routes the Linear agent needs: the OAuth install callback and the URL self-test. */
-import { LINEAR_AGENT_OAUTH_CALLBACK_PATH, LINEAR_AGENT_PING_PATH } from "@t3tools/contracts/linearAgent";
+import {
+  LINEAR_AGENT_OAUTH_CALLBACK_PATH,
+  LINEAR_AGENT_PING_PATH,
+} from "@t3tools/contracts/linearAgent";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as HttpRouter from "effect/http/HttpRouter";

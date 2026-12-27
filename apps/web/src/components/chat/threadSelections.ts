@@ -17,6 +17,7 @@ import { derivePendingThreadRequests } from "@t3tools/client-runtime/state/threa
 import { stopRequestedRunIds } from "@t3tools/client-runtime/state/thread-workflows";
 import { isCompleteTurnItemRow } from "@t3tools/client-runtime/state/threads";
 import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
 import { hasThreadStartCheckpoint } from "../ChatView.logic";
 
 // ChatView reads these through useThreadStructureValue and useQuietThreadVisibleTurnItemsValue,
@@ -111,6 +112,14 @@ export const selectConversationRows = (rows: Rows) =>
 
 export const selectCompactionRows = (rows: Rows) =>
   rows.filter((row) => row.item.type === "compaction");
+
+/** The calls that hand a user's request to the pipeline's coordinator. */
+export const selectEscalationRows = (rows: Rows) =>
+  rows.filter(
+    ({ item }) =>
+      item.type === "dynamic_tool" &&
+      resolveT3McpToolId(item.toolName) === "escalate_to_pipeline_coordinator",
+  );
 
 export const selectHasDeferredTurnWork = (rows: Rows) =>
   rows.some((row) => row.item.deferredWork?.deferredTurn === true);

@@ -1,4 +1,8 @@
-import { AuthOrchestrationOperateScope, type AuthSessionState, sessionGrantsScope } from "@t3tools/contracts/auth";
+import {
+  AuthOrchestrationOperateScope,
+  type AuthSessionState,
+  sessionGrantsScope,
+} from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { isProviderNativeSubagentThread } from "@t3tools/contracts/orchestrationV2";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

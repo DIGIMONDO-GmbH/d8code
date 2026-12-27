@@ -91,7 +91,13 @@
   "aafff7419638bdb2": "You",
   "a0ad371da6de2f3a": "Agent",
   "0138afc38349e6f1": ["Turn ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": ["Outline of ", ["turns", "plural", { "one": [["turns"], " recent turn"], "other": [["turns"], " recent turns"] }], ", ", ["textTurns", "plural", { "=0": "no message text", "one": "message text of the last turn", "other": ["message text of the last ", ["textTurns"], " turns"] }], ["truncated", "select", { "other": "", "yes": ", shortened to fit" }]],
+  "002e57c78faf6dad": [
+    "Outline of ",
+    ["turns", "plural", { "one": [["turns"], " recent turn"], "other": [["turns"], " recent turns"] }],
+    ", ",
+    ["textTurns", "plural", { "=0": "no message text", "one": "message text of the last turn", "other": ["message text of the last ", ["textTurns"], " turns"] }],
+    ["truncated", "select", { "other": "", "yes": ", shortened to fit" }]
+  ],
   "3f8711cdeceda043": ["Adds the text of your messages and the agent's replies in the last ", ["textTurns", "plural", { "one": "turn", "other": [["textTurns"], " turns"] }], "."],
   "064af21492c230de": "Could not send your answer. Try again.",
   "d07e2b7e8fb4477a": "The file could not be loaded. Reconnect and try again.",
@@ -185,7 +191,16 @@
   "a1dd2ca7b02c0f85": "ACP Registry",
   "281495af8cfb8c0b": "Search agents that speak the Agent Client Protocol",
   "a4656c0da1840e7b": ["Using ", ["names"], " requires ", ["providerName"], " ", ["version"], " or newer, but the claude-code Homebrew cask only has ", ["latestVersion"], ". Switch to the claude-code@latest cask: ", ["command"]],
-  "20538d70a2b66a9f": [["runtime", "select", { "codex": ["Using ", ["names"], " requires the Codex CLI ", ["version"], " or newer, but the newest this install can update to is ", ["latestVersion"], ". Install the Codex CLI another way or wait for a newer release."], "other": ["Using ", ["names"], " requires ", ["providerName"], " ", ["version"], " or newer, but the newest this install can update to is ", ["latestVersion"], ". Install ", ["providerName"], " another way or wait for a newer release."] }]],
+  "20538d70a2b66a9f": [
+    [
+      "runtime",
+      "select",
+      {
+        "codex": ["Using ", ["names"], " requires the Codex CLI ", ["version"], " or newer, but the newest this install can update to is ", ["latestVersion"], ". Install the Codex CLI another way or wait for a newer release."],
+        "other": ["Using ", ["names"], " requires ", ["providerName"], " ", ["version"], " or newer, but the newest this install can update to is ", ["latestVersion"], ". Install ", ["providerName"], " another way or wait for a newer release."]
+      }
+    ]
+  ],
   "0cf800d9fc9b0151": [["runtime", "select", { "codex": ["Update the Codex CLI to ", ["version"], " or newer to use ", ["names"], "."], "other": ["Update ", ["providerName"], " to ", ["version"], " or newer to use ", ["names"], "."] }]],
   "59f4536684883ae6": ["No project in this environment can read ", ["host"], "/", ["repository"], "."],
   "932382623564401f": "Paste the full pull request URL; this thread has no repository to resolve the number against.",
@@ -394,14 +409,56 @@
   "051ac11e2729216e": [["count", "plural", { "one": ["Tried to wait on threads ", ["count"], " time"], "other": ["Tried to wait on threads ", ["count"], " times"] }]],
   "a1c16be2b0604f00": [["threads", "plural", { "one": ["Sent messages to ", ["threads"], " thread"], "other": ["Sent messages to ", ["threads"], " threads"] }]],
   "87b62d18b0d19c65": [["threads", "plural", { "one": ["Tried to send messages to ", ["threads"], " thread"], "other": ["Tried to send messages to ", ["threads"], " threads"] }]],
-  "be844013061314d2": [["messages", "plural", { "one": ["Sent ", ["messages"], " message to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Sent ", ["messages"], " messages to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }]],
-  "fdc9ee42e9488353": [["messages", "plural", { "one": ["Tried to send ", ["messages"], " message to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Tried to send ", ["messages"], " messages to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }]],
+  "be844013061314d2": [
+    [
+      "messages",
+      "plural",
+      { "one": ["Sent ", ["messages"], " message to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Sent ", ["messages"], " messages to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }
+    ]
+  ],
+  "fdc9ee42e9488353": [
+    [
+      "messages",
+      "plural",
+      { "one": ["Tried to send ", ["messages"], " message to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Tried to send ", ["messages"], " messages to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }
+    ]
+  ],
   "3a1561ff3a5676df": [["count", "plural", { "one": ["Created ", ["count"], " thread"], "other": ["Created ", ["count"], " threads"] }]],
   "aee22143bb614c5a": [["count", "plural", { "one": ["Requested thread creation ", ["count"], " time"], "other": ["Requested thread creation ", ["count"], " times"] }]],
-  "d0318fa3dbd215cf": [["attachments", "plural", { "one": ["Sent ", ["attachments"], " attachment to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Sent ", ["attachments"], " attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }]],
-  "94f2458977183992": [["attachments", "plural", { "one": ["Tried to send ", ["attachments"], " attachment to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Tried to send ", ["attachments"], " attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }]],
-  "c45417b5b91e847d": [["count", "plural", { "one": ["Sent attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " time"], "other": ["Sent attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " times"] }]],
-  "6acb87dc2678f178": [["count", "plural", { "one": ["Tried to send attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " time"], "other": ["Tried to send attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " times"] }]],
+  "d0318fa3dbd215cf": [
+    [
+      "attachments",
+      "plural",
+      { "one": ["Sent ", ["attachments"], " attachment to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]], "other": ["Sent ", ["attachments"], " attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]] }
+    ]
+  ],
+  "94f2458977183992": [
+    [
+      "attachments",
+      "plural",
+      {
+        "one": ["Tried to send ", ["attachments"], " attachment to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]],
+        "other": ["Tried to send ", ["attachments"], " attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }]]
+      }
+    ]
+  ],
+  "c45417b5b91e847d": [
+    [
+      "count",
+      "plural",
+      { "one": ["Sent attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " time"], "other": ["Sent attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " times"] }
+    ]
+  ],
+  "6acb87dc2678f178": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to send attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " time"],
+        "other": ["Tried to send attachments to ", ["threads", "plural", { "one": [["threads"], " thread"], "other": [["threads"], " threads"] }], " ", ["count"], " times"]
+      }
+    ]
+  ],
   "47108fe98735eb17": [["attachments", "plural", { "one": ["Sent ", ["attachments"], " attachment"], "other": ["Sent ", ["attachments"], " attachments"] }]],
   "6da54246fead0e8f": [["attachments", "plural", { "one": ["Tried to send ", ["attachments"], " attachment"], "other": ["Tried to send ", ["attachments"], " attachments"] }]],
   "798d9d14062b62a3": [["count", "plural", { "one": ["Sent attachments ", ["count"], " time"], "other": ["Sent attachments ", ["count"], " times"] }]],
@@ -829,10 +886,27 @@
   "2143520ca11ac13e": ["Create ", ["shortLabel"]],
   "cdaf8495788f5c45": "Git action in progress.",
   "0b2a63f4f56a2294": "Git status is unavailable.",
-  "09afcdf63ff36582": [["kind", "select", { "generic": "Create and checkout a branch before pushing or opening a change request.", "mr": "Create and checkout a branch before pushing or opening an MR.", "other": ["Create and checkout a branch before pushing or opening ", ["changeRequest"], "."], "pr": "Create and checkout a branch before pushing or opening a PR." }]],
+  "09afcdf63ff36582": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Create and checkout a branch before pushing or opening a change request.",
+        "mr": "Create and checkout a branch before pushing or opening an MR.",
+        "other": ["Create and checkout a branch before pushing or opening ", ["changeRequest"], "."],
+        "pr": "Create and checkout a branch before pushing or opening a PR."
+      }
+    ]
+  ],
   "c8d546b7a4352f76": "Commit & push",
   "8606cf0257c46069": ["Commit, push & ", ["shortLabel"]],
-  "f6aa056be674d440": [["kind", "select", { "generic": "Add an \"origin\" remote before pushing or creating a change request.", "mr": "Add an \"origin\" remote before pushing or creating an MR.", "other": ["Add an \"origin\" remote before pushing or creating ", ["changeRequest"], "."], "pr": "Add an \"origin\" remote before pushing or creating a PR." }]],
+  "f6aa056be674d440": [
+    [
+      "kind",
+      "select",
+      { "generic": "Add an \"origin\" remote before pushing or creating a change request.", "mr": "Add an \"origin\" remote before pushing or creating an MR.", "other": ["Add an \"origin\" remote before pushing or creating ", ["changeRequest"], "."], "pr": "Add an \"origin\" remote before pushing or creating a PR." }
+    ]
+  ],
   "874f580f14f98712": "No local commits to push.",
   "b13035c4c3e6ccae": ["Push & create ", ["shortLabel"]],
   "1c62465168172651": "Sync branch",
@@ -847,10 +921,27 @@
   "2f6451d740159f3f": "Add an \"origin\" remote before pushing.",
   "ab6c5c4ec7614435": "Push is currently unavailable.",
   "e0080dcb2944e8cd": ["View ", ["shortLabel"], " is currently unavailable."],
-  "c078adba3169f37a": [["kind", "select", { "generic": "Detached HEAD: checkout a branch before creating a change request.", "mr": "Detached HEAD: checkout a branch before creating an MR.", "other": ["Detached HEAD: checkout a branch before creating ", ["changeRequest"], "."], "pr": "Detached HEAD: checkout a branch before creating a PR." }]],
+  "c078adba3169f37a": [
+    [
+      "kind",
+      "select",
+      { "generic": "Detached HEAD: checkout a branch before creating a change request.", "mr": "Detached HEAD: checkout a branch before creating an MR.", "other": ["Detached HEAD: checkout a branch before creating ", ["changeRequest"], "."], "pr": "Detached HEAD: checkout a branch before creating a PR." }
+    ]
+  ],
   "4fd533f92a56594a": [["kind", "select", { "generic": "Add an \"origin\" remote before creating a change request.", "mr": "Add an \"origin\" remote before creating an MR.", "other": ["Add an \"origin\" remote before creating ", ["changeRequest"], "."], "pr": "Add an \"origin\" remote before creating a PR." }]],
   "9e63c7a3ca9ae59d": [["kind", "select", { "generic": "No local commits to include in a change request.", "mr": "No local commits to include in an MR.", "other": ["No local commits to include in ", ["changeRequest"], "."], "pr": "No local commits to include in a PR." }]],
-  "4fcad24f8b86e331": [["kind", "select", { "generic": "Branch is behind upstream. Pull/rebase before creating a change request.", "mr": "Branch is behind upstream. Pull/rebase before creating an MR.", "other": ["Branch is behind upstream. Pull/rebase before creating ", ["changeRequest"], "."], "pr": "Branch is behind upstream. Pull/rebase before creating a PR." }]],
+  "4fcad24f8b86e331": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Branch is behind upstream. Pull/rebase before creating a change request.",
+        "mr": "Branch is behind upstream. Pull/rebase before creating an MR.",
+        "other": ["Branch is behind upstream. Pull/rebase before creating ", ["changeRequest"], "."],
+        "pr": "Branch is behind upstream. Pull/rebase before creating a PR."
+      }
+    ]
+  ],
   "c81b5fc1ee2bc0e6": ["Create ", ["shortLabel"], " is currently unavailable."],
   "bc98e8d56c68de29": "Commit & push to default branch?",
   "7421576012c25066": ["This action will commit and push changes on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
@@ -859,10 +950,32 @@
   "01717a8c21b9b8f8": ["This action will push local commits on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
   "3e12875cfcd4c782": ["Push to ", ["branch"]],
   "f4f6ceda3c10578f": ["Commit, push & create ", ["shortLabel"], " from default branch?"],
-  "4680723b6d1db669": [["kind", "select", { "generic": ["This action will commit, push, and create a change request on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."], "mr": ["This action will commit, push, and create an MR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."], "other": ["This action will commit, push, and create ", ["changeRequest"], " on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."], "pr": ["This action will commit, push, and create a PR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."] }]],
+  "4680723b6d1db669": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["This action will commit, push, and create a change request on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
+        "mr": ["This action will commit, push, and create an MR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
+        "other": ["This action will commit, push, and create ", ["changeRequest"], " on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
+        "pr": ["This action will commit, push, and create a PR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."]
+      }
+    ]
+  ],
   "736e4e2ee18a6b47": ["Commit, push & create ", ["shortLabel"]],
   "5fa8f1eec56e4cc5": ["Push & create ", ["shortLabel"], " from default branch?"],
-  "6d3dd673a2fcb218": [["kind", "select", { "generic": ["This action will push local commits and create a change request on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."], "mr": ["This action will push local commits and create an MR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."], "other": ["This action will push local commits and create ", ["changeRequest"], " on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."], "pr": ["This action will push local commits and create a PR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."] }]],
+  "6d3dd673a2fcb218": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["This action will push local commits and create a change request on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
+        "mr": ["This action will push local commits and create an MR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
+        "other": ["This action will push local commits and create ", ["changeRequest"], " on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."],
+        "pr": ["This action will push local commits and create a PR on \"", ["branch"], "\". You can continue on this branch or create a feature branch and run the same action there."]
+      }
+    ]
+  ],
   "12ebc88b678d7a97": "Issues cannot be browsed for this host yet.",
   "bee6095ec0820dd2": "Not connected. Add your personal API key to list its issues.",
   "6c9e9697e0097edd": "Not connected. Add your API token to list its issues.",
@@ -903,7 +1016,17 @@
   "94a4108f41bb9fa7": ["The t3@", ["version"], " update rolled-back."],
   "b0e78051d0f50f7d": ["The t3@", ["version"], " update failed."],
   "271334d88b8554f9": "Server update failed.",
-  "65a0c52354e19a48": ["This ", ["build", "select", { "nightly": "Nightly", "other": "Stable" }], " build can't update from the ", ["saved", "select", { "nightly": "Nightly", "other": "Stable" }], " track on its own. Switch the update track back to ", ["build", "select", { "nightly": "Nightly", "other": "Stable" }], ", or use Review beside Update track to retry the switch to ", ["saved", "select", { "nightly": "Nightly", "other": "Stable" }], "."],
+  "65a0c52354e19a48": [
+    "This ",
+    ["build", "select", { "nightly": "Nightly", "other": "Stable" }],
+    " build can't update from the ",
+    ["saved", "select", { "nightly": "Nightly", "other": "Stable" }],
+    " track on its own. Switch the update track back to ",
+    ["build", "select", { "nightly": "Nightly", "other": "Stable" }],
+    ", or use Review beside Update track to retry the switch to ",
+    ["saved", "select", { "nightly": "Nightly", "other": "Stable" }],
+    "."
+  ],
   "bea831d808c58a30": "Server update failed:",
   "806f44c2bf6a1aa6": "T3 Code tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
@@ -1043,8 +1166,20 @@
   "8d962e28492f3fd6": [["minutes"], "m"],
   "410d2dafa1c24692": [["hours"], "h"],
   "82e06f1c9780e8ed": [["days"], "d"],
-  "758efd84eae21704": [["kind", "select", { "other": [["need", "select", { "approval": "Subagent needs approval", "input": "Subagent needs input", "other": "Subagent needs you" }]], "sideChat": [["need", "select", { "approval": "Side chat needs approval", "input": "Side chat needs input", "other": "Side chat needs you" }]] }]],
-  "7aeb4495850c05f1": [["kind", "select", { "other": [["need", "select", { "approval": [["count"], " threads need approval"], "input": [["count"], " threads need input"], "other": [["count"], " threads need you"] }]], "sideChat": [["need", "select", { "approval": [["count"], " side chats need approval"], "input": [["count"], " side chats need input"], "other": [["count"], " side chats need you"] }]], "subagent": [["need", "select", { "approval": [["count"], " subagents need approval"], "input": [["count"], " subagents need input"], "other": [["count"], " subagents need you"] }]] }]],
+  "758efd84eae21704": [
+    ["kind", "select", { "other": [["need", "select", { "approval": "Subagent needs approval", "input": "Subagent needs input", "other": "Subagent needs you" }]], "sideChat": [["need", "select", { "approval": "Side chat needs approval", "input": "Side chat needs input", "other": "Side chat needs you" }]] }]
+  ],
+  "7aeb4495850c05f1": [
+    [
+      "kind",
+      "select",
+      {
+        "other": [["need", "select", { "approval": [["count"], " threads need approval"], "input": [["count"], " threads need input"], "other": [["count"], " threads need you"] }]],
+        "sideChat": [["need", "select", { "approval": [["count"], " side chats need approval"], "input": [["count"], " side chats need input"], "other": [["count"], " side chats need you"] }]],
+        "subagent": [["need", "select", { "approval": [["count"], " subagents need approval"], "input": [["count"], " subagents need input"], "other": [["count"], " subagents need you"] }]]
+      }
+    ]
+  ],
   "435de8cfdaf4f8f6": [["total", "plural", { "one": [["live"], " of ", ["total"], " agent working"], "other": [["live"], " of ", ["total"], " agents working"] }]],
   "fdef871fce25764a": [["count", "plural", { "one": [["count"], " agent done"], "other": [["count"], " agents done"] }]],
   "7ac271fd763812bc": "Queued message",
@@ -1157,16 +1292,78 @@
   "46b0d70b1b7b9425": ["Used ", ["names"]],
   "da4525efcb069c29": [["count", "plural", { "one": ["Performed ", ["count"], " other action"], "other": ["Performed ", ["count"], " other actions"] }]],
   "e8f8c6d9d4065968": [["status", "select", { "completed": "Linked a pull request", "declined": "Declined to link a pull request", "failed": "Failed to link a pull request", "inProgress": "Linking a pull request", "other": "Linking a pull request", "stopped": "Stopped linking a pull request" }]],
-  "cd79b5cfc9b3a12b": [["status", "select", { "completed": ["Linked ", ["changeRequest"], " #", ["number"]], "declined": ["Declined to link ", ["changeRequest"], " #", ["number"]], "failed": ["Failed to link ", ["changeRequest"], " #", ["number"]], "inProgress": ["Linking ", ["changeRequest"], " #", ["number"]], "other": ["Linking ", ["changeRequest"], " #", ["number"]], "stopped": ["Stopped linking ", ["changeRequest"], " #", ["number"]] }]],
+  "cd79b5cfc9b3a12b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Linked ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Declined to link ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Failed to link ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Linking ", ["changeRequest"], " #", ["number"]],
+        "other": ["Linking ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Stopped linking ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "a4b5b7841fdcc45a": [["status", "select", { "completed": "Linked pull requests", "declined": "Declined to link pull requests", "failed": "Failed to link pull requests", "inProgress": "Linking pull requests", "other": "Linking pull requests", "stopped": "Stopped linking pull requests" }]],
   "f1a91fd5242051eb": [["status", "select", { "completed": "Unlinked a pull request", "declined": "Declined to unlink a pull request", "failed": "Failed to unlink a pull request", "inProgress": "Unlinking a pull request", "other": "Unlinking a pull request", "stopped": "Stopped unlinking a pull request" }]],
-  "407cff79abdeff12": [["status", "select", { "completed": ["Unlinked ", ["changeRequest"], " #", ["number"]], "declined": ["Declined to unlink ", ["changeRequest"], " #", ["number"]], "failed": ["Failed to unlink ", ["changeRequest"], " #", ["number"]], "inProgress": ["Unlinking ", ["changeRequest"], " #", ["number"]], "other": ["Unlinking ", ["changeRequest"], " #", ["number"]], "stopped": ["Stopped unlinking ", ["changeRequest"], " #", ["number"]] }]],
-  "340cc1b374fc2446": [["status", "select", { "completed": "Unlinked pull requests by state", "declined": "Declined to unlink pull requests by state", "failed": "Failed to unlink pull requests by state", "inProgress": "Unlinking pull requests by state", "other": "Unlinking pull requests by state", "stopped": "Stopped unlinking pull requests by state" }]],
-  "13a25e6203718ec1": [["status", "select", { "completed": "Checked linked pull requests", "declined": "Declined to check linked pull requests", "failed": "Failed to check linked pull requests", "inProgress": "Checking linked pull requests", "other": "Checking linked pull requests", "stopped": "Stopped checking linked pull requests" }]],
+  "407cff79abdeff12": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Unlinked ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Declined to unlink ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Failed to unlink ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Unlinking ", ["changeRequest"], " #", ["number"]],
+        "other": ["Unlinking ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Stopped unlinking ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "340cc1b374fc2446": [
+    [
+      "status",
+      "select",
+      { "completed": "Unlinked pull requests by state", "declined": "Declined to unlink pull requests by state", "failed": "Failed to unlink pull requests by state", "inProgress": "Unlinking pull requests by state", "other": "Unlinking pull requests by state", "stopped": "Stopped unlinking pull requests by state" }
+    ]
+  ],
+  "13a25e6203718ec1": [
+    ["status", "select", { "completed": "Checked linked pull requests", "declined": "Declined to check linked pull requests", "failed": "Failed to check linked pull requests", "inProgress": "Checking linked pull requests", "other": "Checking linked pull requests", "stopped": "Stopped checking linked pull requests" }]
+  ],
   "496bff2884345755": [["status", "select", { "completed": "Watching a pull request", "declined": "Declined to watch a pull request", "failed": "Failed to watch a pull request", "inProgress": "Watching a pull request", "other": "Watching a pull request", "stopped": "Stopped watching a pull request" }]],
-  "cc4f9fbfd2386384": [["status", "select", { "completed": ["Watching ", ["changeRequest"], " #", ["number"]], "declined": ["Declined to watch ", ["changeRequest"], " #", ["number"]], "failed": ["Failed to watch ", ["changeRequest"], " #", ["number"]], "inProgress": ["Watching ", ["changeRequest"], " #", ["number"]], "other": ["Watching ", ["changeRequest"], " #", ["number"]], "stopped": ["Stopped watching ", ["changeRequest"], " #", ["number"]] }]],
-  "ea1c80c93d70dc13": [["status", "select", { "completed": "Stopped watching a pull request", "declined": "Declined to stop watching a pull request", "failed": "Failed to stop watching a pull request", "inProgress": "Unwatching a pull request", "other": "Unwatching a pull request", "stopped": "Stopped unwatching a pull request" }]],
-  "3e2d578f06c675ed": [["status", "select", { "completed": ["Stopped watching ", ["changeRequest"], " #", ["number"]], "declined": ["Declined to stop watching ", ["changeRequest"], " #", ["number"]], "failed": ["Failed to stop watching ", ["changeRequest"], " #", ["number"]], "inProgress": ["Unwatching ", ["changeRequest"], " #", ["number"]], "other": ["Unwatching ", ["changeRequest"], " #", ["number"]], "stopped": ["Stopped unwatching ", ["changeRequest"], " #", ["number"]] }]],
+  "cc4f9fbfd2386384": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Watching ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Declined to watch ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Failed to watch ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Watching ", ["changeRequest"], " #", ["number"]],
+        "other": ["Watching ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Stopped watching ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "ea1c80c93d70dc13": [
+    ["status", "select", { "completed": "Stopped watching a pull request", "declined": "Declined to stop watching a pull request", "failed": "Failed to stop watching a pull request", "inProgress": "Unwatching a pull request", "other": "Unwatching a pull request", "stopped": "Stopped unwatching a pull request" }]
+  ],
+  "3e2d578f06c675ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Stopped watching ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Declined to stop watching ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Failed to stop watching ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Unwatching ", ["changeRequest"], " #", ["number"]],
+        "other": ["Unwatching ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Stopped unwatching ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "01880bf738b9ce50": [["status", "select", { "completed": "Started writing review guides", "declined": "Declined to write review guides", "failed": "Failed to write review guides", "inProgress": "Writing review guides", "other": "Writing review guides", "stopped": "Stopped writing review guides" }]],
   "8fa9e0fcb3e18af0": [["status", "select", { "completed": "Read a review guide", "declined": "Declined to read a review guide", "failed": "Failed to read a review guide", "inProgress": "Reading a review guide", "other": "Reading a review guide", "stopped": "Stopped reading a review guide" }]],
   "8cd610fb84e1ef86": [["status", "select", { "completed": "Searched pull requests", "declined": "Declined to search pull requests", "failed": "Failed to search pull requests", "inProgress": "Searching pull requests", "other": "Searching pull requests", "stopped": "Stopped searching pull requests" }]],
@@ -1178,14 +1375,33 @@
   "347c1830c64f4364": [["status", "select", { "completed": "Linked an issue", "declined": "Declined to link an issue", "failed": "Failed to link an issue", "inProgress": "Linking an issue", "other": "Linking an issue", "stopped": "Stopped linking an issue" }]],
   "bed9563787e512f6": [["status", "select", { "completed": "Unlinked an issue", "declined": "Declined to unlink an issue", "failed": "Failed to unlink an issue", "inProgress": "Unlinking an issue", "other": "Unlinking an issue", "stopped": "Stopped unlinking an issue" }]],
   "a7e53d815b06c809": [["status", "select", { "completed": "Checked linked issues", "declined": "Declined to check linked issues", "failed": "Failed to check linked issues", "inProgress": "Checking linked issues", "other": "Checking linked issues", "stopped": "Stopped checking linked issues" }]],
-  "ecf70861f67aaf40": [["status", "select", { "completed": "Got orchestration capabilities", "declined": "Declined to get orchestration capabilities", "failed": "Failed to get orchestration capabilities", "inProgress": "Getting orchestration capabilities", "other": "Getting orchestration capabilities", "stopped": "Stopped getting orchestration capabilities" }]],
+  "ecf70861f67aaf40": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Got orchestration capabilities",
+        "declined": "Declined to get orchestration capabilities",
+        "failed": "Failed to get orchestration capabilities",
+        "inProgress": "Getting orchestration capabilities",
+        "other": "Getting orchestration capabilities",
+        "stopped": "Stopped getting orchestration capabilities"
+      }
+    ]
+  ],
   "7c5a779c141d3cb2": [["status", "select", { "completed": "Delegated a child task", "declined": "Declined to delegate a child task", "failed": "Failed to delegate a child task", "inProgress": "Delegating a child task", "other": "Delegating a child task", "stopped": "Stopped delegating a child task" }]],
-  "8d48efe1a1e555b7": [["status", "select", { "completed": "Got delegated task status", "declined": "Declined to get delegated task status", "failed": "Failed to get delegated task status", "inProgress": "Getting delegated task status", "other": "Getting delegated task status", "stopped": "Stopped getting delegated task status" }]],
-  "c8bd209b000fc81d": [["status", "select", { "completed": "Requested cancellation of a delegated task", "declined": "Declined to cancel a delegated task", "failed": "Failed to cancel a delegated task", "inProgress": "Canceling a delegated task", "other": "Canceling a delegated task", "stopped": "Stopped canceling a delegated task" }]],
+  "8d48efe1a1e555b7": [
+    ["status", "select", { "completed": "Got delegated task status", "declined": "Declined to get delegated task status", "failed": "Failed to get delegated task status", "inProgress": "Getting delegated task status", "other": "Getting delegated task status", "stopped": "Stopped getting delegated task status" }]
+  ],
+  "c8bd209b000fc81d": [
+    ["status", "select", { "completed": "Requested cancellation of a delegated task", "declined": "Declined to cancel a delegated task", "failed": "Failed to cancel a delegated task", "inProgress": "Canceling a delegated task", "other": "Canceling a delegated task", "stopped": "Stopped canceling a delegated task" }]
+  ],
   "f4488cf0f532e8d7": [["status", "select", { "completed": "Scheduled a task", "declined": "Declined to schedule a task", "failed": "Failed to schedule a task", "inProgress": "Scheduling a task", "other": "Scheduling a task", "stopped": "Stopped scheduling a task" }]],
   "cf0eef1386be7820": [["status", "select", { "completed": "Listed scheduled tasks", "declined": "Declined to list scheduled tasks", "failed": "Failed to list scheduled tasks", "inProgress": "Listing scheduled tasks", "other": "Listing scheduled tasks", "stopped": "Stopped listing scheduled tasks" }]],
   "2525b77b189c24a5": [["status", "select", { "completed": "Updated a scheduled task", "declined": "Declined to update a scheduled task", "failed": "Failed to update a scheduled task", "inProgress": "Updating a scheduled task", "other": "Updating a scheduled task", "stopped": "Stopped updating a scheduled task" }]],
-  "52599da30fe5b8ed": [["status", "select", { "completed": "Requested deletion of a scheduled task", "declined": "Declined to delete a scheduled task", "failed": "Failed to delete a scheduled task", "inProgress": "Deleting a scheduled task", "other": "Deleting a scheduled task", "stopped": "Stopped deleting a scheduled task" }]],
+  "52599da30fe5b8ed": [
+    ["status", "select", { "completed": "Requested deletion of a scheduled task", "declined": "Declined to delete a scheduled task", "failed": "Failed to delete a scheduled task", "inProgress": "Deleting a scheduled task", "other": "Deleting a scheduled task", "stopped": "Stopped deleting a scheduled task" }]
+  ],
   "ff6c7578d7672602": [["status", "select", { "completed": "Asked for a secret", "declined": "Declined to ask for a secret", "failed": "Failed to ask for a secret", "inProgress": "Asking for a secret", "other": "Asking for a secret", "stopped": "Stopped asking for a secret" }]],
   "f07ed192005ff2e7": [["status", "select", { "completed": "Created T3 threads", "declined": "Declined to create T3 threads", "failed": "Failed to create T3 threads", "inProgress": "Creating T3 threads", "other": "Creating T3 threads", "stopped": "Stopped creating T3 threads" }]],
   "8cba2374c6af2325": [["status", "select", { "completed": "Started a T3 thread", "declined": "Declined to start a T3 thread", "failed": "Failed to start a T3 thread", "inProgress": "Starting a T3 thread", "other": "Starting a T3 thread", "stopped": "Stopped starting a T3 thread" }]],
@@ -1195,76 +1411,343 @@
   "3632732db1ce1416": [["status", "select", { "completed": "Waited for a T3 thread", "declined": "Declined to wait for a T3 thread", "failed": "Failed to wait for a T3 thread", "inProgress": "Waiting for a T3 thread", "other": "Waiting for a T3 thread", "stopped": "Stopped waiting for a T3 thread" }]],
   "f4dc2a76137673b2": [["status", "select", { "completed": "Requested a stop for a workflow", "declined": "Declined to stop a workflow", "failed": "Failed to stop a workflow", "inProgress": "Stopping a workflow", "other": "Stopping a workflow", "stopped": "Stopped stopping a workflow" }]],
   "9570b80e9d58c1e2": [["status", "select", { "completed": "Updated background waits", "declined": "Declined to update background waits", "failed": "Failed to update background waits", "inProgress": "Updating background waits", "other": "Updating background waits", "stopped": "Stopped updating background waits" }]],
-  "0f51af35ebc9e0b0": [["status", "select", { "completed": "Requested an interrupt of a T3 thread", "declined": "Declined to interrupt a T3 thread", "failed": "Failed to interrupt a T3 thread", "inProgress": "Interrupting a T3 thread", "other": "Interrupting a T3 thread", "stopped": "Stopped interrupting a T3 thread" }]],
-  "71f02ff85485981b": [["status", "select", { "completed": "Handed off thread to a git worktree", "declined": "Declined to hand off thread to a git worktree", "failed": "Failed to hand off thread to a git worktree", "inProgress": "Handing off thread to a git worktree", "other": "Handing off thread to a git worktree", "stopped": "Stopped handing off thread to a git worktree" }]],
-  "60ee21cddc4b38d4": [["status", "select", { "completed": "Got thread worktree status", "declined": "Declined to get thread worktree status", "failed": "Failed to get thread worktree status", "inProgress": "Getting thread worktree status", "other": "Getting thread worktree status", "stopped": "Stopped getting thread worktree status" }]],
-  "a259d688b1eb38fe": [["status", "select", { "completed": "Got preview browser status", "declined": "Declined to get preview browser status", "failed": "Failed to get preview browser status", "inProgress": "Getting preview browser status", "other": "Getting preview browser status", "stopped": "Stopped getting preview browser status" }]],
-  "88cacc5c1b6fb239": [["status", "select", { "completed": "Opened a page in the preview browser", "declined": "Declined to open a page in the preview browser", "failed": "Failed to open a page in the preview browser", "inProgress": "Opening a page in the preview browser", "other": "Opening a page in the preview browser", "stopped": "Stopped opening a page in the preview browser" }]],
-  "3efe9c9d7cf33520": [["status", "select", { "completed": "Navigated the preview browser", "declined": "Declined to navigate the preview browser", "failed": "Failed to navigate the preview browser", "inProgress": "Navigating the preview browser", "other": "Navigating the preview browser", "stopped": "Stopped navigating the preview browser" }]],
-  "5ff3b438f09f8e99": [["status", "select", { "completed": "Responded to a preview browser dialog", "declined": "Declined to respond to a preview browser dialog", "failed": "Failed to respond to a preview browser dialog", "inProgress": "Responding to a preview browser dialog", "other": "Responding to a preview browser dialog", "stopped": "Stopped responding to a preview browser dialog" }]],
-  "1d85c904f3a305fe": [["status", "select", { "completed": "Took a snapshot of the preview page", "declined": "Declined to take a snapshot of the preview page", "failed": "Failed to take a snapshot of the preview page", "inProgress": "Taking a snapshot of the preview page", "other": "Taking a snapshot of the preview page", "stopped": "Stopped taking a snapshot of the preview page" }]],
+  "0f51af35ebc9e0b0": [
+    ["status", "select", { "completed": "Requested an interrupt of a T3 thread", "declined": "Declined to interrupt a T3 thread", "failed": "Failed to interrupt a T3 thread", "inProgress": "Interrupting a T3 thread", "other": "Interrupting a T3 thread", "stopped": "Stopped interrupting a T3 thread" }]
+  ],
+  "71f02ff85485981b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Handed off thread to a git worktree",
+        "declined": "Declined to hand off thread to a git worktree",
+        "failed": "Failed to hand off thread to a git worktree",
+        "inProgress": "Handing off thread to a git worktree",
+        "other": "Handing off thread to a git worktree",
+        "stopped": "Stopped handing off thread to a git worktree"
+      }
+    ]
+  ],
+  "60ee21cddc4b38d4": [
+    ["status", "select", { "completed": "Got thread worktree status", "declined": "Declined to get thread worktree status", "failed": "Failed to get thread worktree status", "inProgress": "Getting thread worktree status", "other": "Getting thread worktree status", "stopped": "Stopped getting thread worktree status" }]
+  ],
+  "a259d688b1eb38fe": [
+    ["status", "select", { "completed": "Got preview browser status", "declined": "Declined to get preview browser status", "failed": "Failed to get preview browser status", "inProgress": "Getting preview browser status", "other": "Getting preview browser status", "stopped": "Stopped getting preview browser status" }]
+  ],
+  "88cacc5c1b6fb239": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Opened a page in the preview browser",
+        "declined": "Declined to open a page in the preview browser",
+        "failed": "Failed to open a page in the preview browser",
+        "inProgress": "Opening a page in the preview browser",
+        "other": "Opening a page in the preview browser",
+        "stopped": "Stopped opening a page in the preview browser"
+      }
+    ]
+  ],
+  "3efe9c9d7cf33520": [
+    [
+      "status",
+      "select",
+      { "completed": "Navigated the preview browser", "declined": "Declined to navigate the preview browser", "failed": "Failed to navigate the preview browser", "inProgress": "Navigating the preview browser", "other": "Navigating the preview browser", "stopped": "Stopped navigating the preview browser" }
+    ]
+  ],
+  "5ff3b438f09f8e99": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Responded to a preview browser dialog",
+        "declined": "Declined to respond to a preview browser dialog",
+        "failed": "Failed to respond to a preview browser dialog",
+        "inProgress": "Responding to a preview browser dialog",
+        "other": "Responding to a preview browser dialog",
+        "stopped": "Stopped responding to a preview browser dialog"
+      }
+    ]
+  ],
+  "1d85c904f3a305fe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Took a snapshot of the preview page",
+        "declined": "Declined to take a snapshot of the preview page",
+        "failed": "Failed to take a snapshot of the preview page",
+        "inProgress": "Taking a snapshot of the preview page",
+        "other": "Taking a snapshot of the preview page",
+        "stopped": "Stopped taking a snapshot of the preview page"
+      }
+    ]
+  ],
   "a0da7e68aa8cfc79": [["status", "select", { "completed": "Used the preview browser", "declined": "Declined to use the preview browser", "failed": "Failed to use the preview browser", "inProgress": "Using the preview browser", "other": "Using the preview browser", "stopped": "Stopped using the preview browser" }]],
-  "2ee673f4bfdda8d7": [["status", "select", { "completed": "Clicked in the preview browser", "declined": "Declined to click in the preview browser", "failed": "Failed to click in the preview browser", "inProgress": "Clicking in the preview browser", "other": "Clicking in the preview browser", "stopped": "Stopped clicking in the preview browser" }]],
-  "e9b63d6b3c0d76d8": [["status", "select", { "completed": "Pressed a key in the preview browser", "declined": "Declined to press a key in the preview browser", "failed": "Failed to press a key in the preview browser", "inProgress": "Pressing a key in the preview browser", "other": "Pressing a key in the preview browser", "stopped": "Stopped pressing a key in the preview browser" }]],
-  "5d812e275b4725a8": [["status", "select", { "completed": "Typed in the preview browser", "declined": "Declined to type in the preview browser", "failed": "Failed to type in the preview browser", "inProgress": "Typing in the preview browser", "other": "Typing in the preview browser", "stopped": "Stopped typing in the preview browser" }]],
-  "a2b885a5c5d81ab5": [["status", "select", { "completed": "Hovered in the preview browser", "declined": "Declined to hover in the preview browser", "failed": "Failed to hover in the preview browser", "inProgress": "Hovering in the preview browser", "other": "Hovering in the preview browser", "stopped": "Stopped hovering in the preview browser" }]],
-  "83afa97c0af23107": [["status", "select", { "completed": "Chose an option in the preview browser", "declined": "Declined to choose an option in the preview browser", "failed": "Failed to choose an option in the preview browser", "inProgress": "Choosing an option in the preview browser", "other": "Choosing an option in the preview browser", "stopped": "Stopped choosing an option in the preview browser" }]],
-  "cafc2ce42bda1f8e": [["status", "select", { "completed": "Dragged in the preview browser", "declined": "Declined to drag in the preview browser", "failed": "Failed to drag in the preview browser", "inProgress": "Dragging in the preview browser", "other": "Dragging in the preview browser", "stopped": "Stopped dragging in the preview browser" }]],
-  "25f82364731bfb7c": [["status", "select", { "completed": "Uploaded files to the preview browser", "declined": "Declined to upload files to the preview browser", "failed": "Failed to upload files to the preview browser", "inProgress": "Uploading files to the preview browser", "other": "Uploading files to the preview browser", "stopped": "Stopped uploading files to the preview browser" }]],
-  "e2a2d76adfa84f8d": [["status", "select", { "completed": "Scrolled the preview browser", "declined": "Declined to scroll the preview browser", "failed": "Failed to scroll the preview browser", "inProgress": "Scrolling the preview browser", "other": "Scrolling the preview browser", "stopped": "Stopped scrolling the preview browser" }]],
-  "d998de7c5cbaf5b8": [["status", "select", { "completed": "Resized the preview browser", "declined": "Declined to resize the preview browser", "failed": "Failed to resize the preview browser", "inProgress": "Resizing the preview browser", "other": "Resizing the preview browser", "stopped": "Stopped resizing the preview browser" }]],
-  "38681b9b2bc2d623": [["status", "select", { "completed": "Evaluated script in the preview browser", "declined": "Declined to evaluate script in the preview browser", "failed": "Failed to evaluate script in the preview browser", "inProgress": "Evaluating script in the preview browser", "other": "Evaluating script in the preview browser", "stopped": "Stopped evaluating script in the preview browser" }]],
-  "9464a645201018f6": [["status", "select", { "completed": "Waited for the preview page", "declined": "Declined to wait for the preview page", "failed": "Failed to wait for the preview page", "inProgress": "Waiting for the preview page", "other": "Waiting for the preview page", "stopped": "Stopped waiting for the preview page" }]],
-  "be2197bb95c9f6f6": [["status", "select", { "completed": "Set preview browser appearance", "declined": "Declined to set preview browser appearance", "failed": "Failed to set preview browser appearance", "inProgress": "Setting preview browser appearance", "other": "Setting preview browser appearance", "stopped": "Stopped setting preview browser appearance" }]],
-  "39d9f538dcb99b23": [["status", "select", { "completed": "Started recording the preview browser", "declined": "Declined to start recording the preview browser", "failed": "Failed to start recording the preview browser", "inProgress": "Starting recording the preview browser", "other": "Starting recording the preview browser", "stopped": "Stopped starting recording the preview browser" }]],
-  "c731275acd4c8c2c": [["status", "select", { "completed": "Stopped recording the preview browser", "declined": "Declined to stop recording the preview browser", "failed": "Failed to stop recording the preview browser", "inProgress": "Stopping recording the preview browser", "other": "Stopping recording the preview browser", "stopped": "Stopped stopping recording the preview browser" }]],
-  "d6d66d35b58cbf39": [["status", "select", { "completed": "Listed simulators and emulators", "declined": "Declined to list simulators and emulators", "failed": "Failed to list simulators and emulators", "inProgress": "Listing simulators and emulators", "other": "Listing simulators and emulators", "stopped": "Stopped listing simulators and emulators" }]],
-  "2b1a501a3f2c347b": [["status", "select", { "completed": "Opened a device in the Device panel", "declined": "Declined to open a device in the Device panel", "failed": "Failed to open a device in the Device panel", "inProgress": "Opening a device in the Device panel", "other": "Opening a device in the Device panel", "stopped": "Stopped opening a device in the Device panel" }]],
-  "9eb22a422b56c8e6": [["status", "select", { "completed": "Took a screenshot of the device", "declined": "Declined to take a screenshot of the device", "failed": "Failed to take a screenshot of the device", "inProgress": "Taking a screenshot of the device", "other": "Taking a screenshot of the device", "stopped": "Stopped taking a screenshot of the device" }]],
+  "2ee673f4bfdda8d7": [
+    [
+      "status",
+      "select",
+      { "completed": "Clicked in the preview browser", "declined": "Declined to click in the preview browser", "failed": "Failed to click in the preview browser", "inProgress": "Clicking in the preview browser", "other": "Clicking in the preview browser", "stopped": "Stopped clicking in the preview browser" }
+    ]
+  ],
+  "e9b63d6b3c0d76d8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pressed a key in the preview browser",
+        "declined": "Declined to press a key in the preview browser",
+        "failed": "Failed to press a key in the preview browser",
+        "inProgress": "Pressing a key in the preview browser",
+        "other": "Pressing a key in the preview browser",
+        "stopped": "Stopped pressing a key in the preview browser"
+      }
+    ]
+  ],
+  "5d812e275b4725a8": [
+    ["status", "select", { "completed": "Typed in the preview browser", "declined": "Declined to type in the preview browser", "failed": "Failed to type in the preview browser", "inProgress": "Typing in the preview browser", "other": "Typing in the preview browser", "stopped": "Stopped typing in the preview browser" }]
+  ],
+  "a2b885a5c5d81ab5": [
+    [
+      "status",
+      "select",
+      { "completed": "Hovered in the preview browser", "declined": "Declined to hover in the preview browser", "failed": "Failed to hover in the preview browser", "inProgress": "Hovering in the preview browser", "other": "Hovering in the preview browser", "stopped": "Stopped hovering in the preview browser" }
+    ]
+  ],
+  "83afa97c0af23107": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Chose an option in the preview browser",
+        "declined": "Declined to choose an option in the preview browser",
+        "failed": "Failed to choose an option in the preview browser",
+        "inProgress": "Choosing an option in the preview browser",
+        "other": "Choosing an option in the preview browser",
+        "stopped": "Stopped choosing an option in the preview browser"
+      }
+    ]
+  ],
+  "cafc2ce42bda1f8e": [
+    [
+      "status",
+      "select",
+      { "completed": "Dragged in the preview browser", "declined": "Declined to drag in the preview browser", "failed": "Failed to drag in the preview browser", "inProgress": "Dragging in the preview browser", "other": "Dragging in the preview browser", "stopped": "Stopped dragging in the preview browser" }
+    ]
+  ],
+  "25f82364731bfb7c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Uploaded files to the preview browser",
+        "declined": "Declined to upload files to the preview browser",
+        "failed": "Failed to upload files to the preview browser",
+        "inProgress": "Uploading files to the preview browser",
+        "other": "Uploading files to the preview browser",
+        "stopped": "Stopped uploading files to the preview browser"
+      }
+    ]
+  ],
+  "e2a2d76adfa84f8d": [
+    ["status", "select", { "completed": "Scrolled the preview browser", "declined": "Declined to scroll the preview browser", "failed": "Failed to scroll the preview browser", "inProgress": "Scrolling the preview browser", "other": "Scrolling the preview browser", "stopped": "Stopped scrolling the preview browser" }]
+  ],
+  "d998de7c5cbaf5b8": [
+    ["status", "select", { "completed": "Resized the preview browser", "declined": "Declined to resize the preview browser", "failed": "Failed to resize the preview browser", "inProgress": "Resizing the preview browser", "other": "Resizing the preview browser", "stopped": "Stopped resizing the preview browser" }]
+  ],
+  "38681b9b2bc2d623": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Evaluated script in the preview browser",
+        "declined": "Declined to evaluate script in the preview browser",
+        "failed": "Failed to evaluate script in the preview browser",
+        "inProgress": "Evaluating script in the preview browser",
+        "other": "Evaluating script in the preview browser",
+        "stopped": "Stopped evaluating script in the preview browser"
+      }
+    ]
+  ],
+  "9464a645201018f6": [
+    ["status", "select", { "completed": "Waited for the preview page", "declined": "Declined to wait for the preview page", "failed": "Failed to wait for the preview page", "inProgress": "Waiting for the preview page", "other": "Waiting for the preview page", "stopped": "Stopped waiting for the preview page" }]
+  ],
+  "be2197bb95c9f6f6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Set preview browser appearance",
+        "declined": "Declined to set preview browser appearance",
+        "failed": "Failed to set preview browser appearance",
+        "inProgress": "Setting preview browser appearance",
+        "other": "Setting preview browser appearance",
+        "stopped": "Stopped setting preview browser appearance"
+      }
+    ]
+  ],
+  "39d9f538dcb99b23": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Started recording the preview browser",
+        "declined": "Declined to start recording the preview browser",
+        "failed": "Failed to start recording the preview browser",
+        "inProgress": "Starting recording the preview browser",
+        "other": "Starting recording the preview browser",
+        "stopped": "Stopped starting recording the preview browser"
+      }
+    ]
+  ],
+  "c731275acd4c8c2c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Stopped recording the preview browser",
+        "declined": "Declined to stop recording the preview browser",
+        "failed": "Failed to stop recording the preview browser",
+        "inProgress": "Stopping recording the preview browser",
+        "other": "Stopping recording the preview browser",
+        "stopped": "Stopped stopping recording the preview browser"
+      }
+    ]
+  ],
+  "d6d66d35b58cbf39": [
+    [
+      "status",
+      "select",
+      { "completed": "Listed simulators and emulators", "declined": "Declined to list simulators and emulators", "failed": "Failed to list simulators and emulators", "inProgress": "Listing simulators and emulators", "other": "Listing simulators and emulators", "stopped": "Stopped listing simulators and emulators" }
+    ]
+  ],
+  "2b1a501a3f2c347b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Opened a device in the Device panel",
+        "declined": "Declined to open a device in the Device panel",
+        "failed": "Failed to open a device in the Device panel",
+        "inProgress": "Opening a device in the Device panel",
+        "other": "Opening a device in the Device panel",
+        "stopped": "Stopped opening a device in the Device panel"
+      }
+    ]
+  ],
+  "9eb22a422b56c8e6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Took a screenshot of the device",
+        "declined": "Declined to take a screenshot of the device",
+        "failed": "Failed to take a screenshot of the device",
+        "inProgress": "Taking a screenshot of the device",
+        "other": "Taking a screenshot of the device",
+        "stopped": "Stopped taking a screenshot of the device"
+      }
+    ]
+  ],
   "2b5c4e27ca21aaec": [["status", "select", { "completed": "Closed a device", "declined": "Declined to close a device", "failed": "Failed to close a device", "inProgress": "Closing a device", "other": "Closing a device", "stopped": "Stopped closing a device" }]],
   "b2f4351a8bff7cff": [["status", "select", { "completed": "Requested a run of a scheduled task", "declined": "Declined to run a scheduled task", "failed": "Failed to run a scheduled task", "inProgress": "Running a scheduled task", "other": "Running a scheduled task", "stopped": "Stopped running a scheduled task" }]],
   "234510187025cc9d": [["status", "select", { "completed": "Managed queued messages", "declined": "Declined to manage queued messages", "failed": "Failed to manage queued messages", "inProgress": "Managing queued messages", "other": "Managing queued messages", "stopped": "Stopped managing queued messages" }]],
-  "96134ae75e3f865b": [["status", "select", { "completed": "Handled pending questions", "declined": "Declined to handle pending questions", "failed": "Failed to handle pending questions", "inProgress": "Handling pending questions", "other": "Handling pending questions", "stopped": "Stopped handling pending questions" }]],
+  "96134ae75e3f865b": [
+    ["status", "select", { "completed": "Handled pending questions", "declined": "Declined to handle pending questions", "failed": "Failed to handle pending questions", "inProgress": "Handling pending questions", "other": "Handling pending questions", "stopped": "Stopped handling pending questions" }]
+  ],
   "7407fd6fe6fc2f8e": [["status", "select", { "completed": "Listed queued messages", "declined": "Declined to list queued messages", "failed": "Failed to list queued messages", "inProgress": "Listing queued messages", "other": "Listing queued messages", "stopped": "Stopped listing queued messages" }]],
   "3513ebe78553861d": [["status", "select", { "completed": "Read a queued message", "declined": "Declined to read a queued message", "failed": "Failed to read a queued message", "inProgress": "Reading a queued message", "other": "Reading a queued message", "stopped": "Stopped reading a queued message" }]],
   "d939d78e94ce6bfa": [["status", "select", { "completed": "Edited a queued message", "declined": "Declined to edit a queued message", "failed": "Failed to edit a queued message", "inProgress": "Editing a queued message", "other": "Editing a queued message", "stopped": "Stopped editing a queued message" }]],
   "f8de0d417a18ae78": [["status", "select", { "completed": "Requested cancellation of a queued run", "declined": "Declined to cancel a queued run", "failed": "Failed to cancel a queued run", "inProgress": "Canceling a queued run", "other": "Canceling a queued run", "stopped": "Stopped canceling a queued run" }]],
   "fb3d7fe2ca54e8d6": [["status", "select", { "completed": "Reordered a queued run", "declined": "Declined to reorder a queued run", "failed": "Failed to reorder a queued run", "inProgress": "Reordering a queued run", "other": "Reordering a queued run", "stopped": "Stopped reordering a queued run" }]],
-  "1fc10612259e5bb7": [["status", "select", { "completed": "Requested steering with a queued message", "declined": "Declined to steer with a queued message", "failed": "Failed to steer with a queued message", "inProgress": "Steering with a queued message", "other": "Steering with a queued message", "stopped": "Stopped steering with a queued message" }]],
+  "1fc10612259e5bb7": [
+    [
+      "status",
+      "select",
+      { "completed": "Requested steering with a queued message", "declined": "Declined to steer with a queued message", "failed": "Failed to steer with a queued message", "inProgress": "Steering with a queued message", "other": "Steering with a queued message", "stopped": "Stopped steering with a queued message" }
+    ]
+  ],
   "2b02bb57c18a1262": [["status", "select", { "completed": "Listed pending questions", "declined": "Declined to list pending questions", "failed": "Failed to list pending questions", "inProgress": "Listing pending questions", "other": "Listing pending questions", "stopped": "Stopped listing pending questions" }]],
   "1c58480c6ab4f8f5": [["status", "select", { "completed": "Read pending questions", "declined": "Declined to read pending questions", "failed": "Failed to read pending questions", "inProgress": "Reading pending questions", "other": "Reading pending questions", "stopped": "Stopped reading pending questions" }]],
-  "dd9711dada9a0c51": [["status", "select", { "completed": "Answered pending questions", "declined": "Declined to answer pending questions", "failed": "Failed to answer pending questions", "inProgress": "Answering pending questions", "other": "Answering pending questions", "stopped": "Stopped answering pending questions" }]],
-  "9865ef96a2e58157": [["status", "select", { "completed": "Read thread configuration", "declined": "Declined to read thread configuration", "failed": "Failed to read thread configuration", "inProgress": "Reading thread configuration", "other": "Reading thread configuration", "stopped": "Stopped reading thread configuration" }]],
-  "99910f405516c793": [["status", "select", { "completed": "Used thread model settings", "declined": "Declined to use thread model settings", "failed": "Failed to use thread model settings", "inProgress": "Using thread model settings", "other": "Using thread model settings", "stopped": "Stopped using thread model settings" }]],
+  "dd9711dada9a0c51": [
+    ["status", "select", { "completed": "Answered pending questions", "declined": "Declined to answer pending questions", "failed": "Failed to answer pending questions", "inProgress": "Answering pending questions", "other": "Answering pending questions", "stopped": "Stopped answering pending questions" }]
+  ],
+  "9865ef96a2e58157": [
+    ["status", "select", { "completed": "Read thread configuration", "declined": "Declined to read thread configuration", "failed": "Failed to read thread configuration", "inProgress": "Reading thread configuration", "other": "Reading thread configuration", "stopped": "Stopped reading thread configuration" }]
+  ],
+  "99910f405516c793": [
+    ["status", "select", { "completed": "Used thread model settings", "declined": "Declined to use thread model settings", "failed": "Failed to use thread model settings", "inProgress": "Using thread model settings", "other": "Using thread model settings", "stopped": "Stopped using thread model settings" }]
+  ],
   "d4071147b07d065a": [["status", "select", { "completed": "Used thread transfers", "declined": "Declined to use thread transfers", "failed": "Failed to use thread transfers", "inProgress": "Using thread transfers", "other": "Using thread transfers", "stopped": "Stopped using thread transfers" }]],
   "a9da49acd7d1e1d6": [["status", "select", { "completed": "Requested a fork of this thread", "declined": "Declined to fork this thread", "failed": "Failed to fork this thread", "inProgress": "Forking this thread", "other": "Forking this thread", "stopped": "Stopped forking this thread" }]],
   "2d72420ac8793d3f": [["status", "select", { "completed": "Requested a merge of thread context", "declined": "Declined to merge thread context", "failed": "Failed to merge thread context", "inProgress": "Merging thread context", "other": "Merging thread context", "stopped": "Stopped merging thread context" }]],
   "0fcc836b691057f8": [["status", "select", { "completed": "Searched thread content", "declined": "Declined to search thread content", "failed": "Failed to search thread content", "inProgress": "Searching thread content", "other": "Searching thread content", "stopped": "Stopped searching thread content" }]],
   "11c0cd6577972f59": [["status", "select", { "completed": "Read thread transfers", "declined": "Declined to read thread transfers", "failed": "Failed to read thread transfers", "inProgress": "Reading thread transfers", "other": "Reading thread transfers", "stopped": "Stopped reading thread transfers" }]],
   "cf89376931edc8a4": [["status", "select", { "completed": "Organized a thread", "declined": "Declined to organize a thread", "failed": "Failed to organize a thread", "inProgress": "Organizing a thread", "other": "Organizing a thread", "stopped": "Stopped organizing a thread" }]],
-  "8b317df13b514c87": [["status", "select", { "completed": "Updated T3 thread metadata", "declined": "Declined to update T3 thread metadata", "failed": "Failed to update T3 thread metadata", "inProgress": "Updating T3 thread metadata", "other": "Updating T3 thread metadata", "stopped": "Stopped updating T3 thread metadata" }]],
-  "4324218013bcca9f": [["status", "select", { "completed": "Listed workspace branches", "declined": "Declined to list workspace branches", "failed": "Failed to list workspace branches", "inProgress": "Listing workspace branches", "other": "Listing workspace branches", "stopped": "Stopped listing workspace branches" }]],
+  "8b317df13b514c87": [
+    ["status", "select", { "completed": "Updated T3 thread metadata", "declined": "Declined to update T3 thread metadata", "failed": "Failed to update T3 thread metadata", "inProgress": "Updating T3 thread metadata", "other": "Updating T3 thread metadata", "stopped": "Stopped updating T3 thread metadata" }]
+  ],
+  "4324218013bcca9f": [
+    ["status", "select", { "completed": "Listed workspace branches", "declined": "Declined to list workspace branches", "failed": "Failed to list workspace branches", "inProgress": "Listing workspace branches", "other": "Listing workspace branches", "stopped": "Stopped listing workspace branches" }]
+  ],
   "6e111c855d823bcf": [["status", "select", { "completed": "Listed preview tabs", "declined": "Declined to list preview tabs", "failed": "Failed to list preview tabs", "inProgress": "Listing preview tabs", "other": "Listing preview tabs", "stopped": "Stopped listing preview tabs" }]],
   "fd52e169100bb009": [["status", "select", { "completed": "Closed a preview tab", "declined": "Declined to close a preview tab", "failed": "Failed to close a preview tab", "inProgress": "Closing a preview tab", "other": "Closing a preview tab", "stopped": "Stopped closing a preview tab" }]],
-  "b586099637c674fd": [["status", "select", { "completed": "Read environment preferences", "declined": "Declined to read environment preferences", "failed": "Failed to read environment preferences", "inProgress": "Reading environment preferences", "other": "Reading environment preferences", "stopped": "Stopped reading environment preferences" }]],
-  "f235265e67e05d5f": [["status", "select", { "completed": "Listed linked environments", "declined": "Declined to list linked environments", "failed": "Failed to list linked environments", "inProgress": "Listing linked environments", "other": "Listing linked environments", "stopped": "Stopped listing linked environments" }]],
-  "30b0370337d33f46": [["status", "select", { "completed": "Asked to link an environment", "declined": "Declined to ask to link an environment", "failed": "Failed to ask to link an environment", "inProgress": "Asking to link an environment", "other": "Asking to link an environment", "stopped": "Stopped asking to link an environment" }]],
-  "ea854dbad6af20c2": [["status", "select", { "completed": "Forgot a linked environment", "declined": "Declined to forget a linked environment", "failed": "Failed to forget a linked environment", "inProgress": "Forgetting a linked environment", "other": "Forgetting a linked environment", "stopped": "Stopped forgetting a linked environment" }]],
-  "a824388ecd1a8b4d": [["status", "select", { "completed": "Updated environment preferences", "declined": "Declined to update environment preferences", "failed": "Failed to update environment preferences", "inProgress": "Updating environment preferences", "other": "Updating environment preferences", "stopped": "Stopped updating environment preferences" }]],
+  "b586099637c674fd": [
+    [
+      "status",
+      "select",
+      { "completed": "Read environment preferences", "declined": "Declined to read environment preferences", "failed": "Failed to read environment preferences", "inProgress": "Reading environment preferences", "other": "Reading environment preferences", "stopped": "Stopped reading environment preferences" }
+    ]
+  ],
+  "f235265e67e05d5f": [
+    ["status", "select", { "completed": "Listed linked environments", "declined": "Declined to list linked environments", "failed": "Failed to list linked environments", "inProgress": "Listing linked environments", "other": "Listing linked environments", "stopped": "Stopped listing linked environments" }]
+  ],
+  "30b0370337d33f46": [
+    ["status", "select", { "completed": "Asked to link an environment", "declined": "Declined to ask to link an environment", "failed": "Failed to ask to link an environment", "inProgress": "Asking to link an environment", "other": "Asking to link an environment", "stopped": "Stopped asking to link an environment" }]
+  ],
+  "ea854dbad6af20c2": [
+    [
+      "status",
+      "select",
+      { "completed": "Forgot a linked environment", "declined": "Declined to forget a linked environment", "failed": "Failed to forget a linked environment", "inProgress": "Forgetting a linked environment", "other": "Forgetting a linked environment", "stopped": "Stopped forgetting a linked environment" }
+    ]
+  ],
+  "a824388ecd1a8b4d": [
+    [
+      "status",
+      "select",
+      { "completed": "Updated environment preferences", "declined": "Declined to update environment preferences", "failed": "Failed to update environment preferences", "inProgress": "Updating environment preferences", "other": "Updating environment preferences", "stopped": "Stopped updating environment preferences" }
+    ]
+  ],
   "35b40dd99a4a2512": [["status", "select", { "completed": "Read themes", "declined": "Declined to read themes", "failed": "Failed to read themes", "inProgress": "Reading themes", "other": "Reading themes", "stopped": "Stopped reading themes" }]],
   "77f5e6e1d0b12cc4": [["status", "select", { "completed": "Set the theme", "declined": "Declined to set the theme", "failed": "Failed to set the theme", "inProgress": "Setting the theme", "other": "Setting the theme", "stopped": "Stopped setting the theme" }]],
   "51963f5d0bd9ccdf": [["status", "select", { "completed": "Listed MCP servers", "declined": "Declined to list MCP servers", "failed": "Failed to list MCP servers", "inProgress": "Listing MCP servers", "other": "Listing MCP servers", "stopped": "Stopped listing MCP servers" }]],
   "e6cda34a73899236": [["status", "select", { "completed": "Set up an MCP server", "declined": "Declined to set up an MCP server", "failed": "Failed to set up an MCP server", "inProgress": "Setting up an MCP server", "other": "Setting up an MCP server", "stopped": "Stopped setting up an MCP server" }]],
   "5ab61492f25b40ff": [["status", "select", { "completed": "Removed an MCP server", "declined": "Declined to remove an MCP server", "failed": "Failed to remove an MCP server", "inProgress": "Removing an MCP server", "other": "Removing an MCP server", "stopped": "Stopped removing an MCP server" }]],
-  "18b653ce619754d2": [["status", "select", { "completed": "Launched a project thread", "declined": "Declined to launch a project thread", "failed": "Failed to launch a project thread", "inProgress": "Launching a project thread", "other": "Launching a project thread", "stopped": "Stopped launching a project thread" }]],
+  "18b653ce619754d2": [
+    ["status", "select", { "completed": "Launched a project thread", "declined": "Declined to launch a project thread", "failed": "Failed to launch a project thread", "inProgress": "Launching a project thread", "other": "Launching a project thread", "stopped": "Stopped launching a project thread" }]
+  ],
   "2c09c26cd4fce4e5": [["status", "select", { "completed": "Listed projects", "declined": "Declined to list projects", "failed": "Failed to list projects", "inProgress": "Listing projects", "other": "Listing projects", "stopped": "Stopped listing projects" }]],
   "d7ee9d804ff5f9dc": [["status", "select", { "completed": "Read a project", "declined": "Declined to read a project", "failed": "Failed to read a project", "inProgress": "Reading a project", "other": "Reading a project", "stopped": "Stopped reading a project" }]],
   "7791742364cd45b9": [["status", "select", { "completed": "Registered a project", "declined": "Declined to register a project", "failed": "Failed to register a project", "inProgress": "Registering a project", "other": "Registering a project", "stopped": "Stopped registering a project" }]],
   "27ed0fe1082a5cd1": [["status", "select", { "completed": "Updated a project", "declined": "Declined to update a project", "failed": "Failed to update a project", "inProgress": "Updating a project", "other": "Updating a project", "stopped": "Stopped updating a project" }]],
   "69e056c1f2bc31d0": [["status", "select", { "completed": "Deleted a project", "declined": "Declined to delete a project", "failed": "Failed to delete a project", "inProgress": "Deleting a project", "other": "Deleting a project", "stopped": "Stopped deleting a project" }]],
   "aed53c4b6cb58847": [["status", "select", { "completed": "Cloned a repository", "declined": "Declined to clone a repository", "failed": "Failed to clone a repository", "inProgress": "Cloning a repository", "other": "Cloning a repository", "stopped": "Stopped cloning a repository" }]],
-  "1b0858497edb849a": [["status", "select", { "completed": "Prepared an attachment upload", "declined": "Declined to prepare an attachment upload", "failed": "Failed to prepare an attachment upload", "inProgress": "Preparing an attachment upload", "other": "Preparing an attachment upload", "stopped": "Stopped preparing an attachment upload" }]],
-  "189a7d2fecc4dc90": [["status", "select", { "completed": "Discarded a pending attachment", "declined": "Declined to discard a pending attachment", "failed": "Failed to discard a pending attachment", "inProgress": "Discarding a pending attachment", "other": "Discarding a pending attachment", "stopped": "Stopped discarding a pending attachment" }]],
+  "1b0858497edb849a": [
+    [
+      "status",
+      "select",
+      { "completed": "Prepared an attachment upload", "declined": "Declined to prepare an attachment upload", "failed": "Failed to prepare an attachment upload", "inProgress": "Preparing an attachment upload", "other": "Preparing an attachment upload", "stopped": "Stopped preparing an attachment upload" }
+    ]
+  ],
+  "189a7d2fecc4dc90": [
+    [
+      "status",
+      "select",
+      { "completed": "Discarded a pending attachment", "declined": "Declined to discard a pending attachment", "failed": "Failed to discard a pending attachment", "inProgress": "Discarding a pending attachment", "other": "Discarding a pending attachment", "stopped": "Stopped discarding a pending attachment" }
+    ]
+  ],
   "a2c00b05962feb5d": [["status", "select", { "completed": "Sent attachments", "declined": "Declined to send attachments", "failed": "Failed to send attachments", "inProgress": "Sending attachments", "other": "Sending attachments", "stopped": "Stopped sending attachments" }]],
   "e94470fd5a59f0d7": [["status", "select", { "completed": "Previewed an HTML page", "declined": "Declined to preview an HTML page", "failed": "Failed to preview an HTML page", "inProgress": "Previewing an HTML page", "other": "Previewing an HTML page", "stopped": "Stopped previewing an HTML page" }]],
   "2a97245638df3df5": [["status", "select", { "completed": "Rendered an HTML page", "declined": "Declined to render an HTML page", "failed": "Failed to render an HTML page", "inProgress": "Rendering an HTML page", "other": "Rendering an HTML page", "stopped": "Stopped rendering an HTML page" }]],
@@ -2772,10 +3255,34 @@
   "54fccb6e1ebbd42a": [["label"], ":"],
   "3e597ec938e7551b": "You:",
   "a1fbf2422c588292": "Agent:",
-  "c8e177b9b0598ec7": [["count", "plural", { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", open"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", open"] }]],
-  "2278f65910506846": [["count", "plural", { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", draft"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", draft"] }]],
-  "dc79281c33ab3e2a": [["count", "plural", { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", closed"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", closed"] }]],
-  "4f49577c70e87d24": [["count", "plural", { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", merged"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", merged"] }]],
+  "c8e177b9b0598ec7": [
+    [
+      "count",
+      "plural",
+      { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", open"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", open"] }
+    ]
+  ],
+  "2278f65910506846": [
+    [
+      "count",
+      "plural",
+      { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", draft"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", draft"] }
+    ]
+  ],
+  "dc79281c33ab3e2a": [
+    [
+      "count",
+      "plural",
+      { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", closed"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", closed"] }
+    ]
+  ],
+  "4f49577c70e87d24": [
+    [
+      "count",
+      "plural",
+      { "one": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", merged"], "other": ["Stack of ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ", merged"] }
+    ]
+  ],
   "6b76175b7c5c7080": [["others", "plural", { "one": [["tooltip"], ", and ", ["others"], " more linked; overall open"], "other": [["tooltip"], ", and ", ["others"], " more linked; overall open"] }]],
   "0e697d50e6e5b9ae": [["others", "plural", { "one": [["tooltip"], ", and ", ["others"], " more linked; overall draft"], "other": [["tooltip"], ", and ", ["others"], " more linked; overall draft"] }]],
   "4cbc54dbe086dd0b": [["others", "plural", { "one": [["tooltip"], ", and ", ["others"], " more linked; overall closed"], "other": [["tooltip"], ", and ", ["others"], " more linked; overall closed"] }]],
@@ -3303,8 +3810,14 @@
   "06c894eff8be1d35": "App",
   "121e7b3031ae44fc": [{ "i": 1, "v": "v" }, " ", { "t": "span", "i": 2, "c": "· name set by the app" }],
   "47d3ba1a39016131": "Access goes to",
-  "ec3858ad5c9b5446": [{ "i": 1, "v": "v" }, { "t": "span", "i": 2, "c": [" ", "on the computer that opened this page"] }],
-  "d45fa27e38818ed1": [{ "i": 1, "v": "v" }, { "t": "span", "i": 2, "c": [" ", "· whoever runs it gets this access"] }],
+  "ec3858ad5c9b5446": [
+    { "i": 1, "v": "v" },
+    { "t": "span", "i": 2, "c": [" ", "on the computer that opened this page"] }
+  ],
+  "d45fa27e38818ed1": [
+    { "i": 1, "v": "v" },
+    { "t": "span", "i": 2, "c": [" ", "· whoever runs it gets this access"] }
+  ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
   "33194f3e1b80f838": ["Get one from Use T3 Code in another app (MCP), Settings → Sharing & access, or", " ", { "t": "code", "i": 1, "c": "t3 auth pairing create" }, " on this machine."],
@@ -4050,7 +4563,10 @@
   "58ac05b9fbce58ce": "Stopping...",
   "4bf9327818b58241": "Stop",
   "b39e709c216e32ce": ["This thread last ran on ", { "i": 1, "v": "v" }, ". Sending will continue on", " ", { "i": 2, "v": "v" }, "."],
-  "baec24b57be07732": [{ "t": "span", "i": 1, "c": "Branch changed from" }, { "i": 2, "v": "v" }],
+  "baec24b57be07732": [
+    { "t": "span", "i": 1, "c": "Branch changed from" },
+    { "i": 2, "v": "v" }
+  ],
   "67571d84e5950239": "Restoring...",
   "8dc01c69f37e07bb": "Restore branch",
   "b2ca78e944d7f42b": "Could not update automation",
@@ -4339,7 +4855,20 @@
   "31c5a7eb89641aba": "Edit from here",
   "918cd5477d0c0e9b": "Show full message",
   "b11d48e47593e6a3": ["Tool input\n", ["input"]],
-  "7a9c5b35707022e9": [["status", "select", { "completed": ["Read thread “", ["title"], "”"], "declined": ["Declined to read thread “", ["title"], "”"], "failed": ["Failed to read thread “", ["title"], "”"], "inProgress": ["Reading thread “", ["title"], "”"], "other": ["Reading thread “", ["title"], "”"], "stopped": ["Stopped reading thread “", ["title"], "”"] }]],
+  "7a9c5b35707022e9": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Read thread “", ["title"], "”"],
+        "declined": ["Declined to read thread “", ["title"], "”"],
+        "failed": ["Failed to read thread “", ["title"], "”"],
+        "inProgress": ["Reading thread “", ["title"], "”"],
+        "other": ["Reading thread “", ["title"], "”"],
+        "stopped": ["Stopped reading thread “", ["title"], "”"]
+      }
+    ]
+  ],
   "6c7a46304d5a10a9": ["Usage limit reached. Retry after ", ["resetTime"], "."],
   "1879b8ed43369156": "Usage limit reached.",
   "f6d3932712b66fe8": [["label"], ", tool call failed"],
@@ -4347,11 +4876,31 @@
   "8ecb601325fea12b": ["Open ", ["title"]],
   "bbe34284050132a0": "Open created thread",
   "8fb2556815ae2a75": "Open subagent thread",
-  "d75cf9ecf4f0be12": [{ "t": "span", "i": 1, "c": "Read thread “" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "39195783757e5b70": [{ "t": "span", "i": 1, "c": "Failed to read thread “" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "07270db046c8f717": [{ "t": "span", "i": 1, "c": "Declined to read thread “" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "79ff2f619fc1b4c2": [{ "t": "span", "i": 1, "c": "Stopped reading thread “" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "89934e70e0b21355": [{ "t": "span", "i": 1, "c": "Reading thread “" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
+  "d75cf9ecf4f0be12": [
+    { "t": "span", "i": 1, "c": "Read thread “" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "39195783757e5b70": [
+    { "t": "span", "i": 1, "c": "Failed to read thread “" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "07270db046c8f717": [
+    { "t": "span", "i": 1, "c": "Declined to read thread “" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "79ff2f619fc1b4c2": [
+    { "t": "span", "i": 1, "c": "Stopped reading thread “" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "89934e70e0b21355": [
+    { "t": "span", "i": 1, "c": "Reading thread “" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
   "91aadfc843c600de": "Verify Google account",
   "0aee0f02b1b40ceb": [{ "t": "span", "i": 1, "c": "answered by" }, " ", { "i": 2, "v": "v" }],
   "a2aaca7ff8310186": "Open chat",
@@ -6190,7 +6739,13 @@
   "6d4506b6f3c8fade": "Reopen with comment",
   "aaa212f81aa6483f": "Posting...",
   "c79b18d50cc65904": "Close with comment",
-  "446f0c6ecafe2aef": [["count", "plural", { "one": ["Review ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], ", ", ["count"], " comment pending"], "other": ["Review ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], ", ", ["count"], " comments pending"] }]],
+  "446f0c6ecafe2aef": [
+    [
+      "count",
+      "plural",
+      { "one": ["Review ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], ", ", ["count"], " comment pending"], "other": ["Review ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], ", ", ["count"], " comments pending"] }
+    ]
+  ],
   "293f5b8cb9b64943": ["Review ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }]],
   "4a572ab5c4fd3b68": ["Comment on ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }]],
   "af431acfc9a22dfc": [["term", "select", { "cr": "Change request", "mr": "Merge request", "other": "Pull request" }], " composer"],
@@ -6469,10 +7024,25 @@
   "61b6cb85c6bb0640": "The host refused to cancel auto-merge. Refresh and try again.",
   "b32d509ef232874a": "Checking the stack with the host…",
   "dbf46b8a81df4b2e": ["Stack ", ["number"], ", layer ", ["position"], " of ", ["size"]],
-  "b1fce9712969aab1": [["count", "plural", { "one": ["Merge stack through #", ["number"], " into ", ["base"], " (", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], ")"], "other": ["Merge stack through #", ["number"], " into ", ["base"], " (", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ")"] }]],
-  "63c23bb70c23edaa": [["count", "plural", { "one": ["Merge ", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], "?"], "other": ["Merge ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], "?"] }]],
-  "6e566bf0514b5210": [["count", "plural", { "one": ["Auto-merge ", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], "?"], "other": ["Auto-merge ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], "?"] }]],
-  "cf7a548595267ea0": [["count", "plural", { "one": ["Rebase ", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], "?"], "other": ["Rebase ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], "?"] }]],
+  "b1fce9712969aab1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Merge stack through #", ["number"], " into ", ["base"], " (", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], ")"],
+        "other": ["Merge stack through #", ["number"], " into ", ["base"], " (", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], ")"]
+      }
+    ]
+  ],
+  "63c23bb70c23edaa": [
+    ["count", "plural", { "one": ["Merge ", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], "?"], "other": ["Merge ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], "?"] }]
+  ],
+  "6e566bf0514b5210": [
+    ["count", "plural", { "one": ["Auto-merge ", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], "?"], "other": ["Auto-merge ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], "?"] }]
+  ],
+  "cf7a548595267ea0": [
+    ["count", "plural", { "one": ["Rebase ", ["count"], " ", ["term", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], "?"], "other": ["Rebase ", ["count"], " ", ["term", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], "?"] }]
+  ],
   "5227373022ff608b": ["Merge #", ["number"], " and its unmerged layers below into ", ["base"], " using ", ["method"], ". ", ["host"], " checks their rules before merging or queueing them and rebases the remaining stack after merging."],
   "e90a57c544e3bf6d": ["Merge #", ["number"], " and its unmerged layers below into ", ["base"], " using ", ["method"], " once every one of them meets the requirements on ", ["host"], ". This may happen immediately."],
   "3d1fbdefaca61bc6": ["Rebase the remote branches from bottom to top onto ", ["base"], ". This rewrites branch history and may restart checks. If a layer fails, earlier updates remain."],
@@ -6580,7 +7150,13 @@
   "3d6039f3e56f6448": "Waiting for host state",
   "e1a0ce2e00552177": "Watching",
   "ec8cd2e1f02440f1": [["host"], " stack of ", ["size"], ": merging a layer lands the ones below it."],
-  "183ff20025514abd": [["count", "plural", { "one": [["count"], " ", ["terms", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], " chained by base branch."], "other": [["count"], " ", ["terms", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], " chained by base branch."] }]],
+  "183ff20025514abd": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " ", ["terms", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], " chained by base branch."], "other": [["count"], " ", ["terms", "select", { "cr": "change requests", "mr": "merge requests", "other": "pull requests" }], " chained by base branch."] }
+    ]
+  ],
   "3050b8972fc460c8": ["Actions for #", ["number"]],
   "37cf0f199f9afac1": "Stop watching",
   "7d81dfc4935197f7": "Watch for changes",
@@ -7301,7 +7877,7 @@
   "8eb707d9834e4ba3": ["Reachable at ", ["url"]],
   "ceb45e2895196b36": ["Exposed on all interfaces. Pairing links use ", ["host"], "."],
   "366db3049be070cc": "Exposed on all interfaces.",
-  "f81210ecb91f54fd": "Only this machine can connect, plus your own devices when T3 Connect is on.",
+  "e296d3b314d1ec4c": "Limited to this machine.",
   "792ac45bbfe850bd": "This connection cannot view or change network exposure.",
   "95fdc73f6ac30759": "Remote access is already configured. Change network exposure where the server starts.",
   "a85d67300d52c648": "Only this machine can connect. Restart with a non-loopback host for remote pairing.",
@@ -9304,10 +9880,94 @@
   "acceecbca182eb36": "Search checkouts",
   "5e169fb3b957638c": "Project scope",
   "3a062e698b951ddc": "Unavailable project",
-  "4621c679ba854397": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "Applying settings for" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "on" }, { "i": 6, "v": "v" }] }, { "t": "span", "i": 7, "c": [{ "t": "span", "i": 8, "c": "in" }, { "i": 9, "v": "v" }] }],
-  "351f6930c132a3fc": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "Applying settings for" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "on" }, { "i": 6, "v": "v" }] }],
-  "c67257a88f8de917": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "Applying settings for" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "across" }, { "i": 6, "v": "v" }] }, { "t": "span", "i": 7, "c": [{ "t": "span", "i": 8, "c": "in" }, { "i": 9, "v": "v" }] }],
-  "f657b90c8abb7649": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "Applying settings for" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "across" }, { "i": 6, "v": "v" }] }],
+  "4621c679ba854397": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "Applying settings for" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "on" },
+        { "i": 6, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 7,
+      "c": [
+        { "t": "span", "i": 8, "c": "in" },
+        { "i": 9, "v": "v" }
+      ]
+    }
+  ],
+  "351f6930c132a3fc": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "Applying settings for" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "on" },
+        { "i": 6, "v": "v" }
+      ]
+    }
+  ],
+  "c67257a88f8de917": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "Applying settings for" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "across" },
+        { "i": 6, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 7,
+      "c": [
+        { "t": "span", "i": 8, "c": "in" },
+        { "i": 9, "v": "v" }
+      ]
+    }
+  ],
+  "f657b90c8abb7649": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "Applying settings for" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "across" },
+        { "i": 6, "v": "v" }
+      ]
+    }
+  ],
   "a8c2b705bbb43a80": "No matches found.",
   "9918143fb25b59c9": "Settings sections",
   "37f93cf8a394f529": "Search",
@@ -9367,8 +10027,30 @@
   "589fd089a068b764": ["Accepted as ", ["signedInAs"], "."],
   "b4490fea03b670c8": "Clear agent token",
   "5e2462b7cffbb1ec": "Gateway URL",
-  "421783b2de6419f4": ["Leases, drives, and streams devices. Create one per environment with", " ", { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" }, ", or leave it blank to add it later. A blank token uses the machine's", " ", { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" }, " when its", " ", { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" }, " is this gateway."],
-  "74f3dd9df612bf6b": ["Leases, drives, and streams devices. Create one with", " ", { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" }, ", or leave it blank to add it later. A blank token uses the machine's", " ", { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" }, " when its", " ", { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" }, " is this gateway."],
+  "421783b2de6419f4": [
+    "Leases, drives, and streams devices. Create one per environment with",
+    " ",
+    { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" },
+    ", or leave it blank to add it later. A blank token uses the machine's",
+    " ",
+    { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" },
+    " when its",
+    " ",
+    { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" },
+    " is this gateway."
+  ],
+  "74f3dd9df612bf6b": [
+    "Leases, drives, and streams devices. Create one with",
+    " ",
+    { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" },
+    ", or leave it blank to add it later. A blank token uses the machine's",
+    " ",
+    { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" },
+    " when its",
+    " ",
+    { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" },
+    " is this gateway."
+  ],
   "aea955d43377a7fc": "Checking snapshots…",
   "47c140553625f808": "Not supported on this platform.",
   "b86ef3ff81126e2d": "Turn this on to set up snapshots.",
@@ -9588,7 +10270,24 @@
   "eca00c837b4b287f": [["host"], " token"],
   "e35363e1e444e3b5": ["No token saved; the server uses ", ["envVar"], " or the ", ["cliName"], " login."],
   "5b477f9fe68cfe61": ["Saved for ", ["hosts"], "."],
-  "915b8067988c0cf0": ["A token saved here is used before", " ", { "t": "code", "i": 1, "c": { "i": 2, "v": "v" } }, " ", "and the", " ", { "t": "code", "i": 3, "c": { "i": 4, "v": "v" } }, " ", "login, so ", { "i": 5, "v": "v" }, " works without the", " ", { "i": 6, "v": "v" }, ". Give it ", { "i": 7, "v": "v" }, "."],
+  "915b8067988c0cf0": [
+    "A token saved here is used before",
+    " ",
+    { "t": "code", "i": 1, "c": { "i": 2, "v": "v" } },
+    " ",
+    "and the",
+    " ",
+    { "t": "code", "i": 3, "c": { "i": 4, "v": "v" } },
+    " ",
+    "login, so ",
+    { "i": 5, "v": "v" },
+    " works without the",
+    " ",
+    { "i": 6, "v": "v" },
+    ". Give it ",
+    { "i": 7, "v": "v" },
+    "."
+  ],
   "c3b322e041dd88da": "Create a token",
   "ded875ce84c22d60": "Token",
   "64f07bc30640ed5c": "Commit messages and pull request titles and descriptions match each project's history.",
@@ -11731,7 +12430,10 @@
   "f50e3d0a2b067ba7": "Home Screen widgets aren't supported on this platform. The next version of the T3 Code phone app can add this widget.",
   "a0a40e4f3b7652dd": [["label"], " entries"],
   "6bfbb7478e35f0f6": "dictionary",
-  "08af79b31299d04c": [{ "i": 1, "v": "v" }, { "t": "span", "i": 2, "c": [" ", "via", " ", { "i": 3, "v": "v" }] }],
+  "08af79b31299d04c": [
+    { "i": 1, "v": "v" },
+    { "t": "span", "i": 2, "c": [" ", "via", " ", { "i": 3, "v": "v" }] }
+  ],
   "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
   "c626556267b04869": "Dictation wasn’t sent. Secure or remove the keys in the original draft, then send again.",
   "215ec8bfe5df602c": "Still inserting skill instructions into this message.",
@@ -12187,6 +12889,7 @@
   "a2cad1e7788ab260": ["Cancel \"", ["name"], "\"?\nThe running step is stopped. You can retry or skip it afterwards."],
   "7760192626f9dace": [["count", "plural", { "one": ["Tried to list pipeline runs ", ["count"], " time"], "other": ["Tried to list pipeline runs ", ["count"], " times"] }]],
   "219d024b68f9ae77": ["Attempt ", { "i": 1, "v": "v" }],
+  "ded43a280aed9f20": "Open thread",
   "2c1a9db4b5c138f6": "Hide pipeline steps",
   "9b5df864942c7460": "Cancel run",
   "969cb73cf644766b": "Could not skip step",
@@ -12253,6 +12956,7 @@
   "9e75687ad5ceae5d": ["Blocked by (", ["count"], ")"],
   "3c108ab0412f14e0": [["tracker"], " issue, ", ["identifier"], ": ", ["title"]],
   "41bac1a94e190990": ["Snapshot taken when attached; later edits in ", { "i": 1, "v": "v" }, " are not included."],
+  "264293d91243f251": ["Open in ", { "i": 1, "v": "v" }],
   "5c6d2bdababdf950": ["Unknown variables are left empty: ", ["variables"]],
   "7fdf59c4dd32d594": ["Branch name template for ", ["tracker"]],
   "4841c359c0d32f00": ["Empty: ", ["tracker"], "'s own branch name"],

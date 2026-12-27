@@ -296,6 +296,7 @@ it.each(["failed send", "stopped question"] as const)(
         previewAnnotations: [],
         reviewComments: [],
         threadContexts: [],
+        issueContexts: [],
         environmentContexts: [],
         replyTo: null,
       });

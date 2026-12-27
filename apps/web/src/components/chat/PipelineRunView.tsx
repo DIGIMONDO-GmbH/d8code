@@ -22,7 +22,12 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import type { PipelineRun, PipelineRunResult, PipelineRunStep, PipelineRunStepStatus } from "@t3tools/contracts/pipeline";
+import type {
+  PipelineRun,
+  PipelineRunResult,
+  PipelineRunStep,
+  PipelineRunStepStatus,
+} from "@t3tools/contracts/pipeline";
 import { useNavigate } from "@tanstack/react-router";
 import {
   BanIcon,
@@ -743,6 +748,7 @@ function PipelineStepRow(props: {
         {step.startedAt ? (
           <span className="shrink-0 text-2xs tabular-nums text-muted-foreground">
             <AgentElapsed
+              environmentId={environmentId}
               agent={{
                 status: step.status === "running" ? "running" : "completed",
                 startedAt: step.startedAt,

@@ -1,6 +1,13 @@
 /** The Jira agent fork tables from `persistence/JiraAgentSchema.ts`. */
 import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
-import type { JiraAgentAccountStatus, JiraAgentPerson, JiraAgentProjectRoute, JiraAgentSessionState, JiraAgentStartedBy, JiraAgentWebhookMode } from "@t3tools/contracts/jiraAgent";
+import type {
+  JiraAgentAccountStatus,
+  JiraAgentPerson,
+  JiraAgentProjectRoute,
+  JiraAgentSessionState,
+  JiraAgentStartedBy,
+  JiraAgentWebhookMode,
+} from "@t3tools/contracts/jiraAgent";
 import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Outbox markers must be unguessable.
 import * as NodeCrypto from "node:crypto";

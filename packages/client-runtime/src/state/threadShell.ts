@@ -546,6 +546,7 @@ export function createEnvironmentThreadShellAtoms(input: {
       readonly request: PendingSubagentRequest | null;
       readonly remote: boolean;
       readonly connectionPhase: EnvironmentConnectionPhase | undefined;
+      readonly paused: boolean;
       readonly value: EnvironmentThreadShell;
     }
   >();

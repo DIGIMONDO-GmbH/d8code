@@ -20,6 +20,16 @@ const T3_MARK_PATH_START = "M33.4509 93V47.56";
 // Also matches Android vector drawables, which separate coordinates with commas.
 const T3_MARK_ANCHOR = "M33.4509";
 const NEW_MARK_VIEWBOX = 'viewBox="0 0 100 60"';
+// The brand's mark scaled into the T3 mark's view box, for code that shares the path but not the box.
+const MARK_PATH_IN_T3_BOX = BRAND.markPath.replace(
+  /([MLHV])([\d.]+)(?: ([\d.]+))?/g,
+  (_, command: string, first: string, second?: string) => {
+    const x = (value: string) => Number((15.5309 + Number(value) * 0.943941).toFixed(4));
+    const y = (value: string) => Number((37 + Number(value) * 0.943941).toFixed(4));
+    if (command === "V") return `V${y(first)}`;
+    return second === undefined ? `H${x(first)}` : `${command}${x(first)} ${y(second)}`;
+  },
+);
 
 const root = NodePath.resolve(import.meta.dirname, "..");
 const at = (relativePath: string) => NodePath.join(root, relativePath);
@@ -47,6 +57,17 @@ function swapMark(text: string) {
     "T3 mark viewBox",
   );
   return replaceOnce(withViewBox, /d="M33\.4509[^"]*"/, `d="${BRAND.markPath}"`, "T3 mark path");
+}
+
+function swapMarkPath(relativePath: string) {
+  edit(relativePath, (text) =>
+    replaceOnce(
+      text,
+      /M33\.4509 [^"'`\\]*/g,
+      MARK_PATH_IN_T3_BOX,
+      `T3 mark path in ${relativePath}`,
+    ),
+  );
 }
 
 function rebrandSource() {
@@ -116,7 +137,8 @@ function rebrandSource() {
       ),
     );
   }
-  edit("apps/web/src/components/T3Wordmark.tsx", swapMark);
+  swapMarkPath("apps/web/src/components/t3WordmarkPath.ts");
+  swapMarkPath("packages/client-runtime/src/state/wrapped.ts");
   for (const channel of ["latest", "nightly"]) {
     edit(`apps/desktop/resources/dmg/dmg-background-${channel}.svg`, (text) =>
       swapMark(text).replace(PRODUCT_NAME, NEW_NAME),
@@ -224,6 +246,19 @@ function rebrandMobile() {
       "mobile wordmark aspect ratio",
     ),
   );
+  // The Wrapped story is a prebuilt web page that hashes its English text at runtime to find
+  // translations, so the name is swapped where the page writes text instead.
+  const wrappedBundle = "apps/mobile/src/features/wrapped/wrappedWebBundle.generated.json";
+  swapMarkPath(wrappedBundle);
+  edit(wrappedBundle, (text) => {
+    const swapText = `(()=>{const s=v=>typeof v==="string"?v.replace(/T3 Code/g,${JSON.stringify(NEW_NAME)}):v;const c=Document.prototype.createTextNode;Document.prototype.createTextNode=function(v){return c.call(this,s(v))};for(const k of["textContent","nodeValue"]){const d=Object.getOwnPropertyDescriptor(Node.prototype,k);Object.defineProperty(Node.prototype,k,{...d,set(v){d.set.call(this,s(v))}})}const a=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){a.call(this,n,s(v))}})();`;
+    return replaceOnce(
+      text,
+      /"js": "/,
+      `"js": "${JSON.stringify(swapText).slice(1, -1).replaceAll("$", "$$$$")}`,
+      "mobile Wrapped bundle",
+    );
+  });
   // GT hashes each message from its English text at build time; the plugin renames the product
   // afterwards, so translated catalogs still match.
   edit("apps/mobile/babel.config.js", (text) =>
@@ -448,6 +483,15 @@ function stripNitroConnect() {
       /(export function openAccount\(\): void \{\n)/,
       "$1  return;\n",
       "Nitro openAccount",
+    ),
+  );
+  // Without it no switch or sign-in row for the account's tunnels shows in Sharing & access.
+  edit(`${NITRO}/src/features/settings/AccessSettings.tsx`, (text) =>
+    replaceOnce(
+      text,
+      /cloudConfigured: \(\) => true/,
+      "cloudConfigured: () => false",
+      "Nitro access settings",
     ),
   );
   edit(`${NITRO}/src/features/settings/SettingsScreen.tsx`, (text) =>

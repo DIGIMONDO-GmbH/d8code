@@ -142,7 +142,7 @@ export const isPeerTransportFailure = Schema.is(PeerTransportFailure);
 
 /** Whether a failed call may still have run there: the request left and no usable reply came back. */
 export const outcomeUnknown = (failure: { readonly message: string }) =>
-  failure.message.includes(OUTCOME_UNKNOWN) ||
+  failure.message.includes(MAY_HAVE_RUN) ||
   failure.message.includes("answered in an unexpected shape") ||
   failure.message.includes("did not match this version");
 

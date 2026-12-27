@@ -1,4 +1,6 @@
 // oxlint-disable effecttsgo/node-builtin-import -- a directory junction needs no privilege on Windows.
+import { IssueContextRecord } from "@t3tools/contracts/composerContext";
+import { IssueTrackerKind } from "@t3tools/contracts/issue";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";

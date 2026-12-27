@@ -90,15 +90,12 @@ export function useThreadOutline(ref: ScopedThreadRef | null): EnvironmentThread
 
 /** Holds while only streamed assistant text moves; tool status changes still come through. */
 export function useQuietThreadVisibleTurnItems(
-  target: ThreadDetailTarget,
+  ref: ScopedThreadRef | null,
 ): ReadonlyArray<ThreadStructureVisibleTurnItem> {
   return useAtomValue(
-    target.environmentId === null || target.threadId === null
+    ref === null
       ? EMPTY_VISIBLE_TURN_ITEMS_ATOM
-      : environmentThreadDetails.quietVisibleTurnItemsAtom({
-          environmentId: target.environmentId,
-          threadId: target.threadId,
-        }),
+      : environmentThreadDetails.quietVisibleTurnItemsAtom(ref),
   );
 }
 

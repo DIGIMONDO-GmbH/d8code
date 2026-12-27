@@ -1,6 +1,10 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, PipelineId } from "@t3tools/contracts/baseSchemas";
-import type { LinearAgentInstall, LinearAgentProjectOption, LinearAgentStatus } from "@t3tools/contracts/linearAgent";
+import type {
+  LinearAgentInstall,
+  LinearAgentProjectOption,
+  LinearAgentStatus,
+} from "@t3tools/contracts/linearAgent";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT } from "gt-react-native";
 import { useEffect, useRef, useState } from "react";

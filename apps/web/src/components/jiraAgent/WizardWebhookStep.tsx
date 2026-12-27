@@ -6,7 +6,11 @@ import {
   publicAccessTunnelStatusText,
 } from "@t3tools/client-runtime/state/public-access";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { JiraAgentPublicUrlCheckResult, JiraAgentStatus, JiraAgentWebhookValues } from "@t3tools/contracts/jiraAgent";
+import type {
+  JiraAgentPublicUrlCheckResult,
+  JiraAgentStatus,
+  JiraAgentWebhookValues,
+} from "@t3tools/contracts/jiraAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

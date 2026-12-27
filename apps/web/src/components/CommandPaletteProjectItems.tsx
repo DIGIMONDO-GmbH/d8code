@@ -162,11 +162,9 @@ export function buildNewThreadInProjectItems(
 
 /** Projects as the first step of "Start pipeline...", each opening its pipelines. */
 export function buildStartPipelineItems(
-  input: Pick<
-    ProjectItemsInput,
-    "projects" | "locationByEnvironmentId" | "projectGroupByTargetKey"
-  > &
-    Pick<
+  input: Pick<ProjectItemsInput, "locationByEnvironmentId" | "projectGroupByTargetKey"> & {
+    readonly projects: ReadonlyArray<CommandPaletteProject>;
+  } & Pick<
       Parameters<typeof buildStartPipelineProjectItems>[0],
       "pipelinesByEnvironment" | "pipelineIcon" | "addonIcon" | "describeSteps" | "start"
     >,

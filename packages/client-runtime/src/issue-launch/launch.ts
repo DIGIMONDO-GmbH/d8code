@@ -6,8 +6,18 @@
  */
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
-import type { ComposerContextRecord, IssueContextRecord, LinearIssueContextRecord } from "@t3tools/contracts/composerContext";
-import { issueTrackerBindingScopes, type IssueDetail, type IssueRef, type IssueTrackerConnectionList, type IssueTrackerKind } from "@t3tools/contracts/issue";
+import type {
+  ComposerContextRecord,
+  IssueContextRecord,
+  LinearIssueContextRecord,
+} from "@t3tools/contracts/composerContext";
+import {
+  issueTrackerBindingScopes,
+  type IssueDetail,
+  type IssueRef,
+  type IssueTrackerConnectionList,
+  type IssueTrackerKind,
+} from "@t3tools/contracts/issue";
 import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts/orchestrationV2";
 import type { PipelineRunIssue } from "@t3tools/contracts/pipeline";
 import type { ServerConfig } from "@t3tools/contracts/server";

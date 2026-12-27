@@ -3,7 +3,12 @@
  * and the draft a settings form edits. Pure helpers plus one atom family, so web and mobile share it.
  */
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { PublicAccessSettings, PublicAccessStatus, PublicAccessTunnelProvider, ServerPublicAccess } from "@t3tools/contracts/publicAccess";
+import type {
+  PublicAccessSettings,
+  PublicAccessStatus,
+  PublicAccessTunnelProvider,
+  ServerPublicAccess,
+} from "@t3tools/contracts/publicAccess";
 import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";

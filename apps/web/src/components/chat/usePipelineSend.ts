@@ -1,4 +1,9 @@
-import type { EnvironmentId, PipelineId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type {
+  EnvironmentId,
+  PipelineId,
+  ProjectId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
 import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
 import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";

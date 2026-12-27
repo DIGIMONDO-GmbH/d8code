@@ -2,7 +2,32 @@
  * The facade over the Linear agent that RPC, CLI, HTTP and MCP use: the status the wizard and
  * Settings render, and every setup mutation. Mutations refuse while a managed policy forbids it.
  */
-import { LINEAR_AGENT_NEW_APP_URL, LINEAR_AGENT_PING_PATH, LINEAR_AGENT_SCOPES, LINEAR_AGENT_APP_EVENTS, LINEAR_AGENT_AUTHORIZATION_EVENTS, LinearAgentError, LinearAgentPublicUrlCheckResult, LinearAgentStatus, type LinearAgentCheckPublicUrlInput, type LinearAgentInstall, type LinearAgentListProjectsInput, type LinearAgentListProjectsResult, type LinearAgentListTeamsResult, type LinearAgentOverallState, type LinearAgentSaveAppInput, type LinearAgentSaveProjectDefaultInput, type LinearAgentSaveRouteInput, type LinearAgentSaveWorkersInput, type LinearAgentSessionLink, type LinearAgentStartInstallInput, type LinearAgentStartInstallResult, type LinearAgentStartTestInput, type LinearAgentTeamRoute, type LinearAgentWizardStep } from "@t3tools/contracts/linearAgent";
+import {
+  LINEAR_AGENT_NEW_APP_URL,
+  LINEAR_AGENT_PING_PATH,
+  LINEAR_AGENT_SCOPES,
+  LINEAR_AGENT_APP_EVENTS,
+  LINEAR_AGENT_AUTHORIZATION_EVENTS,
+  LinearAgentError,
+  LinearAgentPublicUrlCheckResult,
+  LinearAgentStatus,
+  type LinearAgentCheckPublicUrlInput,
+  type LinearAgentInstall,
+  type LinearAgentListProjectsInput,
+  type LinearAgentListProjectsResult,
+  type LinearAgentListTeamsResult,
+  type LinearAgentOverallState,
+  type LinearAgentSaveAppInput,
+  type LinearAgentSaveProjectDefaultInput,
+  type LinearAgentSaveRouteInput,
+  type LinearAgentSaveWorkersInput,
+  type LinearAgentSessionLink,
+  type LinearAgentStartInstallInput,
+  type LinearAgentStartInstallResult,
+  type LinearAgentStartTestInput,
+  type LinearAgentTeamRoute,
+  type LinearAgentWizardStep,
+} from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApi,
   type LinearAgentApiError,

@@ -1,6 +1,10 @@
 import { runtimeModeConfig, runtimeModeOptions } from "../chat/runtimeModeConfig";
 import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { LinearAgentStatus, LinearAgentTeamOption, LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import type {
+  LinearAgentStatus,
+  LinearAgentTeamOption,
+  LinearAgentTeamRoute,
+} from "@t3tools/contracts/linearAgent";
 import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { T, useGT, useMessages } from "gt-react";
 import { useEffect, useState } from "react";

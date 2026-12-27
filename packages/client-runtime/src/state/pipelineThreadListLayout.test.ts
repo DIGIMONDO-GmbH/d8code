@@ -1,8 +1,5 @@
 import { indexPipelineLiveRuns } from "./pipelineNesting.ts";
-import {
-  presentThreadShell,
-  type EnvironmentThreadShell,
-} from "./shell.ts";
+import { presentThreadShell, type EnvironmentThreadShell } from "./shell.ts";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";

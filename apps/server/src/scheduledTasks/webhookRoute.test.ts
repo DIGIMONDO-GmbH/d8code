@@ -1,4 +1,5 @@
 // Relay delivery proofs are dormant Connect code; this turns the Connect chokepoints back on.
+import { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import "../cloud/enableConnectForTests.ts";
 import * as PlatformNodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";

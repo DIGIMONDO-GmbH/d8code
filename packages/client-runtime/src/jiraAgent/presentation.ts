@@ -1,4 +1,13 @@
-import type { JiraAgentAccount, JiraAgentOverallState, JiraAgentProjectRoute, JiraAgentSessionLink, JiraAgentSessionState, JiraAgentStatus, JiraAgentTestProgress, JiraAgentWizardStep } from "@t3tools/contracts/jiraAgent";
+import type {
+  JiraAgentAccount,
+  JiraAgentOverallState,
+  JiraAgentProjectRoute,
+  JiraAgentSessionLink,
+  JiraAgentSessionState,
+  JiraAgentStatus,
+  JiraAgentTestProgress,
+  JiraAgentWizardStep,
+} from "@t3tools/contracts/jiraAgent";
 import type { ServerPublicAccess } from "@t3tools/contracts/publicAccess";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 

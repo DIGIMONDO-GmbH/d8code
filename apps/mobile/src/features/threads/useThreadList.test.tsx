@@ -14,10 +14,8 @@ import { createThreadListEnvironmentsAtom } from "../../state/thread-list-enviro
 import { olderSettledThreads } from "../../state/threads";
 import { makeRawThreadShell } from "../../test-fixtures";
 import { useThreadRowProviderInstanceResolver } from "./thread-provider-instance";
-import {
-  buildThreadListRowItems,
-  threadListRowsAreEqual,
-} from "@t3tools/client-runtime/state/thread-list";
+import { buildThreadListRowItems } from "@t3tools/client-runtime/state/thread-list";
+import { pipelineThreadListRowsAreEqual } from "@t3tools/client-runtime/state/pipeline-thread-list-layout";
 import { isSimpleActiveInsertion } from "./thread-list-scroll-anchor";
 import { useThreadList, useThreadListSnoozePresets } from "./useThreadList";
 
@@ -126,7 +124,7 @@ it("reuses a large thread list across tab renders and updates when its inputs ch
   expect(
     seen
       .at(-1)!
-      .items.filter((item, index) => !threadListRowsAreEqual(initial.items[index]!, item)),
+      .items.filter((item, index) => !pipelineThreadListRowsAreEqual(initial.items[index]!, item)),
   ).toEqual([]);
 
   await act(async () => root.render(<Probe input={{ ...input, environmentId }} tab="chats" />));
@@ -700,7 +698,7 @@ it("computes per-row reorderSupported accurately across single pinned, active, s
       </RegistryContext>,
     ),
   );
-  expect(threadListRowsAreEqual(filteredActiveBefore[0]!, latest!.items[0]!)).toBe(true);
+  expect(pipelineThreadListRowsAreEqual(filteredActiveBefore[0]!, latest!.items[0]!)).toBe(true);
 
   // Search results preserve exact per-row reorderSupported rights.
   await act(async () =>

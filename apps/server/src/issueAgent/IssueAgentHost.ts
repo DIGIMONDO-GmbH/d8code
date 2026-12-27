@@ -4,10 +4,28 @@
  * implementation is built by `makeIssueAgentHost` from the real launch, pipeline, thread and
  * policy services. Each agent supplies its tracker name, default host and message strings.
  */
-import { CommandId, MessageId, PipelineId, PipelineRunId, ProjectId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { IssueTrackerKind, issueTrackerBindingScopes, type IssueDetail, type ThreadIssueLinkSource } from "@t3tools/contracts/issue";
+import {
+  CommandId,
+  MessageId,
+  PipelineId,
+  PipelineRunId,
+  ProjectId,
+  RuntimeRequestId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  IssueTrackerKind,
+  issueTrackerBindingScopes,
+  type IssueDetail,
+  type ThreadIssueLinkSource,
+} from "@t3tools/contracts/issue";
 import { clampManagedRuntimeMode } from "@t3tools/contracts/managedPolicy";
-import type { OrchestrationV2DomainEvent, OrchestrationV2Run, OrchestrationV2RuntimeRequest, OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
+import type {
+  OrchestrationV2DomainEvent,
+  OrchestrationV2Run,
+  OrchestrationV2RuntimeRequest,
+  OrchestrationV2TurnItem,
+} from "@t3tools/contracts/orchestrationV2";
 import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import type { ProviderApprovalDecision, RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { randomUuidV4 } from "@t3tools/provider-core/server/randomUuid";

@@ -784,7 +784,7 @@ export function applyServerSettingsPatch(
         projectServer.name,
         projectServer.server,
       )
-    : updated;
+    : withPublicAccess;
   if (!selectionPatch) {
     return nextWithReplacements;
   }

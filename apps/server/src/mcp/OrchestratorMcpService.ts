@@ -1,6 +1,5 @@
-import { graphemePrefix } from "@t3tools/shared/graphemes";
-
 import {
+  PipelineRunId,
   CommandId,
   MessageId,
   NodeId,
@@ -8,7 +7,12 @@ import {
   ThreadId,
   type RunId,
   type ProjectId,
+  EnvironmentId,
+  PIPELINE_STEP_ID_MAX_LENGTH,
+  PipelineStepId,
 } from "@t3tools/contracts/baseSchemas";
+import { graphemePrefix } from "@t3tools/shared/graphemes";
+
 import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import {
@@ -22,7 +26,6 @@ import {
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
-  type EnvironmentId,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ThreadLaunchWorkspaceStrategy,
   type OrchestrationV2TurnItem,
@@ -30,14 +33,12 @@ import {
 import {
   PIPELINE_MAX_STEPS,
   PIPELINE_NAME_MAX_LENGTH,
-  PIPELINE_STEP_ID_MAX_LENGTH,
   PIPELINE_STEP_SKILLS_MAX,
   type PipelineDefinition,
   type PipelineError,
   type PipelineRun,
   type PipelineRunStatus,
   type PipelineStep,
-  PipelineStepId,
   type PipelineUpsertInput,
   normalizeSkillName,
   pipelineDefinitionIssues,
@@ -3969,7 +3970,7 @@ const make = Effect.gen(function* () {
     startPipeline: Effect.fn("OrchestratorMcpService.startPipeline")(function* (scope, input) {
       const { parent, limits } = yield* loadCaller(scope, ["runs"]);
       yield* assertPipelineWithinLimits(limits, []);
-      const projectId = yield* resolveProjectTarget(parent, input.projectId);
+      const projectId = yield* resolveProjectTarget(scope, parent, input.projectId);
       yield* assertLiveCallerForOtherProject(scope, parent, projectId);
       const project = yield* requireProject(projectId);
       const pipeline = yield* resolvePipeline(input.pipeline);

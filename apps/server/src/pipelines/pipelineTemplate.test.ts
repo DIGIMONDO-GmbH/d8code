@@ -1,5 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { PipelineRunStepStatus, PipelineSnapshot, PipelineStep } from "@t3tools/contracts/pipeline";
+import type {
+  PipelineRunStepStatus,
+  PipelineSnapshot,
+  PipelineStep,
+} from "@t3tools/contracts/pipeline";
 
 import {
   pipelineEscalationMessage,

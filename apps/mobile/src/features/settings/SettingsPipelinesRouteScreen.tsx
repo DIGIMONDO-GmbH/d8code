@@ -3,7 +3,12 @@ import { useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { PIPELINE_MAX_STEPS, PIPELINE_STEP_SKILLS_MAX, normalizeSkillName, type PipelineDefinition } from "@t3tools/contracts/pipeline";
+import {
+  PIPELINE_MAX_STEPS,
+  PIPELINE_STEP_SKILLS_MAX,
+  normalizeSkillName,
+  type PipelineDefinition,
+} from "@t3tools/contracts/pipeline";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import {
   isAtomCommandInterrupted,

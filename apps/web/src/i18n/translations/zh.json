@@ -91,7 +91,12 @@
   "aafff7419638bdb2": "你",
   "a0ad371da6de2f3a": "智能体",
   "0138afc38349e6f1": ["第 ", ["turn"], " 轮 · ", ["what"]],
-  "002e57c78faf6dad": [["turns", "plural", { "one": ["最近 ", ["turns"], " 轮的概要"], "other": ["最近 ", ["turns"], " 轮的概要"] }], "，", ["textTurns", "plural", { "=0": "不含消息文本", "one": "包含最后一轮的消息文本", "other": ["包含最近 ", ["textTurns"], " 轮的消息文本"] }], ["truncated", "select", { "other": "", "yes": "，已缩短以符合长度限制" }]],
+  "002e57c78faf6dad": [
+    ["turns", "plural", { "one": ["最近 ", ["turns"], " 轮的概要"], "other": ["最近 ", ["turns"], " 轮的概要"] }],
+    "，",
+    ["textTurns", "plural", { "=0": "不含消息文本", "one": "包含最后一轮的消息文本", "other": ["包含最近 ", ["textTurns"], " 轮的消息文本"] }],
+    ["truncated", "select", { "other": "", "yes": "，已缩短以符合长度限制" }]
+  ],
   "3f8711cdeceda043": ["添加你在最近 ", ["textTurns"], " 轮中的消息和智能体回复的文本。"],
   "064af21492c230de": "无法发送你的回答。请重试。",
   "d07e2b7e8fb4477a": "无法加载文件。请重新连接后重试。",
@@ -185,7 +190,16 @@
   "a1dd2ca7b02c0f85": "ACP Registry",
   "281495af8cfb8c0b": "搜索支持 Agent Client Protocol 的智能体",
   "a4656c0da1840e7b": ["使用 ", ["names"], " 需要 ", ["providerName"], " ", ["version"], " 或更高版本，但 Homebrew 的 claude-code cask 只有 ", ["latestVersion"], "。请切换到 claude-code@latest cask：", ["command"]],
-  "20538d70a2b66a9f": [["runtime", "select", { "codex": ["使用 ", ["names"], " 需要 Codex CLI ", ["version"], " 或更高版本，但此安装最多只能更新到 ", ["latestVersion"], "。请通过其他方式安装 Codex CLI，或等待更新的版本发布。"], "other": ["使用 ", ["names"], " 需要 ", ["providerName"], " ", ["version"], " 或更高版本，但此安装最多只能更新到 ", ["latestVersion"], "。请通过其他方式安装 ", ["providerName"], "，或等待更新的版本发布。"] }]],
+  "20538d70a2b66a9f": [
+    [
+      "runtime",
+      "select",
+      {
+        "codex": ["使用 ", ["names"], " 需要 Codex CLI ", ["version"], " 或更高版本，但此安装最多只能更新到 ", ["latestVersion"], "。请通过其他方式安装 Codex CLI，或等待更新的版本发布。"],
+        "other": ["使用 ", ["names"], " 需要 ", ["providerName"], " ", ["version"], " 或更高版本，但此安装最多只能更新到 ", ["latestVersion"], "。请通过其他方式安装 ", ["providerName"], "，或等待更新的版本发布。"]
+      }
+    ]
+  ],
   "0cf800d9fc9b0151": [["runtime", "select", { "codex": ["请将 Codex CLI 更新到 ", ["version"], " 或更高版本以使用 ", ["names"], "。"], "other": ["请将 ", ["providerName"], " 更新到 ", ["version"], " 或更高版本以使用 ", ["names"], "。"] }]],
   "59f4536684883ae6": ["此环境中没有项目能读取 ", ["host"], "/", ["repository"], "。"],
   "932382623564401f": "请粘贴完整的 pull request URL；此会话没有可用于解析编号的仓库。",
@@ -832,7 +846,9 @@
   "09afcdf63ff36582": [["kind", "select", { "generic": "推送或打开 change request 前，请先创建并检出一个分支。", "mr": "推送或打开 MR 前，请先创建并检出一个分支。", "other": ["推送或打开 ", ["changeRequest"], " 前，请先创建并检出一个分支。"], "pr": "推送或打开 PR 前，请先创建并检出一个分支。" }]],
   "c8d546b7a4352f76": "提交并推送",
   "8606cf0257c46069": ["提交、推送并创建 ", ["shortLabel"]],
-  "f6aa056be674d440": [["kind", "select", { "generic": "推送或创建 change request 前，请先添加名为 “origin” 的远端。", "mr": "推送或创建 MR 前，请先添加名为 “origin” 的远端。", "other": ["推送或创建 ", ["changeRequest"], " 前，请先添加名为 “origin” 的远端。"], "pr": "推送或创建 PR 前，请先添加名为 “origin” 的远端。" }]],
+  "f6aa056be674d440": [
+    ["kind", "select", { "generic": "推送或创建 change request 前，请先添加名为 “origin” 的远端。", "mr": "推送或创建 MR 前，请先添加名为 “origin” 的远端。", "other": ["推送或创建 ", ["changeRequest"], " 前，请先添加名为 “origin” 的远端。"], "pr": "推送或创建 PR 前，请先添加名为 “origin” 的远端。" }]
+  ],
   "874f580f14f98712": "没有可推送的本地提交。",
   "b13035c4c3e6ccae": ["推送并创建 ", ["shortLabel"]],
   "1c62465168172651": "同步分支",
@@ -859,10 +875,32 @@
   "01717a8c21b9b8f8": ["此操作将推送“", ["branch"], "”上的本地提交。你可以继续使用此分支，或创建功能分支并在其上执行相同操作。"],
   "3e12875cfcd4c782": ["推送到 ", ["branch"]],
   "f4f6ceda3c10578f": ["从默认分支提交、推送并创建 ", ["shortLabel"], "？"],
-  "4680723b6d1db669": [["kind", "select", { "generic": ["此操作将在“", ["branch"], "”上提交、推送并创建 change request。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"], "mr": ["此操作将在“", ["branch"], "”上提交、推送并创建 MR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"], "other": ["此操作将在“", ["branch"], "”上提交、推送并创建 ", ["changeRequest"], "。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"], "pr": ["此操作将在“", ["branch"], "”上提交、推送并创建 PR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"] }]],
+  "4680723b6d1db669": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["此操作将在“", ["branch"], "”上提交、推送并创建 change request。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"],
+        "mr": ["此操作将在“", ["branch"], "”上提交、推送并创建 MR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"],
+        "other": ["此操作将在“", ["branch"], "”上提交、推送并创建 ", ["changeRequest"], "。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"],
+        "pr": ["此操作将在“", ["branch"], "”上提交、推送并创建 PR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"]
+      }
+    ]
+  ],
   "736e4e2ee18a6b47": ["提交、推送并创建 ", ["shortLabel"]],
   "5fa8f1eec56e4cc5": ["从默认分支推送并创建 ", ["shortLabel"], "？"],
-  "6d3dd673a2fcb218": [["kind", "select", { "generic": ["此操作将推送本地提交并在“", ["branch"], "”上创建 change request。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"], "mr": ["此操作将推送本地提交并在“", ["branch"], "”上创建 MR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"], "other": ["此操作将推送本地提交并在“", ["branch"], "”上创建 ", ["changeRequest"], "。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"], "pr": ["此操作将推送本地提交并在“", ["branch"], "”上创建 PR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"] }]],
+  "6d3dd673a2fcb218": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["此操作将推送本地提交并在“", ["branch"], "”上创建 change request。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"],
+        "mr": ["此操作将推送本地提交并在“", ["branch"], "”上创建 MR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"],
+        "other": ["此操作将推送本地提交并在“", ["branch"], "”上创建 ", ["changeRequest"], "。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"],
+        "pr": ["此操作将推送本地提交并在“", ["branch"], "”上创建 PR。你可以继续使用此分支，或创建功能分支并在其上运行相同操作。"]
+      }
+    ]
+  ],
   "12ebc88b678d7a97": "暂时无法浏览此托管平台的 issue。",
   "bee6095ec0820dd2": "未连接。添加你的个人 API 密钥即可列出其 issue。",
   "6c9e9697e0097edd": "未连接。添加你的 API 令牌即可列出其 issue。",
@@ -903,7 +941,17 @@
   "94a4108f41bb9fa7": ["t3@", ["version"], " 更新已回滚。"],
   "b0e78051d0f50f7d": ["t3@", ["version"], " 更新失败。"],
   "271334d88b8554f9": "服务器更新失败。",
-  "65a0c52354e19a48": ["此 ", ["build", "select", { "nightly": "Nightly 版", "other": "稳定版" }], " 构建无法自行从 ", ["saved", "select", { "nightly": "Nightly 版", "other": "稳定版" }], " 通道更新。请将更新通道切回 ", ["build", "select", { "nightly": "Nightly 版", "other": "稳定版" }], "，或使用“更新通道”旁的“查看”重新尝试切换到 ", ["saved", "select", { "nightly": "Nightly 版", "other": "稳定版" }], "。"],
+  "65a0c52354e19a48": [
+    "此 ",
+    ["build", "select", { "nightly": "Nightly 版", "other": "稳定版" }],
+    " 构建无法自行从 ",
+    ["saved", "select", { "nightly": "Nightly 版", "other": "稳定版" }],
+    " 通道更新。请将更新通道切回 ",
+    ["build", "select", { "nightly": "Nightly 版", "other": "稳定版" }],
+    "，或使用“更新通道”旁的“查看”重新尝试切换到 ",
+    ["saved", "select", { "nightly": "Nightly 版", "other": "稳定版" }],
+    "。"
+  ],
   "bea831d808c58a30": "服务器更新失败：",
   "806f44c2bf6a1aa6": "T3 Code 工具",
   "4794fd5ae2302a97": ["始终允许 ", ["count"], " 项"],
@@ -1044,7 +1092,17 @@
   "410d2dafa1c24692": [["hours"], " 小时"],
   "82e06f1c9780e8ed": [["days"], " 天"],
   "758efd84eae21704": [["kind", "select", { "other": [["need", "select", { "approval": "子智能体需要批准", "input": "子智能体需要输入", "other": "子智能体需要你处理" }]], "sideChat": [["need", "select", { "approval": "侧聊需要批准", "input": "侧聊需要输入", "other": "侧聊需要你处理" }]] }]],
-  "7aeb4495850c05f1": [["kind", "select", { "other": [["need", "select", { "approval": [["count"], " 个会话需要批准"], "input": [["count"], " 个会话需要输入"], "other": [["count"], " 个会话需要你处理"] }]], "sideChat": [["need", "select", { "approval": [["count"], " 个侧聊需要批准"], "input": [["count"], " 个侧聊需要输入"], "other": [["count"], " 个侧聊需要你处理"] }]], "subagent": [["need", "select", { "approval": [["count"], " 个子智能体需要批准"], "input": [["count"], " 个子智能体需要输入"], "other": [["count"], " 个子智能体需要你处理"] }]] }]],
+  "7aeb4495850c05f1": [
+    [
+      "kind",
+      "select",
+      {
+        "other": [["need", "select", { "approval": [["count"], " 个会话需要批准"], "input": [["count"], " 个会话需要输入"], "other": [["count"], " 个会话需要你处理"] }]],
+        "sideChat": [["need", "select", { "approval": [["count"], " 个侧聊需要批准"], "input": [["count"], " 个侧聊需要输入"], "other": [["count"], " 个侧聊需要你处理"] }]],
+        "subagent": [["need", "select", { "approval": [["count"], " 个子智能体需要批准"], "input": [["count"], " 个子智能体需要输入"], "other": [["count"], " 个子智能体需要你处理"] }]]
+      }
+    ]
+  ],
   "435de8cfdaf4f8f6": [["total"], " 个智能体中有 ", ["live"], " 个正在工作"],
   "fdef871fce25764a": [["count", "plural", { "other": [["count"], " 个智能体已完成"] }]],
   "7ac271fd763812bc": "排队消息",
@@ -1157,16 +1215,68 @@
   "46b0d70b1b7b9425": ["已使用 ", ["names"]],
   "da4525efcb069c29": [["count", "plural", { "other": ["已执行 ", ["count"], " 项其他操作"] }]],
   "e8f8c6d9d4065968": [["status", "select", { "completed": "已关联 PR", "declined": "已拒绝关联 PR", "failed": "关联 PR 失败", "inProgress": "正在关联 PR", "other": "正在关联 PR", "stopped": "已停止关联 PR" }]],
-  "cd79b5cfc9b3a12b": [["status", "select", { "completed": ["已关联 ", ["changeRequest"], " #", ["number"]], "declined": ["已拒绝关联 ", ["changeRequest"], " #", ["number"]], "failed": ["关联 ", ["changeRequest"], " #", ["number"], " 失败"], "inProgress": ["正在关联 ", ["changeRequest"], " #", ["number"]], "other": ["正在关联 ", ["changeRequest"], " #", ["number"]], "stopped": ["已停止关联 ", ["changeRequest"], " #", ["number"]] }]],
+  "cd79b5cfc9b3a12b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["已关联 ", ["changeRequest"], " #", ["number"]],
+        "declined": ["已拒绝关联 ", ["changeRequest"], " #", ["number"]],
+        "failed": ["关联 ", ["changeRequest"], " #", ["number"], " 失败"],
+        "inProgress": ["正在关联 ", ["changeRequest"], " #", ["number"]],
+        "other": ["正在关联 ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["已停止关联 ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "a4b5b7841fdcc45a": [["status", "select", { "completed": "已关联 PR", "declined": "已拒绝关联 PR", "failed": "关联 PR 失败", "inProgress": "正在关联 PR", "other": "正在关联 PR", "stopped": "已停止关联 PR" }]],
   "f1a91fd5242051eb": [["status", "select", { "completed": "已取消关联 PR", "declined": "已拒绝取消关联 PR", "failed": "取消关联 PR 失败", "inProgress": "正在取消关联 PR", "other": "正在取消关联 PR", "stopped": "已停止取消关联 PR" }]],
-  "407cff79abdeff12": [["status", "select", { "completed": ["已取消关联 ", ["changeRequest"], " #", ["number"]], "declined": ["已拒绝取消关联 ", ["changeRequest"], " #", ["number"]], "failed": ["取消关联 ", ["changeRequest"], " #", ["number"], " 失败"], "inProgress": ["正在取消关联 ", ["changeRequest"], " #", ["number"]], "other": ["正在取消关联 ", ["changeRequest"], " #", ["number"]], "stopped": ["已停止取消关联 ", ["changeRequest"], " #", ["number"]] }]],
+  "407cff79abdeff12": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["已取消关联 ", ["changeRequest"], " #", ["number"]],
+        "declined": ["已拒绝取消关联 ", ["changeRequest"], " #", ["number"]],
+        "failed": ["取消关联 ", ["changeRequest"], " #", ["number"], " 失败"],
+        "inProgress": ["正在取消关联 ", ["changeRequest"], " #", ["number"]],
+        "other": ["正在取消关联 ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["已停止取消关联 ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "340cc1b374fc2446": [["status", "select", { "completed": "已按状态取消关联 PR", "declined": "已拒绝按状态取消关联 PR", "failed": "按状态取消关联 PR 失败", "inProgress": "正在按状态取消关联 PR", "other": "正在按状态取消关联 PR", "stopped": "已停止按状态取消关联 PR" }]],
   "13a25e6203718ec1": [["status", "select", { "completed": "已检查关联的 PR", "declined": "已拒绝检查关联的 PR", "failed": "检查关联的 PR 失败", "inProgress": "正在检查关联的 PR", "other": "正在检查关联的 PR", "stopped": "已停止检查关联的 PR" }]],
   "496bff2884345755": [["status", "select", { "completed": "正在关注 PR", "declined": "已拒绝关注 PR", "failed": "关注 PR 失败", "inProgress": "正在关注 PR", "other": "正在关注 PR", "stopped": "已停止关注 PR" }]],
-  "cc4f9fbfd2386384": [["status", "select", { "completed": ["正在关注 ", ["changeRequest"], " #", ["number"]], "declined": ["已拒绝关注 ", ["changeRequest"], " #", ["number"]], "failed": ["关注 ", ["changeRequest"], " #", ["number"], " 失败"], "inProgress": ["正在关注 ", ["changeRequest"], " #", ["number"]], "other": ["正在关注 ", ["changeRequest"], " #", ["number"]], "stopped": ["已停止关注 ", ["changeRequest"], " #", ["number"]] }]],
+  "cc4f9fbfd2386384": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["正在关注 ", ["changeRequest"], " #", ["number"]],
+        "declined": ["已拒绝关注 ", ["changeRequest"], " #", ["number"]],
+        "failed": ["关注 ", ["changeRequest"], " #", ["number"], " 失败"],
+        "inProgress": ["正在关注 ", ["changeRequest"], " #", ["number"]],
+        "other": ["正在关注 ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["已停止关注 ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "ea1c80c93d70dc13": [["status", "select", { "completed": "已停止关注 PR", "declined": "已拒绝停止关注 PR", "failed": "停止关注 PR 失败", "inProgress": "正在取消关注 PR", "other": "正在取消关注 PR", "stopped": "已停止取消关注 PR" }]],
-  "3e2d578f06c675ed": [["status", "select", { "completed": ["已停止关注 ", ["changeRequest"], " #", ["number"]], "declined": ["已拒绝停止关注 ", ["changeRequest"], " #", ["number"]], "failed": ["停止关注 ", ["changeRequest"], " #", ["number"], " 失败"], "inProgress": ["正在取消关注 ", ["changeRequest"], " #", ["number"]], "other": ["正在取消关注 ", ["changeRequest"], " #", ["number"]], "stopped": ["已停止取消关注 ", ["changeRequest"], " #", ["number"]] }]],
+  "3e2d578f06c675ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["已停止关注 ", ["changeRequest"], " #", ["number"]],
+        "declined": ["已拒绝停止关注 ", ["changeRequest"], " #", ["number"]],
+        "failed": ["停止关注 ", ["changeRequest"], " #", ["number"], " 失败"],
+        "inProgress": ["正在取消关注 ", ["changeRequest"], " #", ["number"]],
+        "other": ["正在取消关注 ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["已停止取消关注 ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "01880bf738b9ce50": [["status", "select", { "completed": "已开始编写审查导览", "declined": "已拒绝编写审查导览", "failed": "编写审查导览失败", "inProgress": "正在编写审查导览", "other": "正在编写审查导览", "stopped": "已停止编写审查导览" }]],
   "8fa9e0fcb3e18af0": [["status", "select", { "completed": "已读取审查导览", "declined": "已拒绝读取审查导览", "failed": "读取审查导览失败", "inProgress": "正在读取审查导览", "other": "正在读取审查导览", "stopped": "已停止读取审查导览" }]],
   "8cd610fb84e1ef86": [["status", "select", { "completed": "已搜索 PR", "declined": "已拒绝搜索 PR", "failed": "搜索 PR 失败", "inProgress": "正在搜索 PR", "other": "正在搜索 PR", "stopped": "已停止搜索 PR" }]],
@@ -3303,8 +3413,14 @@
   "06c894eff8be1d35": "应用",
   "121e7b3031ae44fc": [{ "i": 1, "v": "v" }, " ", { "t": "span", "i": 2, "c": "· 名称由应用设置" }],
   "47d3ba1a39016131": "授权给",
-  "ec3858ad5c9b5446": [{ "i": 1, "v": "v" }, { "t": "span", "i": 2, "c": [" ", "位于打开此页面的计算机上"] }],
-  "d45fa27e38818ed1": [{ "i": 1, "v": "v" }, { "t": "span", "i": 2, "c": [" ", "· 运行它的任何人都会获得此访问权限"] }],
+  "ec3858ad5c9b5446": [
+    { "i": 1, "v": "v" },
+    { "t": "span", "i": 2, "c": [" ", "位于打开此页面的计算机上"] }
+  ],
+  "d45fa27e38818ed1": [
+    { "i": 1, "v": "v" },
+    { "t": "span", "i": 2, "c": [" ", "· 运行它的任何人都会获得此访问权限"] }
+  ],
   "c54cc9c75db9dc58": "请只批准你刚刚发起的登录。",
   "e9f4b93c4ec30453": "登录码",
   "33194f3e1b80f838": ["可从“在其他应用中使用 T3 Code（MCP）”、“设置 → 共享与访问”获取，或在本机运行", " ", { "t": "code", "i": 1, "c": "t3 auth pairing create" }, "。"],
@@ -4050,7 +4166,10 @@
   "58ac05b9fbce58ce": "正在停止…",
   "4bf9327818b58241": "停止",
   "b39e709c216e32ce": ["此会话上次运行于 ", { "i": 1, "v": "v" }, "。发送后将在", " ", { "i": 2, "v": "v" }, " 上继续。"],
-  "baec24b57be07732": [{ "t": "span", "i": 1, "c": "分支已更改，原分支为" }, { "i": 2, "v": "v" }],
+  "baec24b57be07732": [
+    { "t": "span", "i": 1, "c": "分支已更改，原分支为" },
+    { "i": 2, "v": "v" }
+  ],
   "67571d84e5950239": "正在恢复…",
   "8dc01c69f37e07bb": "恢复分支",
   "b2ca78e944d7f42b": "无法更新自动化",
@@ -4339,7 +4458,9 @@
   "31c5a7eb89641aba": "从这里编辑",
   "918cd5477d0c0e9b": "显示完整消息",
   "b11d48e47593e6a3": ["工具输入\n", ["input"]],
-  "7a9c5b35707022e9": [["status", "select", { "completed": ["已读取会话“", ["title"], "”"], "declined": ["已拒绝读取会话“", ["title"], "”"], "failed": ["读取会话“", ["title"], "”失败"], "inProgress": ["正在读取会话“", ["title"], "”"], "other": ["正在读取会话“", ["title"], "”"], "stopped": ["已停止读取会话“", ["title"], "”"] }]],
+  "7a9c5b35707022e9": [
+    ["status", "select", { "completed": ["已读取会话“", ["title"], "”"], "declined": ["已拒绝读取会话“", ["title"], "”"], "failed": ["读取会话“", ["title"], "”失败"], "inProgress": ["正在读取会话“", ["title"], "”"], "other": ["正在读取会话“", ["title"], "”"], "stopped": ["已停止读取会话“", ["title"], "”"] }]
+  ],
   "6c7a46304d5a10a9": ["已达到用量限制。请在 ", ["resetTime"], " 后重试。"],
   "1879b8ed43369156": "已达到用量上限。",
   "f6d3932712b66fe8": [["label"], "，工具调用失败"],
@@ -4347,11 +4468,31 @@
   "8ecb601325fea12b": ["打开 ", ["title"]],
   "bbe34284050132a0": "打开已创建的会话",
   "8fb2556815ae2a75": "打开子智能体会话",
-  "d75cf9ecf4f0be12": [{ "t": "span", "i": 1, "c": "已读取会话“" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "39195783757e5b70": [{ "t": "span", "i": 1, "c": "读取会话失败：“" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "07270db046c8f717": [{ "t": "span", "i": 1, "c": "已拒绝读取会话“" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "79ff2f619fc1b4c2": [{ "t": "span", "i": 1, "c": "已停止读取会话“" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
-  "89934e70e0b21355": [{ "t": "span", "i": 1, "c": "正在读取会话“" }, { "i": 2, "v": "v" }, { "t": "span", "i": 3, "c": "”" }],
+  "d75cf9ecf4f0be12": [
+    { "t": "span", "i": 1, "c": "已读取会话“" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "39195783757e5b70": [
+    { "t": "span", "i": 1, "c": "读取会话失败：“" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "07270db046c8f717": [
+    { "t": "span", "i": 1, "c": "已拒绝读取会话“" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "79ff2f619fc1b4c2": [
+    { "t": "span", "i": 1, "c": "已停止读取会话“" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
+  "89934e70e0b21355": [
+    { "t": "span", "i": 1, "c": "正在读取会话“" },
+    { "i": 2, "v": "v" },
+    { "t": "span", "i": 3, "c": "”" }
+  ],
   "91aadfc843c600de": "验证 Google 账户",
   "0aee0f02b1b40ceb": [{ "t": "span", "i": 1, "c": "回答自" }, " ", { "i": 2, "v": "v" }],
   "a2aaca7ff8310186": "打开聊天",
@@ -6580,7 +6721,13 @@
   "3d6039f3e56f6448": "等待托管平台状态",
   "e1a0ce2e00552177": "关注中",
   "ec8cd2e1f02440f1": [["host"], " 堆叠共 ", ["size"], " 层：合并某一层会同时合并其下方的层。"],
-  "183ff20025514abd": [["count", "plural", { "one": [["count"], " 个 ", ["terms", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], " 按基础分支串联。"], "other": [["count"], " 个 ", ["terms", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], " 按基础分支串联。"] }]],
+  "183ff20025514abd": [
+    [
+      "count",
+      "plural",
+      { "one": [["count"], " 个 ", ["terms", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], " 按基础分支串联。"], "other": [["count"], " 个 ", ["terms", "select", { "cr": "change request", "mr": "merge request", "other": "pull request" }], " 按基础分支串联。"] }
+    ]
+  ],
   "3050b8972fc460c8": ["#", ["number"], " 的操作"],
   "37cf0f199f9afac1": "停止关注",
   "7d81dfc4935197f7": "关注更改",
@@ -7301,7 +7448,7 @@
   "8eb707d9834e4ba3": ["访问地址：", ["url"]],
   "ceb45e2895196b36": ["已向所有网络接口开放。配对链接使用 ", ["host"], "。"],
   "366db3049be070cc": "已向所有网络接口开放。",
-  "f81210ecb91f54fd": "仅本机可以连接；开启 T3 Connect 后，你自己的设备也可以连接。",
+  "e296d3b314d1ec4c": "仅限本机访问。",
   "792ac45bbfe850bd": "此连接无法查看或更改网络开放设置。",
   "95fdc73f6ac30759": "已配置远程访问。请在启动服务器的位置更改网络开放设置。",
   "a85d67300d52c648": "仅本机可以连接。请使用非回环主机地址重启服务器，再远程配对。",
@@ -9304,10 +9451,94 @@
   "acceecbca182eb36": "搜索工作副本",
   "5e169fb3b957638c": "项目范围",
   "3a062e698b951ddc": "不可用的项目",
-  "4621c679ba854397": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "设置应用于" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "位于" }, { "i": 6, "v": "v" }] }, { "t": "span", "i": 7, "c": [{ "t": "span", "i": 8, "c": "范围" }, { "i": 9, "v": "v" }] }],
-  "351f6930c132a3fc": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "设置应用于" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "位于" }, { "i": 6, "v": "v" }] }],
-  "c67257a88f8de917": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "设置应用于" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "位于" }, { "i": 6, "v": "v" }] }, { "t": "span", "i": 7, "c": [{ "t": "span", "i": 8, "c": "范围" }, { "i": 9, "v": "v" }] }],
-  "f657b90c8abb7649": [{ "t": "span", "i": 1, "c": [{ "t": "span", "i": 2, "c": "设置应用于" }, { "i": 3, "v": "v" }] }, { "t": "span", "i": 4, "c": [{ "t": "span", "i": 5, "c": "位于" }, { "i": 6, "v": "v" }] }],
+  "4621c679ba854397": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "设置应用于" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "位于" },
+        { "i": 6, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 7,
+      "c": [
+        { "t": "span", "i": 8, "c": "范围" },
+        { "i": 9, "v": "v" }
+      ]
+    }
+  ],
+  "351f6930c132a3fc": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "设置应用于" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "位于" },
+        { "i": 6, "v": "v" }
+      ]
+    }
+  ],
+  "c67257a88f8de917": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "设置应用于" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "位于" },
+        { "i": 6, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 7,
+      "c": [
+        { "t": "span", "i": 8, "c": "范围" },
+        { "i": 9, "v": "v" }
+      ]
+    }
+  ],
+  "f657b90c8abb7649": [
+    {
+      "t": "span",
+      "i": 1,
+      "c": [
+        { "t": "span", "i": 2, "c": "设置应用于" },
+        { "i": 3, "v": "v" }
+      ]
+    },
+    {
+      "t": "span",
+      "i": 4,
+      "c": [
+        { "t": "span", "i": 5, "c": "位于" },
+        { "i": 6, "v": "v" }
+      ]
+    }
+  ],
   "a8c2b705bbb43a80": "没有匹配结果。",
   "9918143fb25b59c9": "设置分类",
   "37f93cf8a394f529": "搜索",
@@ -9367,8 +9598,34 @@
   "589fd089a068b764": ["已接受，身份为 ", ["signedInAs"], "。"],
   "b4490fea03b670c8": "清空智能体 token",
   "5e2462b7cffbb1ec": "网关 URL",
-  "421783b2de6419f4": ["用于租用、操控设备并传输画面。请使用", " ", { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" }, " ", "为每个环境创建一个，或留空稍后添加。留空时，将使用机器的", " ", { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" }, "（前提是其", " ", { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" }, " ", "指向此网关）。"],
-  "74f3dd9df612bf6b": ["用于租用、操控设备并传输画面。请使用", " ", { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" }, " ", "创建一个，或留空稍后添加。留空时，将使用机器的", " ", { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" }, "（前提是其", " ", { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" }, " ", "指向此网关）。"],
+  "421783b2de6419f4": [
+    "用于租用、操控设备并传输画面。请使用",
+    " ",
+    { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" },
+    " ",
+    "为每个环境创建一个，或留空稍后添加。留空时，将使用机器的",
+    " ",
+    { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" },
+    "（前提是其",
+    " ",
+    { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" },
+    " ",
+    "指向此网关）。"
+  ],
+  "74f3dd9df612bf6b": [
+    "用于租用、操控设备并传输画面。请使用",
+    " ",
+    { "t": "code", "i": 1, "c": "simlock --gateway token create --role agent" },
+    " ",
+    "创建一个，或留空稍后添加。留空时，将使用机器的",
+    " ",
+    { "t": "code", "i": 2, "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN" },
+    "（前提是其",
+    " ",
+    { "t": "code", "i": 3, "c": "AGENT_DEVICE_DAEMON_BASE_URL" },
+    " ",
+    "指向此网关）。"
+  ],
   "aea955d43377a7fc": "正在检查快照…",
   "47c140553625f808": "此平台不支持。",
   "b86ef3ff81126e2d": "开启后设置快照。",
@@ -11537,7 +11794,10 @@
   "184c28e16922152d": "这里是 T3 Code。你的智能体回复已可以朗读。",
   "95be9183d2878d55": "停止试听",
   "92d17671e6a4dff8": "播放试听",
-  "3b7e02db063aee0c": [{ "i": 1, "v": "v" }, { "c": ["（经由 ", { "i": 3, "v": "v" }, "）"], "i": 2, "t": "span" }],
+  "3b7e02db063aee0c": [
+    { "i": 1, "v": "v" },
+    { "c": ["（经由 ", { "i": 3, "v": "v" }, "）"], "i": 2, "t": "span" }
+  ],
   "26aafec418058787": "在此设备上",
   "6793112a0a873441": "管理密钥",
   "172bd168010e1783": "没有匹配的语音模型。",
@@ -11731,7 +11991,10 @@
   "f50e3d0a2b067ba7": "此平台不支持主屏幕小组件。下一版 T3 Code 手机应用可以添加此小组件。",
   "a0a40e4f3b7652dd": [["label"], "条目"],
   "6bfbb7478e35f0f6": "词典",
-  "08af79b31299d04c": [{ "i": 1, "v": "v" }, { "t": "span", "i": 2, "c": ["（经由 ", { "i": 3, "v": "v" }, "）"] }],
+  "08af79b31299d04c": [
+    { "i": 1, "v": "v" },
+    { "t": "span", "i": 2, "c": ["（经由 ", { "i": 3, "v": "v" }, "）"] }
+  ],
   "1d39176684bf17b3": "无法插入技能说明。请选择完整且可读的本地技能文件。",
   "c626556267b04869": "听写内容未发送。请先安全保存或移除原草稿中的密钥，然后重新发送。",
   "215ec8bfe5df602c": "仍在把技能说明插入这条消息。",
@@ -12187,6 +12450,7 @@
   "a2cad1e7788ab260": ["Cancel \"", ["name"], "\"?\nThe running step is stopped. You can retry or skip it afterwards."],
   "7760192626f9dace": [["count", "plural", { "one": ["Tried to list pipeline runs ", ["count"], " time"], "other": ["Tried to list pipeline runs ", ["count"], " times"] }]],
   "219d024b68f9ae77": ["Attempt ", { "i": 1, "v": "v" }],
+  "ded43a280aed9f20": "打开会话",
   "2c1a9db4b5c138f6": "隐藏流水线步骤",
   "9b5df864942c7460": "取消运行",
   "969cb73cf644766b": "无法跳过步骤",
@@ -12253,6 +12517,7 @@
   "9e75687ad5ceae5d": ["Blocked by (", ["count"], ")"],
   "3c108ab0412f14e0": [["tracker"], " issue，", ["identifier"], "：", ["title"]],
   "41bac1a94e190990": ["附加时生成的快照；之后在 ", { "i": 1, "v": "v" }, " 中的修改不会包含在内。"],
+  "264293d91243f251": ["在 ", { "i": 1, "v": "v" }, " 中打开"],
   "5c6d2bdababdf950": ["未知变量会留空：", ["variables"]],
   "7fdf59c4dd32d594": [["tracker"], " 的分支名称模板"],
   "4841c359c0d32f00": ["留空：使用 ", ["tracker"], " 自己的分支名称"],

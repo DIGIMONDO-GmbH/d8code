@@ -47,7 +47,7 @@ import { Pressable } from "../../ui/Pressable.tsx";
 import { ScrollPage } from "../../ui/ScrollPage.tsx";
 import { type Theme, useTheme } from "../../ui/theme.ts";
 import { confirm, showAlert } from "../../ui/uikit.ts";
-import { Switch } from "../settings/controls.tsx";
+import { Switch } from "../../ui/Switch.tsx";
 import {
   pipelineRunProgressLabel,
   pipelineRunTone,
@@ -667,6 +667,7 @@ function PipelineStepRow(props: {
           <Switch
             value={step.pauseBefore}
             disabled={!props.pauseBeforeEditable}
+            accessibilityTitle={m(msg("Pause before this step"))}
             onChange={props.onTogglePauseBefore}
           />
         </View>

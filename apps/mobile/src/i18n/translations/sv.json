@@ -1245,7 +1245,11 @@
   "f642a2c310cf519a": "Rensad.",
   "cb3de01825167957": "Kunde inte rensa cachen.",
   "9e2624f11f648c4c": "Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration i appens cachekatalog så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. Android kan också rensa den när lagringsutrymmet tar slut.",
-  "e82d9cb4f8739fb0": ["Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration under ", ["path"], " så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. iOS kan också rensa den när lagringsutrymmet tar slut."],
+  "e82d9cb4f8739fb0": [
+    "Den här enheten cachar varje miljös trådlista, öppnade trådar, deras bilder och serverkonfiguration under ",
+    ["path"],
+    " så att trådar visas innan de läses in. Att rensa den behåller dina miljöer, inloggningar och inställningar; cachen fylls på igen när du använder appen. iOS kan också rensa den när lagringsutrymmet tar slut."
+  ],
   "d08ab04f7b784240": "Cachade miljöer",
   "544ce45e6b104f54": "Inga miljöer är cachade.",
   "1ad69e8ba2851141": ["Rensa ", ["environment"]],
@@ -2237,7 +2241,21 @@
   "4a9208c4dc20e53b": [["count", "plural", { "one": ["Nästa körning om ", ["count"], " minut"], "other": ["Nästa körning om ", ["count"], " minuter"] }]],
   "327d32e45a014ab0": [["count", "plural", { "one": ["Nästa körning om ", ["count"], " timme"], "other": ["Nästa körning om ", ["count"], " timmar"] }]],
   "40402884ad2608fd": ["Nästa körning i morgon kl. ", ["time"]],
-  "d312196d36b0344c": [["day", "select", { "friday": ["Nästa körning nästa fredag kl. ", ["time"]], "monday": ["Nästa körning nästa måndag kl. ", ["time"]], "other": ["Nästa körning nästa lördag kl. ", ["time"]], "sunday": ["Nästa körning nästa söndag kl. ", ["time"]], "thursday": ["Nästa körning nästa torsdag kl. ", ["time"]], "tuesday": ["Nästa körning nästa tisdag kl. ", ["time"]], "wednesday": ["Nästa körning nästa onsdag kl. ", ["time"]] }]],
+  "d312196d36b0344c": [
+    [
+      "day",
+      "select",
+      {
+        "friday": ["Nästa körning nästa fredag kl. ", ["time"]],
+        "monday": ["Nästa körning nästa måndag kl. ", ["time"]],
+        "other": ["Nästa körning nästa lördag kl. ", ["time"]],
+        "sunday": ["Nästa körning nästa söndag kl. ", ["time"]],
+        "thursday": ["Nästa körning nästa torsdag kl. ", ["time"]],
+        "tuesday": ["Nästa körning nästa tisdag kl. ", ["time"]],
+        "wednesday": ["Nästa körning nästa onsdag kl. ", ["time"]]
+      }
+    ]
+  ],
   "bbc2ccfdd524131e": ["Nästa körning ", ["date"], " kl. ", ["time"]],
   "e1b165f1d98ec781": "Visst delat innehåll hoppades över",
   "855ef30e6e502c56": "Lägg till delat innehåll",
@@ -2912,7 +2930,17 @@
   "8194c737edcbe310": "Välj hur du vill fortsätta.",
   "35c210355b70166d": "Funktionsgren och fortsätt",
   "6a502a32df5c6bd4": [["count", "plural", { "one": [["count"], " commit före"], "other": [["count"], " commits före"] }]],
-  "8cf08120081a2455": [["term", "select", { "cr": ["ändringsbegäran #", ["number"], " ", ["state", "select", { "closed": "stängd", "merged": "mergad", "open": "öppen", "other": [["state"]] }]], "mr": ["MR #", ["number"], " ", ["state", "select", { "closed": "stängd", "merged": "mergad", "open": "öppen", "other": [["state"]] }]], "other": ["PR #", ["number"], " ", ["state", "select", { "closed": "stängd", "merged": "mergad", "open": "öppen", "other": [["state"]] }]] }]],
+  "8cf08120081a2455": [
+    [
+      "term",
+      "select",
+      {
+        "cr": ["ändringsbegäran #", ["number"], " ", ["state", "select", { "closed": "stängd", "merged": "mergad", "open": "öppen", "other": [["state"]] }]],
+        "mr": ["MR #", ["number"], " ", ["state", "select", { "closed": "stängd", "merged": "mergad", "open": "öppen", "other": [["state"]] }]],
+        "other": ["PR #", ["number"], " ", ["state", "select", { "closed": "stängd", "merged": "mergad", "open": "öppen", "other": [["state"]] }]]
+      }
+    ]
+  ],
   "7c0f0a7a9d297cfa": "Uppdatera repots status",
   "3099420f88f4a7bf": "Pulla senaste",
   "dbad2ceec7c05bac": [["count", "plural", { "one": [["count"], " commit efter upstream"], "other": [["count"], " commits efter upstream"] }]],
@@ -3072,7 +3100,13 @@
   "e8dda92caec01b81": [["count", "plural", { "one": [["speaker"], " · ", ["count"], " tecken"], "other": [["speaker"], " · ", ["count"], " tecken"] }]],
   "aafff7419638bdb2": "Du",
   "0138afc38349e6f1": ["Omgång ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": ["Översikt över ", ["turns", "plural", { "one": [["turns"], " senaste omgång"], "other": [["turns"], " senaste omgångar"] }], ", ", ["textTurns", "plural", { "=0": "ingen meddelandetext", "one": "meddelandetext från den senaste omgången", "other": ["meddelandetext från de senaste ", ["textTurns"], " omgångarna"] }], ["truncated", "select", { "other": "", "yes": ", förkortad för att få plats" }]],
+  "002e57c78faf6dad": [
+    "Översikt över ",
+    ["turns", "plural", { "one": [["turns"], " senaste omgång"], "other": [["turns"], " senaste omgångar"] }],
+    ", ",
+    ["textTurns", "plural", { "=0": "ingen meddelandetext", "one": "meddelandetext från den senaste omgången", "other": ["meddelandetext från de senaste ", ["textTurns"], " omgångarna"] }],
+    ["truncated", "select", { "other": "", "yes": ", förkortad för att få plats" }]
+  ],
   "3f8711cdeceda043": ["Lägger till texten i dina meddelanden och agentens svar under ", ["textTurns", "plural", { "one": "den senaste omgången", "other": ["de senaste ", ["textTurns"], " omgångarna"] }], "."],
   "064af21492c230de": "Det gick inte att skicka ditt svar. Försök igen.",
   "efae3b7c2acd13c8": "Förhandsvisningen avbröts.",
@@ -3185,7 +3219,16 @@
   "d9fa5c9ce5143da4": ["T3 Code använder namnet ", ["name"], " för själva leverantören. Välj ett annat för det här kontot."],
   "964bf1f1730cb384": [["provider"], " är inte installerat"],
   "a4656c0da1840e7b": [["names"], " kräver ", ["providerName"], " ", ["version"], " eller senare, men Homebrew-casken claude-code har bara ", ["latestVersion"], ". Byt till casken claude-code@latest: ", ["command"]],
-  "20538d70a2b66a9f": [["runtime", "select", { "codex": [["names"], " kräver Codex CLI ", ["version"], " eller senare, men den här installationen kan bara uppdateras till ", ["latestVersion"], ". Installera Codex CLI på ett annat sätt eller vänta på en nyare version."], "other": [["names"], " kräver ", ["providerName"], " ", ["version"], " eller senare, men den här installationen kan bara uppdateras till ", ["latestVersion"], ". Installera ", ["providerName"], " på ett annat sätt eller vänta på en nyare version."] }]],
+  "20538d70a2b66a9f": [
+    [
+      "runtime",
+      "select",
+      {
+        "codex": [["names"], " kräver Codex CLI ", ["version"], " eller senare, men den här installationen kan bara uppdateras till ", ["latestVersion"], ". Installera Codex CLI på ett annat sätt eller vänta på en nyare version."],
+        "other": [["names"], " kräver ", ["providerName"], " ", ["version"], " eller senare, men den här installationen kan bara uppdateras till ", ["latestVersion"], ". Installera ", ["providerName"], " på ett annat sätt eller vänta på en nyare version."]
+      }
+    ]
+  ],
   "0cf800d9fc9b0151": [["runtime", "select", { "codex": ["Uppdatera Codex CLI till ", ["version"], " eller senare för att använda ", ["names"], "."], "other": ["Uppdatera ", ["providerName"], " till ", ["version"], " eller senare för att använda ", ["names"], "."] }]],
   "304d81d7536cfb68": "Blandat",
   "1e827ff95187f71f": "Redo",
@@ -3406,14 +3449,59 @@
   "051ac11e2729216e": [["count", "plural", { "one": ["Försökte vänta på trådar ", ["count"], " gång"], "other": ["Försökte vänta på trådar ", ["count"], " gånger"] }]],
   "a1c16be2b0604f00": [["threads", "plural", { "one": ["Skickade meddelanden till ", ["threads"], " tråd"], "other": ["Skickade meddelanden till ", ["threads"], " trådar"] }]],
   "87b62d18b0d19c65": [["threads", "plural", { "one": ["Försökte skicka meddelanden till ", ["threads"], " tråd"], "other": ["Försökte skicka meddelanden till ", ["threads"], " trådar"] }]],
-  "be844013061314d2": [["messages", "plural", { "one": ["Skickade ", ["messages"], " meddelande till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]], "other": ["Skickade ", ["messages"], " meddelanden till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]] }]],
-  "fdc9ee42e9488353": [["messages", "plural", { "one": ["Försökte skicka ", ["messages"], " meddelande till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]], "other": ["Försökte skicka ", ["messages"], " meddelanden till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]] }]],
+  "be844013061314d2": [
+    [
+      "messages",
+      "plural",
+      { "one": ["Skickade ", ["messages"], " meddelande till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]], "other": ["Skickade ", ["messages"], " meddelanden till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]] }
+    ]
+  ],
+  "fdc9ee42e9488353": [
+    [
+      "messages",
+      "plural",
+      {
+        "one": ["Försökte skicka ", ["messages"], " meddelande till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]],
+        "other": ["Försökte skicka ", ["messages"], " meddelanden till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]]
+      }
+    ]
+  ],
   "3a1561ff3a5676df": [["count", "plural", { "one": ["Skapade ", ["count"], " tråd"], "other": ["Skapade ", ["count"], " trådar"] }]],
   "aee22143bb614c5a": [["count", "plural", { "one": ["Begärde att skapa tråd ", ["count"], " gång"], "other": ["Begärde att skapa tråd ", ["count"], " gånger"] }]],
-  "d0318fa3dbd215cf": [["attachments", "plural", { "one": ["Skickade ", ["attachments"], " bilaga till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]], "other": ["Skickade ", ["attachments"], " bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]] }]],
-  "94f2458977183992": [["attachments", "plural", { "one": ["Försökte skicka ", ["attachments"], " bilaga till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]], "other": ["Försökte skicka ", ["attachments"], " bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]] }]],
-  "c45417b5b91e847d": [["count", "plural", { "one": ["Skickade bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gång"], "other": ["Skickade bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gånger"] }]],
-  "6acb87dc2678f178": [["count", "plural", { "one": ["Försökte skicka bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gång"], "other": ["Försökte skicka bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gånger"] }]],
+  "d0318fa3dbd215cf": [
+    [
+      "attachments",
+      "plural",
+      { "one": ["Skickade ", ["attachments"], " bilaga till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]], "other": ["Skickade ", ["attachments"], " bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]] }
+    ]
+  ],
+  "94f2458977183992": [
+    [
+      "attachments",
+      "plural",
+      {
+        "one": ["Försökte skicka ", ["attachments"], " bilaga till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]],
+        "other": ["Försökte skicka ", ["attachments"], " bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }]]
+      }
+    ]
+  ],
+  "c45417b5b91e847d": [
+    [
+      "count",
+      "plural",
+      { "one": ["Skickade bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gång"], "other": ["Skickade bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gånger"] }
+    ]
+  ],
+  "6acb87dc2678f178": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte skicka bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gång"],
+        "other": ["Försökte skicka bilagor till ", ["threads", "plural", { "one": [["threads"], " tråd"], "other": [["threads"], " trådar"] }], " ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "47108fe98735eb17": [["attachments", "plural", { "one": ["Skickade ", ["attachments"], " bilaga"], "other": ["Skickade ", ["attachments"], " bilagor"] }]],
   "6da54246fead0e8f": [["attachments", "plural", { "one": ["Försökte skicka ", ["attachments"], " bilaga"], "other": ["Försökte skicka ", ["attachments"], " bilagor"] }]],
   "798d9d14062b62a3": [["count", "plural", { "one": ["Skickade bilagor ", ["count"], " gång"], "other": ["Skickade bilagor ", ["count"], " gånger"] }]],
@@ -3764,7 +3852,15 @@
   "cb03dfc4be3fd1f0": ["Reläet kunde inte länka miljön (", ["reason"], ")."],
   "b476062918884875": ["Reläet kan inte etablera den hanterade slutpunkten (", ["reason"], "). Misslyckat steg: ", ["stage"], "."],
   "0eb6b4d6d8d550e8": ["Reläet kan inte etablera den hanterade slutpunkten (", ["reason"], ")."],
-  "9d908d3bc33e3492": ["Reläet nekade länken: kontot har redan sitt maximala antal på ", ["maxTunnels"], " hanterade tunnlar. Ta bort länken till en miljö, eller länka ett betalt T3 Chat-konto i kontoinställningarna för T3 Connect på webben eller i skrivbordsappen. Pro höjer standardgränsen till ", ["pro"], " och Premier till ", ["premier"], "."],
+  "9d908d3bc33e3492": [
+    "Reläet nekade länken: kontot har redan sitt maximala antal på ",
+    ["maxTunnels"],
+    " hanterade tunnlar. Ta bort länken till en miljö, eller länka ett betalt T3 Chat-konto i kontoinställningarna för T3 Connect på webben eller i skrivbordsappen. Pro höjer standardgränsen till ",
+    ["pro"],
+    " och Premier till ",
+    ["premier"],
+    "."
+  ],
   "393dd3ea657c1ffd": ["Reläet nekade länken: kontot har redan sitt maximala antal på ", ["maxTunnels"], " hanterade tunnlar. Ta bort länken till en miljö för att frigöra en."],
   "0711643f9d3fb731": "Reläet avvisade ett utgånget bevis för publicering av agentaktivitet.",
   "57a2b2f0a8bbe64e": ["Reläet avvisade beviset för publicering av agentaktivitet (", ["reason"], ")."],
@@ -3876,10 +3972,32 @@
   "2143520ca11ac13e": ["Skapa ", ["shortLabel"]],
   "cdaf8495788f5c45": "Git-åtgärd pågår.",
   "0b2a63f4f56a2294": "Git-status är inte tillgänglig.",
-  "09afcdf63ff36582": [["kind", "select", { "generic": "Skapa och checka ut en gren innan du pushar eller öppnar en ändringsbegäran.", "mr": "Skapa och checka ut en gren innan du pushar eller öppnar en MR.", "other": ["Skapa och checka ut en gren innan du pushar eller öppnar ", ["changeRequest"], "."], "pr": "Skapa och checka ut en gren innan du pushar eller öppnar en PR." }]],
+  "09afcdf63ff36582": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Skapa och checka ut en gren innan du pushar eller öppnar en ändringsbegäran.",
+        "mr": "Skapa och checka ut en gren innan du pushar eller öppnar en MR.",
+        "other": ["Skapa och checka ut en gren innan du pushar eller öppnar ", ["changeRequest"], "."],
+        "pr": "Skapa och checka ut en gren innan du pushar eller öppnar en PR."
+      }
+    ]
+  ],
   "c8d546b7a4352f76": "Committa och pusha",
   "8606cf0257c46069": ["Committa, pusha och ", ["shortLabel"]],
-  "f6aa056be674d440": [["kind", "select", { "generic": "Lägg till en fjärr som heter ”origin” innan du pushar eller skapar en ändringsbegäran.", "mr": "Lägg till en fjärr som heter ”origin” innan du pushar eller skapar en MR.", "other": ["Lägg till en fjärr som heter ”origin” innan du pushar eller skapar ", ["changeRequest"], "."], "pr": "Lägg till en fjärr som heter ”origin” innan du pushar eller skapar en PR." }]],
+  "f6aa056be674d440": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Lägg till en fjärr som heter ”origin” innan du pushar eller skapar en ändringsbegäran.",
+        "mr": "Lägg till en fjärr som heter ”origin” innan du pushar eller skapar en MR.",
+        "other": ["Lägg till en fjärr som heter ”origin” innan du pushar eller skapar ", ["changeRequest"], "."],
+        "pr": "Lägg till en fjärr som heter ”origin” innan du pushar eller skapar en PR."
+      }
+    ]
+  ],
   "874f580f14f98712": "Inga lokala commits att pusha.",
   "b13035c4c3e6ccae": ["Pusha och skapa ", ["shortLabel"]],
   "1c62465168172651": "Synka gren",
@@ -3894,10 +4012,43 @@
   "2f6451d740159f3f": "Lägg till en ”origin”-remote innan du pushar.",
   "ab6c5c4ec7614435": "Push är inte tillgängligt just nu.",
   "e0080dcb2944e8cd": ["Visa ", ["shortLabel"], " är inte tillgängligt just nu."],
-  "c078adba3169f37a": [["kind", "select", { "generic": "Frånkopplat HEAD: checka ut en gren innan du skapar en ändringsbegäran.", "mr": "Frånkopplat HEAD: checka ut en gren innan du skapar en MR.", "other": ["Frånkopplat HEAD: checka ut en gren innan du skapar ", ["changeRequest"], "."], "pr": "Frånkopplat HEAD: checka ut en gren innan du skapar en PR." }]],
-  "4fd533f92a56594a": [["kind", "select", { "generic": "Lägg till en fjärr som heter ”origin” innan du skapar en ändringsbegäran.", "mr": "Lägg till en fjärr som heter ”origin” innan du skapar en MR.", "other": ["Lägg till en fjärr som heter ”origin” innan du skapar ", ["changeRequest"], "."], "pr": "Lägg till en fjärr som heter ”origin” innan du skapar en PR." }]],
+  "c078adba3169f37a": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Frånkopplat HEAD: checka ut en gren innan du skapar en ändringsbegäran.",
+        "mr": "Frånkopplat HEAD: checka ut en gren innan du skapar en MR.",
+        "other": ["Frånkopplat HEAD: checka ut en gren innan du skapar ", ["changeRequest"], "."],
+        "pr": "Frånkopplat HEAD: checka ut en gren innan du skapar en PR."
+      }
+    ]
+  ],
+  "4fd533f92a56594a": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Lägg till en fjärr som heter ”origin” innan du skapar en ändringsbegäran.",
+        "mr": "Lägg till en fjärr som heter ”origin” innan du skapar en MR.",
+        "other": ["Lägg till en fjärr som heter ”origin” innan du skapar ", ["changeRequest"], "."],
+        "pr": "Lägg till en fjärr som heter ”origin” innan du skapar en PR."
+      }
+    ]
+  ],
   "9e63c7a3ca9ae59d": [["kind", "select", { "generic": "Inga lokala commits att ta med i en ändringsbegäran.", "mr": "Inga lokala commits att ta med i en MR.", "other": ["Inga lokala commits att ta med i ", ["changeRequest"], "."], "pr": "Inga lokala commits att ta med i en PR." }]],
-  "4fcad24f8b86e331": [["kind", "select", { "generic": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en ändringsbegäran.", "mr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en MR.", "other": ["Grenen ligger efter upstream. Gör pull/rebase innan du skapar ", ["changeRequest"], "."], "pr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en PR." }]],
+  "4fcad24f8b86e331": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en ändringsbegäran.",
+        "mr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en MR.",
+        "other": ["Grenen ligger efter upstream. Gör pull/rebase innan du skapar ", ["changeRequest"], "."],
+        "pr": "Grenen ligger efter upstream. Gör pull/rebase innan du skapar en PR."
+      }
+    ]
+  ],
   "c81b5fc1ee2bc0e6": ["Skapa ", ["shortLabel"], " är inte tillgängligt just nu."],
   "bc98e8d56c68de29": "Committa och pusha till standardgrenen?",
   "7421576012c25066": ["Den här åtgärden committar och pushar ändringar på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
@@ -3906,10 +4057,32 @@
   "01717a8c21b9b8f8": ["Den här åtgärden pushar lokala commits på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
   "3e12875cfcd4c782": ["Pusha till ", ["branch"]],
   "f4f6ceda3c10578f": ["Committa, pusha och skapa ", ["shortLabel"], " från standardgrenen?"],
-  "4680723b6d1db669": [["kind", "select", { "generic": ["Den här åtgärden committar, pushar och skapar en ändringsbegäran på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."], "mr": ["Den här åtgärden committar, pushar och skapar en MR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."], "other": ["Den här åtgärden committar, pushar och skapar ", ["changeRequest"], " på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."], "pr": ["Den här åtgärden committar, pushar och skapar en PR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."] }]],
+  "4680723b6d1db669": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["Den här åtgärden committar, pushar och skapar en ändringsbegäran på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
+        "mr": ["Den här åtgärden committar, pushar och skapar en MR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
+        "other": ["Den här åtgärden committar, pushar och skapar ", ["changeRequest"], " på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
+        "pr": ["Den här åtgärden committar, pushar och skapar en PR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."]
+      }
+    ]
+  ],
   "736e4e2ee18a6b47": ["Committa, pusha och skapa ", ["shortLabel"]],
   "5fa8f1eec56e4cc5": ["Pusha och skapa ", ["shortLabel"], " från standardgrenen?"],
-  "6d3dd673a2fcb218": [["kind", "select", { "generic": ["Den här åtgärden pushar lokala commits och skapar en ändringsbegäran på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."], "mr": ["Den här åtgärden pushar lokala commits och skapar en MR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."], "other": ["Den här åtgärden pushar lokala commits och skapar ", ["changeRequest"], " på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."], "pr": ["Den här åtgärden pushar lokala commits och skapar en PR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."] }]],
+  "6d3dd673a2fcb218": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["Den här åtgärden pushar lokala commits och skapar en ändringsbegäran på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
+        "mr": ["Den här åtgärden pushar lokala commits och skapar en MR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
+        "other": ["Den här åtgärden pushar lokala commits och skapar ", ["changeRequest"], " på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."],
+        "pr": ["Den här åtgärden pushar lokala commits och skapar en PR på ”", ["branch"], "”. Du kan fortsätta på den här grenen eller skapa en funktionsgren och köra samma åtgärd där."]
+      }
+    ]
+  ],
   "12ebc88b678d7a97": "Det går inte att bläddra bland ärenden för den här värden än.",
   "bee6095ec0820dd2": "Inte ansluten. Lägg till din personliga API-nyckel för att lista dess ärenden.",
   "6c9e9697e0097edd": "Inte ansluten. Lägg till din API-token för att lista dess ärenden.",
@@ -3949,7 +4122,17 @@
   "94a4108f41bb9fa7": ["Uppdateringen till t3@", ["version"], " återställdes."],
   "b0e78051d0f50f7d": ["Uppdateringen till t3@", ["version"], " misslyckades."],
   "271334d88b8554f9": "Serveruppdateringen misslyckades.",
-  "65a0c52354e19a48": ["Den här ", ["build", "select", { "nightly": "Nightly", "other": "Stable" }], "-versionen kan inte uppdatera sig själv från spåret ", ["saved", "select", { "nightly": "Nightly", "other": "Stable" }], ". Byt tillbaka uppdateringsspåret till ", ["build", "select", { "nightly": "Nightly", "other": "Stable" }], ", eller använd Granska bredvid Uppdateringsspår för att försöka byta till ", ["saved", "select", { "nightly": "Nightly", "other": "Stable" }], " igen."],
+  "65a0c52354e19a48": [
+    "Den här ",
+    ["build", "select", { "nightly": "Nightly", "other": "Stable" }],
+    "-versionen kan inte uppdatera sig själv från spåret ",
+    ["saved", "select", { "nightly": "Nightly", "other": "Stable" }],
+    ". Byt tillbaka uppdateringsspåret till ",
+    ["build", "select", { "nightly": "Nightly", "other": "Stable" }],
+    ", eller använd Granska bredvid Uppdateringsspår för att försöka byta till ",
+    ["saved", "select", { "nightly": "Nightly", "other": "Stable" }],
+    " igen."
+  ],
   "bea831d808c58a30": "Serveruppdateringen misslyckades:",
   "806f44c2bf6a1aa6": "T3 Code-verktyg",
   "4794fd5ae2302a97": ["Alltid tillåtna: ", ["count"]],
@@ -4073,8 +4256,27 @@
   "8d962e28492f3fd6": [["minutes"], " min"],
   "410d2dafa1c24692": [["hours"], " h"],
   "82e06f1c9780e8ed": [["days"], " d"],
-  "758efd84eae21704": [["kind", "select", { "other": [["need", "select", { "approval": "Subagenten behöver godkännande", "input": "Subagenten behöver indata", "other": "Subagenten behöver dig" }]], "sideChat": [["need", "select", { "approval": "Sidochatten behöver godkännande", "input": "Sidochatten behöver indata", "other": "Sidochatten behöver dig" }]] }]],
-  "7aeb4495850c05f1": [["kind", "select", { "other": [["need", "select", { "approval": [["count"], " trådar behöver godkännande"], "input": [["count"], " trådar behöver indata"], "other": [["count"], " trådar behöver dig"] }]], "sideChat": [["need", "select", { "approval": [["count"], " sidochattar behöver godkännande"], "input": [["count"], " sidochattar behöver indata"], "other": [["count"], " sidochattar behöver dig"] }]], "subagent": [["need", "select", { "approval": [["count"], " subagenter behöver godkännande"], "input": [["count"], " subagenter behöver indata"], "other": [["count"], " subagenter behöver dig"] }]] }]],
+  "758efd84eae21704": [
+    [
+      "kind",
+      "select",
+      {
+        "other": [["need", "select", { "approval": "Subagenten behöver godkännande", "input": "Subagenten behöver indata", "other": "Subagenten behöver dig" }]],
+        "sideChat": [["need", "select", { "approval": "Sidochatten behöver godkännande", "input": "Sidochatten behöver indata", "other": "Sidochatten behöver dig" }]]
+      }
+    ]
+  ],
+  "7aeb4495850c05f1": [
+    [
+      "kind",
+      "select",
+      {
+        "other": [["need", "select", { "approval": [["count"], " trådar behöver godkännande"], "input": [["count"], " trådar behöver indata"], "other": [["count"], " trådar behöver dig"] }]],
+        "sideChat": [["need", "select", { "approval": [["count"], " sidochattar behöver godkännande"], "input": [["count"], " sidochattar behöver indata"], "other": [["count"], " sidochattar behöver dig"] }]],
+        "subagent": [["need", "select", { "approval": [["count"], " subagenter behöver godkännande"], "input": [["count"], " subagenter behöver indata"], "other": [["count"], " subagenter behöver dig"] }]]
+      }
+    ]
+  ],
   "435de8cfdaf4f8f6": [["total", "plural", { "one": [["live"], " av ", ["total"], " agent arbetar"], "other": [["live"], " av ", ["total"], " agenter arbetar"] }]],
   "fdef871fce25764a": [["count", "plural", { "one": [["count"], " agent klar"], "other": [["count"], " agenter klara"] }]],
   "45fefda8ed839d5d": "Kunde inte synkronisera tråden.",
@@ -4180,35 +4382,201 @@
   "46b0d70b1b7b9425": ["Använde ", ["names"]],
   "da4525efcb069c29": [["count", "plural", { "one": ["Utförde ", ["count"], " annan åtgärd"], "other": ["Utförde ", ["count"], " andra åtgärder"] }]],
   "e8f8c6d9d4065968": [["status", "select", { "completed": "Länkade en pull request", "declined": "Avböjde att länka en pull request", "failed": "Kunde inte länka en pull request", "inProgress": "Länkar en pull request", "other": "Länkar en pull request", "stopped": "Slutade länka en pull request" }]],
-  "cd79b5cfc9b3a12b": [["status", "select", { "completed": ["Länkade ", ["changeRequest"], " #", ["number"]], "declined": ["Avböjde att länka ", ["changeRequest"], " #", ["number"]], "failed": ["Kunde inte länka ", ["changeRequest"], " #", ["number"]], "inProgress": ["Länkar ", ["changeRequest"], " #", ["number"]], "other": ["Länkar ", ["changeRequest"], " #", ["number"]], "stopped": ["Slutade länka ", ["changeRequest"], " #", ["number"]] }]],
+  "cd79b5cfc9b3a12b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Länkade ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Avböjde att länka ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Kunde inte länka ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Länkar ", ["changeRequest"], " #", ["number"]],
+        "other": ["Länkar ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Slutade länka ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
   "a4b5b7841fdcc45a": [["status", "select", { "completed": "Länkade pull requests", "declined": "Avböjde att länka pull requests", "failed": "Kunde inte länka pull requests", "inProgress": "Länkar pull requests", "other": "Länkar pull requests", "stopped": "Slutade länka pull requests" }]],
-  "f1a91fd5242051eb": [["status", "select", { "completed": "Tog bort länk till en pull request", "declined": "Avböjde att ta bort länk till en pull request", "failed": "Kunde inte ta bort länk till en pull request", "inProgress": "Tar bort länk till en pull request", "other": "Tar bort länk till en pull request", "stopped": "Slutade ta bort länk till en pull request" }]],
-  "407cff79abdeff12": [["status", "select", { "completed": ["Tog bort länk till ", ["changeRequest"], " #", ["number"]], "declined": ["Avböjde att ta bort länk till ", ["changeRequest"], " #", ["number"]], "failed": ["Kunde inte ta bort länk till ", ["changeRequest"], " #", ["number"]], "inProgress": ["Tar bort länk till ", ["changeRequest"], " #", ["number"]], "other": ["Tar bort länk till ", ["changeRequest"], " #", ["number"]], "stopped": ["Slutade ta bort länk till ", ["changeRequest"], " #", ["number"]] }]],
-  "340cc1b374fc2446": [["status", "select", { "completed": "Tog bort länkar till pull requests efter status", "declined": "Avböjde att ta bort länkar till pull requests efter status", "failed": "Kunde inte ta bort länkar till pull requests efter status", "inProgress": "Tar bort länkar till pull requests efter status", "other": "Tar bort länkar till pull requests efter status", "stopped": "Slutade ta bort länkar till pull requests efter status" }]],
-  "13a25e6203718ec1": [["status", "select", { "completed": "Kontrollerade länkade pull requests", "declined": "Avböjde att kontrollera länkade pull requests", "failed": "Kunde inte kontrollera länkade pull requests", "inProgress": "Kontrollerar länkade pull requests", "other": "Kontrollerar länkade pull requests", "stopped": "Slutade kontrollera länkade pull requests" }]],
+  "f1a91fd5242051eb": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tog bort länk till en pull request",
+        "declined": "Avböjde att ta bort länk till en pull request",
+        "failed": "Kunde inte ta bort länk till en pull request",
+        "inProgress": "Tar bort länk till en pull request",
+        "other": "Tar bort länk till en pull request",
+        "stopped": "Slutade ta bort länk till en pull request"
+      }
+    ]
+  ],
+  "407cff79abdeff12": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Tog bort länk till ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Avböjde att ta bort länk till ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Kunde inte ta bort länk till ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Tar bort länk till ", ["changeRequest"], " #", ["number"]],
+        "other": ["Tar bort länk till ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Slutade ta bort länk till ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "340cc1b374fc2446": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tog bort länkar till pull requests efter status",
+        "declined": "Avböjde att ta bort länkar till pull requests efter status",
+        "failed": "Kunde inte ta bort länkar till pull requests efter status",
+        "inProgress": "Tar bort länkar till pull requests efter status",
+        "other": "Tar bort länkar till pull requests efter status",
+        "stopped": "Slutade ta bort länkar till pull requests efter status"
+      }
+    ]
+  ],
+  "13a25e6203718ec1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Kontrollerade länkade pull requests",
+        "declined": "Avböjde att kontrollera länkade pull requests",
+        "failed": "Kunde inte kontrollera länkade pull requests",
+        "inProgress": "Kontrollerar länkade pull requests",
+        "other": "Kontrollerar länkade pull requests",
+        "stopped": "Slutade kontrollera länkade pull requests"
+      }
+    ]
+  ],
   "496bff2884345755": [["status", "select", { "completed": "Bevakar en pull request", "declined": "Avböjde att bevaka en pull request", "failed": "Kunde inte bevaka en pull request", "inProgress": "Bevakar en pull request", "other": "Bevakar en pull request", "stopped": "Slutade bevaka en pull request" }]],
-  "cc4f9fbfd2386384": [["status", "select", { "completed": ["Bevakar ", ["changeRequest"], " #", ["number"]], "declined": ["Avböjde att bevaka ", ["changeRequest"], " #", ["number"]], "failed": ["Kunde inte bevaka ", ["changeRequest"], " #", ["number"]], "inProgress": ["Bevakar ", ["changeRequest"], " #", ["number"]], "other": ["Bevakar ", ["changeRequest"], " #", ["number"]], "stopped": ["Slutade bevaka ", ["changeRequest"], " #", ["number"]] }]],
-  "ea1c80c93d70dc13": [["status", "select", { "completed": "Slutade bevaka en pull request", "declined": "Avböjde att sluta bevaka en pull request", "failed": "Kunde inte sluta bevaka en pull request", "inProgress": "Slutar bevaka en pull request", "other": "Slutar bevaka en pull request", "stopped": "Avbröt slutande av bevakning av en pull request" }]],
-  "3e2d578f06c675ed": [["status", "select", { "completed": ["Slutade bevaka ", ["changeRequest"], " #", ["number"]], "declined": ["Avböjde att sluta bevaka ", ["changeRequest"], " #", ["number"]], "failed": ["Kunde inte sluta bevaka ", ["changeRequest"], " #", ["number"]], "inProgress": ["Slutar bevaka ", ["changeRequest"], " #", ["number"]], "other": ["Slutar bevaka ", ["changeRequest"], " #", ["number"]], "stopped": ["Avbröt slutande av bevakning av ", ["changeRequest"], " #", ["number"]] }]],
-  "01880bf738b9ce50": [["status", "select", { "completed": "Började skriva granskningsguider", "declined": "Avböjde att skriva granskningsguider", "failed": "Kunde inte skriva granskningsguider", "inProgress": "Skriver granskningsguider", "other": "Skriver granskningsguider", "stopped": "Slutade skriva granskningsguider" }]],
+  "cc4f9fbfd2386384": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Bevakar ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Avböjde att bevaka ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Kunde inte bevaka ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Bevakar ", ["changeRequest"], " #", ["number"]],
+        "other": ["Bevakar ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Slutade bevaka ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "ea1c80c93d70dc13": [
+    [
+      "status",
+      "select",
+      { "completed": "Slutade bevaka en pull request", "declined": "Avböjde att sluta bevaka en pull request", "failed": "Kunde inte sluta bevaka en pull request", "inProgress": "Slutar bevaka en pull request", "other": "Slutar bevaka en pull request", "stopped": "Avbröt slutande av bevakning av en pull request" }
+    ]
+  ],
+  "3e2d578f06c675ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Slutade bevaka ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Avböjde att sluta bevaka ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Kunde inte sluta bevaka ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Slutar bevaka ", ["changeRequest"], " #", ["number"]],
+        "other": ["Slutar bevaka ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Avbröt slutande av bevakning av ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "01880bf738b9ce50": [
+    ["status", "select", { "completed": "Började skriva granskningsguider", "declined": "Avböjde att skriva granskningsguider", "failed": "Kunde inte skriva granskningsguider", "inProgress": "Skriver granskningsguider", "other": "Skriver granskningsguider", "stopped": "Slutade skriva granskningsguider" }]
+  ],
   "8fa9e0fcb3e18af0": [["status", "select", { "completed": "Läste en granskningsguide", "declined": "Avböjde att läsa en granskningsguide", "failed": "Kunde inte läsa en granskningsguide", "inProgress": "Läser en granskningsguide", "other": "Läser en granskningsguide", "stopped": "Slutade läsa en granskningsguide" }]],
-  "8cd610fb84e1ef86": [["status", "select", { "completed": "Sökte efter pull requests", "declined": "Sökning efter pull requests nekades", "failed": "Det gick inte att söka efter pull requests", "inProgress": "Söker efter pull requests", "other": "Söker efter pull requests", "stopped": "Sökning efter pull requests stoppades" }]],
+  "8cd610fb84e1ef86": [
+    ["status", "select", { "completed": "Sökte efter pull requests", "declined": "Sökning efter pull requests nekades", "failed": "Det gick inte att söka efter pull requests", "inProgress": "Söker efter pull requests", "other": "Söker efter pull requests", "stopped": "Sökning efter pull requests stoppades" }]
+  ],
   "4a5012f148aa9326": [["status", "select", { "completed": "Listade ärenden", "declined": "Avböjde att lista ärenden", "failed": "Kunde inte lista ärenden", "inProgress": "Listar ärenden", "other": "Listar ärenden", "stopped": "Slutade lista ärenden" }]],
   "0a1ce7036b8ea149": [["status", "select", { "completed": "Läste ett ärende", "declined": "Avböjde att läsa ett ärende", "failed": "Kunde inte läsa ett ärende", "inProgress": "Läser ett ärende", "other": "Läser ett ärende", "stopped": "Slutade läsa ett ärende" }]],
   "9d414f1923a9d925": [["status", "select", { "completed": "Skapade ett ärende", "declined": "Avböjde att skapa ett ärende", "failed": "Kunde inte skapa ett ärende", "inProgress": "Skapar ett ärende", "other": "Skapar ett ärende", "stopped": "Slutade skapa ett ärende" }]],
   "6eb1047712a33b30": [["status", "select", { "completed": "Kommenterade ett ärende", "declined": "Avböjde att kommentera ett ärende", "failed": "Kunde inte kommentera ett ärende", "inProgress": "Kommenterar ett ärende", "other": "Kommenterar ett ärende", "stopped": "Slutade kommentera ett ärende" }]],
-  "f9e46e77b34f2fff": [["status", "select", { "completed": "Ändrade status för ett ärende", "declined": "Avböjde att ändra status för ett ärende", "failed": "Kunde inte ändra status för ett ärende", "inProgress": "Ändrar status för ett ärende", "other": "Ändrar status för ett ärende", "stopped": "Slutade ändra status för ett ärende" }]],
+  "f9e46e77b34f2fff": [
+    ["status", "select", { "completed": "Ändrade status för ett ärende", "declined": "Avböjde att ändra status för ett ärende", "failed": "Kunde inte ändra status för ett ärende", "inProgress": "Ändrar status för ett ärende", "other": "Ändrar status för ett ärende", "stopped": "Slutade ändra status för ett ärende" }]
+  ],
   "347c1830c64f4364": [["status", "select", { "completed": "Länkade ett ärende", "declined": "Avböjde att länka ett ärende", "failed": "Kunde inte länka ett ärende", "inProgress": "Länkar ett ärende", "other": "Länkar ett ärende", "stopped": "Slutade länka ett ärende" }]],
-  "bed9563787e512f6": [["status", "select", { "completed": "Tog bort länk till ett ärende", "declined": "Avböjde att ta bort länk till ett ärende", "failed": "Kunde inte ta bort länk till ett ärende", "inProgress": "Tar bort länk till ett ärende", "other": "Tar bort länk till ett ärende", "stopped": "Slutade ta bort länk till ett ärende" }]],
-  "a7e53d815b06c809": [["status", "select", { "completed": "Kontrollerade länkade ärenden", "declined": "Avböjde att kontrollera länkade ärenden", "failed": "Kunde inte kontrollera länkade ärenden", "inProgress": "Kontrollerar länkade ärenden", "other": "Kontrollerar länkade ärenden", "stopped": "Slutade kontrollera länkade ärenden" }]],
-  "ecf70861f67aaf40": [["status", "select", { "completed": "Hämtade orkestreringsfunktioner", "declined": "Avböjde att hämta orkestreringsfunktioner", "failed": "Kunde inte hämta orkestreringsfunktioner", "inProgress": "Hämtar orkestreringsfunktioner", "other": "Hämtar orkestreringsfunktioner", "stopped": "Slutade hämta orkestreringsfunktioner" }]],
-  "7c5a779c141d3cb2": [["status", "select", { "completed": "Delegerade en underuppgift", "declined": "Avböjde att delegera en underuppgift", "failed": "Kunde inte delegera en underuppgift", "inProgress": "Delegerar en underuppgift", "other": "Delegerar en underuppgift", "stopped": "Slutade delegera en underuppgift" }]],
-  "8d48efe1a1e555b7": [["status", "select", { "completed": "Hämtade status för delegerad uppgift", "declined": "Avböjde att hämta status för delegerad uppgift", "failed": "Kunde inte hämta status för delegerad uppgift", "inProgress": "Hämtar status för delegerad uppgift", "other": "Hämtar status för delegerad uppgift", "stopped": "Slutade hämta status för delegerad uppgift" }]],
-  "c8bd209b000fc81d": [["status", "select", { "completed": "Begärde avbrytande av en delegerad uppgift", "declined": "Avböjde att avbryta en delegerad uppgift", "failed": "Kunde inte avbryta en delegerad uppgift", "inProgress": "Avbryter en delegerad uppgift", "other": "Avbryter en delegerad uppgift", "stopped": "Slutade avbryta en delegerad uppgift" }]],
+  "bed9563787e512f6": [
+    [
+      "status",
+      "select",
+      { "completed": "Tog bort länk till ett ärende", "declined": "Avböjde att ta bort länk till ett ärende", "failed": "Kunde inte ta bort länk till ett ärende", "inProgress": "Tar bort länk till ett ärende", "other": "Tar bort länk till ett ärende", "stopped": "Slutade ta bort länk till ett ärende" }
+    ]
+  ],
+  "a7e53d815b06c809": [
+    ["status", "select", { "completed": "Kontrollerade länkade ärenden", "declined": "Avböjde att kontrollera länkade ärenden", "failed": "Kunde inte kontrollera länkade ärenden", "inProgress": "Kontrollerar länkade ärenden", "other": "Kontrollerar länkade ärenden", "stopped": "Slutade kontrollera länkade ärenden" }]
+  ],
+  "ecf70861f67aaf40": [
+    [
+      "status",
+      "select",
+      { "completed": "Hämtade orkestreringsfunktioner", "declined": "Avböjde att hämta orkestreringsfunktioner", "failed": "Kunde inte hämta orkestreringsfunktioner", "inProgress": "Hämtar orkestreringsfunktioner", "other": "Hämtar orkestreringsfunktioner", "stopped": "Slutade hämta orkestreringsfunktioner" }
+    ]
+  ],
+  "7c5a779c141d3cb2": [
+    ["status", "select", { "completed": "Delegerade en underuppgift", "declined": "Avböjde att delegera en underuppgift", "failed": "Kunde inte delegera en underuppgift", "inProgress": "Delegerar en underuppgift", "other": "Delegerar en underuppgift", "stopped": "Slutade delegera en underuppgift" }]
+  ],
+  "8d48efe1a1e555b7": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Hämtade status för delegerad uppgift",
+        "declined": "Avböjde att hämta status för delegerad uppgift",
+        "failed": "Kunde inte hämta status för delegerad uppgift",
+        "inProgress": "Hämtar status för delegerad uppgift",
+        "other": "Hämtar status för delegerad uppgift",
+        "stopped": "Slutade hämta status för delegerad uppgift"
+      }
+    ]
+  ],
+  "c8bd209b000fc81d": [
+    [
+      "status",
+      "select",
+      { "completed": "Begärde avbrytande av en delegerad uppgift", "declined": "Avböjde att avbryta en delegerad uppgift", "failed": "Kunde inte avbryta en delegerad uppgift", "inProgress": "Avbryter en delegerad uppgift", "other": "Avbryter en delegerad uppgift", "stopped": "Slutade avbryta en delegerad uppgift" }
+    ]
+  ],
   "f4488cf0f532e8d7": [["status", "select", { "completed": "Schemalade en uppgift", "declined": "Avböjde att schemalägga en uppgift", "failed": "Kunde inte schemalägga en uppgift", "inProgress": "Schemalägger en uppgift", "other": "Schemalägger en uppgift", "stopped": "Slutade schemalägga en uppgift" }]],
-  "cf0eef1386be7820": [["status", "select", { "completed": "Listade schemalagda uppgifter", "declined": "Avböjde att lista schemalagda uppgifter", "failed": "Kunde inte lista schemalagda uppgifter", "inProgress": "Listar schemalagda uppgifter", "other": "Listar schemalagda uppgifter", "stopped": "Slutade lista schemalagda uppgifter" }]],
-  "2525b77b189c24a5": [["status", "select", { "completed": "Uppdaterade en schemalagd uppgift", "declined": "Avböjde att uppdatera en schemalagd uppgift", "failed": "Kunde inte uppdatera en schemalagd uppgift", "inProgress": "Uppdaterar en schemalagd uppgift", "other": "Uppdaterar en schemalagd uppgift", "stopped": "Slutade uppdatera en schemalagd uppgift" }]],
-  "52599da30fe5b8ed": [["status", "select", { "completed": "Begärde borttagning av en schemalagd uppgift", "declined": "Avböjde att ta bort en schemalagd uppgift", "failed": "Kunde inte ta bort en schemalagd uppgift", "inProgress": "Tar bort en schemalagd uppgift", "other": "Tar bort en schemalagd uppgift", "stopped": "Slutade ta bort en schemalagd uppgift" }]],
+  "cf0eef1386be7820": [
+    ["status", "select", { "completed": "Listade schemalagda uppgifter", "declined": "Avböjde att lista schemalagda uppgifter", "failed": "Kunde inte lista schemalagda uppgifter", "inProgress": "Listar schemalagda uppgifter", "other": "Listar schemalagda uppgifter", "stopped": "Slutade lista schemalagda uppgifter" }]
+  ],
+  "2525b77b189c24a5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Uppdaterade en schemalagd uppgift",
+        "declined": "Avböjde att uppdatera en schemalagd uppgift",
+        "failed": "Kunde inte uppdatera en schemalagd uppgift",
+        "inProgress": "Uppdaterar en schemalagd uppgift",
+        "other": "Uppdaterar en schemalagd uppgift",
+        "stopped": "Slutade uppdatera en schemalagd uppgift"
+      }
+    ]
+  ],
+  "52599da30fe5b8ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Begärde borttagning av en schemalagd uppgift",
+        "declined": "Avböjde att ta bort en schemalagd uppgift",
+        "failed": "Kunde inte ta bort en schemalagd uppgift",
+        "inProgress": "Tar bort en schemalagd uppgift",
+        "other": "Tar bort en schemalagd uppgift",
+        "stopped": "Slutade ta bort en schemalagd uppgift"
+      }
+    ]
+  ],
   "ff6c7578d7672602": [["status", "select", { "completed": "Bad om en hemlighet", "declined": "Avböjde att be om en hemlighet", "failed": "Kunde inte be om en hemlighet", "inProgress": "Ber om en hemlighet", "other": "Ber om en hemlighet", "stopped": "Slutade be om en hemlighet" }]],
   "f07ed192005ff2e7": [["status", "select", { "completed": "Skapade T3-trådar", "declined": "Avböjde att skapa T3-trådar", "failed": "Kunde inte skapa T3-trådar", "inProgress": "Skapar T3-trådar", "other": "Skapar T3-trådar", "stopped": "Slutade skapa T3-trådar" }]],
   "8cba2374c6af2325": [["status", "select", { "completed": "Startade en T3-tråd", "declined": "Avböjde att starta en T3-tråd", "failed": "Kunde inte starta en T3-tråd", "inProgress": "Startar en T3-tråd", "other": "Startar en T3-tråd", "stopped": "Slutade starta en T3-tråd" }]],
@@ -4217,67 +4585,445 @@
   "6a0a61799496d235": [["status", "select", { "completed": "Skickade till en T3-tråd", "declined": "Avböjde att skicka till en T3-tråd", "failed": "Kunde inte skicka till en T3-tråd", "inProgress": "Skickar till en T3-tråd", "other": "Skickar till en T3-tråd", "stopped": "Slutade skicka till en T3-tråd" }]],
   "3632732db1ce1416": [["status", "select", { "completed": "Väntade på en T3-tråd", "declined": "Avböjde att vänta på en T3-tråd", "failed": "Kunde inte vänta på en T3-tråd", "inProgress": "Väntar på en T3-tråd", "other": "Väntar på en T3-tråd", "stopped": "Slutade vänta på en T3-tråd" }]],
   "f4dc2a76137673b2": [["status", "select", { "completed": "Begärde stopp av ett arbetsflöde", "declined": "Avböjde att stoppa ett arbetsflöde", "failed": "Kunde inte stoppa ett arbetsflöde", "inProgress": "Stoppar ett arbetsflöde", "other": "Stoppar ett arbetsflöde", "stopped": "Avbröt stoppet av ett arbetsflöde" }]],
-  "9570b80e9d58c1e2": [["status", "select", { "completed": "Uppdaterade bakgrundsväntan", "declined": "Avböjde att uppdatera bakgrundsväntan", "failed": "Kunde inte uppdatera bakgrundsväntan", "inProgress": "Uppdaterar bakgrundsväntan", "other": "Uppdaterar bakgrundsväntan", "stopped": "Slutade uppdatera bakgrundsväntan" }]],
+  "9570b80e9d58c1e2": [
+    ["status", "select", { "completed": "Uppdaterade bakgrundsväntan", "declined": "Avböjde att uppdatera bakgrundsväntan", "failed": "Kunde inte uppdatera bakgrundsväntan", "inProgress": "Uppdaterar bakgrundsväntan", "other": "Uppdaterar bakgrundsväntan", "stopped": "Slutade uppdatera bakgrundsväntan" }]
+  ],
   "0f51af35ebc9e0b0": [["status", "select", { "completed": "Begärde avbrott av en T3-tråd", "declined": "Avböjde att avbryta en T3-tråd", "failed": "Kunde inte avbryta en T3-tråd", "inProgress": "Avbryter en T3-tråd", "other": "Avbryter en T3-tråd", "stopped": "Slutade försöka avbryta en T3-tråd" }]],
-  "71f02ff85485981b": [["status", "select", { "completed": "Lämnade över tråden till en git-worktree", "declined": "Avböjde att lämna över tråden till en git-worktree", "failed": "Kunde inte lämna över tråden till en git-worktree", "inProgress": "Lämnar över tråden till en git-worktree", "other": "Lämnar över tråden till en git-worktree", "stopped": "Slutade lämna över tråden till en git-worktree" }]],
-  "60ee21cddc4b38d4": [["status", "select", { "completed": "Hämtade trådens worktree-status", "declined": "Avböjde att hämta trådens worktree-status", "failed": "Kunde inte hämta trådens worktree-status", "inProgress": "Hämtar trådens worktree-status", "other": "Hämtar trådens worktree-status", "stopped": "Slutade hämta trådens worktree-status" }]],
-  "a259d688b1eb38fe": [["status", "select", { "completed": "Hämtade förhandsvisningswebbläsarens status", "declined": "Avböjde att hämta förhandsvisningswebbläsarens status", "failed": "Kunde inte hämta förhandsvisningswebbläsarens status", "inProgress": "Hämtar förhandsvisningswebbläsarens status", "other": "Hämtar förhandsvisningswebbläsarens status", "stopped": "Slutade hämta förhandsvisningswebbläsarens status" }]],
-  "88cacc5c1b6fb239": [["status", "select", { "completed": "Öppnade en sida i förhandsvisningswebbläsaren", "declined": "Avböjde att öppna en sida i förhandsvisningswebbläsaren", "failed": "Kunde inte öppna en sida i förhandsvisningswebbläsaren", "inProgress": "Öppnar en sida i förhandsvisningswebbläsaren", "other": "Öppnar en sida i förhandsvisningswebbläsaren", "stopped": "Slutade öppna en sida i förhandsvisningswebbläsaren" }]],
-  "3efe9c9d7cf33520": [["status", "select", { "completed": "Navigerade i förhandsvisningswebbläsaren", "declined": "Avböjde att navigera i förhandsvisningswebbläsaren", "failed": "Kunde inte navigera i förhandsvisningswebbläsaren", "inProgress": "Navigerar i förhandsvisningswebbläsaren", "other": "Navigerar i förhandsvisningswebbläsaren", "stopped": "Slutade navigera i förhandsvisningswebbläsaren" }]],
-  "5ff3b438f09f8e99": [["status", "select", { "completed": "Svarade på en dialog i förhandsvisningswebbläsaren", "declined": "Avböjde att svara på en dialog i förhandsvisningswebbläsaren", "failed": "Kunde inte svara på en dialog i förhandsvisningswebbläsaren", "inProgress": "Svarar på en dialog i förhandsvisningswebbläsaren", "other": "Svarar på en dialog i förhandsvisningswebbläsaren", "stopped": "Slutade svara på en dialog i förhandsvisningswebbläsaren" }]],
-  "1d85c904f3a305fe": [["status", "select", { "completed": "Tog en ögonblicksbild av förhandsvisningssidan", "declined": "Avböjde att ta en ögonblicksbild av förhandsvisningssidan", "failed": "Kunde inte ta en ögonblicksbild av förhandsvisningssidan", "inProgress": "Tar en ögonblicksbild av förhandsvisningssidan", "other": "Tar en ögonblicksbild av förhandsvisningssidan", "stopped": "Slutade ta en ögonblicksbild av förhandsvisningssidan" }]],
-  "a0da7e68aa8cfc79": [["status", "select", { "completed": "Använde förhandsvisningswebbläsaren", "declined": "Avböjde att använda förhandsvisningswebbläsaren", "failed": "Kunde inte använda förhandsvisningswebbläsaren", "inProgress": "Använder förhandsvisningswebbläsaren", "other": "Använder förhandsvisningswebbläsaren", "stopped": "Slutade använda förhandsvisningswebbläsaren" }]],
-  "2ee673f4bfdda8d7": [["status", "select", { "completed": "Klickade i förhandsvisningswebbläsaren", "declined": "Avböjde att klicka i förhandsvisningswebbläsaren", "failed": "Kunde inte klicka i förhandsvisningswebbläsaren", "inProgress": "Klickar i förhandsvisningswebbläsaren", "other": "Klickar i förhandsvisningswebbläsaren", "stopped": "Slutade klicka i förhandsvisningswebbläsaren" }]],
-  "e9b63d6b3c0d76d8": [["status", "select", { "completed": "Tryckte på en tangent i förhandsvisningswebbläsaren", "declined": "Avböjde att trycka på en tangent i förhandsvisningswebbläsaren", "failed": "Kunde inte trycka på en tangent i förhandsvisningswebbläsaren", "inProgress": "Trycker på en tangent i förhandsvisningswebbläsaren", "other": "Trycker på en tangent i förhandsvisningswebbläsaren", "stopped": "Slutade trycka på en tangent i förhandsvisningswebbläsaren" }]],
-  "5d812e275b4725a8": [["status", "select", { "completed": "Skrev i förhandsvisningswebbläsaren", "declined": "Avböjde att skriva i förhandsvisningswebbläsaren", "failed": "Kunde inte skriva i förhandsvisningswebbläsaren", "inProgress": "Skriver i förhandsvisningswebbläsaren", "other": "Skriver i förhandsvisningswebbläsaren", "stopped": "Slutade skriva i förhandsvisningswebbläsaren" }]],
-  "a2b885a5c5d81ab5": [["status", "select", { "completed": "Hovrade i förhandsvisningswebbläsaren", "declined": "Avböjde att hovra i förhandsvisningswebbläsaren", "failed": "Kunde inte hovra i förhandsvisningswebbläsaren", "inProgress": "Hovrar i förhandsvisningswebbläsaren", "other": "Hovrar i förhandsvisningswebbläsaren", "stopped": "Slutade hovra i förhandsvisningswebbläsaren" }]],
-  "83afa97c0af23107": [["status", "select", { "completed": "Valde ett alternativ i förhandsvisningswebbläsaren", "declined": "Avböjde att välja ett alternativ i förhandsvisningswebbläsaren", "failed": "Kunde inte välja ett alternativ i förhandsvisningswebbläsaren", "inProgress": "Väljer ett alternativ i förhandsvisningswebbläsaren", "other": "Väljer ett alternativ i förhandsvisningswebbläsaren", "stopped": "Slutade välja ett alternativ i förhandsvisningswebbläsaren" }]],
-  "cafc2ce42bda1f8e": [["status", "select", { "completed": "Drog i förhandsvisningswebbläsaren", "declined": "Avböjde att dra i förhandsvisningswebbläsaren", "failed": "Kunde inte dra i förhandsvisningswebbläsaren", "inProgress": "Drar i förhandsvisningswebbläsaren", "other": "Drar i förhandsvisningswebbläsaren", "stopped": "Slutade dra i förhandsvisningswebbläsaren" }]],
-  "25f82364731bfb7c": [["status", "select", { "completed": "Laddade upp filer till förhandsvisningswebbläsaren", "declined": "Avböjde att ladda upp filer till förhandsvisningswebbläsaren", "failed": "Kunde inte ladda upp filer till förhandsvisningswebbläsaren", "inProgress": "Laddar upp filer till förhandsvisningswebbläsaren", "other": "Laddar upp filer till förhandsvisningswebbläsaren", "stopped": "Slutade ladda upp filer till förhandsvisningswebbläsaren" }]],
-  "e2a2d76adfa84f8d": [["status", "select", { "completed": "Scrollade i förhandsvisningswebbläsaren", "declined": "Avböjde att scrolla i förhandsvisningswebbläsaren", "failed": "Kunde inte scrolla i förhandsvisningswebbläsaren", "inProgress": "Scrollar i förhandsvisningswebbläsaren", "other": "Scrollar i förhandsvisningswebbläsaren", "stopped": "Slutade scrolla i förhandsvisningswebbläsaren" }]],
-  "d998de7c5cbaf5b8": [["status", "select", { "completed": "Ändrade storlek på förhandsvisningswebbläsaren", "declined": "Avböjde att ändra storlek på förhandsvisningswebbläsaren", "failed": "Kunde inte ändra storlek på förhandsvisningswebbläsaren", "inProgress": "Ändrar storlek på förhandsvisningswebbläsaren", "other": "Ändrar storlek på förhandsvisningswebbläsaren", "stopped": "Slutade ändra storlek på förhandsvisningswebbläsaren" }]],
-  "38681b9b2bc2d623": [["status", "select", { "completed": "Körde skript i förhandsvisningswebbläsaren", "declined": "Avböjde att köra skript i förhandsvisningswebbläsaren", "failed": "Kunde inte köra skript i förhandsvisningswebbläsaren", "inProgress": "Kör skript i förhandsvisningswebbläsaren", "other": "Kör skript i förhandsvisningswebbläsaren", "stopped": "Slutade köra skript i förhandsvisningswebbläsaren" }]],
-  "9464a645201018f6": [["status", "select", { "completed": "Väntade på förhandsvisningssidan", "declined": "Avböjde att vänta på förhandsvisningssidan", "failed": "Kunde inte vänta på förhandsvisningssidan", "inProgress": "Väntar på förhandsvisningssidan", "other": "Väntar på förhandsvisningssidan", "stopped": "Slutade vänta på förhandsvisningssidan" }]],
-  "be2197bb95c9f6f6": [["status", "select", { "completed": "Ställde in förhandsvisningswebbläsarens utseende", "declined": "Avböjde att ställa in förhandsvisningswebbläsarens utseende", "failed": "Kunde inte ställa in förhandsvisningswebbläsarens utseende", "inProgress": "Ställer in förhandsvisningswebbläsarens utseende", "other": "Ställer in förhandsvisningswebbläsarens utseende", "stopped": "Slutade ställa in förhandsvisningswebbläsarens utseende" }]],
-  "39d9f538dcb99b23": [["status", "select", { "completed": "Startade inspelning av förhandsvisningswebbläsaren", "declined": "Avböjde att starta inspelning av förhandsvisningswebbläsaren", "failed": "Kunde inte starta inspelning av förhandsvisningswebbläsaren", "inProgress": "Startar inspelning av förhandsvisningswebbläsaren", "other": "Startar inspelning av förhandsvisningswebbläsaren", "stopped": "Avbröt starten av inspelningen av förhandsvisningswebbläsaren" }]],
-  "c731275acd4c8c2c": [["status", "select", { "completed": "Stoppade inspelningen av förhandsvisningswebbläsaren", "declined": "Avböjde att stoppa inspelningen av förhandsvisningswebbläsaren", "failed": "Kunde inte stoppa inspelningen av förhandsvisningswebbläsaren", "inProgress": "Stoppar inspelningen av förhandsvisningswebbläsaren", "other": "Stoppar inspelningen av förhandsvisningswebbläsaren", "stopped": "Avbröt stoppet av inspelningen av förhandsvisningswebbläsaren" }]],
-  "d6d66d35b58cbf39": [["status", "select", { "completed": "Listade simulatorer och emulatorer", "declined": "Avböjde att lista simulatorer och emulatorer", "failed": "Kunde inte lista simulatorer och emulatorer", "inProgress": "Listar simulatorer och emulatorer", "other": "Listar simulatorer och emulatorer", "stopped": "Slutade lista simulatorer och emulatorer" }]],
-  "2b1a501a3f2c347b": [["status", "select", { "completed": "Öppnade en enhet i enhetspanelen", "declined": "Avböjde att öppna en enhet i enhetspanelen", "failed": "Kunde inte öppna en enhet i enhetspanelen", "inProgress": "Öppnar en enhet i enhetspanelen", "other": "Öppnar en enhet i enhetspanelen", "stopped": "Slutade öppna en enhet i enhetspanelen" }]],
-  "9eb22a422b56c8e6": [["status", "select", { "completed": "Tog en skärmbild av enheten", "declined": "Avböjde att ta en skärmbild av enheten", "failed": "Kunde inte ta en skärmbild av enheten", "inProgress": "Tar en skärmbild av enheten", "other": "Tar en skärmbild av enheten", "stopped": "Slutade ta en skärmbild av enheten" }]],
+  "71f02ff85485981b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Lämnade över tråden till en git-worktree",
+        "declined": "Avböjde att lämna över tråden till en git-worktree",
+        "failed": "Kunde inte lämna över tråden till en git-worktree",
+        "inProgress": "Lämnar över tråden till en git-worktree",
+        "other": "Lämnar över tråden till en git-worktree",
+        "stopped": "Slutade lämna över tråden till en git-worktree"
+      }
+    ]
+  ],
+  "60ee21cddc4b38d4": [
+    [
+      "status",
+      "select",
+      { "completed": "Hämtade trådens worktree-status", "declined": "Avböjde att hämta trådens worktree-status", "failed": "Kunde inte hämta trådens worktree-status", "inProgress": "Hämtar trådens worktree-status", "other": "Hämtar trådens worktree-status", "stopped": "Slutade hämta trådens worktree-status" }
+    ]
+  ],
+  "a259d688b1eb38fe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Hämtade förhandsvisningswebbläsarens status",
+        "declined": "Avböjde att hämta förhandsvisningswebbläsarens status",
+        "failed": "Kunde inte hämta förhandsvisningswebbläsarens status",
+        "inProgress": "Hämtar förhandsvisningswebbläsarens status",
+        "other": "Hämtar förhandsvisningswebbläsarens status",
+        "stopped": "Slutade hämta förhandsvisningswebbläsarens status"
+      }
+    ]
+  ],
+  "88cacc5c1b6fb239": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Öppnade en sida i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att öppna en sida i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte öppna en sida i förhandsvisningswebbläsaren",
+        "inProgress": "Öppnar en sida i förhandsvisningswebbläsaren",
+        "other": "Öppnar en sida i förhandsvisningswebbläsaren",
+        "stopped": "Slutade öppna en sida i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "3efe9c9d7cf33520": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Navigerade i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att navigera i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte navigera i förhandsvisningswebbläsaren",
+        "inProgress": "Navigerar i förhandsvisningswebbläsaren",
+        "other": "Navigerar i förhandsvisningswebbläsaren",
+        "stopped": "Slutade navigera i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "5ff3b438f09f8e99": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Svarade på en dialog i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att svara på en dialog i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte svara på en dialog i förhandsvisningswebbläsaren",
+        "inProgress": "Svarar på en dialog i förhandsvisningswebbläsaren",
+        "other": "Svarar på en dialog i förhandsvisningswebbläsaren",
+        "stopped": "Slutade svara på en dialog i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "1d85c904f3a305fe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tog en ögonblicksbild av förhandsvisningssidan",
+        "declined": "Avböjde att ta en ögonblicksbild av förhandsvisningssidan",
+        "failed": "Kunde inte ta en ögonblicksbild av förhandsvisningssidan",
+        "inProgress": "Tar en ögonblicksbild av förhandsvisningssidan",
+        "other": "Tar en ögonblicksbild av förhandsvisningssidan",
+        "stopped": "Slutade ta en ögonblicksbild av förhandsvisningssidan"
+      }
+    ]
+  ],
+  "a0da7e68aa8cfc79": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Använde förhandsvisningswebbläsaren",
+        "declined": "Avböjde att använda förhandsvisningswebbläsaren",
+        "failed": "Kunde inte använda förhandsvisningswebbläsaren",
+        "inProgress": "Använder förhandsvisningswebbläsaren",
+        "other": "Använder förhandsvisningswebbläsaren",
+        "stopped": "Slutade använda förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "2ee673f4bfdda8d7": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Klickade i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att klicka i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte klicka i förhandsvisningswebbläsaren",
+        "inProgress": "Klickar i förhandsvisningswebbläsaren",
+        "other": "Klickar i förhandsvisningswebbläsaren",
+        "stopped": "Slutade klicka i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "e9b63d6b3c0d76d8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tryckte på en tangent i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att trycka på en tangent i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte trycka på en tangent i förhandsvisningswebbläsaren",
+        "inProgress": "Trycker på en tangent i förhandsvisningswebbläsaren",
+        "other": "Trycker på en tangent i förhandsvisningswebbläsaren",
+        "stopped": "Slutade trycka på en tangent i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "5d812e275b4725a8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Skrev i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att skriva i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte skriva i förhandsvisningswebbläsaren",
+        "inProgress": "Skriver i förhandsvisningswebbläsaren",
+        "other": "Skriver i förhandsvisningswebbläsaren",
+        "stopped": "Slutade skriva i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "a2b885a5c5d81ab5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Hovrade i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att hovra i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte hovra i förhandsvisningswebbläsaren",
+        "inProgress": "Hovrar i förhandsvisningswebbläsaren",
+        "other": "Hovrar i förhandsvisningswebbläsaren",
+        "stopped": "Slutade hovra i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "83afa97c0af23107": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Valde ett alternativ i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att välja ett alternativ i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte välja ett alternativ i förhandsvisningswebbläsaren",
+        "inProgress": "Väljer ett alternativ i förhandsvisningswebbläsaren",
+        "other": "Väljer ett alternativ i förhandsvisningswebbläsaren",
+        "stopped": "Slutade välja ett alternativ i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "cafc2ce42bda1f8e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Drog i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att dra i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte dra i förhandsvisningswebbläsaren",
+        "inProgress": "Drar i förhandsvisningswebbläsaren",
+        "other": "Drar i förhandsvisningswebbläsaren",
+        "stopped": "Slutade dra i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "25f82364731bfb7c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Laddade upp filer till förhandsvisningswebbläsaren",
+        "declined": "Avböjde att ladda upp filer till förhandsvisningswebbläsaren",
+        "failed": "Kunde inte ladda upp filer till förhandsvisningswebbläsaren",
+        "inProgress": "Laddar upp filer till förhandsvisningswebbläsaren",
+        "other": "Laddar upp filer till förhandsvisningswebbläsaren",
+        "stopped": "Slutade ladda upp filer till förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "e2a2d76adfa84f8d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Scrollade i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att scrolla i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte scrolla i förhandsvisningswebbläsaren",
+        "inProgress": "Scrollar i förhandsvisningswebbläsaren",
+        "other": "Scrollar i förhandsvisningswebbläsaren",
+        "stopped": "Slutade scrolla i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "d998de7c5cbaf5b8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ändrade storlek på förhandsvisningswebbläsaren",
+        "declined": "Avböjde att ändra storlek på förhandsvisningswebbläsaren",
+        "failed": "Kunde inte ändra storlek på förhandsvisningswebbläsaren",
+        "inProgress": "Ändrar storlek på förhandsvisningswebbläsaren",
+        "other": "Ändrar storlek på förhandsvisningswebbläsaren",
+        "stopped": "Slutade ändra storlek på förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "38681b9b2bc2d623": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Körde skript i förhandsvisningswebbläsaren",
+        "declined": "Avböjde att köra skript i förhandsvisningswebbläsaren",
+        "failed": "Kunde inte köra skript i förhandsvisningswebbläsaren",
+        "inProgress": "Kör skript i förhandsvisningswebbläsaren",
+        "other": "Kör skript i förhandsvisningswebbläsaren",
+        "stopped": "Slutade köra skript i förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "9464a645201018f6": [
+    [
+      "status",
+      "select",
+      { "completed": "Väntade på förhandsvisningssidan", "declined": "Avböjde att vänta på förhandsvisningssidan", "failed": "Kunde inte vänta på förhandsvisningssidan", "inProgress": "Väntar på förhandsvisningssidan", "other": "Väntar på förhandsvisningssidan", "stopped": "Slutade vänta på förhandsvisningssidan" }
+    ]
+  ],
+  "be2197bb95c9f6f6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ställde in förhandsvisningswebbläsarens utseende",
+        "declined": "Avböjde att ställa in förhandsvisningswebbläsarens utseende",
+        "failed": "Kunde inte ställa in förhandsvisningswebbläsarens utseende",
+        "inProgress": "Ställer in förhandsvisningswebbläsarens utseende",
+        "other": "Ställer in förhandsvisningswebbläsarens utseende",
+        "stopped": "Slutade ställa in förhandsvisningswebbläsarens utseende"
+      }
+    ]
+  ],
+  "39d9f538dcb99b23": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Startade inspelning av förhandsvisningswebbläsaren",
+        "declined": "Avböjde att starta inspelning av förhandsvisningswebbläsaren",
+        "failed": "Kunde inte starta inspelning av förhandsvisningswebbläsaren",
+        "inProgress": "Startar inspelning av förhandsvisningswebbläsaren",
+        "other": "Startar inspelning av förhandsvisningswebbläsaren",
+        "stopped": "Avbröt starten av inspelningen av förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "c731275acd4c8c2c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Stoppade inspelningen av förhandsvisningswebbläsaren",
+        "declined": "Avböjde att stoppa inspelningen av förhandsvisningswebbläsaren",
+        "failed": "Kunde inte stoppa inspelningen av förhandsvisningswebbläsaren",
+        "inProgress": "Stoppar inspelningen av förhandsvisningswebbläsaren",
+        "other": "Stoppar inspelningen av förhandsvisningswebbläsaren",
+        "stopped": "Avbröt stoppet av inspelningen av förhandsvisningswebbläsaren"
+      }
+    ]
+  ],
+  "d6d66d35b58cbf39": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Listade simulatorer och emulatorer",
+        "declined": "Avböjde att lista simulatorer och emulatorer",
+        "failed": "Kunde inte lista simulatorer och emulatorer",
+        "inProgress": "Listar simulatorer och emulatorer",
+        "other": "Listar simulatorer och emulatorer",
+        "stopped": "Slutade lista simulatorer och emulatorer"
+      }
+    ]
+  ],
+  "2b1a501a3f2c347b": [
+    [
+      "status",
+      "select",
+      { "completed": "Öppnade en enhet i enhetspanelen", "declined": "Avböjde att öppna en enhet i enhetspanelen", "failed": "Kunde inte öppna en enhet i enhetspanelen", "inProgress": "Öppnar en enhet i enhetspanelen", "other": "Öppnar en enhet i enhetspanelen", "stopped": "Slutade öppna en enhet i enhetspanelen" }
+    ]
+  ],
+  "9eb22a422b56c8e6": [
+    ["status", "select", { "completed": "Tog en skärmbild av enheten", "declined": "Avböjde att ta en skärmbild av enheten", "failed": "Kunde inte ta en skärmbild av enheten", "inProgress": "Tar en skärmbild av enheten", "other": "Tar en skärmbild av enheten", "stopped": "Slutade ta en skärmbild av enheten" }]
+  ],
   "2b5c4e27ca21aaec": [["status", "select", { "completed": "Stängde en enhet", "declined": "Avböjde att stänga en enhet", "failed": "Kunde inte stänga en enhet", "inProgress": "Stänger en enhet", "other": "Stänger en enhet", "stopped": "Slutade stänga en enhet" }]],
-  "b2f4351a8bff7cff": [["status", "select", { "completed": "Begärde en körning av en schemalagd uppgift", "declined": "Avböjde att köra en schemalagd uppgift", "failed": "Kunde inte köra en schemalagd uppgift", "inProgress": "Kör en schemalagd uppgift", "other": "Kör en schemalagd uppgift", "stopped": "Slutade köra en schemalagd uppgift" }]],
-  "234510187025cc9d": [["status", "select", { "completed": "Hanterade köade meddelanden", "declined": "Avböjde att hantera köade meddelanden", "failed": "Kunde inte hantera köade meddelanden", "inProgress": "Hanterar köade meddelanden", "other": "Hanterar köade meddelanden", "stopped": "Slutade hantera köade meddelanden" }]],
+  "b2f4351a8bff7cff": [
+    [
+      "status",
+      "select",
+      { "completed": "Begärde en körning av en schemalagd uppgift", "declined": "Avböjde att köra en schemalagd uppgift", "failed": "Kunde inte köra en schemalagd uppgift", "inProgress": "Kör en schemalagd uppgift", "other": "Kör en schemalagd uppgift", "stopped": "Slutade köra en schemalagd uppgift" }
+    ]
+  ],
+  "234510187025cc9d": [
+    ["status", "select", { "completed": "Hanterade köade meddelanden", "declined": "Avböjde att hantera köade meddelanden", "failed": "Kunde inte hantera köade meddelanden", "inProgress": "Hanterar köade meddelanden", "other": "Hanterar köade meddelanden", "stopped": "Slutade hantera köade meddelanden" }]
+  ],
   "96134ae75e3f865b": [["status", "select", { "completed": "Hanterade väntande frågor", "declined": "Avböjde att hantera väntande frågor", "failed": "Kunde inte hantera väntande frågor", "inProgress": "Hanterar väntande frågor", "other": "Hanterar väntande frågor", "stopped": "Slutade hantera väntande frågor" }]],
   "7407fd6fe6fc2f8e": [["status", "select", { "completed": "Listade köade meddelanden", "declined": "Avböjde att lista köade meddelanden", "failed": "Kunde inte lista köade meddelanden", "inProgress": "Listar köade meddelanden", "other": "Listar köade meddelanden", "stopped": "Slutade lista köade meddelanden" }]],
   "3513ebe78553861d": [["status", "select", { "completed": "Läste ett köat meddelande", "declined": "Avböjde att läsa ett köat meddelande", "failed": "Kunde inte läsa ett köat meddelande", "inProgress": "Läser ett köat meddelande", "other": "Läser ett köat meddelande", "stopped": "Slutade läsa ett köat meddelande" }]],
-  "d939d78e94ce6bfa": [["status", "select", { "completed": "Redigerade ett köat meddelande", "declined": "Avböjde att redigera ett köat meddelande", "failed": "Kunde inte redigera ett köat meddelande", "inProgress": "Redigerar ett köat meddelande", "other": "Redigerar ett köat meddelande", "stopped": "Slutade redigera ett köat meddelande" }]],
-  "f8de0d417a18ae78": [["status", "select", { "completed": "Begärde avbrytande av en köad körning", "declined": "Avböjde att avbryta en köad körning", "failed": "Kunde inte avbryta en köad körning", "inProgress": "Avbryter en köad körning", "other": "Avbryter en köad körning", "stopped": "Slutade avbryta en köad körning" }]],
-  "fb3d7fe2ca54e8d6": [["status", "select", { "completed": "Ändrade ordning på en köad körning", "declined": "Avböjde att ändra ordning på en köad körning", "failed": "Kunde inte ändra ordning på en köad körning", "inProgress": "Ändrar ordning på en köad körning", "other": "Ändrar ordning på en köad körning", "stopped": "Slutade ändra ordning på en köad körning" }]],
-  "1fc10612259e5bb7": [["status", "select", { "completed": "Begärde omstyrning med ett köat meddelande", "declined": "Avböjde att styra om med ett köat meddelande", "failed": "Kunde inte styra om med ett köat meddelande", "inProgress": "Styr om med ett köat meddelande", "other": "Styr om med ett köat meddelande", "stopped": "Slutade styra om med ett köat meddelande" }]],
+  "d939d78e94ce6bfa": [
+    [
+      "status",
+      "select",
+      { "completed": "Redigerade ett köat meddelande", "declined": "Avböjde att redigera ett köat meddelande", "failed": "Kunde inte redigera ett köat meddelande", "inProgress": "Redigerar ett köat meddelande", "other": "Redigerar ett köat meddelande", "stopped": "Slutade redigera ett köat meddelande" }
+    ]
+  ],
+  "f8de0d417a18ae78": [
+    ["status", "select", { "completed": "Begärde avbrytande av en köad körning", "declined": "Avböjde att avbryta en köad körning", "failed": "Kunde inte avbryta en köad körning", "inProgress": "Avbryter en köad körning", "other": "Avbryter en köad körning", "stopped": "Slutade avbryta en köad körning" }]
+  ],
+  "fb3d7fe2ca54e8d6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Ändrade ordning på en köad körning",
+        "declined": "Avböjde att ändra ordning på en köad körning",
+        "failed": "Kunde inte ändra ordning på en köad körning",
+        "inProgress": "Ändrar ordning på en köad körning",
+        "other": "Ändrar ordning på en köad körning",
+        "stopped": "Slutade ändra ordning på en köad körning"
+      }
+    ]
+  ],
+  "1fc10612259e5bb7": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Begärde omstyrning med ett köat meddelande",
+        "declined": "Avböjde att styra om med ett köat meddelande",
+        "failed": "Kunde inte styra om med ett köat meddelande",
+        "inProgress": "Styr om med ett köat meddelande",
+        "other": "Styr om med ett köat meddelande",
+        "stopped": "Slutade styra om med ett köat meddelande"
+      }
+    ]
+  ],
   "2b02bb57c18a1262": [["status", "select", { "completed": "Listade väntande frågor", "declined": "Avböjde att lista väntande frågor", "failed": "Kunde inte lista väntande frågor", "inProgress": "Listar väntande frågor", "other": "Listar väntande frågor", "stopped": "Slutade lista väntande frågor" }]],
   "1c58480c6ab4f8f5": [["status", "select", { "completed": "Läste väntande frågor", "declined": "Avböjde att läsa väntande frågor", "failed": "Kunde inte läsa väntande frågor", "inProgress": "Läser väntande frågor", "other": "Läser väntande frågor", "stopped": "Slutade läsa väntande frågor" }]],
   "dd9711dada9a0c51": [["status", "select", { "completed": "Besvarade väntande frågor", "declined": "Avböjde att besvara väntande frågor", "failed": "Kunde inte besvara väntande frågor", "inProgress": "Besvarar väntande frågor", "other": "Besvarar väntande frågor", "stopped": "Slutade besvara väntande frågor" }]],
   "9865ef96a2e58157": [["status", "select", { "completed": "Läste trådkonfigurationen", "declined": "Avböjde att läsa trådkonfigurationen", "failed": "Kunde inte läsa trådkonfigurationen", "inProgress": "Läser trådkonfigurationen", "other": "Läser trådkonfigurationen", "stopped": "Slutade läsa trådkonfigurationen" }]],
-  "99910f405516c793": [["status", "select", { "completed": "Använde trådens modellinställningar", "declined": "Avböjde att använda trådens modellinställningar", "failed": "Kunde inte använda trådens modellinställningar", "inProgress": "Använder trådens modellinställningar", "other": "Använder trådens modellinställningar", "stopped": "Slutade använda trådens modellinställningar" }]],
+  "99910f405516c793": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Använde trådens modellinställningar",
+        "declined": "Avböjde att använda trådens modellinställningar",
+        "failed": "Kunde inte använda trådens modellinställningar",
+        "inProgress": "Använder trådens modellinställningar",
+        "other": "Använder trådens modellinställningar",
+        "stopped": "Slutade använda trådens modellinställningar"
+      }
+    ]
+  ],
   "d4071147b07d065a": [["status", "select", { "completed": "Använde trådöverföringar", "declined": "Avböjde att använda trådöverföringar", "failed": "Kunde inte använda trådöverföringar", "inProgress": "Använder trådöverföringar", "other": "Använder trådöverföringar", "stopped": "Slutade använda trådöverföringar" }]],
   "a9da49acd7d1e1d6": [["status", "select", { "completed": "Begärde en fork av den här tråden", "declined": "Avböjde att forka den här tråden", "failed": "Kunde inte forka den här tråden", "inProgress": "Forkar den här tråden", "other": "Forkar den här tråden", "stopped": "Slutade forka den här tråden" }]],
   "2d72420ac8793d3f": [["status", "select", { "completed": "Begärde sammanslagning av trådkontext", "declined": "Avböjde att slå ihop trådkontext", "failed": "Kunde inte slå ihop trådkontext", "inProgress": "Slår ihop trådkontext", "other": "Slår ihop trådkontext", "stopped": "Slutade slå ihop trådkontext" }]],
   "0fcc836b691057f8": [["status", "select", { "completed": "Sökte i trådinnehåll", "declined": "Avböjde att söka i trådinnehåll", "failed": "Kunde inte söka i trådinnehåll", "inProgress": "Söker i trådinnehåll", "other": "Söker i trådinnehåll", "stopped": "Slutade söka i trådinnehåll" }]],
   "11c0cd6577972f59": [["status", "select", { "completed": "Läste trådöverföringar", "declined": "Avböjde att läsa trådöverföringar", "failed": "Kunde inte läsa trådöverföringar", "inProgress": "Läser trådöverföringar", "other": "Läser trådöverföringar", "stopped": "Slutade läsa trådöverföringar" }]],
   "cf89376931edc8a4": [["status", "select", { "completed": "Organiserade en tråd", "declined": "Avböjde att organisera en tråd", "failed": "Kunde inte organisera en tråd", "inProgress": "Organiserar en tråd", "other": "Organiserar en tråd", "stopped": "Slutade organisera en tråd" }]],
-  "8b317df13b514c87": [["status", "select", { "completed": "Uppdaterade T3-trådens metadata", "declined": "Avböjde att uppdatera T3-trådens metadata", "failed": "Kunde inte uppdatera T3-trådens metadata", "inProgress": "Uppdaterar T3-trådens metadata", "other": "Uppdaterar T3-trådens metadata", "stopped": "Slutade uppdatera T3-trådens metadata" }]],
-  "4324218013bcca9f": [["status", "select", { "completed": "Listade arbetsytans grenar", "declined": "Avböjde att lista arbetsytans grenar", "failed": "Kunde inte lista arbetsytans grenar", "inProgress": "Listar arbetsytans grenar", "other": "Listar arbetsytans grenar", "stopped": "Slutade lista arbetsytans grenar" }]],
-  "6e111c855d823bcf": [["status", "select", { "completed": "Listade förhandsvisningsflikar", "declined": "Avböjde att lista förhandsvisningsflikar", "failed": "Kunde inte lista förhandsvisningsflikar", "inProgress": "Listar förhandsvisningsflikar", "other": "Listar förhandsvisningsflikar", "stopped": "Slutade lista förhandsvisningsflikar" }]],
-  "fd52e169100bb009": [["status", "select", { "completed": "Stängde en förhandsvisningsflik", "declined": "Avböjde att stänga en förhandsvisningsflik", "failed": "Kunde inte stänga en förhandsvisningsflik", "inProgress": "Stänger en förhandsvisningsflik", "other": "Stänger en förhandsvisningsflik", "stopped": "Slutade stänga en förhandsvisningsflik" }]],
+  "8b317df13b514c87": [
+    [
+      "status",
+      "select",
+      { "completed": "Uppdaterade T3-trådens metadata", "declined": "Avböjde att uppdatera T3-trådens metadata", "failed": "Kunde inte uppdatera T3-trådens metadata", "inProgress": "Uppdaterar T3-trådens metadata", "other": "Uppdaterar T3-trådens metadata", "stopped": "Slutade uppdatera T3-trådens metadata" }
+    ]
+  ],
+  "4324218013bcca9f": [
+    ["status", "select", { "completed": "Listade arbetsytans grenar", "declined": "Avböjde att lista arbetsytans grenar", "failed": "Kunde inte lista arbetsytans grenar", "inProgress": "Listar arbetsytans grenar", "other": "Listar arbetsytans grenar", "stopped": "Slutade lista arbetsytans grenar" }]
+  ],
+  "6e111c855d823bcf": [
+    [
+      "status",
+      "select",
+      { "completed": "Listade förhandsvisningsflikar", "declined": "Avböjde att lista förhandsvisningsflikar", "failed": "Kunde inte lista förhandsvisningsflikar", "inProgress": "Listar förhandsvisningsflikar", "other": "Listar förhandsvisningsflikar", "stopped": "Slutade lista förhandsvisningsflikar" }
+    ]
+  ],
+  "fd52e169100bb009": [
+    [
+      "status",
+      "select",
+      { "completed": "Stängde en förhandsvisningsflik", "declined": "Avböjde att stänga en förhandsvisningsflik", "failed": "Kunde inte stänga en förhandsvisningsflik", "inProgress": "Stänger en förhandsvisningsflik", "other": "Stänger en förhandsvisningsflik", "stopped": "Slutade stänga en förhandsvisningsflik" }
+    ]
+  ],
   "b586099637c674fd": [["status", "select", { "completed": "Läste miljöinställningar", "declined": "Avböjde att läsa miljöinställningar", "failed": "Kunde inte läsa miljöinställningar", "inProgress": "Läser miljöinställningar", "other": "Läser miljöinställningar", "stopped": "Slutade läsa miljöinställningar" }]],
   "f235265e67e05d5f": [["status", "select", { "completed": "Listade länkade miljöer", "declined": "Avböjde att lista länkade miljöer", "failed": "Kunde inte lista länkade miljöer", "inProgress": "Listar länkade miljöer", "other": "Listar länkade miljöer", "stopped": "Slutade lista länkade miljöer" }]],
   "30b0370337d33f46": [["status", "select", { "completed": "Bad om att länka en miljö", "declined": "Avböjde att be om att länka en miljö", "failed": "Kunde inte be om att länka en miljö", "inProgress": "Ber om att länka en miljö", "other": "Ber om att länka en miljö", "stopped": "Slutade be om att länka en miljö" }]],
   "ea854dbad6af20c2": [["status", "select", { "completed": "Glömde en länkad miljö", "declined": "Avböjde att glömma en länkad miljö", "failed": "Kunde inte glömma en länkad miljö", "inProgress": "Glömmer en länkad miljö", "other": "Glömmer en länkad miljö", "stopped": "Slutade glömma en länkad miljö" }]],
-  "a824388ecd1a8b4d": [["status", "select", { "completed": "Uppdaterade miljöinställningar", "declined": "Avböjde att uppdatera miljöinställningar", "failed": "Kunde inte uppdatera miljöinställningar", "inProgress": "Uppdaterar miljöinställningar", "other": "Uppdaterar miljöinställningar", "stopped": "Slutade uppdatera miljöinställningar" }]],
+  "a824388ecd1a8b4d": [
+    [
+      "status",
+      "select",
+      { "completed": "Uppdaterade miljöinställningar", "declined": "Avböjde att uppdatera miljöinställningar", "failed": "Kunde inte uppdatera miljöinställningar", "inProgress": "Uppdaterar miljöinställningar", "other": "Uppdaterar miljöinställningar", "stopped": "Slutade uppdatera miljöinställningar" }
+    ]
+  ],
   "35b40dd99a4a2512": [["status", "select", { "completed": "Läste teman", "declined": "Avböjde att läsa teman", "failed": "Kunde inte läsa teman", "inProgress": "Läser teman", "other": "Läser teman", "stopped": "Slutade läsa teman" }]],
   "77f5e6e1d0b12cc4": [["status", "select", { "completed": "Valde tema", "declined": "Avböjde att välja tema", "failed": "Kunde inte välja tema", "inProgress": "Väljer tema", "other": "Väljer tema", "stopped": "Slutade välja tema" }]],
   "51963f5d0bd9ccdf": [["status", "select", { "completed": "Listade MCP-servrar", "declined": "Avböjde att lista MCP-servrar", "failed": "Kunde inte lista MCP-servrar", "inProgress": "Listar MCP-servrar", "other": "Listar MCP-servrar", "stopped": "Slutade lista MCP-servrar" }]],
-  "e6cda34a73899236": [["status", "select", { "completed": "Konfigurerade en MCP-server", "declined": "Avböjde att konfigurera en MCP-server", "failed": "Kunde inte konfigurera en MCP-server", "inProgress": "Konfigurerar en MCP-server", "other": "Konfigurerar en MCP-server", "stopped": "Slutade konfigurera en MCP-server" }]],
+  "e6cda34a73899236": [
+    ["status", "select", { "completed": "Konfigurerade en MCP-server", "declined": "Avböjde att konfigurera en MCP-server", "failed": "Kunde inte konfigurera en MCP-server", "inProgress": "Konfigurerar en MCP-server", "other": "Konfigurerar en MCP-server", "stopped": "Slutade konfigurera en MCP-server" }]
+  ],
   "5ab61492f25b40ff": [["status", "select", { "completed": "Tog bort en MCP-server", "declined": "Avböjde att ta bort en MCP-server", "failed": "Kunde inte ta bort en MCP-server", "inProgress": "Tar bort en MCP-server", "other": "Tar bort en MCP-server", "stopped": "Slutade ta bort en MCP-server" }]],
   "18b653ce619754d2": [["status", "select", { "completed": "Startade en projekttråd", "declined": "Avböjde att starta en projekttråd", "failed": "Kunde inte starta en projekttråd", "inProgress": "Startar en projekttråd", "other": "Startar en projekttråd", "stopped": "Slutade starta en projekttråd" }]],
   "2c09c26cd4fce4e5": [["status", "select", { "completed": "Listade projekt", "declined": "Avböjde att lista projekt", "failed": "Kunde inte lista projekt", "inProgress": "Listar projekt", "other": "Listar projekt", "stopped": "Slutade lista projekt" }]],
@@ -4286,10 +5032,27 @@
   "27ed0fe1082a5cd1": [["status", "select", { "completed": "Uppdaterade ett projekt", "declined": "Avböjde att uppdatera ett projekt", "failed": "Kunde inte uppdatera ett projekt", "inProgress": "Uppdaterar ett projekt", "other": "Uppdaterar ett projekt", "stopped": "Slutade uppdatera ett projekt" }]],
   "69e056c1f2bc31d0": [["status", "select", { "completed": "Tog bort ett projekt", "declined": "Avböjde att ta bort ett projekt", "failed": "Kunde inte ta bort ett projekt", "inProgress": "Tar bort ett projekt", "other": "Tar bort ett projekt", "stopped": "Slutade ta bort ett projekt" }]],
   "aed53c4b6cb58847": [["status", "select", { "completed": "Klonade ett repo", "declined": "Avböjde att klona ett repo", "failed": "Kunde inte klona ett repo", "inProgress": "Klonar ett repo", "other": "Klonar ett repo", "stopped": "Slutade klona ett repo" }]],
-  "1b0858497edb849a": [["status", "select", { "completed": "Förberedde en uppladdning av bilaga", "declined": "Avböjde att förbereda en uppladdning av bilaga", "failed": "Kunde inte förbereda en uppladdning av bilaga", "inProgress": "Förbereder en uppladdning av bilaga", "other": "Förbereder en uppladdning av bilaga", "stopped": "Slutade förbereda en uppladdning av bilaga" }]],
-  "189a7d2fecc4dc90": [["status", "select", { "completed": "Kastade en väntande bilaga", "declined": "Avböjde att kasta en väntande bilaga", "failed": "Kunde inte kasta en väntande bilaga", "inProgress": "Kastar en väntande bilaga", "other": "Kastar en väntande bilaga", "stopped": "Slutade kasta en väntande bilaga" }]],
+  "1b0858497edb849a": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Förberedde en uppladdning av bilaga",
+        "declined": "Avböjde att förbereda en uppladdning av bilaga",
+        "failed": "Kunde inte förbereda en uppladdning av bilaga",
+        "inProgress": "Förbereder en uppladdning av bilaga",
+        "other": "Förbereder en uppladdning av bilaga",
+        "stopped": "Slutade förbereda en uppladdning av bilaga"
+      }
+    ]
+  ],
+  "189a7d2fecc4dc90": [
+    ["status", "select", { "completed": "Kastade en väntande bilaga", "declined": "Avböjde att kasta en väntande bilaga", "failed": "Kunde inte kasta en väntande bilaga", "inProgress": "Kastar en väntande bilaga", "other": "Kastar en väntande bilaga", "stopped": "Slutade kasta en väntande bilaga" }]
+  ],
   "a2c00b05962feb5d": [["status", "select", { "completed": "Skickade bilagor", "declined": "Avböjde att skicka bilagor", "failed": "Kunde inte skicka bilagor", "inProgress": "Skickar bilagor", "other": "Skickar bilagor", "stopped": "Slutade skicka bilagor" }]],
-  "e94470fd5a59f0d7": [["status", "select", { "completed": "Förhandsvisade en HTML-sida", "declined": "Avböjde att förhandsvisa en HTML-sida", "failed": "Kunde inte förhandsvisa en HTML-sida", "inProgress": "Förhandsvisar en HTML-sida", "other": "Förhandsvisar en HTML-sida", "stopped": "Slutade förhandsvisa en HTML-sida" }]],
+  "e94470fd5a59f0d7": [
+    ["status", "select", { "completed": "Förhandsvisade en HTML-sida", "declined": "Avböjde att förhandsvisa en HTML-sida", "failed": "Kunde inte förhandsvisa en HTML-sida", "inProgress": "Förhandsvisar en HTML-sida", "other": "Förhandsvisar en HTML-sida", "stopped": "Slutade förhandsvisa en HTML-sida" }]
+  ],
   "2a97245638df3df5": [["status", "select", { "completed": "Renderade en HTML-sida", "declined": "Avböjde att rendera en HTML-sida", "failed": "Kunde inte rendera en HTML-sida", "inProgress": "Renderar en HTML-sida", "other": "Renderar en HTML-sida", "stopped": "Slutade rendera en HTML-sida" }]],
   "cee760b7b971a842": [["status", "select", { "completed": "Skickade ett meddelande", "declined": "Avböjde att skicka ett meddelande", "failed": "Kunde inte skicka ett meddelande", "inProgress": "Skickar ett meddelande", "other": "Skickar ett meddelande", "stopped": "Slutade skicka ett meddelande" }]],
   "e9425ec49c42b470": "Tanke",
@@ -4847,16 +5610,110 @@
   "0bb45e49433354bd": "Meddelandet har redan startat, så redigeringen kastades.",
   "463fcb12d9b63828": "Kunde inte tillämpa modellvalet",
   "7e29ccd5cb6fa639": ["Det här modellvalet sparades inte. ", ["detail"]],
-  "9d0c24b338fe5036": [["term", "select", { "cr": ["#", ["number"], " ändringsbegäran ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "mr": ["#", ["number"], " merge request ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": ["#", ["number"], " pull request ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]] }]],
-  "8ecfa2d0860e1232": [["term", "select", { "cr": [["count", "plural", { "one": [["count"], " ändringsbegäran i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": [["count"], " ändringsbegäranden i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]] }]], "mr": [["count", "plural", { "one": [["count"], " merge request i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": [["count"], " merge requests i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]] }]], "other": [["count", "plural", { "one": [["count"], " pull request i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": [["count"], " pull requests i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]] }]] }]],
-  "dfcd30bae1af67d3": [["term", "select", { "cr": [["count", "plural", { "one": [["count"], " länkad ändringsbegäran, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": [["count"], " länkade ändringsbegäranden, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]] }]], "mr": [["count", "plural", { "one": [["count"], " länkad merge request, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": [["count"], " länkade merge requests, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]] }]], "other": [["count", "plural", { "one": [["count"], " länkad pull request, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]], "other": [["count"], " länkade pull requests, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]] }]] }]],
+  "9d0c24b338fe5036": [
+    [
+      "term",
+      "select",
+      {
+        "cr": ["#", ["number"], " ändringsbegäran ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+        "mr": ["#", ["number"], " merge request ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+        "other": ["#", ["number"], " pull request ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]]
+      }
+    ]
+  ],
+  "8ecfa2d0860e1232": [
+    [
+      "term",
+      "select",
+      {
+        "cr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " ändringsbegäran i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+              "other": [["count"], " ändringsbegäranden i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]]
+            }
+          ]
+        ],
+        "mr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " merge request i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+              "other": [["count"], " merge requests i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]]
+            }
+          ]
+        ],
+        "other": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " pull request i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+              "other": [["count"], " pull requests i stacken, ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]]
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "dfcd30bae1af67d3": [
+    [
+      "term",
+      "select",
+      {
+        "cr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " länkad ändringsbegäran, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+              "other": [["count"], " länkade ändringsbegäranden, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]]
+            }
+          ]
+        ],
+        "mr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " länkad merge request, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+              "other": [["count"], " länkade merge requests, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]]
+            }
+          ]
+        ],
+        "other": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " länkad pull request, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergad", "open": "öppen", "other": "stängd", "pending": "status väntande" }]],
+              "other": [["count"], " länkade pull requests, totalt ", ["state", "select", { "draft": "utkast", "merged": "mergade", "open": "öppna", "other": "stängda", "pending": "status väntande" }]]
+            }
+          ]
+        ]
+      }
+    ]
+  ],
   "d11234c744676a1e": ["Visa ", ["label"]],
   "7a1900b7ac10f58e": ["Öppna ", ["label"]],
   "7c2deafa0f649acf": ["Ta bort bilagor från utkastet innan du återställer meddelandet. Meddelanden kan innehålla högst ", ["max"], " bilagor."],
   "4cbc877d12a5a1c1": "Det ej skickade meddelandet kunde inte återställas.",
   "ef1c884368ed50a4": "Meddelandet kunde inte skickas.",
   "c47a7c5b9dbf582f": "En bilaga kunde inte laddas upp.",
-  "a4ef3b14c4cb1d21": [["term", "select", { "cr": "Worktreen för ändringsbegäran har lokala ändringar och kunde inte uppdateras till ändringsbegärans head. Lös dem innan du försöker igen.", "mr": "MR-worktreen har lokala ändringar och kunde inte uppdateras till MR:ens head. Lös dem innan du försöker igen.", "other": "PR-worktreen har lokala ändringar och kunde inte uppdateras till PR:ens head. Lös dem innan du försöker igen." }]],
+  "a4ef3b14c4cb1d21": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Worktreen för ändringsbegäran har lokala ändringar och kunde inte uppdateras till ändringsbegärans head. Lös dem innan du försöker igen.",
+        "mr": "MR-worktreen har lokala ändringar och kunde inte uppdateras till MR:ens head. Lös dem innan du försöker igen.",
+        "other": "PR-worktreen har lokala ändringar och kunde inte uppdateras till PR:ens head. Lös dem innan du försöker igen."
+      }
+    ]
+  ],
   "758c8f730c4e347f": "Arkiverade trådar kan inte ta emot meddelanden. Avarkivera tråden för att skicka detta.",
   "464f5bbba5191b93": "Vissa köade meddelanden kunde inte läsas in",
   "b46a3ef705cfc770": "Oläsbara poster och bilagefiler är fortfarande sparade. Andra meddelanden kan fortfarande skickas.",
@@ -5092,7 +5949,10 @@
   "6df2107ecf71b549": "För stor för förhandsvisning",
   "c2907381c6545c71": "Kunde inte läsa filen",
   "1bc76534865951ed": "Öppna den i filvisaren, spara den eller lägg till den i chatten.",
-  "98bea7379e80dfb1": [{ "i": 1, "v": "v" }, { "t": "Text", "i": 2, "c": [" ", "av ", { "i": 3, "v": "v" }] }],
+  "98bea7379e80dfb1": [
+    { "i": 1, "v": "v" },
+    { "t": "Text", "i": 2, "c": [" ", "av ", { "i": 3, "v": "v" }] }
+  ],
   "da26d922c7e1895b": ["Tvångsstoppa ", ["name"]],
   "c4664e872a13bbbb": "Filtrera trådar efter miljö",
   "52df2c66071357de": "Filtrera trådar efter projekt",
@@ -5278,12 +6138,30 @@
   "9a6397f82ad26163": ["Öppna löst diskussion i ", ["path"]],
   "2ea75752b27ee653": ["Öppna olöst diskussion i ", ["path"]],
   "61f42539358d6835": ["Visa commit ", ["sha"], ", ", ["headline"]],
-  "51086378047a279e": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " godkände tidigare" }],
-  "928d3424675dfce4": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " godkände" }],
-  "c74217b40d06cd8f": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " drog tillbaka sitt godkännande" }],
-  "e22ef57cbb035e7f": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " begärde ändringar" }],
-  "d8c589a7b99420a2": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " kommenterade" }],
-  "e8209ed8444d2a47": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " startade en diskussion" }],
+  "51086378047a279e": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " godkände tidigare" }
+  ],
+  "928d3424675dfce4": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " godkände" }
+  ],
+  "c74217b40d06cd8f": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " drog tillbaka sitt godkännande" }
+  ],
+  "e22ef57cbb035e7f": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " begärde ändringar" }
+  ],
+  "d8c589a7b99420a2": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " kommenterade" }
+  ],
+  "e8209ed8444d2a47": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " startade en diskussion" }
+  ],
   "29f0824614831f53": "Översikt",
   "62c3b9089374dccf": "Mer aktivitet finns hos leverantören.",
   "627487be0e11d5fd": "Miljö",
@@ -7603,6 +8481,7 @@
   "4778e1abfad31490": "Aviseringar, liveaktiviteter och widgetar är inte tillgängliga i den här appversionen.",
   "d22b4d6374a64e2a": "Open in Linear",
   "f8e51ceb7c3895a8": "Could not change the switch.",
+  "9b8cb359d2026cd5": ["Ta bort ", ["account"], "?"],
   "72b383b2574fb370": "Det avslutar dess aktiva Jira-sessioner, tar bort dess projektrutter och tar bort en webhook som D8 Code skapade. Det sparade kontot under Ärendehanterare finns kvar.",
   "243d69c4bca1a568": ["Disconnect ", ["workspace"], "?"],
   "7942cabfc2565655": "This revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes.",

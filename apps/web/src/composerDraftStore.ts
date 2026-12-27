@@ -1,4 +1,12 @@
 import {
+  IssueContextRecord,
+  LinearIssueContextRecord,
+  ResponseContextRecord,
+  ElementContextDetails,
+  ThreadContextRecord,
+  EnvironmentContextRecord,
+} from "@t3tools/contracts/composerContext";
+import {
   composerFileAttachmentMimeType,
   composerImageDedupKey,
   rememberComposerImageBytes,
@@ -25,12 +33,6 @@ import {
   PastedTextAttachmentSource,
   SnapShotSource,
 } from "@t3tools/contracts/chatAttachment";
-import {
-  ResponseContextRecord,
-  ElementContextDetails,
-  ThreadContextRecord,
-  EnvironmentContextRecord,
-} from "@t3tools/contracts/composerContext";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
 import {
   PreviewAnnotationPayloadSchema,
@@ -2745,7 +2747,7 @@ export function partializeComposerDraftStoreState(
       ...(draft.issueContexts.length > 0
         ? {
             issueContexts: draft.issueContexts.map(
-              (record) => ({ ...record }) as DeepMutable<IssueLaunchContextRecord>,
+              (record) => ({ ...record }) as Types.DeepMutable<IssueLaunchContextRecord>,
             ),
           }
         : {}),

@@ -1,5 +1,12 @@
 /** The Linear agent fork tables from `persistence/LinearAgentSchema.ts`. */
-import type { LinearAgentInstall, LinearAgentProjectDefault, LinearAgentInstallStatus, LinearAgentSessionState, LinearAgentTeamRoute, LinearAgentTestProgress } from "@t3tools/contracts/linearAgent";
+import type {
+  LinearAgentInstall,
+  LinearAgentProjectDefault,
+  LinearAgentInstallStatus,
+  LinearAgentSessionState,
+  LinearAgentTeamRoute,
+  LinearAgentTestProgress,
+} from "@t3tools/contracts/linearAgent";
 import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

@@ -38,7 +38,13 @@ import {
 } from "../../questionAttachments";
 import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
 import { AuthOrchestrationOperateScope, AuthProvidersManageScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId, ProjectId, RuntimeRequestId, ThreadId, PipelineId } from "@t3tools/contracts/baseSchemas";
+import type {
+  EnvironmentId,
+  ProjectId,
+  RuntimeRequestId,
+  ThreadId,
+  PipelineId,
+} from "@t3tools/contracts/baseSchemas";
 import type { IssueLaunchContextRecord } from "@t3tools/client-runtime/issue-launch";
 import {
   type ChatAttachment as ContractChatAttachment,

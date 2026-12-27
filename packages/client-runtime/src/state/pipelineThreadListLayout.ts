@@ -18,10 +18,7 @@ import {
 import { formatCompactRelativeTime } from "../relativeTime.ts";
 import { partitionPipelineThreadList } from "./pipelineThreadList.ts";
 import type { EnvironmentThreadShell } from "./shell.ts";
-import {
-  adjacentGroupMembers,
-  threadGroupIcons,
-} from "./threadGroups.ts";
+import { adjacentGroupMembers, threadGroupIcons } from "./threadGroups.ts";
 import {
   buildProjectFolderSections,
   createMemoizedSectionThreadSorters,
@@ -57,17 +54,9 @@ import {
   type PendingThreadOrder,
   type ThreadMoveAvailability,
 } from "./threadOrder.ts";
-import {
-  filterSearchableThreads,
-  threadSearchMatchKey,
-} from "./threadSearch.ts";
-import {
-  snoozeWakeLabel,
-} from "./threadSettled.ts";
-import {
-  resolveSettledThreadTimestamp,
-  resolveThreadActivityTimestamp,
-} from "./threadSort.ts";
+import { filterSearchableThreads, threadSearchMatchKey } from "./threadSearch.ts";
+import { snoozeWakeLabel } from "./threadSettled.ts";
+import { resolveSettledThreadTimestamp, resolveThreadActivityTimestamp } from "./threadSort.ts";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { PipelineRunSummary } from "@t3tools/contracts/pipeline";
 import { foldSearchQuery } from "@t3tools/shared/paletteSearch";
@@ -226,6 +215,29 @@ export function pipelineThreadRowsAreEqual(
     left.attentionLabel === right.attentionLabel &&
     left.pipelineExpanded === right.pipelineExpanded &&
     samePipelineProgress(left.pipelineProgress, right.pipelineProgress)
+  );
+}
+
+/** `threadListRowsAreEqual` for every row of the pipeline list. */
+export function pipelineThreadListRowsAreEqual<P extends ThreadListPendingTask>(
+  previous: PipelineThreadListListItem<P>,
+  next: PipelineThreadListListItem<P>,
+): boolean {
+  if (next.type === "list-thread") {
+    return previous.type === "list-thread" && pipelineThreadRowsAreEqual(previous, next);
+  }
+  if (next.type === "list-stuck-shelf" || next.type === "list-paused-shelf") {
+    return (
+      previous.type === next.type &&
+      previous.count === next.count &&
+      previous.expanded === next.expanded &&
+      previous.disabled === next.disabled
+    );
+  }
+  return (
+    previous.type !== "list-stuck-shelf" &&
+    previous.type !== "list-paused-shelf" &&
+    threadListRowsAreEqual<P>(previous, next)
   );
 }
 

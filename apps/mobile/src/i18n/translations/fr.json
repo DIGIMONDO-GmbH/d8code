@@ -1245,7 +1245,11 @@
   "f642a2c310cf519a": "Vidé.",
   "cb3de01825167957": "Impossible de vider le cache.",
   "9e2624f11f648c4c": "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur dans le répertoire de cache de l’app pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. Android peut aussi le vider quand l’espace de stockage se fait rare.",
-  "e82d9cb4f8739fb0": ["Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur sous ", ["path"], " pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. iOS peut aussi le vider quand l’espace de stockage se fait rare."],
+  "e82d9cb4f8739fb0": [
+    "Cet appareil met en cache la liste des fils de chaque environnement, les fils ouverts, leurs images et la configuration du serveur sous ",
+    ["path"],
+    " pour afficher les fils avant leur chargement. Le vider conserve vos environnements, connexions et paramètres ; le cache se remplit à nouveau à mesure que vous utilisez l’app. iOS peut aussi le vider quand l’espace de stockage se fait rare."
+  ],
   "d08ab04f7b784240": "Environnements en cache",
   "544ce45e6b104f54": "Aucun environnement en cache.",
   "1ad69e8ba2851141": ["Vider ", ["environment"]],
@@ -2237,7 +2241,21 @@
   "4a9208c4dc20e53b": [["count", "plural", { "one": ["Prochaine exécution dans ", ["count"], " minute"], "other": ["Prochaine exécution dans ", ["count"], " minutes"] }]],
   "327d32e45a014ab0": [["count", "plural", { "one": ["Prochaine exécution dans ", ["count"], " heure"], "other": ["Prochaine exécution dans ", ["count"], " heures"] }]],
   "40402884ad2608fd": ["Prochaine exécution demain à ", ["time"]],
-  "d312196d36b0344c": [["day", "select", { "friday": ["Prochaine exécution vendredi prochain à ", ["time"]], "monday": ["Prochaine exécution lundi prochain à ", ["time"]], "other": ["Prochaine exécution samedi prochain à ", ["time"]], "sunday": ["Prochaine exécution dimanche prochain à ", ["time"]], "thursday": ["Prochaine exécution jeudi prochain à ", ["time"]], "tuesday": ["Prochaine exécution mardi prochain à ", ["time"]], "wednesday": ["Prochaine exécution mercredi prochain à ", ["time"]] }]],
+  "d312196d36b0344c": [
+    [
+      "day",
+      "select",
+      {
+        "friday": ["Prochaine exécution vendredi prochain à ", ["time"]],
+        "monday": ["Prochaine exécution lundi prochain à ", ["time"]],
+        "other": ["Prochaine exécution samedi prochain à ", ["time"]],
+        "sunday": ["Prochaine exécution dimanche prochain à ", ["time"]],
+        "thursday": ["Prochaine exécution jeudi prochain à ", ["time"]],
+        "tuesday": ["Prochaine exécution mardi prochain à ", ["time"]],
+        "wednesday": ["Prochaine exécution mercredi prochain à ", ["time"]]
+      }
+    ]
+  ],
   "bbc2ccfdd524131e": ["Prochaine exécution le ", ["date"], " à ", ["time"]],
   "e1b165f1d98ec781": "Une partie du contenu partagé a été ignorée",
   "855ef30e6e502c56": "Ajouter le contenu partagé",
@@ -2912,7 +2930,17 @@
   "8194c737edcbe310": "Choisissez comment continuer.",
   "35c210355b70166d": "Branche de fonctionnalité et continuer",
   "6a502a32df5c6bd4": [["count", "plural", { "one": [["count"], " commit d’avance"], "other": [["count"], " commits d’avance"] }]],
-  "8cf08120081a2455": [["term", "select", { "cr": ["demande de modification #", ["number"], " ", ["state", "select", { "closed": "fermée", "merged": "fusionnée", "open": "ouverte", "other": [["state"]] }]], "mr": ["MR #", ["number"], " ", ["state", "select", { "closed": "fermée", "merged": "fusionnée", "open": "ouverte", "other": [["state"]] }]], "other": ["PR #", ["number"], " ", ["state", "select", { "closed": "fermée", "merged": "fusionnée", "open": "ouverte", "other": [["state"]] }]] }]],
+  "8cf08120081a2455": [
+    [
+      "term",
+      "select",
+      {
+        "cr": ["demande de modification #", ["number"], " ", ["state", "select", { "closed": "fermée", "merged": "fusionnée", "open": "ouverte", "other": [["state"]] }]],
+        "mr": ["MR #", ["number"], " ", ["state", "select", { "closed": "fermée", "merged": "fusionnée", "open": "ouverte", "other": [["state"]] }]],
+        "other": ["PR #", ["number"], " ", ["state", "select", { "closed": "fermée", "merged": "fusionnée", "open": "ouverte", "other": [["state"]] }]]
+      }
+    ]
+  ],
   "7c0f0a7a9d297cfa": "Actualiser le statut du dépôt",
   "3099420f88f4a7bf": "Récupérer les dernières modifications",
   "dbad2ceec7c05bac": [["count", "plural", { "one": [["count"], " commit de retard sur l’upstream"], "other": [["count"], " commits de retard sur l’upstream"] }]],
@@ -2987,7 +3015,13 @@
   "dd55ffa14363ed2b": ["La politique de ", ["organization"], " n’autorise pas l’import des cookies du navigateur."],
   "dd955cc248d3f3c2": ["La stratégie de ", ["organization"], " n’autorise pas l’ouverture des serveurs locaux de cette machine sur d’autres appareils."],
   "dd51c3de69b95eeb": ["La politique de ", ["organization"], " n’autorise pas les commandes de disposition des worktrees des projets."],
-  "b13dfb8a465528df": ["Prépare le contexte pendant que l’agent travaille avec ", ["providers"], ". Pour ", ["openCode"], ", les changements prennent effet au prochain démarrage du serveur par T3 Code. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."],
+  "b13dfb8a465528df": [
+    "Prépare le contexte pendant que l’agent travaille avec ",
+    ["providers"],
+    ". Pour ",
+    ["openCode"],
+    ", les changements prennent effet au prochain démarrage du serveur par T3 Code. Lors des tests avec Codex, les pauses sont passées de 7 à 8 secondes à environ 20 ms. Codex nécessite la compaction à distance v2 et applique les changements au tour suivant."
+  ],
   "5d32a2f2dc3fa825": "Utiliser la valeur par défaut",
   "9166fb07e13f1ba7": "À votre retour",
   "6df173423afc9e8e": "Avant l’expiration du cache (bêta)",
@@ -3072,7 +3106,13 @@
   "e8dda92caec01b81": [["count", "plural", { "one": [["speaker"], " · ", ["count"], " caractère"], "other": [["speaker"], " · ", ["count"], " caractères"] }]],
   "aafff7419638bdb2": "Vous",
   "0138afc38349e6f1": ["Tour ", ["turn"], " · ", ["what"]],
-  "002e57c78faf6dad": ["Résumé de ", ["turns", "plural", { "one": [["turns"], " tour récent"], "other": [["turns"], " tours récents"] }], ", ", ["textTurns", "plural", { "=0": "sans texte des messages", "one": "avec le texte des messages du dernier tour", "other": ["avec le texte des messages des ", ["textTurns"], " derniers tours"] }], ["truncated", "select", { "other": "", "yes": ", raccourci pour tenir dans la limite" }]],
+  "002e57c78faf6dad": [
+    "Résumé de ",
+    ["turns", "plural", { "one": [["turns"], " tour récent"], "other": [["turns"], " tours récents"] }],
+    ", ",
+    ["textTurns", "plural", { "=0": "sans texte des messages", "one": "avec le texte des messages du dernier tour", "other": ["avec le texte des messages des ", ["textTurns"], " derniers tours"] }],
+    ["truncated", "select", { "other": "", "yes": ", raccourci pour tenir dans la limite" }]
+  ],
   "3f8711cdeceda043": ["Ajoute le texte de vos messages et des réponses de l'agent dans ", ["textTurns", "plural", { "one": "le dernier tour", "other": ["les ", ["textTurns"], " derniers tours"] }], "."],
   "064af21492c230de": "Impossible d'envoyer votre réponse. Réessayez.",
   "efae3b7c2acd13c8": "Aperçu annulé.",
@@ -3185,7 +3225,16 @@
   "d9fa5c9ce5143da4": ["T3 Code utilise le nom ", ["name"], " pour le fournisseur lui-même. Choisissez-en un autre pour ce compte."],
   "964bf1f1730cb384": [["provider"], " n’est pas installé"],
   "a4656c0da1840e7b": [["names"], " nécessite ", ["providerName"], " ", ["version"], " ou une version plus récente, mais le cask Homebrew claude-code ne propose que ", ["latestVersion"], ". Passe au cask claude-code@latest : ", ["command"]],
-  "20538d70a2b66a9f": [["runtime", "select", { "codex": [["names"], " nécessite la CLI Codex ", ["version"], " ou une version ultérieure, mais cette installation ne peut pas dépasser ", ["latestVersion"], ". Installez la CLI Codex autrement ou attendez une nouvelle version."], "other": [["names"], " nécessite ", ["providerName"], " ", ["version"], " ou une version ultérieure, mais cette installation ne peut pas dépasser ", ["latestVersion"], ". Installez ", ["providerName"], " autrement ou attendez une nouvelle version."] }]],
+  "20538d70a2b66a9f": [
+    [
+      "runtime",
+      "select",
+      {
+        "codex": [["names"], " nécessite la CLI Codex ", ["version"], " ou une version ultérieure, mais cette installation ne peut pas dépasser ", ["latestVersion"], ". Installez la CLI Codex autrement ou attendez une nouvelle version."],
+        "other": [["names"], " nécessite ", ["providerName"], " ", ["version"], " ou une version ultérieure, mais cette installation ne peut pas dépasser ", ["latestVersion"], ". Installez ", ["providerName"], " autrement ou attendez une nouvelle version."]
+      }
+    ]
+  ],
   "0cf800d9fc9b0151": [["runtime", "select", { "codex": ["Mettez à jour la CLI Codex vers la version ", ["version"], " ou ultérieure pour utiliser ", ["names"], "."], "other": ["Mettez à jour ", ["providerName"], " vers la version ", ["version"], " ou ultérieure pour utiliser ", ["names"], "."] }]],
   "304d81d7536cfb68": "Mixte",
   "1e827ff95187f71f": "Prêt",
@@ -3406,14 +3455,52 @@
   "051ac11e2729216e": [["count", "plural", { "one": ["Tentative d’attendre des fils ", ["count"], " fois"], "other": ["Tentative d’attendre des fils ", ["count"], " fois"] }]],
   "a1c16be2b0604f00": [["threads", "plural", { "one": ["Messages envoyés à ", ["threads"], " fil"], "other": ["Messages envoyés à ", ["threads"], " fils"] }]],
   "87b62d18b0d19c65": [["threads", "plural", { "one": ["Tentative d’envoi de messages à ", ["threads"], " fil"], "other": ["Tentative d’envoi de messages à ", ["threads"], " fils"] }]],
-  "be844013061314d2": [["messages", "plural", { "one": [["messages"], " message envoyé à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": [["messages"], " messages envoyés à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }]],
-  "fdc9ee42e9488353": [["messages", "plural", { "one": ["Tentative d’envoi de ", ["messages"], " message à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": ["Tentative d’envoi de ", ["messages"], " messages à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }]],
+  "be844013061314d2": [
+    ["messages", "plural", { "one": [["messages"], " message envoyé à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": [["messages"], " messages envoyés à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }]
+  ],
+  "fdc9ee42e9488353": [
+    [
+      "messages",
+      "plural",
+      { "one": ["Tentative d’envoi de ", ["messages"], " message à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": ["Tentative d’envoi de ", ["messages"], " messages à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }
+    ]
+  ],
   "3a1561ff3a5676df": [["count", "plural", { "one": [["count"], " fil créé"], "other": [["count"], " fils créés"] }]],
   "aee22143bb614c5a": [["count", "plural", { "one": ["Création de fil demandée ", ["count"], " fois"], "other": ["Création de fil demandée ", ["count"], " fois"] }]],
-  "d0318fa3dbd215cf": [["attachments", "plural", { "one": [["attachments"], " pièce jointe envoyée à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": [["attachments"], " pièces jointes envoyées à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }]],
-  "94f2458977183992": [["attachments", "plural", { "one": ["Tentative d’envoi de ", ["attachments"], " pièce jointe à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": ["Tentative d’envoi de ", ["attachments"], " pièces jointes à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }]],
-  "c45417b5b91e847d": [["count", "plural", { "one": ["Pièces jointes envoyées à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"], "other": ["Pièces jointes envoyées à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"] }]],
-  "6acb87dc2678f178": [["count", "plural", { "one": ["Tentative d’envoi de pièces jointes à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"], "other": ["Tentative d’envoi de pièces jointes à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"] }]],
+  "d0318fa3dbd215cf": [
+    [
+      "attachments",
+      "plural",
+      { "one": [["attachments"], " pièce jointe envoyée à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]], "other": [["attachments"], " pièces jointes envoyées à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]] }
+    ]
+  ],
+  "94f2458977183992": [
+    [
+      "attachments",
+      "plural",
+      {
+        "one": ["Tentative d’envoi de ", ["attachments"], " pièce jointe à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]],
+        "other": ["Tentative d’envoi de ", ["attachments"], " pièces jointes à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }]]
+      }
+    ]
+  ],
+  "c45417b5b91e847d": [
+    [
+      "count",
+      "plural",
+      { "one": ["Pièces jointes envoyées à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"], "other": ["Pièces jointes envoyées à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"] }
+    ]
+  ],
+  "6acb87dc2678f178": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative d’envoi de pièces jointes à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"],
+        "other": ["Tentative d’envoi de pièces jointes à ", ["threads", "plural", { "one": [["threads"], " fil"], "other": [["threads"], " fils"] }], " ", ["count"], " fois"]
+      }
+    ]
+  ],
   "47108fe98735eb17": [["attachments", "plural", { "one": [["attachments"], " pièce jointe envoyée"], "other": [["attachments"], " pièces jointes envoyées"] }]],
   "6da54246fead0e8f": [["attachments", "plural", { "one": ["Tentative d’envoi de ", ["attachments"], " pièce jointe"], "other": ["Tentative d’envoi de ", ["attachments"], " pièces jointes"] }]],
   "798d9d14062b62a3": [["count", "plural", { "one": ["Pièces jointes envoyées ", ["count"], " fois"], "other": ["Pièces jointes envoyées ", ["count"], " fois"] }]],
@@ -3764,7 +3851,15 @@
   "cb03dfc4be3fd1f0": ["Le relais n’a pas pu associer l’environnement (", ["reason"], ")."],
   "b476062918884875": ["Le relais ne peut pas provisionner le point de terminaison géré (", ["reason"], "). Étape en échec : ", ["stage"], "."],
   "0eb6b4d6d8d550e8": ["Le relais ne peut pas provisionner le point de terminaison géré (", ["reason"], ")."],
-  "9d908d3bc33e3492": ["Le relais a refusé l’association : ce compte a déjà atteint son maximum de ", ["maxTunnels"], " tunnels gérés. Dissociez un environnement, ou associez un compte T3 Chat payant dans les paramètres de votre compte T3 Connect sur le web ou sur desktop. Pro relève la limite par défaut à ", ["pro"], " et Premier à ", ["premier"], "."],
+  "9d908d3bc33e3492": [
+    "Le relais a refusé l’association : ce compte a déjà atteint son maximum de ",
+    ["maxTunnels"],
+    " tunnels gérés. Dissociez un environnement, ou associez un compte T3 Chat payant dans les paramètres de votre compte T3 Connect sur le web ou sur desktop. Pro relève la limite par défaut à ",
+    ["pro"],
+    " et Premier à ",
+    ["premier"],
+    "."
+  ],
   "393dd3ea657c1ffd": ["Le relais a refusé l’association : ce compte a déjà atteint son maximum de ", ["maxTunnels"], " tunnels gérés. Dissociez un environnement pour en libérer un."],
   "0711643f9d3fb731": "Le relais a rejeté une preuve de publication d’activité d’agent expirée.",
   "57a2b2f0a8bbe64e": ["Le relais a rejeté la preuve de publication d’activité d’agent (", ["reason"], ")."],
@@ -3876,10 +3971,32 @@
   "2143520ca11ac13e": ["Créer ", ["shortLabel"]],
   "cdaf8495788f5c45": "Action Git en cours.",
   "0b2a63f4f56a2294": "Le statut Git est indisponible.",
-  "09afcdf63ff36582": [["kind", "select", { "generic": "Créez une branche et basculez dessus avant de pousser ou d’ouvrir une demande de modification.", "mr": "Créez une branche et basculez dessus avant de pousser ou d’ouvrir une MR.", "other": ["Créez une branche et basculez dessus avant de pousser ou d’ouvrir ", ["changeRequest"], "."], "pr": "Créez une branche et basculez dessus avant de pousser ou d’ouvrir une PR." }]],
+  "09afcdf63ff36582": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Créez une branche et basculez dessus avant de pousser ou d’ouvrir une demande de modification.",
+        "mr": "Créez une branche et basculez dessus avant de pousser ou d’ouvrir une MR.",
+        "other": ["Créez une branche et basculez dessus avant de pousser ou d’ouvrir ", ["changeRequest"], "."],
+        "pr": "Créez une branche et basculez dessus avant de pousser ou d’ouvrir une PR."
+      }
+    ]
+  ],
   "c8d546b7a4352f76": "Commiter et pousser",
   "8606cf0257c46069": ["Commiter, pousser et ", ["shortLabel"]],
-  "f6aa056be674d440": [["kind", "select", { "generic": "Ajoutez un remote « origin » avant de pousser ou de créer une demande de modification.", "mr": "Ajoutez un remote « origin » avant de pousser ou de créer une MR.", "other": ["Ajoutez un remote « origin » avant de pousser ou de créer ", ["changeRequest"], "."], "pr": "Ajoutez un remote « origin » avant de pousser ou de créer une PR." }]],
+  "f6aa056be674d440": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "Ajoutez un remote « origin » avant de pousser ou de créer une demande de modification.",
+        "mr": "Ajoutez un remote « origin » avant de pousser ou de créer une MR.",
+        "other": ["Ajoutez un remote « origin » avant de pousser ou de créer ", ["changeRequest"], "."],
+        "pr": "Ajoutez un remote « origin » avant de pousser ou de créer une PR."
+      }
+    ]
+  ],
   "874f580f14f98712": "Aucun commit local à pousser.",
   "b13035c4c3e6ccae": ["Pousser et créer ", ["shortLabel"]],
   "1c62465168172651": "Synchroniser la branche",
@@ -3894,10 +4011,34 @@
   "2f6451d740159f3f": "Ajoutez un remote « origin » avant de pousser.",
   "ab6c5c4ec7614435": "Le push est actuellement indisponible.",
   "e0080dcb2944e8cd": ["Voir ", ["shortLabel"], " est actuellement indisponible."],
-  "c078adba3169f37a": [["kind", "select", { "generic": "HEAD détachée : basculez sur une branche avant de créer une demande de modification.", "mr": "HEAD détachée : basculez sur une branche avant de créer une MR.", "other": ["HEAD détachée : basculez sur une branche avant de créer ", ["changeRequest"], "."], "pr": "HEAD détachée : basculez sur une branche avant de créer une PR." }]],
-  "4fd533f92a56594a": [["kind", "select", { "generic": "Ajoutez un remote « origin » avant de créer une demande de modification.", "mr": "Ajoutez un remote « origin » avant de créer une MR.", "other": ["Ajoutez un remote « origin » avant de créer ", ["changeRequest"], "."], "pr": "Ajoutez un remote « origin » avant de créer une PR." }]],
+  "c078adba3169f37a": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "HEAD détachée : basculez sur une branche avant de créer une demande de modification.",
+        "mr": "HEAD détachée : basculez sur une branche avant de créer une MR.",
+        "other": ["HEAD détachée : basculez sur une branche avant de créer ", ["changeRequest"], "."],
+        "pr": "HEAD détachée : basculez sur une branche avant de créer une PR."
+      }
+    ]
+  ],
+  "4fd533f92a56594a": [
+    ["kind", "select", { "generic": "Ajoutez un remote « origin » avant de créer une demande de modification.", "mr": "Ajoutez un remote « origin » avant de créer une MR.", "other": ["Ajoutez un remote « origin » avant de créer ", ["changeRequest"], "."], "pr": "Ajoutez un remote « origin » avant de créer une PR." }]
+  ],
   "9e63c7a3ca9ae59d": [["kind", "select", { "generic": "Aucun commit local à inclure dans une demande de modification.", "mr": "Aucun commit local à inclure dans une MR.", "other": ["Aucun commit local à inclure dans ", ["changeRequest"], "."], "pr": "Aucun commit local à inclure dans une PR." }]],
-  "4fcad24f8b86e331": [["kind", "select", { "generic": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une demande de modification.", "mr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une MR.", "other": ["La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer ", ["changeRequest"], "."], "pr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une PR." }]],
+  "4fcad24f8b86e331": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une demande de modification.",
+        "mr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une MR.",
+        "other": ["La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer ", ["changeRequest"], "."],
+        "pr": "La branche est en retard sur l’upstream. Faites un pull ou un rebase avant de créer une PR."
+      }
+    ]
+  ],
   "c81b5fc1ee2bc0e6": ["Créer ", ["shortLabel"], " est actuellement indisponible."],
   "bc98e8d56c68de29": "Commiter et pousser sur la branche par défaut ?",
   "7421576012c25066": ["Cette action va commiter et pousser les modifications sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
@@ -3906,10 +4047,32 @@
   "01717a8c21b9b8f8": ["Cette action va pousser les commits locaux sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
   "3e12875cfcd4c782": ["Pousser sur ", ["branch"]],
   "f4f6ceda3c10578f": ["Commiter, pousser et créer ", ["shortLabel"], " depuis la branche par défaut ?"],
-  "4680723b6d1db669": [["kind", "select", { "generic": ["Cette action va commiter, pousser et créer une demande de modification sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."], "mr": ["Cette action va commiter, pousser et créer une MR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."], "other": ["Cette action va commiter, pousser et créer ", ["changeRequest"], " sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."], "pr": ["Cette action va commiter, pousser et créer une PR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."] }]],
+  "4680723b6d1db669": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["Cette action va commiter, pousser et créer une demande de modification sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
+        "mr": ["Cette action va commiter, pousser et créer une MR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
+        "other": ["Cette action va commiter, pousser et créer ", ["changeRequest"], " sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
+        "pr": ["Cette action va commiter, pousser et créer une PR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."]
+      }
+    ]
+  ],
   "736e4e2ee18a6b47": ["Commiter, pousser et créer ", ["shortLabel"]],
   "5fa8f1eec56e4cc5": ["Pousser et créer ", ["shortLabel"], " depuis la branche par défaut ?"],
-  "6d3dd673a2fcb218": [["kind", "select", { "generic": ["Cette action va pousser les commits locaux et créer une demande de modification sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."], "mr": ["Cette action va pousser les commits locaux et créer une MR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."], "other": ["Cette action va pousser les commits locaux et créer ", ["changeRequest"], " sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."], "pr": ["Cette action va pousser les commits locaux et créer une PR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."] }]],
+  "6d3dd673a2fcb218": [
+    [
+      "kind",
+      "select",
+      {
+        "generic": ["Cette action va pousser les commits locaux et créer une demande de modification sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
+        "mr": ["Cette action va pousser les commits locaux et créer une MR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
+        "other": ["Cette action va pousser les commits locaux et créer ", ["changeRequest"], " sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."],
+        "pr": ["Cette action va pousser les commits locaux et créer une PR sur « ", ["branch"], " ». Vous pouvez continuer sur cette branche ou créer une branche de fonctionnalité et y lancer la même action."]
+      }
+    ]
+  ],
   "12ebc88b678d7a97": "Les tickets de cet hôte ne peuvent pas encore être consultés.",
   "bee6095ec0820dd2": "Non connecté. Ajoutez votre clé d’API personnelle pour lister ses tickets.",
   "6c9e9697e0097edd": "Non connecté. Ajoutez votre jeton d’API pour lister ses tickets.",
@@ -3949,7 +4112,17 @@
   "94a4108f41bb9fa7": ["La mise à jour t3@", ["version"], " a été annulée."],
   "b0e78051d0f50f7d": ["La mise à jour t3@", ["version"], " a échoué."],
   "271334d88b8554f9": "Échec de la mise à jour du serveur.",
-  "65a0c52354e19a48": ["Cette version ", ["build", "select", { "nightly": "Nightly", "other": "Stable" }], " ne peut pas se mettre à jour seule depuis le canal ", ["saved", "select", { "nightly": "Nightly", "other": "Stable" }], ". Remettez le canal de mise à jour sur ", ["build", "select", { "nightly": "Nightly", "other": "Stable" }], ", ou utilisez Consulter à côté de Canal de mise à jour pour relancer le passage à ", ["saved", "select", { "nightly": "Nightly", "other": "Stable" }], "."],
+  "65a0c52354e19a48": [
+    "Cette version ",
+    ["build", "select", { "nightly": "Nightly", "other": "Stable" }],
+    " ne peut pas se mettre à jour seule depuis le canal ",
+    ["saved", "select", { "nightly": "Nightly", "other": "Stable" }],
+    ". Remettez le canal de mise à jour sur ",
+    ["build", "select", { "nightly": "Nightly", "other": "Stable" }],
+    ", ou utilisez Consulter à côté de Canal de mise à jour pour relancer le passage à ",
+    ["saved", "select", { "nightly": "Nightly", "other": "Stable" }],
+    "."
+  ],
   "bea831d808c58a30": "Échec de la mise à jour du serveur :",
   "806f44c2bf6a1aa6": "Outils T3 Code",
   "4794fd5ae2302a97": ["Toujours autorisés : ", ["count"]],
@@ -4073,8 +4246,27 @@
   "8d962e28492f3fd6": [["minutes"], " min"],
   "410d2dafa1c24692": [["hours"], " h"],
   "82e06f1c9780e8ed": [["days"], " j"],
-  "758efd84eae21704": [["kind", "select", { "other": [["need", "select", { "approval": "Le sous-agent attend une approbation", "input": "Le sous-agent attend une réponse", "other": "Le sous-agent a besoin de vous" }]], "sideChat": [["need", "select", { "approval": "La discussion annexe attend une approbation", "input": "La discussion annexe attend une réponse", "other": "La discussion annexe a besoin de vous" }]] }]],
-  "7aeb4495850c05f1": [["kind", "select", { "other": [["need", "select", { "approval": [["count"], " fils attendent une approbation"], "input": [["count"], " fils attendent une réponse"], "other": [["count"], " fils ont besoin de vous"] }]], "sideChat": [["need", "select", { "approval": [["count"], " discussions annexes attendent une approbation"], "input": [["count"], " discussions annexes attendent une réponse"], "other": [["count"], " discussions annexes ont besoin de vous"] }]], "subagent": [["need", "select", { "approval": [["count"], " sous-agents attendent une approbation"], "input": [["count"], " sous-agents attendent une réponse"], "other": [["count"], " sous-agents ont besoin de vous"] }]] }]],
+  "758efd84eae21704": [
+    [
+      "kind",
+      "select",
+      {
+        "other": [["need", "select", { "approval": "Le sous-agent attend une approbation", "input": "Le sous-agent attend une réponse", "other": "Le sous-agent a besoin de vous" }]],
+        "sideChat": [["need", "select", { "approval": "La discussion annexe attend une approbation", "input": "La discussion annexe attend une réponse", "other": "La discussion annexe a besoin de vous" }]]
+      }
+    ]
+  ],
+  "7aeb4495850c05f1": [
+    [
+      "kind",
+      "select",
+      {
+        "other": [["need", "select", { "approval": [["count"], " fils attendent une approbation"], "input": [["count"], " fils attendent une réponse"], "other": [["count"], " fils ont besoin de vous"] }]],
+        "sideChat": [["need", "select", { "approval": [["count"], " discussions annexes attendent une approbation"], "input": [["count"], " discussions annexes attendent une réponse"], "other": [["count"], " discussions annexes ont besoin de vous"] }]],
+        "subagent": [["need", "select", { "approval": [["count"], " sous-agents attendent une approbation"], "input": [["count"], " sous-agents attendent une réponse"], "other": [["count"], " sous-agents ont besoin de vous"] }]]
+      }
+    ]
+  ],
   "435de8cfdaf4f8f6": [["total", "plural", { "one": [["live"], " agent sur ", ["total"], " en cours"], "other": [["live"], " agents sur ", ["total"], " en cours"] }]],
   "fdef871fce25764a": [["count", "plural", { "one": [["count"], " agent terminé"], "other": [["count"], " agents terminés"] }]],
   "45fefda8ed839d5d": "Impossible de synchroniser le fil.",
@@ -4179,36 +4371,219 @@
   "db156f54150910d9": [["count", "plural", { "=1": ["Intégration ", ["names"], " utilisée"], "other": ["Intégrations ", ["names"], " utilisées"] }]],
   "46b0d70b1b7b9425": [["names"], " utilisé"],
   "da4525efcb069c29": [["count", "plural", { "one": [["count"], " autre action effectuée"], "other": [["count"], " autres actions effectuées"] }]],
-  "e8f8c6d9d4065968": [["status", "select", { "completed": "Pull request associée", "declined": "Refus d’associer une pull request", "failed": "Impossible d’associer une pull request", "inProgress": "Association d’une pull request", "other": "Association d’une pull request", "stopped": "Arrêt de l’association d’une pull request" }]],
-  "cd79b5cfc9b3a12b": [["status", "select", { "completed": [["changeRequest"], " #", ["number"], " associée"], "declined": ["Refus d’associer la ", ["changeRequest"], " #", ["number"]], "failed": ["Impossible d’associer la ", ["changeRequest"], " #", ["number"]], "inProgress": ["Association de la ", ["changeRequest"], " #", ["number"]], "other": ["Association de la ", ["changeRequest"], " #", ["number"]], "stopped": ["Arrêt de l’association de la ", ["changeRequest"], " #", ["number"]] }]],
-  "a4b5b7841fdcc45a": [["status", "select", { "completed": "Pull requests associées", "declined": "Refus d’associer des pull requests", "failed": "Impossible d’associer des pull requests", "inProgress": "Association de pull requests", "other": "Association de pull requests", "stopped": "Arrêt de l’association de pull requests" }]],
-  "f1a91fd5242051eb": [["status", "select", { "completed": "Pull request dissociée", "declined": "Refus de dissocier une pull request", "failed": "Impossible de dissocier une pull request", "inProgress": "Dissociation d’une pull request", "other": "Dissociation d’une pull request", "stopped": "Arrêt de la dissociation d’une pull request" }]],
-  "407cff79abdeff12": [["status", "select", { "completed": [["changeRequest"], " #", ["number"], " dissociée"], "declined": ["Refus de dissocier la ", ["changeRequest"], " #", ["number"]], "failed": ["Impossible de dissocier la ", ["changeRequest"], " #", ["number"]], "inProgress": ["Dissociation de la ", ["changeRequest"], " #", ["number"]], "other": ["Dissociation de la ", ["changeRequest"], " #", ["number"]], "stopped": ["Arrêt de la dissociation de la ", ["changeRequest"], " #", ["number"]] }]],
-  "340cc1b374fc2446": [["status", "select", { "completed": "Pull requests dissociées par état", "declined": "Refus de dissocier des pull requests par état", "failed": "Impossible de dissocier des pull requests par état", "inProgress": "Dissociation de pull requests par état", "other": "Dissociation de pull requests par état", "stopped": "Arrêt de la dissociation de pull requests par état" }]],
-  "13a25e6203718ec1": [["status", "select", { "completed": "Pull requests associées vérifiées", "declined": "Refus de vérifier les pull requests associées", "failed": "Impossible de vérifier les pull requests associées", "inProgress": "Vérification des pull requests associées", "other": "Vérification des pull requests associées", "stopped": "Arrêt de la vérification des pull requests associées" }]],
+  "e8f8c6d9d4065968": [
+    ["status", "select", { "completed": "Pull request associée", "declined": "Refus d’associer une pull request", "failed": "Impossible d’associer une pull request", "inProgress": "Association d’une pull request", "other": "Association d’une pull request", "stopped": "Arrêt de l’association d’une pull request" }]
+  ],
+  "cd79b5cfc9b3a12b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": [["changeRequest"], " #", ["number"], " associée"],
+        "declined": ["Refus d’associer la ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Impossible d’associer la ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Association de la ", ["changeRequest"], " #", ["number"]],
+        "other": ["Association de la ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Arrêt de l’association de la ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "a4b5b7841fdcc45a": [
+    ["status", "select", { "completed": "Pull requests associées", "declined": "Refus d’associer des pull requests", "failed": "Impossible d’associer des pull requests", "inProgress": "Association de pull requests", "other": "Association de pull requests", "stopped": "Arrêt de l’association de pull requests" }]
+  ],
+  "f1a91fd5242051eb": [
+    [
+      "status",
+      "select",
+      { "completed": "Pull request dissociée", "declined": "Refus de dissocier une pull request", "failed": "Impossible de dissocier une pull request", "inProgress": "Dissociation d’une pull request", "other": "Dissociation d’une pull request", "stopped": "Arrêt de la dissociation d’une pull request" }
+    ]
+  ],
+  "407cff79abdeff12": [
+    [
+      "status",
+      "select",
+      {
+        "completed": [["changeRequest"], " #", ["number"], " dissociée"],
+        "declined": ["Refus de dissocier la ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Impossible de dissocier la ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Dissociation de la ", ["changeRequest"], " #", ["number"]],
+        "other": ["Dissociation de la ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Arrêt de la dissociation de la ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "340cc1b374fc2446": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pull requests dissociées par état",
+        "declined": "Refus de dissocier des pull requests par état",
+        "failed": "Impossible de dissocier des pull requests par état",
+        "inProgress": "Dissociation de pull requests par état",
+        "other": "Dissociation de pull requests par état",
+        "stopped": "Arrêt de la dissociation de pull requests par état"
+      }
+    ]
+  ],
+  "13a25e6203718ec1": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pull requests associées vérifiées",
+        "declined": "Refus de vérifier les pull requests associées",
+        "failed": "Impossible de vérifier les pull requests associées",
+        "inProgress": "Vérification des pull requests associées",
+        "other": "Vérification des pull requests associées",
+        "stopped": "Arrêt de la vérification des pull requests associées"
+      }
+    ]
+  ],
   "496bff2884345755": [["status", "select", { "completed": "Suivi d’une pull request", "declined": "Refus de suivre une pull request", "failed": "Impossible de suivre une pull request", "inProgress": "Suivi d’une pull request", "other": "Suivi d’une pull request", "stopped": "Arrêt du suivi d’une pull request" }]],
-  "cc4f9fbfd2386384": [["status", "select", { "completed": ["Suivi de la ", ["changeRequest"], " #", ["number"]], "declined": ["Refus de suivre la ", ["changeRequest"], " #", ["number"]], "failed": ["Impossible de suivre la ", ["changeRequest"], " #", ["number"]], "inProgress": ["Suivi de la ", ["changeRequest"], " #", ["number"]], "other": ["Suivi de la ", ["changeRequest"], " #", ["number"]], "stopped": ["Arrêt du suivi de la ", ["changeRequest"], " #", ["number"]] }]],
-  "ea1c80c93d70dc13": [["status", "select", { "completed": "Suivi d’une pull request arrêté", "declined": "Refus d’arrêter le suivi d’une pull request", "failed": "Impossible d’arrêter le suivi d’une pull request", "inProgress": "Arrêt du suivi d’une pull request", "other": "Arrêt du suivi d’une pull request", "stopped": "Interruption de l’arrêt du suivi d’une pull request" }]],
-  "3e2d578f06c675ed": [["status", "select", { "completed": ["Suivi de la ", ["changeRequest"], " #", ["number"], " arrêté"], "declined": ["Refus d’arrêter le suivi de la ", ["changeRequest"], " #", ["number"]], "failed": ["Impossible d’arrêter le suivi de la ", ["changeRequest"], " #", ["number"]], "inProgress": ["Arrêt du suivi de la ", ["changeRequest"], " #", ["number"]], "other": ["Arrêt du suivi de la ", ["changeRequest"], " #", ["number"]], "stopped": ["Interruption de l’arrêt du suivi de la ", ["changeRequest"], " #", ["number"]] }]],
-  "01880bf738b9ce50": [["status", "select", { "completed": "Rédaction des guides de revue lancée", "declined": "Refus de rédiger les guides de revue", "failed": "Impossible de rédiger les guides de revue", "inProgress": "Rédaction des guides de revue", "other": "Rédaction des guides de revue", "stopped": "Arrêt de la rédaction des guides de revue" }]],
+  "cc4f9fbfd2386384": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Suivi de la ", ["changeRequest"], " #", ["number"]],
+        "declined": ["Refus de suivre la ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Impossible de suivre la ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Suivi de la ", ["changeRequest"], " #", ["number"]],
+        "other": ["Suivi de la ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Arrêt du suivi de la ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "ea1c80c93d70dc13": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Suivi d’une pull request arrêté",
+        "declined": "Refus d’arrêter le suivi d’une pull request",
+        "failed": "Impossible d’arrêter le suivi d’une pull request",
+        "inProgress": "Arrêt du suivi d’une pull request",
+        "other": "Arrêt du suivi d’une pull request",
+        "stopped": "Interruption de l’arrêt du suivi d’une pull request"
+      }
+    ]
+  ],
+  "3e2d578f06c675ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": ["Suivi de la ", ["changeRequest"], " #", ["number"], " arrêté"],
+        "declined": ["Refus d’arrêter le suivi de la ", ["changeRequest"], " #", ["number"]],
+        "failed": ["Impossible d’arrêter le suivi de la ", ["changeRequest"], " #", ["number"]],
+        "inProgress": ["Arrêt du suivi de la ", ["changeRequest"], " #", ["number"]],
+        "other": ["Arrêt du suivi de la ", ["changeRequest"], " #", ["number"]],
+        "stopped": ["Interruption de l’arrêt du suivi de la ", ["changeRequest"], " #", ["number"]]
+      }
+    ]
+  ],
+  "01880bf738b9ce50": [
+    [
+      "status",
+      "select",
+      { "completed": "Rédaction des guides de revue lancée", "declined": "Refus de rédiger les guides de revue", "failed": "Impossible de rédiger les guides de revue", "inProgress": "Rédaction des guides de revue", "other": "Rédaction des guides de revue", "stopped": "Arrêt de la rédaction des guides de revue" }
+    ]
+  ],
   "8fa9e0fcb3e18af0": [["status", "select", { "completed": "Guide de revue lu", "declined": "Refus de lire un guide de revue", "failed": "Impossible de lire un guide de revue", "inProgress": "Lecture d’un guide de revue", "other": "Lecture d’un guide de revue", "stopped": "Arrêt de la lecture d’un guide de revue" }]],
-  "8cd610fb84e1ef86": [["status", "select", { "completed": "Pull requests recherchées", "declined": "Recherche de pull requests refusée", "failed": "Échec de la recherche de pull requests", "inProgress": "Recherche de pull requests", "other": "Recherche de pull requests", "stopped": "Recherche de pull requests arrêtée" }]],
+  "8cd610fb84e1ef86": [
+    ["status", "select", { "completed": "Pull requests recherchées", "declined": "Recherche de pull requests refusée", "failed": "Échec de la recherche de pull requests", "inProgress": "Recherche de pull requests", "other": "Recherche de pull requests", "stopped": "Recherche de pull requests arrêtée" }]
+  ],
   "4a5012f148aa9326": [["status", "select", { "completed": "Tickets listés", "declined": "Refus de lister les tickets", "failed": "Impossible de lister les tickets", "inProgress": "Liste des tickets en cours", "other": "Liste des tickets en cours", "stopped": "Arrêt de la liste des tickets" }]],
   "0a1ce7036b8ea149": [["status", "select", { "completed": "Ticket lu", "declined": "Refus de lire un ticket", "failed": "Impossible de lire un ticket", "inProgress": "Lecture d’un ticket", "other": "Lecture d’un ticket", "stopped": "Arrêt de la lecture d’un ticket" }]],
   "9d414f1923a9d925": [["status", "select", { "completed": "Ticket ouvert", "declined": "Refus d’ouvrir un ticket", "failed": "Impossible d’ouvrir un ticket", "inProgress": "Ouverture d’un ticket", "other": "Ouverture d’un ticket", "stopped": "Arrêt de l’ouverture d’un ticket" }]],
   "6eb1047712a33b30": [["status", "select", { "completed": "Ticket commenté", "declined": "Refus de commenter un ticket", "failed": "Impossible de commenter un ticket", "inProgress": "Commentaire sur un ticket", "other": "Commentaire sur un ticket", "stopped": "Arrêt du commentaire sur un ticket" }]],
-  "f9e46e77b34f2fff": [["status", "select", { "completed": "État d’un ticket modifié", "declined": "Refus de modifier l’état d’un ticket", "failed": "Impossible de modifier l’état d’un ticket", "inProgress": "Modification de l’état d’un ticket", "other": "Modification de l’état d’un ticket", "stopped": "Arrêt de la modification de l’état d’un ticket" }]],
+  "f9e46e77b34f2fff": [
+    [
+      "status",
+      "select",
+      { "completed": "État d’un ticket modifié", "declined": "Refus de modifier l’état d’un ticket", "failed": "Impossible de modifier l’état d’un ticket", "inProgress": "Modification de l’état d’un ticket", "other": "Modification de l’état d’un ticket", "stopped": "Arrêt de la modification de l’état d’un ticket" }
+    ]
+  ],
   "347c1830c64f4364": [["status", "select", { "completed": "Ticket associé", "declined": "Refus d’associer un ticket", "failed": "Impossible d’associer un ticket", "inProgress": "Association d’un ticket", "other": "Association d’un ticket", "stopped": "Arrêt de l’association d’un ticket" }]],
   "bed9563787e512f6": [["status", "select", { "completed": "Ticket dissocié", "declined": "Refus de dissocier un ticket", "failed": "Impossible de dissocier un ticket", "inProgress": "Dissociation d’un ticket", "other": "Dissociation d’un ticket", "stopped": "Arrêt de la dissociation d’un ticket" }]],
-  "a7e53d815b06c809": [["status", "select", { "completed": "Tickets associés vérifiés", "declined": "Refus de vérifier les tickets associés", "failed": "Impossible de vérifier les tickets associés", "inProgress": "Vérification des tickets associés", "other": "Vérification des tickets associés", "stopped": "Arrêt de la vérification des tickets associés" }]],
-  "ecf70861f67aaf40": [["status", "select", { "completed": "Capacités d’orchestration récupérées", "declined": "Refus de récupérer les capacités d’orchestration", "failed": "Impossible de récupérer les capacités d’orchestration", "inProgress": "Récupération des capacités d’orchestration", "other": "Récupération des capacités d’orchestration", "stopped": "Arrêt de la récupération des capacités d’orchestration" }]],
-  "7c5a779c141d3cb2": [["status", "select", { "completed": "Tâche enfant déléguée", "declined": "Refus de déléguer une tâche enfant", "failed": "Impossible de déléguer une tâche enfant", "inProgress": "Délégation d’une tâche enfant", "other": "Délégation d’une tâche enfant", "stopped": "Arrêt de la délégation d’une tâche enfant" }]],
-  "8d48efe1a1e555b7": [["status", "select", { "completed": "Statut de la tâche déléguée récupéré", "declined": "Refus de récupérer le statut d’une tâche déléguée", "failed": "Impossible de récupérer le statut d’une tâche déléguée", "inProgress": "Récupération du statut d’une tâche déléguée", "other": "Récupération du statut d’une tâche déléguée", "stopped": "Arrêt de la récupération du statut d’une tâche déléguée" }]],
-  "c8bd209b000fc81d": [["status", "select", { "completed": "Annulation d’une tâche déléguée demandée", "declined": "Refus d’annuler une tâche déléguée", "failed": "Impossible d’annuler une tâche déléguée", "inProgress": "Annulation d’une tâche déléguée", "other": "Annulation d’une tâche déléguée", "stopped": "Arrêt de l’annulation d’une tâche déléguée" }]],
+  "a7e53d815b06c809": [
+    [
+      "status",
+      "select",
+      { "completed": "Tickets associés vérifiés", "declined": "Refus de vérifier les tickets associés", "failed": "Impossible de vérifier les tickets associés", "inProgress": "Vérification des tickets associés", "other": "Vérification des tickets associés", "stopped": "Arrêt de la vérification des tickets associés" }
+    ]
+  ],
+  "ecf70861f67aaf40": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Capacités d’orchestration récupérées",
+        "declined": "Refus de récupérer les capacités d’orchestration",
+        "failed": "Impossible de récupérer les capacités d’orchestration",
+        "inProgress": "Récupération des capacités d’orchestration",
+        "other": "Récupération des capacités d’orchestration",
+        "stopped": "Arrêt de la récupération des capacités d’orchestration"
+      }
+    ]
+  ],
+  "7c5a779c141d3cb2": [
+    ["status", "select", { "completed": "Tâche enfant déléguée", "declined": "Refus de déléguer une tâche enfant", "failed": "Impossible de déléguer une tâche enfant", "inProgress": "Délégation d’une tâche enfant", "other": "Délégation d’une tâche enfant", "stopped": "Arrêt de la délégation d’une tâche enfant" }]
+  ],
+  "8d48efe1a1e555b7": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Statut de la tâche déléguée récupéré",
+        "declined": "Refus de récupérer le statut d’une tâche déléguée",
+        "failed": "Impossible de récupérer le statut d’une tâche déléguée",
+        "inProgress": "Récupération du statut d’une tâche déléguée",
+        "other": "Récupération du statut d’une tâche déléguée",
+        "stopped": "Arrêt de la récupération du statut d’une tâche déléguée"
+      }
+    ]
+  ],
+  "c8bd209b000fc81d": [
+    [
+      "status",
+      "select",
+      { "completed": "Annulation d’une tâche déléguée demandée", "declined": "Refus d’annuler une tâche déléguée", "failed": "Impossible d’annuler une tâche déléguée", "inProgress": "Annulation d’une tâche déléguée", "other": "Annulation d’une tâche déléguée", "stopped": "Arrêt de l’annulation d’une tâche déléguée" }
+    ]
+  ],
   "f4488cf0f532e8d7": [["status", "select", { "completed": "Tâche planifiée", "declined": "Refus de planifier une tâche", "failed": "Impossible de planifier une tâche", "inProgress": "Planification d’une tâche", "other": "Planification d’une tâche", "stopped": "Arrêt de la planification d’une tâche" }]],
-  "cf0eef1386be7820": [["status", "select", { "completed": "Tâches planifiées listées", "declined": "Refus de lister les tâches planifiées", "failed": "Impossible de lister les tâches planifiées", "inProgress": "Liste des tâches planifiées", "other": "Liste des tâches planifiées", "stopped": "Arrêt de la liste des tâches planifiées" }]],
-  "2525b77b189c24a5": [["status", "select", { "completed": "Tâche planifiée mise à jour", "declined": "Refus de mettre à jour une tâche planifiée", "failed": "Impossible de mettre à jour une tâche planifiée", "inProgress": "Mise à jour d’une tâche planifiée", "other": "Mise à jour d’une tâche planifiée", "stopped": "Arrêt de la mise à jour d’une tâche planifiée" }]],
-  "52599da30fe5b8ed": [["status", "select", { "completed": "Suppression d’une tâche planifiée demandée", "declined": "Refus de supprimer une tâche planifiée", "failed": "Impossible de supprimer une tâche planifiée", "inProgress": "Suppression d’une tâche planifiée", "other": "Suppression d’une tâche planifiée", "stopped": "Arrêt de la suppression d’une tâche planifiée" }]],
+  "cf0eef1386be7820": [
+    ["status", "select", { "completed": "Tâches planifiées listées", "declined": "Refus de lister les tâches planifiées", "failed": "Impossible de lister les tâches planifiées", "inProgress": "Liste des tâches planifiées", "other": "Liste des tâches planifiées", "stopped": "Arrêt de la liste des tâches planifiées" }]
+  ],
+  "2525b77b189c24a5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Tâche planifiée mise à jour",
+        "declined": "Refus de mettre à jour une tâche planifiée",
+        "failed": "Impossible de mettre à jour une tâche planifiée",
+        "inProgress": "Mise à jour d’une tâche planifiée",
+        "other": "Mise à jour d’une tâche planifiée",
+        "stopped": "Arrêt de la mise à jour d’une tâche planifiée"
+      }
+    ]
+  ],
+  "52599da30fe5b8ed": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Suppression d’une tâche planifiée demandée",
+        "declined": "Refus de supprimer une tâche planifiée",
+        "failed": "Impossible de supprimer une tâche planifiée",
+        "inProgress": "Suppression d’une tâche planifiée",
+        "other": "Suppression d’une tâche planifiée",
+        "stopped": "Arrêt de la suppression d’une tâche planifiée"
+      }
+    ]
+  ],
   "ff6c7578d7672602": [["status", "select", { "completed": "Secret demandé", "declined": "Refus de demander un secret", "failed": "Impossible de demander un secret", "inProgress": "Demande d’un secret", "other": "Demande d’un secret", "stopped": "Arrêt de la demande d’un secret" }]],
   "f07ed192005ff2e7": [["status", "select", { "completed": "Fils T3 créés", "declined": "Refus de créer des fils T3", "failed": "Impossible de créer des fils T3", "inProgress": "Création de fils T3", "other": "Création de fils T3", "stopped": "Arrêt de la création de fils T3" }]],
   "8cba2374c6af2325": [["status", "select", { "completed": "Fil T3 démarré", "declined": "Refus de démarrer un fil T3", "failed": "Impossible de démarrer un fil T3", "inProgress": "Démarrage d’un fil T3", "other": "Démarrage d’un fil T3", "stopped": "Arrêt du démarrage d’un fil T3" }]],
@@ -4217,79 +4592,723 @@
   "6a0a61799496d235": [["status", "select", { "completed": "Envoyé vers un fil T3", "declined": "Refus d’envoyer vers un fil T3", "failed": "Impossible d’envoyer vers un fil T3", "inProgress": "Envoi vers un fil T3", "other": "Envoi vers un fil T3", "stopped": "Arrêt de l’envoi vers un fil T3" }]],
   "3632732db1ce1416": [["status", "select", { "completed": "Fil T3 attendu", "declined": "Refus d’attendre un fil T3", "failed": "Impossible d’attendre un fil T3", "inProgress": "Attente d’un fil T3", "other": "Attente d’un fil T3", "stopped": "Arrêt de l’attente d’un fil T3" }]],
   "f4dc2a76137673b2": [["status", "select", { "completed": "Arrêt d’un workflow demandé", "declined": "Refus d’arrêter un workflow", "failed": "Impossible d’arrêter un workflow", "inProgress": "Arrêt d’un workflow", "other": "Arrêt d’un workflow", "stopped": "Interruption de l’arrêt d’un workflow" }]],
-  "9570b80e9d58c1e2": [["status", "select", { "completed": "Attentes en arrière-plan mises à jour", "declined": "Refus de mettre à jour les attentes en arrière-plan", "failed": "Impossible de mettre à jour les attentes en arrière-plan", "inProgress": "Mise à jour des attentes en arrière-plan", "other": "Mise à jour des attentes en arrière-plan", "stopped": "Arrêt de la mise à jour des attentes en arrière-plan" }]],
-  "0f51af35ebc9e0b0": [["status", "select", { "completed": "Interruption d’un fil T3 demandée", "declined": "Refus d’interrompre un fil T3", "failed": "Impossible d’interrompre un fil T3", "inProgress": "Interruption d’un fil T3", "other": "Interruption d’un fil T3", "stopped": "Arrêt de l’interruption d’un fil T3" }]],
-  "71f02ff85485981b": [["status", "select", { "completed": "Fil transféré vers un worktree git", "declined": "Refus de transférer le fil vers un worktree git", "failed": "Impossible de transférer le fil vers un worktree git", "inProgress": "Transfert du fil vers un worktree git", "other": "Transfert du fil vers un worktree git", "stopped": "Arrêt du transfert du fil vers un worktree git" }]],
-  "60ee21cddc4b38d4": [["status", "select", { "completed": "Statut du worktree du fil récupéré", "declined": "Refus de récupérer le statut du worktree du fil", "failed": "Impossible de récupérer le statut du worktree du fil", "inProgress": "Récupération du statut du worktree du fil", "other": "Récupération du statut du worktree du fil", "stopped": "Arrêt de la récupération du statut du worktree du fil" }]],
-  "a259d688b1eb38fe": [["status", "select", { "completed": "Statut du navigateur d’aperçu récupéré", "declined": "Refus de récupérer le statut du navigateur d’aperçu", "failed": "Impossible de récupérer le statut du navigateur d’aperçu", "inProgress": "Récupération du statut du navigateur d’aperçu", "other": "Récupération du statut du navigateur d’aperçu", "stopped": "Arrêt de la récupération du statut du navigateur d’aperçu" }]],
-  "88cacc5c1b6fb239": [["status", "select", { "completed": "Page ouverte dans le navigateur d’aperçu", "declined": "Refus d’ouvrir une page dans le navigateur d’aperçu", "failed": "Impossible d’ouvrir une page dans le navigateur d’aperçu", "inProgress": "Ouverture d’une page dans le navigateur d’aperçu", "other": "Ouverture d’une page dans le navigateur d’aperçu", "stopped": "Arrêt de l’ouverture d’une page dans le navigateur d’aperçu" }]],
-  "3efe9c9d7cf33520": [["status", "select", { "completed": "Navigation effectuée dans le navigateur d’aperçu", "declined": "Refus de naviguer dans le navigateur d’aperçu", "failed": "Impossible de naviguer dans le navigateur d’aperçu", "inProgress": "Navigation dans le navigateur d’aperçu", "other": "Navigation dans le navigateur d’aperçu", "stopped": "Arrêt de la navigation dans le navigateur d’aperçu" }]],
-  "5ff3b438f09f8e99": [["status", "select", { "completed": "Réponse donnée à une boîte de dialogue du navigateur d’aperçu", "declined": "Refus de répondre à une boîte de dialogue du navigateur d’aperçu", "failed": "Impossible de répondre à une boîte de dialogue du navigateur d’aperçu", "inProgress": "Réponse à une boîte de dialogue du navigateur d’aperçu", "other": "Réponse à une boîte de dialogue du navigateur d’aperçu", "stopped": "Arrêt de la réponse à une boîte de dialogue du navigateur d’aperçu" }]],
-  "1d85c904f3a305fe": [["status", "select", { "completed": "Instantané de la page d’aperçu pris", "declined": "Refus de prendre un instantané de la page d’aperçu", "failed": "Impossible de prendre un instantané de la page d’aperçu", "inProgress": "Instantané de la page d’aperçu", "other": "Instantané de la page d’aperçu", "stopped": "Arrêt de l’instantané de la page d’aperçu" }]],
-  "a0da7e68aa8cfc79": [["status", "select", { "completed": "Navigateur d’aperçu utilisé", "declined": "Refus d’utiliser le navigateur d’aperçu", "failed": "Impossible d’utiliser le navigateur d’aperçu", "inProgress": "Utilisation du navigateur d’aperçu", "other": "Utilisation du navigateur d’aperçu", "stopped": "Arrêt de l’utilisation du navigateur d’aperçu" }]],
-  "2ee673f4bfdda8d7": [["status", "select", { "completed": "Clic effectué dans le navigateur d’aperçu", "declined": "Refus de cliquer dans le navigateur d’aperçu", "failed": "Impossible de cliquer dans le navigateur d’aperçu", "inProgress": "Clic dans le navigateur d’aperçu", "other": "Clic dans le navigateur d’aperçu", "stopped": "Arrêt du clic dans le navigateur d’aperçu" }]],
-  "e9b63d6b3c0d76d8": [["status", "select", { "completed": "Touche appuyée dans le navigateur d’aperçu", "declined": "Refus d’appuyer sur une touche dans le navigateur d’aperçu", "failed": "Impossible d’appuyer sur une touche dans le navigateur d’aperçu", "inProgress": "Appui sur une touche dans le navigateur d’aperçu", "other": "Appui sur une touche dans le navigateur d’aperçu", "stopped": "Arrêt de l’appui sur une touche dans le navigateur d’aperçu" }]],
-  "5d812e275b4725a8": [["status", "select", { "completed": "Texte saisi dans le navigateur d’aperçu", "declined": "Refus de saisir dans le navigateur d’aperçu", "failed": "Impossible de saisir dans le navigateur d’aperçu", "inProgress": "Saisie dans le navigateur d’aperçu", "other": "Saisie dans le navigateur d’aperçu", "stopped": "Arrêt de la saisie dans le navigateur d’aperçu" }]],
-  "a2b885a5c5d81ab5": [["status", "select", { "completed": "Survol effectué dans le navigateur d’aperçu", "declined": "Refus de survoler dans le navigateur d’aperçu", "failed": "Impossible de survoler dans le navigateur d’aperçu", "inProgress": "Survol dans le navigateur d’aperçu", "other": "Survol dans le navigateur d’aperçu", "stopped": "Arrêt du survol dans le navigateur d’aperçu" }]],
-  "83afa97c0af23107": [["status", "select", { "completed": "Option choisie dans le navigateur d’aperçu", "declined": "Refus de choisir une option dans le navigateur d’aperçu", "failed": "Impossible de choisir une option dans le navigateur d’aperçu", "inProgress": "Choix d’une option dans le navigateur d’aperçu", "other": "Choix d’une option dans le navigateur d’aperçu", "stopped": "Arrêt du choix d’une option dans le navigateur d’aperçu" }]],
-  "cafc2ce42bda1f8e": [["status", "select", { "completed": "Glissement effectué dans le navigateur d’aperçu", "declined": "Refus de faire glisser dans le navigateur d’aperçu", "failed": "Impossible de faire glisser dans le navigateur d’aperçu", "inProgress": "Glissement dans le navigateur d’aperçu", "other": "Glissement dans le navigateur d’aperçu", "stopped": "Arrêt du glissement dans le navigateur d’aperçu" }]],
-  "25f82364731bfb7c": [["status", "select", { "completed": "Fichiers envoyés vers le navigateur d’aperçu", "declined": "Refus d’envoyer des fichiers vers le navigateur d’aperçu", "failed": "Impossible d’envoyer des fichiers vers le navigateur d’aperçu", "inProgress": "Envoi de fichiers vers le navigateur d’aperçu", "other": "Envoi de fichiers vers le navigateur d’aperçu", "stopped": "Arrêt de l’envoi de fichiers vers le navigateur d’aperçu" }]],
-  "e2a2d76adfa84f8d": [["status", "select", { "completed": "Navigateur d’aperçu défilé", "declined": "Refus de faire défiler le navigateur d’aperçu", "failed": "Impossible de faire défiler le navigateur d’aperçu", "inProgress": "Défilement du navigateur d’aperçu", "other": "Défilement du navigateur d’aperçu", "stopped": "Arrêt du défilement du navigateur d’aperçu" }]],
-  "d998de7c5cbaf5b8": [["status", "select", { "completed": "Navigateur d’aperçu redimensionné", "declined": "Refus de redimensionner le navigateur d’aperçu", "failed": "Impossible de redimensionner le navigateur d’aperçu", "inProgress": "Redimensionnement du navigateur d’aperçu", "other": "Redimensionnement du navigateur d’aperçu", "stopped": "Arrêt du redimensionnement du navigateur d’aperçu" }]],
-  "38681b9b2bc2d623": [["status", "select", { "completed": "Script évalué dans le navigateur d’aperçu", "declined": "Refus d’évaluer un script dans le navigateur d’aperçu", "failed": "Impossible d’évaluer un script dans le navigateur d’aperçu", "inProgress": "Évaluation d’un script dans le navigateur d’aperçu", "other": "Évaluation d’un script dans le navigateur d’aperçu", "stopped": "Arrêt de l’évaluation d’un script dans le navigateur d’aperçu" }]],
-  "9464a645201018f6": [["status", "select", { "completed": "Page d’aperçu attendue", "declined": "Refus d’attendre la page d’aperçu", "failed": "Impossible d’attendre la page d’aperçu", "inProgress": "Attente de la page d’aperçu", "other": "Attente de la page d’aperçu", "stopped": "Arrêt de l’attente de la page d’aperçu" }]],
-  "be2197bb95c9f6f6": [["status", "select", { "completed": "Apparence du navigateur d’aperçu réglée", "declined": "Refus de régler l’apparence du navigateur d’aperçu", "failed": "Impossible de régler l’apparence du navigateur d’aperçu", "inProgress": "Réglage de l’apparence du navigateur d’aperçu", "other": "Réglage de l’apparence du navigateur d’aperçu", "stopped": "Arrêt du réglage de l’apparence du navigateur d’aperçu" }]],
-  "39d9f538dcb99b23": [["status", "select", { "completed": "Enregistrement du navigateur d’aperçu démarré", "declined": "Refus de démarrer l’enregistrement du navigateur d’aperçu", "failed": "Impossible de démarrer l’enregistrement du navigateur d’aperçu", "inProgress": "Démarrage de l’enregistrement du navigateur d’aperçu", "other": "Démarrage de l’enregistrement du navigateur d’aperçu", "stopped": "Arrêt du démarrage de l’enregistrement du navigateur d’aperçu" }]],
-  "c731275acd4c8c2c": [["status", "select", { "completed": "Enregistrement du navigateur d’aperçu arrêté", "declined": "Refus d’arrêter l’enregistrement du navigateur d’aperçu", "failed": "Impossible d’arrêter l’enregistrement du navigateur d’aperçu", "inProgress": "Arrêt de l’enregistrement du navigateur d’aperçu", "other": "Arrêt de l’enregistrement du navigateur d’aperçu", "stopped": "Interruption de l’arrêt de l’enregistrement du navigateur d’aperçu" }]],
-  "d6d66d35b58cbf39": [["status", "select", { "completed": "Simulateurs et émulateurs listés", "declined": "Refus de lister les simulateurs et émulateurs", "failed": "Impossible de lister les simulateurs et émulateurs", "inProgress": "Liste des simulateurs et émulateurs", "other": "Liste des simulateurs et émulateurs", "stopped": "Arrêt de la liste des simulateurs et émulateurs" }]],
-  "2b1a501a3f2c347b": [["status", "select", { "completed": "Appareil ouvert dans le panneau Appareil", "declined": "Refus d’ouvrir un appareil dans le panneau Appareil", "failed": "Impossible d’ouvrir un appareil dans le panneau Appareil", "inProgress": "Ouverture d’un appareil dans le panneau Appareil", "other": "Ouverture d’un appareil dans le panneau Appareil", "stopped": "Arrêt de l’ouverture d’un appareil dans le panneau Appareil" }]],
-  "9eb22a422b56c8e6": [["status", "select", { "completed": "Capture d’écran de l’appareil prise", "declined": "Refus de prendre une capture d’écran de l’appareil", "failed": "Impossible de prendre une capture d’écran de l’appareil", "inProgress": "Capture d’écran de l’appareil", "other": "Capture d’écran de l’appareil", "stopped": "Arrêt de la capture d’écran de l’appareil" }]],
+  "9570b80e9d58c1e2": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Attentes en arrière-plan mises à jour",
+        "declined": "Refus de mettre à jour les attentes en arrière-plan",
+        "failed": "Impossible de mettre à jour les attentes en arrière-plan",
+        "inProgress": "Mise à jour des attentes en arrière-plan",
+        "other": "Mise à jour des attentes en arrière-plan",
+        "stopped": "Arrêt de la mise à jour des attentes en arrière-plan"
+      }
+    ]
+  ],
+  "0f51af35ebc9e0b0": [
+    ["status", "select", { "completed": "Interruption d’un fil T3 demandée", "declined": "Refus d’interrompre un fil T3", "failed": "Impossible d’interrompre un fil T3", "inProgress": "Interruption d’un fil T3", "other": "Interruption d’un fil T3", "stopped": "Arrêt de l’interruption d’un fil T3" }]
+  ],
+  "71f02ff85485981b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fil transféré vers un worktree git",
+        "declined": "Refus de transférer le fil vers un worktree git",
+        "failed": "Impossible de transférer le fil vers un worktree git",
+        "inProgress": "Transfert du fil vers un worktree git",
+        "other": "Transfert du fil vers un worktree git",
+        "stopped": "Arrêt du transfert du fil vers un worktree git"
+      }
+    ]
+  ],
+  "60ee21cddc4b38d4": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Statut du worktree du fil récupéré",
+        "declined": "Refus de récupérer le statut du worktree du fil",
+        "failed": "Impossible de récupérer le statut du worktree du fil",
+        "inProgress": "Récupération du statut du worktree du fil",
+        "other": "Récupération du statut du worktree du fil",
+        "stopped": "Arrêt de la récupération du statut du worktree du fil"
+      }
+    ]
+  ],
+  "a259d688b1eb38fe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Statut du navigateur d’aperçu récupéré",
+        "declined": "Refus de récupérer le statut du navigateur d’aperçu",
+        "failed": "Impossible de récupérer le statut du navigateur d’aperçu",
+        "inProgress": "Récupération du statut du navigateur d’aperçu",
+        "other": "Récupération du statut du navigateur d’aperçu",
+        "stopped": "Arrêt de la récupération du statut du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "88cacc5c1b6fb239": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Page ouverte dans le navigateur d’aperçu",
+        "declined": "Refus d’ouvrir une page dans le navigateur d’aperçu",
+        "failed": "Impossible d’ouvrir une page dans le navigateur d’aperçu",
+        "inProgress": "Ouverture d’une page dans le navigateur d’aperçu",
+        "other": "Ouverture d’une page dans le navigateur d’aperçu",
+        "stopped": "Arrêt de l’ouverture d’une page dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "3efe9c9d7cf33520": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Navigation effectuée dans le navigateur d’aperçu",
+        "declined": "Refus de naviguer dans le navigateur d’aperçu",
+        "failed": "Impossible de naviguer dans le navigateur d’aperçu",
+        "inProgress": "Navigation dans le navigateur d’aperçu",
+        "other": "Navigation dans le navigateur d’aperçu",
+        "stopped": "Arrêt de la navigation dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "5ff3b438f09f8e99": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Réponse donnée à une boîte de dialogue du navigateur d’aperçu",
+        "declined": "Refus de répondre à une boîte de dialogue du navigateur d’aperçu",
+        "failed": "Impossible de répondre à une boîte de dialogue du navigateur d’aperçu",
+        "inProgress": "Réponse à une boîte de dialogue du navigateur d’aperçu",
+        "other": "Réponse à une boîte de dialogue du navigateur d’aperçu",
+        "stopped": "Arrêt de la réponse à une boîte de dialogue du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "1d85c904f3a305fe": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Instantané de la page d’aperçu pris",
+        "declined": "Refus de prendre un instantané de la page d’aperçu",
+        "failed": "Impossible de prendre un instantané de la page d’aperçu",
+        "inProgress": "Instantané de la page d’aperçu",
+        "other": "Instantané de la page d’aperçu",
+        "stopped": "Arrêt de l’instantané de la page d’aperçu"
+      }
+    ]
+  ],
+  "a0da7e68aa8cfc79": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Navigateur d’aperçu utilisé",
+        "declined": "Refus d’utiliser le navigateur d’aperçu",
+        "failed": "Impossible d’utiliser le navigateur d’aperçu",
+        "inProgress": "Utilisation du navigateur d’aperçu",
+        "other": "Utilisation du navigateur d’aperçu",
+        "stopped": "Arrêt de l’utilisation du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "2ee673f4bfdda8d7": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Clic effectué dans le navigateur d’aperçu",
+        "declined": "Refus de cliquer dans le navigateur d’aperçu",
+        "failed": "Impossible de cliquer dans le navigateur d’aperçu",
+        "inProgress": "Clic dans le navigateur d’aperçu",
+        "other": "Clic dans le navigateur d’aperçu",
+        "stopped": "Arrêt du clic dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "e9b63d6b3c0d76d8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Touche appuyée dans le navigateur d’aperçu",
+        "declined": "Refus d’appuyer sur une touche dans le navigateur d’aperçu",
+        "failed": "Impossible d’appuyer sur une touche dans le navigateur d’aperçu",
+        "inProgress": "Appui sur une touche dans le navigateur d’aperçu",
+        "other": "Appui sur une touche dans le navigateur d’aperçu",
+        "stopped": "Arrêt de l’appui sur une touche dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "5d812e275b4725a8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Texte saisi dans le navigateur d’aperçu",
+        "declined": "Refus de saisir dans le navigateur d’aperçu",
+        "failed": "Impossible de saisir dans le navigateur d’aperçu",
+        "inProgress": "Saisie dans le navigateur d’aperçu",
+        "other": "Saisie dans le navigateur d’aperçu",
+        "stopped": "Arrêt de la saisie dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "a2b885a5c5d81ab5": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Survol effectué dans le navigateur d’aperçu",
+        "declined": "Refus de survoler dans le navigateur d’aperçu",
+        "failed": "Impossible de survoler dans le navigateur d’aperçu",
+        "inProgress": "Survol dans le navigateur d’aperçu",
+        "other": "Survol dans le navigateur d’aperçu",
+        "stopped": "Arrêt du survol dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "83afa97c0af23107": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Option choisie dans le navigateur d’aperçu",
+        "declined": "Refus de choisir une option dans le navigateur d’aperçu",
+        "failed": "Impossible de choisir une option dans le navigateur d’aperçu",
+        "inProgress": "Choix d’une option dans le navigateur d’aperçu",
+        "other": "Choix d’une option dans le navigateur d’aperçu",
+        "stopped": "Arrêt du choix d’une option dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "cafc2ce42bda1f8e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Glissement effectué dans le navigateur d’aperçu",
+        "declined": "Refus de faire glisser dans le navigateur d’aperçu",
+        "failed": "Impossible de faire glisser dans le navigateur d’aperçu",
+        "inProgress": "Glissement dans le navigateur d’aperçu",
+        "other": "Glissement dans le navigateur d’aperçu",
+        "stopped": "Arrêt du glissement dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "25f82364731bfb7c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Fichiers envoyés vers le navigateur d’aperçu",
+        "declined": "Refus d’envoyer des fichiers vers le navigateur d’aperçu",
+        "failed": "Impossible d’envoyer des fichiers vers le navigateur d’aperçu",
+        "inProgress": "Envoi de fichiers vers le navigateur d’aperçu",
+        "other": "Envoi de fichiers vers le navigateur d’aperçu",
+        "stopped": "Arrêt de l’envoi de fichiers vers le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "e2a2d76adfa84f8d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Navigateur d’aperçu défilé",
+        "declined": "Refus de faire défiler le navigateur d’aperçu",
+        "failed": "Impossible de faire défiler le navigateur d’aperçu",
+        "inProgress": "Défilement du navigateur d’aperçu",
+        "other": "Défilement du navigateur d’aperçu",
+        "stopped": "Arrêt du défilement du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "d998de7c5cbaf5b8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Navigateur d’aperçu redimensionné",
+        "declined": "Refus de redimensionner le navigateur d’aperçu",
+        "failed": "Impossible de redimensionner le navigateur d’aperçu",
+        "inProgress": "Redimensionnement du navigateur d’aperçu",
+        "other": "Redimensionnement du navigateur d’aperçu",
+        "stopped": "Arrêt du redimensionnement du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "38681b9b2bc2d623": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Script évalué dans le navigateur d’aperçu",
+        "declined": "Refus d’évaluer un script dans le navigateur d’aperçu",
+        "failed": "Impossible d’évaluer un script dans le navigateur d’aperçu",
+        "inProgress": "Évaluation d’un script dans le navigateur d’aperçu",
+        "other": "Évaluation d’un script dans le navigateur d’aperçu",
+        "stopped": "Arrêt de l’évaluation d’un script dans le navigateur d’aperçu"
+      }
+    ]
+  ],
+  "9464a645201018f6": [
+    ["status", "select", { "completed": "Page d’aperçu attendue", "declined": "Refus d’attendre la page d’aperçu", "failed": "Impossible d’attendre la page d’aperçu", "inProgress": "Attente de la page d’aperçu", "other": "Attente de la page d’aperçu", "stopped": "Arrêt de l’attente de la page d’aperçu" }]
+  ],
+  "be2197bb95c9f6f6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Apparence du navigateur d’aperçu réglée",
+        "declined": "Refus de régler l’apparence du navigateur d’aperçu",
+        "failed": "Impossible de régler l’apparence du navigateur d’aperçu",
+        "inProgress": "Réglage de l’apparence du navigateur d’aperçu",
+        "other": "Réglage de l’apparence du navigateur d’aperçu",
+        "stopped": "Arrêt du réglage de l’apparence du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "39d9f538dcb99b23": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Enregistrement du navigateur d’aperçu démarré",
+        "declined": "Refus de démarrer l’enregistrement du navigateur d’aperçu",
+        "failed": "Impossible de démarrer l’enregistrement du navigateur d’aperçu",
+        "inProgress": "Démarrage de l’enregistrement du navigateur d’aperçu",
+        "other": "Démarrage de l’enregistrement du navigateur d’aperçu",
+        "stopped": "Arrêt du démarrage de l’enregistrement du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "c731275acd4c8c2c": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Enregistrement du navigateur d’aperçu arrêté",
+        "declined": "Refus d’arrêter l’enregistrement du navigateur d’aperçu",
+        "failed": "Impossible d’arrêter l’enregistrement du navigateur d’aperçu",
+        "inProgress": "Arrêt de l’enregistrement du navigateur d’aperçu",
+        "other": "Arrêt de l’enregistrement du navigateur d’aperçu",
+        "stopped": "Interruption de l’arrêt de l’enregistrement du navigateur d’aperçu"
+      }
+    ]
+  ],
+  "d6d66d35b58cbf39": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Simulateurs et émulateurs listés",
+        "declined": "Refus de lister les simulateurs et émulateurs",
+        "failed": "Impossible de lister les simulateurs et émulateurs",
+        "inProgress": "Liste des simulateurs et émulateurs",
+        "other": "Liste des simulateurs et émulateurs",
+        "stopped": "Arrêt de la liste des simulateurs et émulateurs"
+      }
+    ]
+  ],
+  "2b1a501a3f2c347b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Appareil ouvert dans le panneau Appareil",
+        "declined": "Refus d’ouvrir un appareil dans le panneau Appareil",
+        "failed": "Impossible d’ouvrir un appareil dans le panneau Appareil",
+        "inProgress": "Ouverture d’un appareil dans le panneau Appareil",
+        "other": "Ouverture d’un appareil dans le panneau Appareil",
+        "stopped": "Arrêt de l’ouverture d’un appareil dans le panneau Appareil"
+      }
+    ]
+  ],
+  "9eb22a422b56c8e6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Capture d’écran de l’appareil prise",
+        "declined": "Refus de prendre une capture d’écran de l’appareil",
+        "failed": "Impossible de prendre une capture d’écran de l’appareil",
+        "inProgress": "Capture d’écran de l’appareil",
+        "other": "Capture d’écran de l’appareil",
+        "stopped": "Arrêt de la capture d’écran de l’appareil"
+      }
+    ]
+  ],
   "2b5c4e27ca21aaec": [["status", "select", { "completed": "Appareil fermé", "declined": "Refus de fermer un appareil", "failed": "Impossible de fermer un appareil", "inProgress": "Fermeture d’un appareil", "other": "Fermeture d’un appareil", "stopped": "Arrêt de la fermeture d’un appareil" }]],
-  "b2f4351a8bff7cff": [["status", "select", { "completed": "Exécution d’une tâche planifiée demandée", "declined": "Refus d’exécuter une tâche planifiée", "failed": "Impossible d’exécuter une tâche planifiée", "inProgress": "Exécution d’une tâche planifiée", "other": "Exécution d’une tâche planifiée", "stopped": "Arrêt de l’exécution d’une tâche planifiée" }]],
-  "234510187025cc9d": [["status", "select", { "completed": "Messages en file d’attente gérés", "declined": "Refus de gérer les messages en file d’attente", "failed": "Impossible de gérer les messages en file d’attente", "inProgress": "Gestion des messages en file d’attente", "other": "Gestion des messages en file d’attente", "stopped": "Arrêt de la gestion des messages en file d’attente" }]],
-  "96134ae75e3f865b": [["status", "select", { "completed": "Questions en attente traitées", "declined": "Refus de traiter les questions en attente", "failed": "Impossible de traiter les questions en attente", "inProgress": "Traitement des questions en attente", "other": "Traitement des questions en attente", "stopped": "Arrêt du traitement des questions en attente" }]],
-  "7407fd6fe6fc2f8e": [["status", "select", { "completed": "Messages en file d’attente listés", "declined": "Refus de lister les messages en file d’attente", "failed": "Impossible de lister les messages en file d’attente", "inProgress": "Liste des messages en file d’attente", "other": "Liste des messages en file d’attente", "stopped": "Arrêt de la liste des messages en file d’attente" }]],
-  "3513ebe78553861d": [["status", "select", { "completed": "Message en file d’attente lu", "declined": "Refus de lire un message en file d’attente", "failed": "Impossible de lire un message en file d’attente", "inProgress": "Lecture d’un message en file d’attente", "other": "Lecture d’un message en file d’attente", "stopped": "Arrêt de la lecture d’un message en file d’attente" }]],
-  "d939d78e94ce6bfa": [["status", "select", { "completed": "Message en file d’attente modifié", "declined": "Refus de modifier un message en file d’attente", "failed": "Impossible de modifier un message en file d’attente", "inProgress": "Modification d’un message en file d’attente", "other": "Modification d’un message en file d’attente", "stopped": "Arrêt de la modification d’un message en file d’attente" }]],
-  "f8de0d417a18ae78": [["status", "select", { "completed": "Annulation d’une exécution en file d’attente demandée", "declined": "Refus d’annuler une exécution en file d’attente", "failed": "Impossible d’annuler une exécution en file d’attente", "inProgress": "Annulation d’une exécution en file d’attente", "other": "Annulation d’une exécution en file d’attente", "stopped": "Arrêt de l’annulation d’une exécution en file d’attente" }]],
-  "fb3d7fe2ca54e8d6": [["status", "select", { "completed": "Exécution en file d’attente réordonnée", "declined": "Refus de réordonner une exécution en file d’attente", "failed": "Impossible de réordonner une exécution en file d’attente", "inProgress": "Réordonnancement d’une exécution en file d’attente", "other": "Réordonnancement d’une exécution en file d’attente", "stopped": "Arrêt du réordonnancement d’une exécution en file d’attente" }]],
-  "1fc10612259e5bb7": [["status", "select", { "completed": "Réorientation avec un message en file d’attente demandée", "declined": "Refus de réorienter avec un message en file d’attente", "failed": "Impossible de réorienter avec un message en file d’attente", "inProgress": "Réorientation avec un message en file d’attente", "other": "Réorientation avec un message en file d’attente", "stopped": "Arrêt de la réorientation avec un message en file d’attente" }]],
-  "2b02bb57c18a1262": [["status", "select", { "completed": "Questions en attente listées", "declined": "Refus de lister les questions en attente", "failed": "Impossible de lister les questions en attente", "inProgress": "Liste des questions en attente", "other": "Liste des questions en attente", "stopped": "Arrêt de la liste des questions en attente" }]],
-  "1c58480c6ab4f8f5": [["status", "select", { "completed": "Questions en attente lues", "declined": "Refus de lire les questions en attente", "failed": "Impossible de lire les questions en attente", "inProgress": "Lecture des questions en attente", "other": "Lecture des questions en attente", "stopped": "Arrêt de la lecture des questions en attente" }]],
-  "dd9711dada9a0c51": [["status", "select", { "completed": "Réponse donnée aux questions en attente", "declined": "Refus de répondre aux questions en attente", "failed": "Impossible de répondre aux questions en attente", "inProgress": "Réponse aux questions en attente", "other": "Réponse aux questions en attente", "stopped": "Arrêt de la réponse aux questions en attente" }]],
-  "9865ef96a2e58157": [["status", "select", { "completed": "Configuration du fil lue", "declined": "Refus de lire la configuration du fil", "failed": "Impossible de lire la configuration du fil", "inProgress": "Lecture de la configuration du fil", "other": "Lecture de la configuration du fil", "stopped": "Arrêt de la lecture de la configuration du fil" }]],
-  "99910f405516c793": [["status", "select", { "completed": "Paramètres de modèle du fil utilisés", "declined": "Refus d’utiliser les paramètres de modèle du fil", "failed": "Impossible d’utiliser les paramètres de modèle du fil", "inProgress": "Utilisation des paramètres de modèle du fil", "other": "Utilisation des paramètres de modèle du fil", "stopped": "Arrêt de l’utilisation des paramètres de modèle du fil" }]],
-  "d4071147b07d065a": [["status", "select", { "completed": "Transferts de fil utilisés", "declined": "Refus d’utiliser les transferts de fil", "failed": "Impossible d’utiliser les transferts de fil", "inProgress": "Utilisation des transferts de fil", "other": "Utilisation des transferts de fil", "stopped": "Arrêt de l’utilisation des transferts de fil" }]],
+  "b2f4351a8bff7cff": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Exécution d’une tâche planifiée demandée",
+        "declined": "Refus d’exécuter une tâche planifiée",
+        "failed": "Impossible d’exécuter une tâche planifiée",
+        "inProgress": "Exécution d’une tâche planifiée",
+        "other": "Exécution d’une tâche planifiée",
+        "stopped": "Arrêt de l’exécution d’une tâche planifiée"
+      }
+    ]
+  ],
+  "234510187025cc9d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Messages en file d’attente gérés",
+        "declined": "Refus de gérer les messages en file d’attente",
+        "failed": "Impossible de gérer les messages en file d’attente",
+        "inProgress": "Gestion des messages en file d’attente",
+        "other": "Gestion des messages en file d’attente",
+        "stopped": "Arrêt de la gestion des messages en file d’attente"
+      }
+    ]
+  ],
+  "96134ae75e3f865b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Questions en attente traitées",
+        "declined": "Refus de traiter les questions en attente",
+        "failed": "Impossible de traiter les questions en attente",
+        "inProgress": "Traitement des questions en attente",
+        "other": "Traitement des questions en attente",
+        "stopped": "Arrêt du traitement des questions en attente"
+      }
+    ]
+  ],
+  "7407fd6fe6fc2f8e": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Messages en file d’attente listés",
+        "declined": "Refus de lister les messages en file d’attente",
+        "failed": "Impossible de lister les messages en file d’attente",
+        "inProgress": "Liste des messages en file d’attente",
+        "other": "Liste des messages en file d’attente",
+        "stopped": "Arrêt de la liste des messages en file d’attente"
+      }
+    ]
+  ],
+  "3513ebe78553861d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Message en file d’attente lu",
+        "declined": "Refus de lire un message en file d’attente",
+        "failed": "Impossible de lire un message en file d’attente",
+        "inProgress": "Lecture d’un message en file d’attente",
+        "other": "Lecture d’un message en file d’attente",
+        "stopped": "Arrêt de la lecture d’un message en file d’attente"
+      }
+    ]
+  ],
+  "d939d78e94ce6bfa": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Message en file d’attente modifié",
+        "declined": "Refus de modifier un message en file d’attente",
+        "failed": "Impossible de modifier un message en file d’attente",
+        "inProgress": "Modification d’un message en file d’attente",
+        "other": "Modification d’un message en file d’attente",
+        "stopped": "Arrêt de la modification d’un message en file d’attente"
+      }
+    ]
+  ],
+  "f8de0d417a18ae78": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Annulation d’une exécution en file d’attente demandée",
+        "declined": "Refus d’annuler une exécution en file d’attente",
+        "failed": "Impossible d’annuler une exécution en file d’attente",
+        "inProgress": "Annulation d’une exécution en file d’attente",
+        "other": "Annulation d’une exécution en file d’attente",
+        "stopped": "Arrêt de l’annulation d’une exécution en file d’attente"
+      }
+    ]
+  ],
+  "fb3d7fe2ca54e8d6": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Exécution en file d’attente réordonnée",
+        "declined": "Refus de réordonner une exécution en file d’attente",
+        "failed": "Impossible de réordonner une exécution en file d’attente",
+        "inProgress": "Réordonnancement d’une exécution en file d’attente",
+        "other": "Réordonnancement d’une exécution en file d’attente",
+        "stopped": "Arrêt du réordonnancement d’une exécution en file d’attente"
+      }
+    ]
+  ],
+  "1fc10612259e5bb7": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Réorientation avec un message en file d’attente demandée",
+        "declined": "Refus de réorienter avec un message en file d’attente",
+        "failed": "Impossible de réorienter avec un message en file d’attente",
+        "inProgress": "Réorientation avec un message en file d’attente",
+        "other": "Réorientation avec un message en file d’attente",
+        "stopped": "Arrêt de la réorientation avec un message en file d’attente"
+      }
+    ]
+  ],
+  "2b02bb57c18a1262": [
+    [
+      "status",
+      "select",
+      { "completed": "Questions en attente listées", "declined": "Refus de lister les questions en attente", "failed": "Impossible de lister les questions en attente", "inProgress": "Liste des questions en attente", "other": "Liste des questions en attente", "stopped": "Arrêt de la liste des questions en attente" }
+    ]
+  ],
+  "1c58480c6ab4f8f5": [
+    [
+      "status",
+      "select",
+      { "completed": "Questions en attente lues", "declined": "Refus de lire les questions en attente", "failed": "Impossible de lire les questions en attente", "inProgress": "Lecture des questions en attente", "other": "Lecture des questions en attente", "stopped": "Arrêt de la lecture des questions en attente" }
+    ]
+  ],
+  "dd9711dada9a0c51": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Réponse donnée aux questions en attente",
+        "declined": "Refus de répondre aux questions en attente",
+        "failed": "Impossible de répondre aux questions en attente",
+        "inProgress": "Réponse aux questions en attente",
+        "other": "Réponse aux questions en attente",
+        "stopped": "Arrêt de la réponse aux questions en attente"
+      }
+    ]
+  ],
+  "9865ef96a2e58157": [
+    [
+      "status",
+      "select",
+      { "completed": "Configuration du fil lue", "declined": "Refus de lire la configuration du fil", "failed": "Impossible de lire la configuration du fil", "inProgress": "Lecture de la configuration du fil", "other": "Lecture de la configuration du fil", "stopped": "Arrêt de la lecture de la configuration du fil" }
+    ]
+  ],
+  "99910f405516c793": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Paramètres de modèle du fil utilisés",
+        "declined": "Refus d’utiliser les paramètres de modèle du fil",
+        "failed": "Impossible d’utiliser les paramètres de modèle du fil",
+        "inProgress": "Utilisation des paramètres de modèle du fil",
+        "other": "Utilisation des paramètres de modèle du fil",
+        "stopped": "Arrêt de l’utilisation des paramètres de modèle du fil"
+      }
+    ]
+  ],
+  "d4071147b07d065a": [
+    [
+      "status",
+      "select",
+      { "completed": "Transferts de fil utilisés", "declined": "Refus d’utiliser les transferts de fil", "failed": "Impossible d’utiliser les transferts de fil", "inProgress": "Utilisation des transferts de fil", "other": "Utilisation des transferts de fil", "stopped": "Arrêt de l’utilisation des transferts de fil" }
+    ]
+  ],
   "a9da49acd7d1e1d6": [["status", "select", { "completed": "Fork de ce fil demandé", "declined": "Refus de forker ce fil", "failed": "Impossible de forker ce fil", "inProgress": "Fork de ce fil", "other": "Fork de ce fil", "stopped": "Arrêt du fork de ce fil" }]],
-  "2d72420ac8793d3f": [["status", "select", { "completed": "Fusion du contexte du fil demandée", "declined": "Refus de fusionner le contexte du fil", "failed": "Impossible de fusionner le contexte du fil", "inProgress": "Fusion du contexte du fil", "other": "Fusion du contexte du fil", "stopped": "Arrêt de la fusion du contexte du fil" }]],
-  "0fcc836b691057f8": [["status", "select", { "completed": "Contenu des fils recherché", "declined": "Refus de rechercher dans le contenu des fils", "failed": "Impossible de rechercher dans le contenu des fils", "inProgress": "Recherche dans le contenu des fils", "other": "Recherche dans le contenu des fils", "stopped": "Arrêt de la recherche dans le contenu des fils" }]],
-  "11c0cd6577972f59": [["status", "select", { "completed": "Transferts de fil lus", "declined": "Refus de lire les transferts de fil", "failed": "Impossible de lire les transferts de fil", "inProgress": "Lecture des transferts de fil", "other": "Lecture des transferts de fil", "stopped": "Arrêt de la lecture des transferts de fil" }]],
+  "2d72420ac8793d3f": [
+    [
+      "status",
+      "select",
+      { "completed": "Fusion du contexte du fil demandée", "declined": "Refus de fusionner le contexte du fil", "failed": "Impossible de fusionner le contexte du fil", "inProgress": "Fusion du contexte du fil", "other": "Fusion du contexte du fil", "stopped": "Arrêt de la fusion du contexte du fil" }
+    ]
+  ],
+  "0fcc836b691057f8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Contenu des fils recherché",
+        "declined": "Refus de rechercher dans le contenu des fils",
+        "failed": "Impossible de rechercher dans le contenu des fils",
+        "inProgress": "Recherche dans le contenu des fils",
+        "other": "Recherche dans le contenu des fils",
+        "stopped": "Arrêt de la recherche dans le contenu des fils"
+      }
+    ]
+  ],
+  "11c0cd6577972f59": [
+    ["status", "select", { "completed": "Transferts de fil lus", "declined": "Refus de lire les transferts de fil", "failed": "Impossible de lire les transferts de fil", "inProgress": "Lecture des transferts de fil", "other": "Lecture des transferts de fil", "stopped": "Arrêt de la lecture des transferts de fil" }]
+  ],
   "cf89376931edc8a4": [["status", "select", { "completed": "Fil organisé", "declined": "Refus d’organiser un fil", "failed": "Impossible d’organiser un fil", "inProgress": "Organisation d’un fil", "other": "Organisation d’un fil", "stopped": "Arrêt de l’organisation d’un fil" }]],
-  "8b317df13b514c87": [["status", "select", { "completed": "Métadonnées du fil T3 mises à jour", "declined": "Refus de mettre à jour les métadonnées d’un fil T3", "failed": "Impossible de mettre à jour les métadonnées d’un fil T3", "inProgress": "Mise à jour des métadonnées d’un fil T3", "other": "Mise à jour des métadonnées d’un fil T3", "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3" }]],
-  "4324218013bcca9f": [["status", "select", { "completed": "Branches de l’espace de travail listées", "declined": "Refus de lister les branches de l’espace de travail", "failed": "Impossible de lister les branches de l’espace de travail", "inProgress": "Liste des branches de l’espace de travail", "other": "Liste des branches de l’espace de travail", "stopped": "Arrêt de la liste des branches de l’espace de travail" }]],
-  "6e111c855d823bcf": [["status", "select", { "completed": "Onglets d’aperçu listés", "declined": "Refus de lister les onglets d’aperçu", "failed": "Impossible de lister les onglets d’aperçu", "inProgress": "Liste des onglets d’aperçu", "other": "Liste des onglets d’aperçu", "stopped": "Arrêt de la liste des onglets d’aperçu" }]],
-  "fd52e169100bb009": [["status", "select", { "completed": "Onglet d’aperçu fermé", "declined": "Refus de fermer un onglet d’aperçu", "failed": "Impossible de fermer un onglet d’aperçu", "inProgress": "Fermeture d’un onglet d’aperçu", "other": "Fermeture d’un onglet d’aperçu", "stopped": "Arrêt de la fermeture d’un onglet d’aperçu" }]],
-  "b586099637c674fd": [["status", "select", { "completed": "Préférences de l’environnement lues", "declined": "Refus de lire les préférences de l’environnement", "failed": "Impossible de lire les préférences de l’environnement", "inProgress": "Lecture des préférences de l’environnement", "other": "Lecture des préférences de l’environnement", "stopped": "Arrêt de la lecture des préférences de l’environnement" }]],
-  "f235265e67e05d5f": [["status", "select", { "completed": "Environnements associés listés", "declined": "Refus de lister les environnements associés", "failed": "Impossible de lister les environnements associés", "inProgress": "Liste des environnements associés", "other": "Liste des environnements associés", "stopped": "Arrêt de la liste des environnements associés" }]],
-  "30b0370337d33f46": [["status", "select", { "completed": "Association d’un environnement demandée", "declined": "Refus de demander l’association d’un environnement", "failed": "Impossible de demander l’association d’un environnement", "inProgress": "Demande d’association d’un environnement", "other": "Demande d’association d’un environnement", "stopped": "Arrêt de la demande d’association d’un environnement" }]],
-  "ea854dbad6af20c2": [["status", "select", { "completed": "Environnement associé oublié", "declined": "Refus d’oublier un environnement associé", "failed": "Impossible d’oublier un environnement associé", "inProgress": "Oubli d’un environnement associé", "other": "Oubli d’un environnement associé", "stopped": "Arrêt de l’oubli d’un environnement associé" }]],
-  "a824388ecd1a8b4d": [["status", "select", { "completed": "Préférences de l’environnement mises à jour", "declined": "Refus de mettre à jour les préférences de l’environnement", "failed": "Impossible de mettre à jour les préférences de l’environnement", "inProgress": "Mise à jour des préférences de l’environnement", "other": "Mise à jour des préférences de l’environnement", "stopped": "Arrêt de la mise à jour des préférences de l’environnement" }]],
+  "8b317df13b514c87": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Métadonnées du fil T3 mises à jour",
+        "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
+        "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
+        "inProgress": "Mise à jour des métadonnées d’un fil T3",
+        "other": "Mise à jour des métadonnées d’un fil T3",
+        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3"
+      }
+    ]
+  ],
+  "4324218013bcca9f": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Branches de l’espace de travail listées",
+        "declined": "Refus de lister les branches de l’espace de travail",
+        "failed": "Impossible de lister les branches de l’espace de travail",
+        "inProgress": "Liste des branches de l’espace de travail",
+        "other": "Liste des branches de l’espace de travail",
+        "stopped": "Arrêt de la liste des branches de l’espace de travail"
+      }
+    ]
+  ],
+  "6e111c855d823bcf": [
+    ["status", "select", { "completed": "Onglets d’aperçu listés", "declined": "Refus de lister les onglets d’aperçu", "failed": "Impossible de lister les onglets d’aperçu", "inProgress": "Liste des onglets d’aperçu", "other": "Liste des onglets d’aperçu", "stopped": "Arrêt de la liste des onglets d’aperçu" }]
+  ],
+  "fd52e169100bb009": [
+    ["status", "select", { "completed": "Onglet d’aperçu fermé", "declined": "Refus de fermer un onglet d’aperçu", "failed": "Impossible de fermer un onglet d’aperçu", "inProgress": "Fermeture d’un onglet d’aperçu", "other": "Fermeture d’un onglet d’aperçu", "stopped": "Arrêt de la fermeture d’un onglet d’aperçu" }]
+  ],
+  "b586099637c674fd": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Préférences de l’environnement lues",
+        "declined": "Refus de lire les préférences de l’environnement",
+        "failed": "Impossible de lire les préférences de l’environnement",
+        "inProgress": "Lecture des préférences de l’environnement",
+        "other": "Lecture des préférences de l’environnement",
+        "stopped": "Arrêt de la lecture des préférences de l’environnement"
+      }
+    ]
+  ],
+  "f235265e67e05d5f": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Environnements associés listés",
+        "declined": "Refus de lister les environnements associés",
+        "failed": "Impossible de lister les environnements associés",
+        "inProgress": "Liste des environnements associés",
+        "other": "Liste des environnements associés",
+        "stopped": "Arrêt de la liste des environnements associés"
+      }
+    ]
+  ],
+  "30b0370337d33f46": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Association d’un environnement demandée",
+        "declined": "Refus de demander l’association d’un environnement",
+        "failed": "Impossible de demander l’association d’un environnement",
+        "inProgress": "Demande d’association d’un environnement",
+        "other": "Demande d’association d’un environnement",
+        "stopped": "Arrêt de la demande d’association d’un environnement"
+      }
+    ]
+  ],
+  "ea854dbad6af20c2": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Environnement associé oublié",
+        "declined": "Refus d’oublier un environnement associé",
+        "failed": "Impossible d’oublier un environnement associé",
+        "inProgress": "Oubli d’un environnement associé",
+        "other": "Oubli d’un environnement associé",
+        "stopped": "Arrêt de l’oubli d’un environnement associé"
+      }
+    ]
+  ],
+  "a824388ecd1a8b4d": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Préférences de l’environnement mises à jour",
+        "declined": "Refus de mettre à jour les préférences de l’environnement",
+        "failed": "Impossible de mettre à jour les préférences de l’environnement",
+        "inProgress": "Mise à jour des préférences de l’environnement",
+        "other": "Mise à jour des préférences de l’environnement",
+        "stopped": "Arrêt de la mise à jour des préférences de l’environnement"
+      }
+    ]
+  ],
   "35b40dd99a4a2512": [["status", "select", { "completed": "Thèmes lus", "declined": "Refus de lire les thèmes", "failed": "Impossible de lire les thèmes", "inProgress": "Lecture des thèmes", "other": "Lecture des thèmes", "stopped": "Arrêt de la lecture des thèmes" }]],
   "77f5e6e1d0b12cc4": [["status", "select", { "completed": "Thème défini", "declined": "Refus de définir le thème", "failed": "Impossible de définir le thème", "inProgress": "Définition du thème", "other": "Définition du thème", "stopped": "Arrêt de la définition du thème" }]],
   "51963f5d0bd9ccdf": [["status", "select", { "completed": "Serveurs MCP listés", "declined": "Liste des serveurs MCP refusée", "failed": "Impossible de lister les serveurs MCP", "inProgress": "Liste des serveurs MCP en cours", "other": "Liste des serveurs MCP en cours", "stopped": "Liste des serveurs MCP arrêtée" }]],
-  "e6cda34a73899236": [["status", "select", { "completed": "Serveur MCP configuré", "declined": "Configuration d'un serveur MCP refusée", "failed": "Impossible de configurer un serveur MCP", "inProgress": "Configuration d'un serveur MCP", "other": "Configuration d'un serveur MCP", "stopped": "Configuration d'un serveur MCP arrêtée" }]],
+  "e6cda34a73899236": [
+    ["status", "select", { "completed": "Serveur MCP configuré", "declined": "Configuration d'un serveur MCP refusée", "failed": "Impossible de configurer un serveur MCP", "inProgress": "Configuration d'un serveur MCP", "other": "Configuration d'un serveur MCP", "stopped": "Configuration d'un serveur MCP arrêtée" }]
+  ],
   "5ab61492f25b40ff": [["status", "select", { "completed": "Serveur MCP retiré", "declined": "Retrait d'un serveur MCP refusé", "failed": "Impossible de retirer un serveur MCP", "inProgress": "Retrait d'un serveur MCP", "other": "Retrait d'un serveur MCP", "stopped": "Retrait d'un serveur MCP arrêté" }]],
-  "18b653ce619754d2": [["status", "select", { "completed": "Fil de projet lancé", "declined": "Refus de lancer un fil de projet", "failed": "Impossible de lancer un fil de projet", "inProgress": "Lancement d’un fil de projet", "other": "Lancement d’un fil de projet", "stopped": "Arrêt du lancement d’un fil de projet" }]],
+  "18b653ce619754d2": [
+    ["status", "select", { "completed": "Fil de projet lancé", "declined": "Refus de lancer un fil de projet", "failed": "Impossible de lancer un fil de projet", "inProgress": "Lancement d’un fil de projet", "other": "Lancement d’un fil de projet", "stopped": "Arrêt du lancement d’un fil de projet" }]
+  ],
   "2c09c26cd4fce4e5": [["status", "select", { "completed": "Projets listés", "declined": "Refus de lister les projets", "failed": "Impossible de lister les projets", "inProgress": "Liste des projets", "other": "Liste des projets", "stopped": "Arrêt de la liste des projets" }]],
   "d7ee9d804ff5f9dc": [["status", "select", { "completed": "Projet lu", "declined": "Refus de lire un projet", "failed": "Impossible de lire un projet", "inProgress": "Lecture d’un projet", "other": "Lecture d’un projet", "stopped": "Arrêt de la lecture d’un projet" }]],
   "7791742364cd45b9": [["status", "select", { "completed": "Projet enregistré", "declined": "Refus d’enregistrer un projet", "failed": "Impossible d’enregistrer un projet", "inProgress": "Enregistrement d’un projet", "other": "Enregistrement d’un projet", "stopped": "Arrêt de l’enregistrement d’un projet" }]],
   "27ed0fe1082a5cd1": [["status", "select", { "completed": "Projet mis à jour", "declined": "Refus de mettre à jour un projet", "failed": "Impossible de mettre à jour un projet", "inProgress": "Mise à jour d’un projet", "other": "Mise à jour d’un projet", "stopped": "Arrêt de la mise à jour d’un projet" }]],
   "69e056c1f2bc31d0": [["status", "select", { "completed": "Projet supprimé", "declined": "Refus de supprimer un projet", "failed": "Impossible de supprimer un projet", "inProgress": "Suppression d’un projet", "other": "Suppression d’un projet", "stopped": "Arrêt de la suppression d’un projet" }]],
   "aed53c4b6cb58847": [["status", "select", { "completed": "Dépôt cloné", "declined": "Refus de cloner un dépôt", "failed": "Impossible de cloner un dépôt", "inProgress": "Clonage d’un dépôt", "other": "Clonage d’un dépôt", "stopped": "Arrêt du clonage d’un dépôt" }]],
-  "1b0858497edb849a": [["status", "select", { "completed": "Envoi d’une pièce jointe préparé", "declined": "Refus de préparer l’envoi d’une pièce jointe", "failed": "Impossible de préparer l’envoi d’une pièce jointe", "inProgress": "Préparation de l’envoi d’une pièce jointe", "other": "Préparation de l’envoi d’une pièce jointe", "stopped": "Arrêt de la préparation de l’envoi d’une pièce jointe" }]],
-  "189a7d2fecc4dc90": [["status", "select", { "completed": "Pièce jointe en attente abandonnée", "declined": "Refus d’abandonner une pièce jointe en attente", "failed": "Impossible d’abandonner une pièce jointe en attente", "inProgress": "Abandon d’une pièce jointe en attente", "other": "Abandon d’une pièce jointe en attente", "stopped": "Arrêt de l’abandon d’une pièce jointe en attente" }]],
+  "1b0858497edb849a": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Envoi d’une pièce jointe préparé",
+        "declined": "Refus de préparer l’envoi d’une pièce jointe",
+        "failed": "Impossible de préparer l’envoi d’une pièce jointe",
+        "inProgress": "Préparation de l’envoi d’une pièce jointe",
+        "other": "Préparation de l’envoi d’une pièce jointe",
+        "stopped": "Arrêt de la préparation de l’envoi d’une pièce jointe"
+      }
+    ]
+  ],
+  "189a7d2fecc4dc90": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Pièce jointe en attente abandonnée",
+        "declined": "Refus d’abandonner une pièce jointe en attente",
+        "failed": "Impossible d’abandonner une pièce jointe en attente",
+        "inProgress": "Abandon d’une pièce jointe en attente",
+        "other": "Abandon d’une pièce jointe en attente",
+        "stopped": "Arrêt de l’abandon d’une pièce jointe en attente"
+      }
+    ]
+  ],
   "a2c00b05962feb5d": [["status", "select", { "completed": "Pièces jointes envoyées", "declined": "Refus d’envoyer des pièces jointes", "failed": "Impossible d’envoyer des pièces jointes", "inProgress": "Envoi de pièces jointes", "other": "Envoi de pièces jointes", "stopped": "Arrêt de l’envoi de pièces jointes" }]],
-  "e94470fd5a59f0d7": [["status", "select", { "completed": "Aperçu d’une page HTML affiché", "declined": "Refus de prévisualiser une page HTML", "failed": "Impossible de prévisualiser une page HTML", "inProgress": "Aperçu d’une page HTML", "other": "Aperçu d’une page HTML", "stopped": "Arrêt de l’aperçu d’une page HTML" }]],
+  "e94470fd5a59f0d7": [
+    ["status", "select", { "completed": "Aperçu d’une page HTML affiché", "declined": "Refus de prévisualiser une page HTML", "failed": "Impossible de prévisualiser une page HTML", "inProgress": "Aperçu d’une page HTML", "other": "Aperçu d’une page HTML", "stopped": "Arrêt de l’aperçu d’une page HTML" }]
+  ],
   "2a97245638df3df5": [["status", "select", { "completed": "Page HTML rendue", "declined": "Refus de rendre une page HTML", "failed": "Impossible de rendre une page HTML", "inProgress": "Rendu d’une page HTML", "other": "Rendu d’une page HTML", "stopped": "Arrêt du rendu d’une page HTML" }]],
   "cee760b7b971a842": [["status", "select", { "completed": "Message envoyé", "declined": "Refus d’envoyer un message", "failed": "Impossible d’envoyer un message", "inProgress": "Envoi d’un message", "other": "Envoi d’un message", "stopped": "Arrêt de l’envoi d’un message" }]],
   "e9425ec49c42b470": "Réflexion",
@@ -4847,16 +5866,110 @@
   "0bb45e49433354bd": "Ce message a déjà démarré, la modification a donc été abandonnée.",
   "463fcb12d9b63828": "Impossible d’appliquer le choix du modèle",
   "7e29ccd5cb6fa639": ["Ce choix de modèle n’a pas été enregistré. ", ["detail"]],
-  "9d0c24b338fe5036": [["term", "select", { "cr": ["Demande de modification #", ["number"], " ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]], "mr": ["Merge request #", ["number"], " ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]], "other": ["Pull request #", ["number"], " ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]] }]],
-  "8ecfa2d0860e1232": [["term", "select", { "cr": [["count", "plural", { "one": [["count"], " demande de modification dans la pile, ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]], "other": [["count"], " demandes de modification dans la pile, ", ["state", "select", { "draft": "brouillons", "merged": "fusionnées", "open": "ouvertes", "other": "fermées", "pending": "statut en attente" }]] }]], "mr": [["count", "plural", { "one": [["count"], " merge request dans la pile, ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]], "other": [["count"], " merge requests dans la pile, ", ["state", "select", { "draft": "brouillons", "merged": "fusionnées", "open": "ouvertes", "other": "fermées", "pending": "statut en attente" }]] }]], "other": [["count", "plural", { "one": [["count"], " pull request dans la pile, ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]], "other": [["count"], " pull requests dans la pile, ", ["state", "select", { "draft": "brouillons", "merged": "fusionnées", "open": "ouvertes", "other": "fermées", "pending": "statut en attente" }]] }]] }]],
-  "dfcd30bae1af67d3": [["term", "select", { "cr": [["count", "plural", { "one": [["count"], " demande de modification associée, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]], "other": [["count"], " demandes de modification associées, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]] }]], "mr": [["count", "plural", { "one": [["count"], " merge request associée, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]], "other": [["count"], " merge requests associées, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]] }]], "other": [["count", "plural", { "one": [["count"], " pull request associée, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]], "other": [["count"], " pull requests associées, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]] }]] }]],
+  "9d0c24b338fe5036": [
+    [
+      "term",
+      "select",
+      {
+        "cr": ["Demande de modification #", ["number"], " ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]],
+        "mr": ["Merge request #", ["number"], " ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]],
+        "other": ["Pull request #", ["number"], " ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]]
+      }
+    ]
+  ],
+  "8ecfa2d0860e1232": [
+    [
+      "term",
+      "select",
+      {
+        "cr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " demande de modification dans la pile, ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]],
+              "other": [["count"], " demandes de modification dans la pile, ", ["state", "select", { "draft": "brouillons", "merged": "fusionnées", "open": "ouvertes", "other": "fermées", "pending": "statut en attente" }]]
+            }
+          ]
+        ],
+        "mr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " merge request dans la pile, ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]],
+              "other": [["count"], " merge requests dans la pile, ", ["state", "select", { "draft": "brouillons", "merged": "fusionnées", "open": "ouvertes", "other": "fermées", "pending": "statut en attente" }]]
+            }
+          ]
+        ],
+        "other": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " pull request dans la pile, ", ["state", "select", { "draft": "brouillon", "merged": "fusionnée", "open": "ouverte", "other": "fermée", "pending": "statut en attente" }]],
+              "other": [["count"], " pull requests dans la pile, ", ["state", "select", { "draft": "brouillons", "merged": "fusionnées", "open": "ouvertes", "other": "fermées", "pending": "statut en attente" }]]
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "dfcd30bae1af67d3": [
+    [
+      "term",
+      "select",
+      {
+        "cr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " demande de modification associée, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]],
+              "other": [["count"], " demandes de modification associées, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]]
+            }
+          ]
+        ],
+        "mr": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " merge request associée, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]],
+              "other": [["count"], " merge requests associées, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]]
+            }
+          ]
+        ],
+        "other": [
+          [
+            "count",
+            "plural",
+            {
+              "one": [["count"], " pull request associée, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]],
+              "other": [["count"], " pull requests associées, globalement ", ["state", "select", { "draft": "brouillon", "merged": "fusionné", "open": "ouvert", "other": "fermé", "pending": "statut en attente" }]]
+            }
+          ]
+        ]
+      }
+    ]
+  ],
   "d11234c744676a1e": ["Afficher ", ["label"]],
   "7a1900b7ac10f58e": ["Ouvrir ", ["label"]],
   "7c2deafa0f649acf": ["Retirez des pièces jointes du brouillon avant de restaurer ce message. Un message peut contenir au maximum ", ["max"], " pièces jointes."],
   "4cbc877d12a5a1c1": "Le message non envoyé n’a pas pu être restauré.",
   "ef1c884368ed50a4": "Le message n’a pas pu être envoyé.",
   "c47a7c5b9dbf582f": "Une pièce jointe n’a pas pu être envoyée.",
-  "a4ef3b14c4cb1d21": [["term", "select", { "cr": "Le worktree de la demande de modification a des modifications locales et n’a pas pu se mettre à jour sur la tête de la demande de modification. Résolvez-les avant de réessayer.", "mr": "Le worktree de la MR a des modifications locales et n’a pas pu se mettre à jour sur la tête de la MR. Résolvez-les avant de réessayer.", "other": "Le worktree de la PR a des modifications locales et n’a pas pu se mettre à jour sur la tête de la PR. Résolvez-les avant de réessayer." }]],
+  "a4ef3b14c4cb1d21": [
+    [
+      "term",
+      "select",
+      {
+        "cr": "Le worktree de la demande de modification a des modifications locales et n’a pas pu se mettre à jour sur la tête de la demande de modification. Résolvez-les avant de réessayer.",
+        "mr": "Le worktree de la MR a des modifications locales et n’a pas pu se mettre à jour sur la tête de la MR. Résolvez-les avant de réessayer.",
+        "other": "Le worktree de la PR a des modifications locales et n’a pas pu se mettre à jour sur la tête de la PR. Résolvez-les avant de réessayer."
+      }
+    ]
+  ],
   "758c8f730c4e347f": "Les fils archivés ne peuvent pas recevoir de messages. Désarchivez le fil pour envoyer ceci.",
   "464f5bbba5191b93": "Certains messages en file d’attente n’ont pas pu être chargés",
   "b46a3ef705cfc770": "Les enregistrements illisibles et les fichiers joints sont toujours sauvegardés. Les autres messages peuvent encore être envoyés.",
@@ -4866,7 +5979,9 @@
   "ba2b444c4aebc6ec": "Cette connexion ne peut pas mettre à jour la branche du fil.",
   "9ca21d8f7622f31a": "Les pièces jointes ne sont pas prêtes",
   "e8e508394f9ae7ab": "Attendez la fin des envois, ou relancez les envois échoués.",
-  "7f900c33fec31cf9": [["count", "plural", { "one": [["count"], " pièce jointe de commentaire n’a pas été ajoutée. Un message peut contenir au maximum ", ["max"], " pièces jointes."], "other": [["count"], " pièces jointes de commentaire n’ont pas été ajoutées. Un message peut contenir au maximum ", ["max"], " pièces jointes."] }]],
+  "7f900c33fec31cf9": [
+    ["count", "plural", { "one": [["count"], " pièce jointe de commentaire n’a pas été ajoutée. Un message peut contenir au maximum ", ["max"], " pièces jointes."], "other": [["count"], " pièces jointes de commentaire n’ont pas été ajoutées. Un message peut contenir au maximum ", ["max"], " pièces jointes."] }]
+  ],
   "ee73f305272c8fa9": "Impossible d’enregistrer le message en file d’attente",
   "023ea5007bca3f66": "Attendez la fin des modifications du brouillon avant d’enregistrer.",
   "452f59906fb9d03b": "Ajoutez un message",
@@ -5092,7 +6207,10 @@
   "6df2107ecf71b549": "Trop volumineux pour l’aperçu",
   "c2907381c6545c71": "Impossible de lire ce fichier",
   "1bc76534865951ed": "Ouvrez-le dans la visionneuse de fichiers, enregistrez-le ou ajoutez-le à la discussion.",
-  "98bea7379e80dfb1": [{ "i": 1, "v": "v" }, { "t": "Text", "i": 2, "c": [" ", "sur ", { "i": 3, "v": "v" }] }],
+  "98bea7379e80dfb1": [
+    { "i": 1, "v": "v" },
+    { "t": "Text", "i": 2, "c": [" ", "sur ", { "i": 3, "v": "v" }] }
+  ],
   "da26d922c7e1895b": ["Forcer l’arrêt de ", ["name"]],
   "c4664e872a13bbbb": "Filtrer les fils par environnement",
   "52df2c66071357de": "Filtrer les fils par projet",
@@ -5278,12 +6396,30 @@
   "9a6397f82ad26163": ["Ouvrir la discussion résolue dans ", ["path"]],
   "2ea75752b27ee653": ["Ouvrir la discussion non résolue dans ", ["path"]],
   "61f42539358d6835": ["Voir le commit ", ["sha"], ", ", ["headline"]],
-  "51086378047a279e": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " avait approuvé" }],
-  "928d3424675dfce4": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " a approuvé" }],
-  "c74217b40d06cd8f": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " a retiré son approbation" }],
-  "e22ef57cbb035e7f": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " a demandé des modifications" }],
-  "d8c589a7b99420a2": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " a commenté" }],
-  "e8209ed8444d2a47": [{ "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } }, { "t": "Text", "i": 3, "c": " a lancé une discussion" }],
+  "51086378047a279e": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " avait approuvé" }
+  ],
+  "928d3424675dfce4": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " a approuvé" }
+  ],
+  "c74217b40d06cd8f": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " a retiré son approbation" }
+  ],
+  "e22ef57cbb035e7f": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " a demandé des modifications" }
+  ],
+  "d8c589a7b99420a2": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " a commenté" }
+  ],
+  "e8209ed8444d2a47": [
+    { "t": "Text", "i": 1, "c": { "i": 2, "v": "v" } },
+    { "t": "Text", "i": 3, "c": " a lancé une discussion" }
+  ],
   "29f0824614831f53": "Vue d’ensemble",
   "62c3b9089374dccf": "D’autres activités sont disponibles chez le fournisseur.",
   "627487be0e11d5fd": "Environnement",
@@ -6089,7 +7225,9 @@
   "c222cb94d9e147e5": "régénération du titre",
   "2dc9aa6d357cd5bd": "Retirer le message de la file d’attente",
   "55bc2646699f71dc": "Ouvrir votre T3 Code Wrapped 2026",
-  "8354df41546ca2a0": [["term", "select", { "cr": "Collez l’URL d’une demande de modification, ou saisissez 123 / #123 pour le dépôt de ce fil.", "mr": "Collez l’URL d’une merge request, ou saisissez 123 / #123 pour le dépôt de ce fil.", "other": "Collez l’URL d’une pull request, ou saisissez 123 / #123 pour le dépôt de ce fil." }]],
+  "8354df41546ca2a0": [
+    ["term", "select", { "cr": "Collez l’URL d’une demande de modification, ou saisissez 123 / #123 pour le dépôt de ce fil.", "mr": "Collez l’URL d’une merge request, ou saisissez 123 / #123 pour le dépôt de ce fil.", "other": "Collez l’URL d’une pull request, ou saisissez 123 / #123 pour le dépôt de ce fil." }]
+  ],
   "1e1ed38dd443dc18": [["term", "select", { "cr": "URL de la demande de modification ou #42", "mr": "URL de la merge request ou #42", "other": "URL de la pull request ou #42" }]],
   "5661986afecc9e5e": "Réorientation · en attente de lecture",
   "270bc6ec122a3a2f": "Réorientation en attente : l’agent la lira une fois la commande en cours terminée",
@@ -7182,7 +8320,9 @@
   "778f9692a71f5ca4": "En pause. Aucun tour d’agent ne démarre avant la reprise.",
   "76bfa11d8d9b26e2": "Arrête toutes les discussions et tous les pipelines ici jusqu’à la reprise.",
   "66c3a91cb761ae59": "Aucun tour n’est en cours. Le travail en arrière-plan est arrêté et rien ne démarre avant la reprise.",
-  "d2e584fdfea470bd": [["count", "plural", { "one": [["count"], " tour en cours est arrêté en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."], "other": [["count"], " tours en cours sont arrêtés en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."] }]],
+  "d2e584fdfea470bd": [
+    ["count", "plural", { "one": [["count"], " tour en cours est arrêté en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."], "other": [["count"], " tours en cours sont arrêtés en plein travail, ainsi que le travail en arrière-plan. Rien ne démarre avant la reprise."] }]
+  ],
   "ee3c9857d132b6d6": "Arrêter la discussion",
   "7043ae3b6fd36f0d": "En pause",
   "cdd8e73822ccaa38": "En cours",
@@ -7603,6 +8743,7 @@
   "4778e1abfad31490": "Les notifications, les Live Activities et les widgets ne sont pas disponibles dans cette version de l’app.",
   "d22b4d6374a64e2a": "Open in Linear",
   "f8e51ceb7c3895a8": "Could not change the switch.",
+  "9b8cb359d2026cd5": ["Supprimer ", ["account"], " ?"],
   "72b383b2574fb370": "Cela met fin à ses sessions Jira actives, supprime ses routes de projet et retire un webhook créé par D8 Code. Le compte enregistré sous Gestionnaires de tickets est conservé.",
   "243d69c4bca1a568": ["Disconnect ", ["workspace"], "?"],
   "7942cabfc2565655": "This revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes.",

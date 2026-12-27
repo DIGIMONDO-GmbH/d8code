@@ -1,4 +1,10 @@
-import { pipelineTemplateReferences, resolvePipelineStepKey, type PipelineRevision, type PipelineRunStepStatus, type PipelineSnapshot } from "@t3tools/contracts/pipeline";
+import {
+  pipelineTemplateReferences,
+  resolvePipelineStepKey,
+  type PipelineRevision,
+  type PipelineRunStepStatus,
+  type PipelineSnapshot,
+} from "@t3tools/contracts/pipeline";
 
 // Same placeholder shape as the webhook renderer; contracts parses the expression inside.
 const PLACEHOLDER = /\{\{([^{}]*)\}\}/g;

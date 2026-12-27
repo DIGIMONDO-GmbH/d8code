@@ -1,7 +1,6 @@
-import * as NodeSqlite from "node:sqlite";
-
-import { assert, it } from "@effect/vitest";
 import {
+  PipelineRunId,
+  PipelineStepId,
   CheckpointId,
   CheckpointRef,
   CheckpointScopeId,
@@ -21,6 +20,9 @@ import {
   ThreadId,
   TurnItemId,
 } from "@t3tools/contracts/baseSchemas";
+import * as NodeSqlite from "node:sqlite";
+
+import { assert, it } from "@effect/vitest";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2Run,

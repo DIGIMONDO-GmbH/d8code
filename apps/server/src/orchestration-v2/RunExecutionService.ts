@@ -2,7 +2,6 @@ import { makeAssistantStreamingFilter } from "./assistantStreaming.ts";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import {
   CommandId,
-  idleCompactionOf,
   type EventId,
   type NodeId,
   type ProviderSessionId,
@@ -14,6 +13,7 @@ import {
 } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import {
+  idleCompactionOf,
   isDelegatedAppThread,
   isOrchestrationV2WorkActive,
   type OrchestrationV2AppThread,

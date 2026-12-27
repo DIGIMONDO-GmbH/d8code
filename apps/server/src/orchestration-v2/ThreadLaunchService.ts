@@ -1,3 +1,17 @@
+import {
+  OrchestrationV2ThreadPipeline,
+  type OrchestrationV2Actor,
+  type OrchestrationV2CreationSource,
+  type OrchestrationV2DelegatedFrom,
+  type OrchestrationV2WorkflowOrigin,
+  type OrchestrationV2LinkOrigin,
+  type OrchestrationV2LinkedSender,
+  type OrchestrationV2ThreadReference,
+  type OrchestrationV2ProviderThreadNativeMetadata,
+  type OrchestrationV2ThreadProjection,
+  type OrchestrationV2ThreadLaunchInput,
+  type ThreadGroup,
+} from "@t3tools/contracts/orchestrationV2";
 import type { ResolvedTarget } from "../pullRequest/pullRequestTarget.ts";
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
@@ -15,19 +29,6 @@ import {
 import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
 import type { GitCommandError } from "@t3tools/contracts/git";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type {
-  OrchestrationV2Actor,
-  OrchestrationV2CreationSource,
-  OrchestrationV2DelegatedFrom,
-  OrchestrationV2WorkflowOrigin,
-  OrchestrationV2LinkOrigin,
-  OrchestrationV2LinkedSender,
-  OrchestrationV2ThreadReference,
-  OrchestrationV2ProviderThreadNativeMetadata,
-  OrchestrationV2ThreadProjection,
-  OrchestrationV2ThreadLaunchInput,
-  ThreadGroup,
-} from "@t3tools/contracts/orchestrationV2";
 import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import {

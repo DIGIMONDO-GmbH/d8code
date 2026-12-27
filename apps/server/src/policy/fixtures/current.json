@@ -490,10 +490,7 @@
   },
   "limits": {
     "maxRuntimeMode": "auto-accept-edits",
-    "clients": [
-      "desktop",
-      "local-browser"
-    ],
+    "clients": ["desktop", "local-browser"],
     "connect": false,
     "webhookTasks": false,
     "telemetry": false,

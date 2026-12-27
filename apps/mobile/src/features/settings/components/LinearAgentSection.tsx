@@ -6,7 +6,12 @@ import {
 } from "@t3tools/client-runtime/linear-agent/presentation";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
-import type { LinearAgentStatus, LinearAgentTeamOption, LinearAgentInstall, LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import type {
+  LinearAgentStatus,
+  LinearAgentTeamOption,
+  LinearAgentInstall,
+  LinearAgentTeamRoute,
+} from "@t3tools/contracts/linearAgent";
 import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT, useMessages } from "gt-react-native";

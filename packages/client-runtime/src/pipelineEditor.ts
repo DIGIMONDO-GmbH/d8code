@@ -1,6 +1,16 @@
 import { CommandId, PipelineStepId } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { PIPELINE_MAX_STEPS, PIPELINE_NAME_MAX_LENGTH, PIPELINE_STEP_SKILLS_MAX, type PipelineDefinition, type PipelineStep, type PipelineUpsertInput, normalizeSkillName, pipelineDefinitionIssues, resolvePipelineStepCompaction } from "@t3tools/contracts/pipeline";
+import {
+  PIPELINE_MAX_STEPS,
+  PIPELINE_NAME_MAX_LENGTH,
+  PIPELINE_STEP_SKILLS_MAX,
+  type PipelineDefinition,
+  type PipelineStep,
+  type PipelineUpsertInput,
+  normalizeSkillName,
+  pipelineDefinitionIssues,
+  resolvePipelineStepCompaction,
+} from "@t3tools/contracts/pipeline";
 import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { resolveStepIds } from "@t3tools/shared/pipelineStepIds";
 import { mSource, msg, part, plural } from "gt-i18n";

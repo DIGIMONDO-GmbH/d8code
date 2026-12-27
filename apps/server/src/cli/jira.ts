@@ -4,7 +4,14 @@
  * server over its WebSocket RPCs, like the web wizard. Connection plumbing is shared with `linear.ts`.
  */
 import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
-import { JiraAgentError, type JiraAgentAccount, type JiraAgentPerson, type JiraAgentProjectRoute, type JiraAgentSessionLink, type JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
+import {
+  JiraAgentError,
+  type JiraAgentAccount,
+  type JiraAgentPerson,
+  type JiraAgentProjectRoute,
+  type JiraAgentSessionLink,
+  type JiraAgentStatus,
+} from "@t3tools/contracts/jiraAgent";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";

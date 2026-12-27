@@ -3,9 +3,19 @@
 // Presence is per connection and lives in memory: a restart forgets it, and clients report again on
 // their next interaction.
 import { CommandId, type ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
-import { type OrchestrationV2TurnItem, isDelegatedAppThread } from "@t3tools/contracts/orchestrationV2";
+import {
+  type OrchestrationV2TurnItem,
+  isDelegatedAppThread,
+} from "@t3tools/contracts/orchestrationV2";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { type VoiceAckInput, type VoiceAnswerConsentInput, type VoiceEvent, type VoiceReportActiveInput, type VoiceThreadState, VoiceUpdatesError } from "@t3tools/contracts/voiceUpdates";
+import {
+  type VoiceAckInput,
+  type VoiceAnswerConsentInput,
+  type VoiceEvent,
+  type VoiceReportActiveInput,
+  type VoiceThreadState,
+  VoiceUpdatesError,
+} from "@t3tools/contracts/voiceUpdates";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";

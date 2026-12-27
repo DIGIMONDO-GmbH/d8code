@@ -1,6 +1,12 @@
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { IssueBrowseEntry, IssueBrowseInput, IssueBrowseResult, IssueContainer, IssueListState } from "@t3tools/contracts/issue";
+import type {
+  IssueBrowseEntry,
+  IssueBrowseInput,
+  IssueBrowseResult,
+  IssueContainer,
+  IssueListState,
+} from "@t3tools/contracts/issue";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, Var } from "gt-react-native";
 import { useState, type ReactNode } from "react";

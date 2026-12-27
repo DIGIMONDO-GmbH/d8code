@@ -3,7 +3,13 @@
  * mirror then posts the history. The `created` webhook of that session may beat the creating call,
  * so an intent saved first tells it to adopt the thread, not launch work.
  */
-import { LinearAgentError, type LinearAgentInstall, type LinearAgentMirrorThreadInput, type LinearAgentMirrorThreadResult, type LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import {
+  LinearAgentError,
+  type LinearAgentInstall,
+  type LinearAgentMirrorThreadInput,
+  type LinearAgentMirrorThreadResult,
+  type LinearAgentTeamRoute,
+} from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApi,
   type LinearAgentApiError,

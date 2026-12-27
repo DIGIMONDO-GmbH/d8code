@@ -3,9 +3,22 @@
  * Fork file; the prompt-free parts are exported and unit-tested, the rest talks to the running
  * server over its WebSocket RPCs, like the web wizard in `components/linearAgent/`.
  */
-import { AuthOrchestrationOperateScope, AuthOrchestrationReadScope, AuthSettingsWriteScope, AuthStandardClientScopes } from "@t3tools/contracts/auth";
-import { ORCHESTRATION_PROTOCOL_QUERY_PARAM, ORCHESTRATION_PROTOCOL_VERSION_TEXT } from "@t3tools/contracts/environment";
-import { LinearAgentError, type LinearAgentPublicUrlCheckResult, type LinearAgentStatus, type LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import {
+  AuthOrchestrationOperateScope,
+  AuthOrchestrationReadScope,
+  AuthSettingsWriteScope,
+  AuthStandardClientScopes,
+} from "@t3tools/contracts/auth";
+import {
+  ORCHESTRATION_PROTOCOL_QUERY_PARAM,
+  ORCHESTRATION_PROTOCOL_VERSION_TEXT,
+} from "@t3tools/contracts/environment";
+import {
+  LinearAgentError,
+  type LinearAgentPublicUrlCheckResult,
+  type LinearAgentStatus,
+  type LinearAgentTeamRoute,
+} from "@t3tools/contracts/linearAgent";
 import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";

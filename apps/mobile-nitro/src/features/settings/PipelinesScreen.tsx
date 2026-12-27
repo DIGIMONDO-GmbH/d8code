@@ -19,7 +19,12 @@ import {
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { normalizeSkillName, PIPELINE_MAX_STEPS, PIPELINE_STEP_SKILLS_MAX, type PipelineDefinition } from "@t3tools/contracts/pipeline";
+import {
+  normalizeSkillName,
+  PIPELINE_MAX_STEPS,
+  PIPELINE_STEP_SKILLS_MAX,
+  type PipelineDefinition,
+} from "@t3tools/contracts/pipeline";
 import { PIPELINE_STARTERS } from "@t3tools/shared/pipelineStarters";
 import { resolveStepIds } from "@t3tools/shared/pipelineStepIds";
 import * as Cause from "effect/Cause";

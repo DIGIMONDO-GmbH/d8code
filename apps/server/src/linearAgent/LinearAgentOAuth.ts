@@ -5,7 +5,12 @@
  */
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- PKCE needs a SHA-256 digest and random bytes.
 import * as NodeCrypto from "node:crypto";
-import { LINEAR_AGENT_OAUTH_CALLBACK_PATH, LINEAR_AGENT_SCOPES, LinearAgentError, type LinearAgentInstall } from "@t3tools/contracts/linearAgent";
+import {
+  LINEAR_AGENT_OAUTH_CALLBACK_PATH,
+  LINEAR_AGENT_SCOPES,
+  LinearAgentError,
+  type LinearAgentInstall,
+} from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApi,
   type LinearAgentApiError,

@@ -1,4 +1,9 @@
 import {
+  resolvePipelineRowStatus,
+  type PipelineSegment,
+  type ThreadRowStatus as PipelineRowStatus,
+} from "@t3tools/client-runtime/state/pipeline-thread-list-layout";
+import {
   threadGroupRowLayout,
   type ThreadGroupDestination,
   type ThreadGroupRow,
@@ -153,7 +158,6 @@ import type { BulkThreadListHandlers } from "./ThreadListSelectionBar";
 import {
   layoutThreadListRowMenuActions,
   resolveThreadListProviderStack,
-  resolveThreadListRowStatus,
   resolveThreadListSnoozeGateExpiryMs,
   resolveThreadListSnoozeMenuSelection,
   resolveThreadListSnoozePresets,
@@ -163,7 +167,6 @@ import {
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadHasUnseenCompletion,
   threadListMinute,
-  type ThreadListStatus,
   type ThreadSwipePreferences,
 } from "@t3tools/client-runtime/state/thread-list";
 import { scopedProjectKey } from "@t3tools/client-runtime/environment";
@@ -205,7 +208,7 @@ interface StatusLabel {
   readonly className: string;
   readonly iconTintClassName: string;
 }
-const STATUS_LABEL_BY_STATUS: Partial<Record<ThreadListStatus, StatusLabel>> = {
+const STATUS_LABEL_BY_STATUS: Partial<Record<PipelineRowStatus, StatusLabel>> = {
   connecting: {
     label: msg({ context: "connection status" })`Connecting`,
     icon: "wifi.slash",
@@ -344,7 +347,7 @@ function ThreadListDuration(props: {
 
 /** The status a row with `status` shows, or undefined when it shows none. */
 export function threadRowStatusLabel(
-  status: ThreadListStatus,
+  status: PipelineRowStatus,
   options: { readonly goalActive: boolean; readonly unread: boolean },
 ): StatusLabel | undefined {
   const label = STATUS_LABEL_BY_STATUS[status];
@@ -468,7 +471,7 @@ const PIPELINE_SEGMENT_CLASS_NAME: Record<PipelineProgressStatus, string> = {
 
 /** A pipeline parent's progress: one segment per step and a done count. Tapping it shows or hides the steps. */
 function PipelineProgressLine(props: {
-  readonly segments: ReadonlyArray<ThreadListPipelineSegment>;
+  readonly segments: ReadonlyArray<PipelineSegment>;
   /** Unset while no step has a row to show. */
   readonly expanded: boolean | undefined;
   readonly onToggle: () => void;
@@ -1667,7 +1670,7 @@ const ThreadListThreadRow = memo(function ThreadListThreadRow(props: {
   readonly attentionTarget?: EnvironmentThreadShell | null;
   readonly attentionLabel?: string;
   /** On a pipeline's parent: its progress bar. */
-  readonly pipelineProgress?: ReadonlyArray<ThreadListPipelineSegment>;
+  readonly pipelineProgress?: ReadonlyArray<PipelineSegment>;
   /** On a pipeline's parent with step rows: whether they all show. */
   readonly pipelineExpanded?: boolean;
   readonly onTogglePipelineSteps?: (threadKey: string) => void;
@@ -1826,7 +1829,7 @@ const ThreadListThreadRow = memo(function ThreadListThreadRow(props: {
 
   const rawStatus = resolveThreadListStatus(thread);
   const status = mergePipelineParentStatus(
-    resolveThreadListRowStatus(thread, props.possiblyStuck === true),
+    resolvePipelineRowStatus(thread, props.possiblyStuck === true),
     props.stepStatus ?? null,
   );
   const isUnread =

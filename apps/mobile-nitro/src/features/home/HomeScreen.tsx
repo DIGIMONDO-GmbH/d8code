@@ -1207,7 +1207,7 @@ function ChatsContent() {
   const jumpRows = useMemo(
     () =>
       items.filter(
-        (entry) =>
+        (entry): entry is Extract<typeof entry, { type: "list-thread" | "list-pending" }> =>
           (entry.type === "list-thread" && entry.item.earlierFold === undefined) ||
           entry.type === "list-pending",
       ),
