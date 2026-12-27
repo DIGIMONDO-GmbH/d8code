@@ -20,15 +20,9 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
-import {
-  type EnvironmentId,
-  type PipelineRun,
-  type PipelineRunResult,
-  type PipelineRunStep,
-  type PipelineRunStepStatus,
-  type ScopedThreadRef,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { PipelineRun, PipelineRunResult, PipelineRunStep, PipelineRunStepStatus } from "@t3tools/contracts/pipeline";
 import { useNavigate } from "@tanstack/react-router";
 import {
   BanIcon,
@@ -48,7 +42,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 
 import { requestConfirmDialog } from "../../confirmDialog";

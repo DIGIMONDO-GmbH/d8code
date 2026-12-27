@@ -1,12 +1,9 @@
 /** Pure mapping from D8 Code thread and pipeline state to Linear agent activities. */
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A stable activity id is a hash of session and sequence.
 import * as NodeCrypto from "node:crypto";
-import type {
-  OrchestrationV2PlanStep,
-  OrchestrationV2TurnItem,
-  PipelineRun,
-  ProviderApprovalOption,
-} from "@t3tools/contracts";
+import type { OrchestrationV2PlanStep, OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
+import type { ProviderApprovalOption } from "@t3tools/contracts/providerPolicy";
 import type { AgentPlanItem } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
 
 import type { PendingElicitation } from "./LinearAgentStore.ts";

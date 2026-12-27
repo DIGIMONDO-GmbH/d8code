@@ -4,27 +4,12 @@
  * implementation is built by `makeIssueAgentHost` from the real launch, pipeline, thread and
  * policy services. Each agent supplies its tracker name, default host and message strings.
  */
-import {
-  clampManagedRuntimeMode,
-  CommandId,
-  MessageId,
-  PipelineId,
-  PipelineRunId,
-  ProjectId,
-  RuntimeRequestId,
-  ThreadId,
-  IssueTrackerKind,
-  issueTrackerBindingScopes,
-  type IssueDetail,
-  type ThreadIssueLinkSource,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2Run,
-  type OrchestrationV2RuntimeRequest,
-  type OrchestrationV2TurnItem,
-  type PipelineRun,
-  type ProviderApprovalDecision,
-  type RuntimeMode,
-} from "@t3tools/contracts";
+import { CommandId, MessageId, PipelineId, PipelineRunId, ProjectId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { IssueTrackerKind, issueTrackerBindingScopes, type IssueDetail, type ThreadIssueLinkSource } from "@t3tools/contracts/issue";
+import { clampManagedRuntimeMode } from "@t3tools/contracts/managedPolicy";
+import type { OrchestrationV2DomainEvent, OrchestrationV2Run, OrchestrationV2RuntimeRequest, OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
+import type { ProviderApprovalDecision, RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { randomUuidV4 } from "@t3tools/provider-core/server/randomUuid";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";

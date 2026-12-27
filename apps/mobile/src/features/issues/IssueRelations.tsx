@@ -1,10 +1,6 @@
 import { StackActions, useNavigation } from "@react-navigation/native";
-import {
-  EnvironmentId,
-  IssueTrackerKind,
-  type IssueDetail,
-  type IssueRelatedRef,
-} from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { IssueTrackerKind, type IssueDetail, type IssueRelatedRef } from "@t3tools/contracts/issue";
 import { relatedIssueScope } from "@t3tools/client-runtime/issue-launch";
 import { sortBlockers } from "@t3tools/shared/issueLaunch";
 import { useGT } from "gt-react-native";

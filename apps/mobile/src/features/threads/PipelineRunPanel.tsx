@@ -1,12 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
-import type {
-  EnvironmentId,
-  PipelineRun,
-  PipelineRunId,
-  PipelineRunResult,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun, PipelineRunResult } from "@t3tools/contracts/pipeline";
 import {
   availablePipelineActions,
   createPipelineEscalationWatcher,
@@ -53,7 +48,10 @@ import {
   useQuietThreadShells,
   useQuietThreadShellSelector,
 } from "../../state/entities";
-import { resolveThreadListStatus, threadHasUnseenCompletion } from "./threadList";
+import {
+  resolveThreadListStatus,
+  threadHasUnseenCompletion,
+} from "@t3tools/client-runtime/state/thread-list";
 import { useEnvironmentQuery } from "../../state/query";
 import { useEnvironmentPaused } from "../environment-pause/useEnvironmentPause";
 import { serverEnvironment } from "../../state/server";

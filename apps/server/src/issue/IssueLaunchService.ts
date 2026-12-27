@@ -5,19 +5,10 @@
  *
  * @module issue/IssueLaunchService
  */
-import {
-  IssueOperationError,
-  issueTrackerBindingScopes,
-  type IssueContextRecord,
-  type IssueDetail,
-  type IssueError,
-  type IssueRef,
-  type IssueTrackerProjectBinding,
-  type PipelineRunIssue,
-  type ProjectId,
-  type ThreadId,
-  type ThreadIssueLinkSource,
-} from "@t3tools/contracts";
+import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { IssueContextRecord } from "@t3tools/contracts/composerContext";
+import { IssueOperationError, issueTrackerBindingScopes, type IssueDetail, type IssueError, type IssueRef, type IssueTrackerProjectBinding, type ThreadIssueLinkSource } from "@t3tools/contracts/issue";
+import type { PipelineRunIssue } from "@t3tools/contracts/pipeline";
 import { issueBranchValues, resolveIssueBranchName } from "@t3tools/shared/issueBranchName";
 import {
   buildIssueContextRecord,

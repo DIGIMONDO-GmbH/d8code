@@ -1,5 +1,5 @@
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId, PipelineRunId } from "@t3tools/contracts";
+import { EnvironmentId, PipelineRunId } from "@t3tools/contracts/baseSchemas";
 import { useGT } from "gt-react-native";
 import { ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

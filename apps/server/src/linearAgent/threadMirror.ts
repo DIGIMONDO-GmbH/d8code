@@ -1,10 +1,6 @@
 /** Pure: what a thread's state still owes Linear, given the keys already mirrored. */
-import type {
-  LinearAgentSessionState,
-  OrchestrationV2Run,
-  OrchestrationV2RuntimeRequest,
-  OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
+import type { LinearAgentSessionState } from "@t3tools/contracts/linearAgent";
+import type { OrchestrationV2Run, OrchestrationV2RuntimeRequest, OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
 import type { AgentPlanItem } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
 import * as DateTime from "effect/DateTime";
 

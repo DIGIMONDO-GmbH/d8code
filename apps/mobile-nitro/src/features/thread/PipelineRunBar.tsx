@@ -6,8 +6,8 @@ import {
   stepName,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
 import { hasUnseenCompletion } from "@t3tools/client-runtime/state/thread-status";
-import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { useEffect, useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

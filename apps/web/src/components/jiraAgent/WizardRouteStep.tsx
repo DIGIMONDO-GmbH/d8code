@@ -1,13 +1,6 @@
-import type {
-  EnvironmentId,
-  JiraAgentPerson,
-  JiraAgentProjectOption,
-  JiraAgentProjectRoute,
-  JiraAgentStatus,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentPerson, JiraAgentProjectOption, JiraAgentProjectRoute, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { T, useGT, useMessages } from "gt-react";
 import { XIcon } from "lucide-react";
 import { useEffect, useState } from "react";

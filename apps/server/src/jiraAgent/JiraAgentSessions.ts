@@ -3,7 +3,7 @@
  * change is checked in order: managed policy, master switch, a route for the project, allowed people.
  * A project no route of this account names is another account's or nobody's: it is ignored quietly.
  */
-import type { JiraAgentProjectRoute } from "@t3tools/contracts";
+import type { JiraAgentProjectRoute } from "@t3tools/contracts/jiraAgent";
 import { adfToMarkdown } from "@t3tools/issue-tracker-jira/server/adf";
 import { JiraApi, type JiraAgentIssue } from "@t3tools/issue-tracker-jira/server/JiraApi";
 import { wikiToMarkdown } from "@t3tools/issue-tracker-jira/server/wiki";

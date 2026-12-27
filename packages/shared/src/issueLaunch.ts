@@ -1,11 +1,6 @@
-import {
-  PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-  type IssueContextRecord,
-  type IssueDetail,
-  type IssueRelatedRef,
-  type IssueState,
-  type LinearIssueContextRecord,
-} from "@t3tools/contracts";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
+import type { IssueContextRecord, LinearIssueContextRecord } from "@t3tools/contracts/composerContext";
+import type { IssueDetail, IssueRelatedRef, IssueState } from "@t3tools/contracts/issue";
 
 import {
   sanitizeComposerContextLabel,

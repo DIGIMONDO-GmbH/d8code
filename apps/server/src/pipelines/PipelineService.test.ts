@@ -1,14 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import {
-  CommandId,
-  PipelineError,
-  PipelineId,
-  PipelineRunId,
-  PipelineUpsertInput,
-  type ServerProvider,
-} from "@t3tools/contracts";
+import { CommandId, PipelineId, PipelineRunId } from "@t3tools/contracts/baseSchemas";
+import { PipelineError, PipelineUpsertInput } from "@t3tools/contracts/pipeline";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";

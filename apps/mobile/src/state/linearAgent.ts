@@ -8,15 +8,12 @@ import {
   type LinearMirrorTarget,
 } from "@t3tools/client-runtime/linear-agent/mirror";
 import { createPublicAccessAtoms } from "@t3tools/client-runtime/state/public-access";
-import type {
-  EnvironmentId,
-  LinearAgentSessionLink,
-  PipelineRunId,
-  ScopedThreadRef,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { LinearAgentSessionLink } from "@t3tools/contracts/linearAgent";
 import * as Equal from "effect/Equal";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentPresentations } from "./presentation";

@@ -19,7 +19,7 @@
   <img src="./fork/branding/d8/readme-hero.webp" width="100%" alt="D8 Code showing a finished pipeline run: the coordinator sums up the Implement, Review and Test steps, which are listed as completed beside it" />
 </p>
 
-D8 Code runs the coding agents on your machine and gives them one interface on desktop, web and phone. It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent, using the subscriptions you are already signed in to.
+D8 Code runs the coding agents on your machine and gives them one interface on desktop, web and phone. It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, GitHub Copilot, and any [ACP](./docs/user/providers-acp.md) agent, using the subscriptions you are already signed in to.
 
 DIGIMONDO GmbH maintains it. Upstream is merged in every week.
 

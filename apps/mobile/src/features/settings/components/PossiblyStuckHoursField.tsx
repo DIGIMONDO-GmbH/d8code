@@ -1,4 +1,4 @@
-import { MAX_POSSIBLY_STUCK_AFTER_HOURS } from "@t3tools/contracts";
+import { MAX_POSSIBLY_STUCK_AFTER_HOURS } from "@t3tools/contracts/settings";
 import { part, plural, useGT } from "gt-react-native";
 import type { ComponentProps } from "react";
 import { NumberField } from "../../../components/ui/NumberField";

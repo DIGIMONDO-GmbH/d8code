@@ -1,4 +1,4 @@
-import type { PipelineRunId } from "@t3tools/contracts";
+import type { PipelineRunId } from "@t3tools/contracts/baseSchemas";
 
 /**
  * Sent to the provider with the first turn of a pipeline parent thread's provider thread, never

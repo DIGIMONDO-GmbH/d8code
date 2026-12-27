@@ -1,4 +1,5 @@
-import { IssueTrackerKind, type EnvironmentId, type ProjectId } from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { IssueTrackerKind } from "@t3tools/contracts/issue";
 import type { IssueBrowseTeam } from "@t3tools/client-runtime/issue-browse";
 import * as Schema from "effect/Schema";
 

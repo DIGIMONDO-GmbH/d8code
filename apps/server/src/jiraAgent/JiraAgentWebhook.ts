@@ -9,7 +9,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Digest from "effect/crypto/Digest";
 import * as Mac from "effect/crypto/Mac";
-import type { IssueTrackerAccountId } from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
 
 import * as ManagedLimits from "../policy/managedLimits.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";

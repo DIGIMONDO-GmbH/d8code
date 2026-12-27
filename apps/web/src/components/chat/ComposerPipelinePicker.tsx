@@ -1,4 +1,5 @@
-import type { PipelineDefinition, PipelineId } from "@t3tools/contracts";
+import type { PipelineId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineDefinition } from "@t3tools/contracts/pipeline";
 import { describePipelineSteps } from "@t3tools/client-runtime/pipeline-editor";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";

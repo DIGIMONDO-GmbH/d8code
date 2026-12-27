@@ -3,11 +3,7 @@
  * public URL out of its output. Each provider notes the CLI version it was checked against; a
  * parser that finds nothing leaves the helper in `failed`, never hanging.
  */
-import type {
-  PublicAccessSettings,
-  PublicAccessTunnelProvider,
-  PublicAccessTunnelSettings,
-} from "@t3tools/contracts";
+import type { PublicAccessSettings, PublicAccessTunnelProvider, PublicAccessTunnelSettings } from "@t3tools/contracts/publicAccess";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";
 
 const DEFAULT_FUNNEL_PORT = 8443;

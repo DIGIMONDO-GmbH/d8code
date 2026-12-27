@@ -9,16 +9,10 @@ import {
   jiraAgentWebhookModeLabel,
 } from "@t3tools/client-runtime/jira-agent/presentation";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  JiraAgentAccount,
-  JiraAgentProjectRoute,
-  JiraAgentStatus,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentAccount, JiraAgentProjectRoute, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 

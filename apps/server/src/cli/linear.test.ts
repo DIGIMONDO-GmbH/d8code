@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type { LinearAgentStatus } from "@t3tools/contracts";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import * as Effect from "effect/Effect";
 
 import {

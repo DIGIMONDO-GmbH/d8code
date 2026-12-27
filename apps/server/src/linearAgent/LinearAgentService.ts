@@ -2,32 +2,7 @@
  * The facade over the Linear agent that RPC, CLI, HTTP and MCP use: the status the wizard and
  * Settings render, and every setup mutation. Mutations refuse while a managed policy forbids it.
  */
-import {
-  LINEAR_AGENT_NEW_APP_URL,
-  LINEAR_AGENT_PING_PATH,
-  LINEAR_AGENT_SCOPES,
-  LINEAR_AGENT_APP_EVENTS,
-  LINEAR_AGENT_AUTHORIZATION_EVENTS,
-  LinearAgentError,
-  LinearAgentPublicUrlCheckResult,
-  LinearAgentStatus,
-  type LinearAgentCheckPublicUrlInput,
-  type LinearAgentInstall,
-  type LinearAgentListProjectsInput,
-  type LinearAgentListProjectsResult,
-  type LinearAgentListTeamsResult,
-  type LinearAgentOverallState,
-  type LinearAgentSaveAppInput,
-  type LinearAgentSaveProjectDefaultInput,
-  type LinearAgentSaveRouteInput,
-  type LinearAgentSaveWorkersInput,
-  type LinearAgentSessionLink,
-  type LinearAgentStartInstallInput,
-  type LinearAgentStartInstallResult,
-  type LinearAgentStartTestInput,
-  type LinearAgentTeamRoute,
-  type LinearAgentWizardStep,
-} from "@t3tools/contracts";
+import { LINEAR_AGENT_NEW_APP_URL, LINEAR_AGENT_PING_PATH, LINEAR_AGENT_SCOPES, LINEAR_AGENT_APP_EVENTS, LINEAR_AGENT_AUTHORIZATION_EVENTS, LinearAgentError, LinearAgentPublicUrlCheckResult, LinearAgentStatus, type LinearAgentCheckPublicUrlInput, type LinearAgentInstall, type LinearAgentListProjectsInput, type LinearAgentListProjectsResult, type LinearAgentListTeamsResult, type LinearAgentOverallState, type LinearAgentSaveAppInput, type LinearAgentSaveProjectDefaultInput, type LinearAgentSaveRouteInput, type LinearAgentSaveWorkersInput, type LinearAgentSessionLink, type LinearAgentStartInstallInput, type LinearAgentStartInstallResult, type LinearAgentStartTestInput, type LinearAgentTeamRoute, type LinearAgentWizardStep } from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApi,
   type LinearAgentApiError,
@@ -44,7 +19,7 @@ import * as PubSub from "effect/PubSub";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { HttpClient } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
 
 import * as PublicUrlCheck from "../issueAgent/publicUrlCheck.ts";
 import * as IssueAgentPolicy from "../issueAgent/policyBlock.ts";

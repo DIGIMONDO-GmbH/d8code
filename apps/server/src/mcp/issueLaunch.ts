@@ -1,10 +1,7 @@
-import {
-  OrchestratorMcpFailure,
-  PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-  type OrchestrationV2ThreadLaunchWorkspaceStrategy,
-  type ProjectId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
+import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts/orchestrationV2";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
 import * as Effect from "effect/Effect";
 

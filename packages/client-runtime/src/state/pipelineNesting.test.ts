@@ -1,9 +1,5 @@
-import {
-  EnvironmentId,
-  PipelineRunId,
-  ThreadId,
-  type PipelineRunSummary,
-} from "@t3tools/contracts";
+import { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRunSummary } from "@t3tools/contracts/pipeline";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

@@ -4,11 +4,11 @@ import {
   noticeVoiceInteraction,
 } from "@t3tools/client-runtime/voice-updates";
 import type { ReadAloudState, SpeechPlayback } from "@t3tools/client-runtime/read-aloud";
-import { DEFAULT_READ_ALOUD_SETTINGS } from "@t3tools/contracts";
+import { DEFAULT_READ_ALOUD_SETTINGS } from "@t3tools/contracts/readAloud";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Device from "expo-device";
 import { AppState, Platform } from "react-native";
 

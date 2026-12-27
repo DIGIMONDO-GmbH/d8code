@@ -13,7 +13,7 @@ import * as Layer from "effect/Layer";
 import * as Schedule from "effect/Schedule";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import type { PipelineRun } from "@t3tools/contracts";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 
 import {
   ESCALATION_OPTIONS,

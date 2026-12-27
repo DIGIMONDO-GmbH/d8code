@@ -3,21 +3,14 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./shared/issueUrl": {
-      "types": "./src/shared/issueUrl.ts",
-      "import": "./src/shared/issueUrl.ts"
-    },
+    "./shared/issueUrl": "./src/shared/issueUrl.ts",
+    "./server/driver": "./src/server/driver.ts",
     "./server/LinearAgentApi": {
       "types": "./src/server/LinearAgentApi.ts",
       "import": "./src/server/LinearAgentApi.ts"
-    },
-    "./server/driver": {
-      "types": "./src/server/driver.ts",
-      "import": "./src/server/driver.ts"
     }
   },
   "scripts": {
-    "test": "vp test run --config ../../vite.config.ts --dir .",
     "generate": "graphqlgen"
   },
   "dependencies": {

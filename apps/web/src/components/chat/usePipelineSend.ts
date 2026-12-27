@@ -1,14 +1,9 @@
-import {
-  type ChatAttachment,
-  type EnvironmentId,
-  type OrchestrationMessageContext,
-  type PipelineId,
-  type ProjectId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
+import type { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { nextPipelineStartAttempt } from "@t3tools/client-runtime/pipeline-start";
-import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts";
+import type { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts/orchestrationV2";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { useNavigate } from "@tanstack/react-router";
 import { msg, useMessages } from "gt-react";

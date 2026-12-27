@@ -1,4 +1,5 @@
-import type { HostAdmissionState, OrchestrationV2AdmissionWait } from "@t3tools/contracts";
+import type { OrchestrationV2AdmissionWait } from "@t3tools/contracts/orchestrationV2";
+import type { HostAdmissionState } from "@t3tools/contracts/server";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 /** Why a queued run waits for the host; counts are omitted when the host's state is unknown. */

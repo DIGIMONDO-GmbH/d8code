@@ -1,4 +1,5 @@
-import type { EnvironmentId, PipelineRunSummary, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRunSummary } from "@t3tools/contracts/pipeline";
 
 import {
   classifyBackgroundWait,

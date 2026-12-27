@@ -3,16 +3,9 @@
  * Fork file; the prompt-free parts are exported and unit-tested, the rest talks to the running
  * server over its WebSocket RPCs, like the web wizard. Connection plumbing is shared with `linear.ts`.
  */
-import {
-  JiraAgentError,
-  WS_METHODS,
-  type IssueTrackerAccountId,
-  type JiraAgentAccount,
-  type JiraAgentPerson,
-  type JiraAgentProjectRoute,
-  type JiraAgentSessionLink,
-  type JiraAgentStatus,
-} from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
+import { JiraAgentError, type JiraAgentAccount, type JiraAgentPerson, type JiraAgentProjectRoute, type JiraAgentSessionLink, type JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -22,7 +15,9 @@ import * as Runtime from "effect/Runtime";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { Argument, Command, Prompt } from "effect/cli";
+import * as Argument from "effect/cli/Argument";
+import * as Command from "effect/cli/Command";
+import * as Prompt from "effect/cli/Prompt";
 
 import { projectLocationFlags } from "./config.ts";
 import {

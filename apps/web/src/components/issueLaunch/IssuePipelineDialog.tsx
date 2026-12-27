@@ -17,7 +17,9 @@ import {
 } from "@t3tools/client-runtime/issue-launch/pipeline-machines";
 import { nextPipelineStartAttempt } from "@t3tools/client-runtime/pipeline-start";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, IssueDetail, PipelineDefinition } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { IssueDetail } from "@t3tools/contracts/issue";
+import type { PipelineDefinition } from "@t3tools/contracts/pipeline";
 import { useNavigate } from "@tanstack/react-router";
 import { msg, part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { WorkflowIcon } from "lucide-react";

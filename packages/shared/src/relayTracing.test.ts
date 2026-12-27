@@ -6,13 +6,15 @@ import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Tracer from "effect/Tracer";
-import { FetchHttpClient } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { vi } from "vite-plus/test";
 
 import {
   layer,
+  makeConsent,
   nonInterferingTracer,
   RelayClientTracer,
+  type RelayTracingConsent,
   withLocalTracing,
   withRelayClientTracing,
 } from "./relayTracing.ts";
@@ -95,16 +97,22 @@ describe("nonInterferingTracer", () => {
   );
 });
 
-const testRelay = (isEnabled: () => boolean) =>
+const testRelay = (consent?: RelayTracingConsent) =>
   layer(
     { tracesUrl: "https://traces.example.com", tracesDataset: "relay", tracesToken: "token" },
     { serviceName: "t3code-test", runtime: "node", serviceInstanceId: "id", client: "test" },
-    { isEnabled },
+    consent === undefined ? undefined : { consent },
   );
 
-it.effect.each([true, false])("exports nothing at flush (%s)", (enabledAtFlush) => {
+// This fork never exports relay traces, whatever the consent says.
+it.effect.each([
+  { afterSpan: ["on"] },
+  { afterSpan: ["off"] },
+  { afterSpan: ["off", "on"] },
+] as const)("exports nothing at flush (%o)", (scenario) => {
   const fetchFn = vi.fn<typeof fetch>(async () => new Response(null, { status: 202 }));
   let enabled = true;
+  const consent = makeConsent(() => enabled);
   return Effect.logWarning("private error detail").pipe(
     Effect.withSpan("relay.request", {
       attributes: {
@@ -116,9 +124,16 @@ it.effect.each([true, false])("exports nothing at flush (%s)", (enabledAtFlush) 
       },
     }),
     withRelayClientTracing,
-    Effect.andThen(Effect.sync(() => (enabled = enabledAtFlush))),
+    Effect.andThen(
+      Effect.sync(() => {
+        for (const change of scenario.afterSpan) {
+          enabled = change === "on";
+          consent.update();
+        }
+      }),
+    ),
     Layer.effectDiscard,
-    Layer.provide(testRelay(() => enabled)),
+    Layer.provide(testRelay(consent)),
     Layer.provide(FetchHttpClient.layer),
     Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetchFn)),
     Layer.provide(
@@ -130,7 +145,6 @@ it.effect.each([true, false])("exports nothing at flush (%s)", (enabledAtFlush) 
     Effect.scoped,
     Effect.andThen(
       Effect.sync(() => {
-        // This fork never exports relay traces, whatever the switch says at flush.
         expect(fetchFn).not.toHaveBeenCalled();
       }),
     ),

@@ -1,6 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { LinearAgentError, type ManagedPolicyDocument } from "@t3tools/contracts";
+import { LinearAgentError } from "@t3tools/contracts/linearAgent";
+import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";

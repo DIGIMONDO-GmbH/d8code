@@ -4,7 +4,8 @@
  * 30 second sweep (and a pass at startup) catches whatever an event missed. What a pass owes is
  * decided by `mirrorPlan`; every comment carries a mirror key, so a restart writes nothing twice.
  */
-import type { JiraAgentSessionState, PipelineRun } from "@t3tools/contracts";
+import type { JiraAgentSessionState } from "@t3tools/contracts/jiraAgent";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

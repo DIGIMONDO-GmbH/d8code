@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { PipelineUpsertInput, pipelineDefinitionIssues } from "@t3tools/contracts";
+import { PipelineUpsertInput, pipelineDefinitionIssues } from "@t3tools/contracts/pipeline";
 import * as Schema from "effect/Schema";
 
 import { PIPELINE_STARTERS, withStarterRuntimeMode } from "./pipelineStarters.ts";

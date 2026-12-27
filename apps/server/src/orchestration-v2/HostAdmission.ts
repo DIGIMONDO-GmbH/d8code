@@ -1,11 +1,7 @@
-import {
-  CALM_HOST_PRESSURE,
-  type HostAdmissionState,
-  type HostPressureLevel,
-  type OrchestrationV2AdmissionWait,
-  type RunId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2AdmissionWait } from "@t3tools/contracts/orchestrationV2";
+import { CALM_HOST_PRESSURE, type HostPressureLevel } from "@t3tools/contracts/resourceTelemetry";
+import type { HostAdmissionState } from "@t3tools/contracts/server";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";

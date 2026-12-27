@@ -3,7 +3,7 @@ import { vi } from "vite-plus/test";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
-import { Command } from "effect/cli";
+import * as Command from "effect/cli/Command";
 
 import { makeCli } from "../binCli.ts";
 import { allowsConnect } from "../policy/managedLimits.ts";

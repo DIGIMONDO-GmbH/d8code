@@ -6,8 +6,9 @@ import {
   resolveIssueLaunchProject,
 } from "@t3tools/client-runtime/issue-launch";
 import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import type { IssueDetail, ServerConfig } from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { IssueDetail } from "@t3tools/contracts/issue";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import type { ReactNode } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

@@ -1,9 +1,5 @@
 /** Reads a linked environment's thread snapshot the way the local host reads its own thread. */
-import type {
-  OrchestrationV2Run,
-  OrchestrationV2ThreadProjection,
-  OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
+import type { OrchestrationV2Run, OrchestrationV2ThreadProjection, OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
 
 import type { HostThreadSnapshot } from "../issueAgent/IssueAgentHost.ts";
 

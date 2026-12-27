@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  IssueTrackerAccountId,
-  JiraAgentAccountOption,
-  JiraAgentStatus,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
+import type { JiraAgentAccountOption, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
 import { Link } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { useEffect, useState } from "react";

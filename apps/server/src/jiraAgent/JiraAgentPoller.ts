@@ -4,7 +4,7 @@
  * and comments past a stored cursor, and hands the resulting events to the session code through
  * `JiraAgentPollerHooks`. A webhook calls `wake`, which runs the same `processIssue` path.
  */
-import type { IssueTrackerAccountId } from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
 import { isUnauthorized, type JiraAgentIssue } from "@t3tools/issue-tracker-jira/server/JiraApi";
 import { JiraApi } from "@t3tools/issue-tracker-jira/server/JiraApi";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";

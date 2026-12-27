@@ -6,7 +6,8 @@ import {
   pipelineStepWaitLabel,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
 import type { PipelineStepWait } from "@t3tools/client-runtime/state/pipeline-nesting";
-import type { ModelSelection, PipelineRun, PipelineRunStep } from "@t3tools/contracts";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts/pipeline";
 import { formatModelSlugName, resolveSelectableModel } from "@t3tools/shared/model";
 import { mSource, msg, type Msg } from "gt-react";
 

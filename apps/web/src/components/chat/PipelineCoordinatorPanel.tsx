@@ -10,7 +10,8 @@ import {
   pipelineProgressSegments,
   pipelineRunDuringPause,
 } from "@t3tools/client-runtime/state/pipeline-nesting";
-import type { PipelineRun, PipelineRunSummary, ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { PipelineRun, PipelineRunSummary } from "@t3tools/contracts/pipeline";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { lazy, memo, Suspense, useRef } from "react";

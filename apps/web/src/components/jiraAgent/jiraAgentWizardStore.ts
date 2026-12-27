@@ -1,4 +1,5 @@
-import type { EnvironmentId, JiraAgentWizardStep } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentWizardStep } from "@t3tools/contracts/jiraAgent";
 import { create } from "zustand";
 
 import type { JiraAgentAccountRef } from "./jiraAgentShared";

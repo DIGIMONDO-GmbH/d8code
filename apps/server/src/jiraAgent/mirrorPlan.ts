@@ -5,7 +5,8 @@
  */
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A comment's body is compared by hash.
 import * as NodeCrypto from "node:crypto";
-import type { JiraAgentSessionState, PipelineRun } from "@t3tools/contracts";
+import type { JiraAgentSessionState } from "@t3tools/contracts/jiraAgent";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 
 import { pipelineSummary } from "../linearAgent/activityMapping.ts";
 import type { MirrorOp } from "../linearAgent/threadMirror.ts";

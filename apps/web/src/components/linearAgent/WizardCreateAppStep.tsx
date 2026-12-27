@@ -1,4 +1,5 @@
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";

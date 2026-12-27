@@ -1,4 +1,4 @@
-import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts";
+import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts/pipeline";
 
 export type PipelineStepTone = "active" | "success" | "danger" | "muted";
 

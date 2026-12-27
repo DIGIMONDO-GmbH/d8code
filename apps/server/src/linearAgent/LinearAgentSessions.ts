@@ -7,7 +7,7 @@ import {
   LinearAgentApi,
   type LinearAgentIssue,
 } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
-import type { LinearAgentTeamRoute } from "@t3tools/contracts";
+import type { LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

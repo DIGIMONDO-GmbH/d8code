@@ -5,12 +5,8 @@ import {
   jiraAgentIssueLink,
   type JiraAgentIndicatorState,
 } from "@t3tools/client-runtime/jira-agent/presentation";
-import type {
-  EnvironmentId,
-  JiraAgentSessionLink,
-  PipelineRunId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentSessionLink } from "@t3tools/contracts/jiraAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

@@ -1,10 +1,6 @@
-import {
-  PIPELINE_MAX_STEPS,
-  PipelineId,
-  PipelineStepId,
-  ProviderInstanceId,
-  type PipelineDefinition,
-} from "@t3tools/contracts";
+import { PipelineId, PipelineStepId } from "@t3tools/contracts/baseSchemas";
+import { PIPELINE_MAX_STEPS, type PipelineDefinition } from "@t3tools/contracts/pipeline";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
   FEATURE_DELIVERY_PIPELINE,
   withStarterRuntimeMode,

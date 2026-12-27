@@ -1,4 +1,4 @@
-import type { IssueState, IssueStateType } from "@t3tools/contracts";
+import type { IssueState, IssueStateType } from "@t3tools/contracts/issue";
 
 /** Linear's own colours per workflow type, for a state that arrives without one. */
 const ISSUE_STATE_DEFAULT_COLORS: Record<IssueStateType, string> = {

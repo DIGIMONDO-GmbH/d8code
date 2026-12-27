@@ -1,12 +1,5 @@
-import {
-  issueTrackerBindingScopes,
-  type EnvironmentId,
-  type IssueBrowseEntry,
-  type IssueContainer,
-  type IssueTrackerConnectionList,
-  type IssueTrackerKind,
-  type ProjectId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { issueTrackerBindingScopes, type IssueBrowseEntry, type IssueContainer, type IssueTrackerConnectionList, type IssueTrackerKind } from "@t3tools/contracts/issue";
 
 /**
  * A team of a connected standalone tracker. `projectId` serves the reads: the project bound to

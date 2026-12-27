@@ -10,13 +10,10 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  PipelineRun,
-  PipelineRunId,
-  PipelineRunResult,
-} from "@t3tools/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { EnvironmentId, PipelineRunId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun, PipelineRunResult } from "@t3tools/contracts/pipeline";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useRef, useState } from "react";
 
 import { useMessages } from "../i18n/messages.ts";

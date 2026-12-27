@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { hostAdmissionSummary } from "@t3tools/client-runtime/host-admission-presentation";
-import type { ServerConfig } from "@t3tools/contracts";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { msg, part, plural } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 

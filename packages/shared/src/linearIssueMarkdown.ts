@@ -1,4 +1,4 @@
-import type { LinearIssueContextRecord } from "@t3tools/contracts";
+import type { LinearIssueContextRecord } from "@t3tools/contracts/composerContext";
 
 export type LinearIssueSnapshot = Omit<
   LinearIssueContextRecord,

@@ -4,7 +4,8 @@ import {
   linearAgentWizardStepDone,
   linearAgentWizardStepLabel,
 } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId, LinearAgentWizardStep } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentWizardStep } from "@t3tools/contracts/linearAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";

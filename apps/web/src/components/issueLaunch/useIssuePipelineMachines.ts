@@ -13,8 +13,9 @@ import {
 import { DEFAULT_LOAD_BALANCING_WEIGHT } from "@t3tools/client-runtime/state/host-resources-balancing";
 import { selectProjectGroupingSettings } from "@t3tools/client-runtime/state/project-grouping";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentId, PipelineDefinition } from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineDefinition } from "@t3tools/contracts/pipeline";
+import * as Atom from "effect/reactivity/Atom";
 import { useEffect, useState } from "react";
 
 import { useLoadBalancedEnvironment } from "../../hooks/useLoadBalancedEnvironment";

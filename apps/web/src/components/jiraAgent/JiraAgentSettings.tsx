@@ -12,12 +12,8 @@ import {
   jiraAgentWebhookModeLabel,
   type JiraAgentChipTone,
 } from "@t3tools/client-runtime/jira-agent/presentation";
-import type {
-  EnvironmentId,
-  JiraAgentAccount,
-  JiraAgentProjectRoute,
-  JiraAgentStatus,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentAccount, JiraAgentProjectRoute, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

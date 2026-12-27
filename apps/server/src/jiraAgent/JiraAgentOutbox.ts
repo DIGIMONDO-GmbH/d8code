@@ -3,7 +3,7 @@
  * marker (a comment property on Cloud, a line of text on Data Center), so a POST whose answer was
  * lost is found again before the row is retried, and its id is stored as the agent's own.
  */
-import type { IssueTrackerAccountId } from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
 import { isUnauthorized, JiraApi, type JiraUser } from "@t3tools/issue-tracker-jira/server/JiraApi";
 import { IssueTrackerAccount } from "@t3tools/source-control-core/server/IssueTrackerHost";
 import * as Clock from "effect/Clock";

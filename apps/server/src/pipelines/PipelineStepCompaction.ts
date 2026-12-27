@@ -1,13 +1,6 @@
-import {
-  CommandId,
-  IDLE_COMPACTION_TEXT,
-  MessageId,
-  isCompactionCommandMessage,
-  type OrchestrationV2ThreadProjection,
-  type ProjectId,
-  type ProviderInstanceId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { CommandId, MessageId, type ProjectId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { IDLE_COMPACTION_TEXT, isCompactionCommandMessage, type OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { derivePendingBackgroundWork } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

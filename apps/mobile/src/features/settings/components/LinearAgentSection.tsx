@@ -5,16 +5,9 @@ import {
   linearAgentStateLabel,
 } from "@t3tools/client-runtime/linear-agent/presentation";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  LinearAgentStatus,
-  LinearAgentTeamOption,
-  LinearAgentInstall,
-  LinearAgentTeamRoute,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus, LinearAgentTeamOption, LinearAgentInstall, LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT, useMessages } from "gt-react-native";
 import { useEffect, useState } from "react";
@@ -31,7 +24,7 @@ import { useEnvironmentQuery } from "../../../state/query";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import { RUNTIME_MODE_CHOICES } from "../../threads/thread-settings-options";
 import type { SettingsTarget } from "../settings-environment-filter";
-import { SelectRow } from "../SettingsScheduledTasksRouteScreen";
+import { SettingsSelectRow } from "./SettingsSelectRow";
 import { LinearAgentMachines } from "./LinearAgentMachines";
 import { LinearProjectDefaults } from "./LinearProjectDefaults";
 import { SettingsRow } from "./SettingsRow";
@@ -412,7 +405,7 @@ function TeamRoute(props: {
       />
       {current.enabled ? (
         <>
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`D8 Code project`}
             value={
@@ -425,7 +418,7 @@ function TeamRoute(props: {
               void save({ projectId: id === FROM_BINDING ? null : (id as ProjectId) })
             }
           />
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Default pipeline`}
             value={pipelineName ?? gt`None, start a chat`}
@@ -434,7 +427,7 @@ function TeamRoute(props: {
               void save({ defaultPipelineId: id === NO_PIPELINE ? null : (id as PipelineId) })
             }
           />
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Permissions`}
             value={runtimeLabel === undefined ? gt`Server default` : messages(runtimeLabel)}

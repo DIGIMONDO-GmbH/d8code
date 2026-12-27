@@ -1,6 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, PipelineDefinition, PipelineId } from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId, PipelineId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineDefinition } from "@t3tools/contracts/pipeline";
+import * as Atom from "effect/reactivity/Atom";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";

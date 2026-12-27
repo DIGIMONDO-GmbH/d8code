@@ -1,11 +1,9 @@
-import {
-  AuthOrchestrationOperateScope,
-  type AuthSessionState,
-  type EnvironmentId,
-  isProviderNativeSubagentThread,
-  sessionGrantsScope,
-} from "@t3tools/contracts";
-import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
+import { AuthOrchestrationOperateScope, type AuthSessionState, sessionGrantsScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { isProviderNativeSubagentThread } from "@t3tools/contracts/orchestrationV2";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
+import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 import type { EnvironmentPresentation } from "./connection/presentation.ts";

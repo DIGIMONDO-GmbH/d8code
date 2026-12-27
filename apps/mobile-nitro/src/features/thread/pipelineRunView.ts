@@ -3,7 +3,7 @@ import {
   pipelineStepWaitLabel,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
 import type { PipelineStepWait } from "@t3tools/client-runtime/state/pipeline-nesting";
-import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts";
+import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts/pipeline";
 import { type M, mSource, msg } from "gt-i18n";
 
 export type PipelineStepTone = "active" | "success" | "danger" | "muted" | "attention";

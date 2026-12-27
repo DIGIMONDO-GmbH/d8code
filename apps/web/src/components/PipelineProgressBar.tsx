@@ -2,7 +2,7 @@ import {
   countFinishedPipelineSegments,
   type PipelineProgressStatus,
 } from "@t3tools/client-runtime/state/pipeline-nesting";
-import type { ThreadId } from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 
 import { cn } from "../lib/utils";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";

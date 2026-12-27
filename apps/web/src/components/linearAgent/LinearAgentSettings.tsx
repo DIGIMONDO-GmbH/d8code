@@ -9,7 +9,8 @@ import {
   linearAgentWizardStepDone,
   type LinearAgentChipTone,
 } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 

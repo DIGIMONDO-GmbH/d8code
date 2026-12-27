@@ -6,7 +6,8 @@ import {
 } from "@t3tools/client-runtime/linear-agent/presentation";
 import { publicAccessTunnelStatusText } from "@t3tools/client-runtime/state/public-access";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, LinearAgentInstall, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentInstall, LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";

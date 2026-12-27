@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { PipelineRun } from "@t3tools/contracts";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 
 import { pipelineStepTone, stepRevisions } from "./pipeline-run-view";
 

@@ -2,17 +2,12 @@
  * Fork-owned client state for Public access: what a host's public URL is, how its tunnel is doing,
  * and the draft a settings form edits. Pure helpers plus one atom family, so web and mobile share it.
  */
-import type {
-  AdvertisedEndpoint,
-  EnvironmentId,
-  PublicAccessSettings,
-  PublicAccessStatus,
-  PublicAccessTunnelProvider,
-  ServerConfig,
-  ServerPublicAccess,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PublicAccessSettings, PublicAccessStatus, PublicAccessTunnelProvider, ServerPublicAccess } from "@t3tools/contracts/publicAccess";
+import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
+import type { ServerConfig } from "@t3tools/contracts/server";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, type M } from "gt-i18n";
 
 export const PUBLIC_ACCESS_FUNNEL_PORTS = [8443, 10000] as const;

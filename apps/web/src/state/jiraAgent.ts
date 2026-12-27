@@ -3,14 +3,11 @@ import {
   createJiraAgentEnvironmentAtoms,
   type JiraAgentSessionIndex,
 } from "@t3tools/client-runtime/jira-agent";
-import type {
-  EnvironmentId,
-  JiraAgentSessionLink,
-  PipelineRunId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentSessionLink } from "@t3tools/contracts/jiraAgent";
 import * as Equal from "effect/Equal";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { useEnvironmentQuery } from "./query";

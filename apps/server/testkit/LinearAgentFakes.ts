@@ -3,7 +3,8 @@ import {
   LinearAgentApi,
   type LinearAgentIssue,
 } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
-import type { LinearAgentTeamRoute, PipelineRun } from "@t3tools/contracts";
+import type { LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";

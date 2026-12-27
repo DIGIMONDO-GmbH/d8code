@@ -5,12 +5,7 @@
  */
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- PKCE needs a SHA-256 digest and random bytes.
 import * as NodeCrypto from "node:crypto";
-import {
-  LINEAR_AGENT_OAUTH_CALLBACK_PATH,
-  LINEAR_AGENT_SCOPES,
-  LinearAgentError,
-  type LinearAgentInstall,
-} from "@t3tools/contracts";
+import { LINEAR_AGENT_OAUTH_CALLBACK_PATH, LINEAR_AGENT_SCOPES, LinearAgentError, type LinearAgentInstall } from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApi,
   type LinearAgentApiError,
@@ -24,7 +19,8 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { HttpClient, HttpClientRequest } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../config.ts";

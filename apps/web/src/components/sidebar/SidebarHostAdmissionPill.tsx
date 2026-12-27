@@ -4,7 +4,8 @@ import {
   hostAdmissionSummary,
   hostAdmissionWaitingLabel,
 } from "@t3tools/client-runtime/host-admission-presentation";
-import type { EnvironmentId, HostAdmissionState, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { HostAdmissionState } from "@t3tools/contracts/server";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import { ClockIcon } from "lucide-react";

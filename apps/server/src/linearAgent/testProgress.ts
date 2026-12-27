@@ -1,4 +1,4 @@
-import { type LinearAgentTestProgress } from "@t3tools/contracts";
+import type { LinearAgentTestProgress } from "@t3tools/contracts/linearAgent";
 import * as Effect from "effect/Effect";
 
 import {

@@ -1,6 +1,7 @@
 import { buildThreadRouteParams } from "~/threadRoutes";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { CheckIcon, CircleDashedIcon, XIcon } from "lucide-react";

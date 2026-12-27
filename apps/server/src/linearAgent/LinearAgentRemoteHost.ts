@@ -4,16 +4,11 @@
  * thread read through the thread relay. The linked machine needs no Linear setup: this machine
  * holds the tokens and talks to Linear, and only ever asks the other one to run a chat.
  */
-import {
-  EnvironmentId,
-  NonNegativeInt,
-  ProjectId,
-  Project,
-  type RuntimeMode,
-  SourceControlCloneRepositoryResult,
-  ThreadId,
-  type OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+import { EnvironmentId, NonNegativeInt, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { Project } from "@t3tools/contracts/project";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { SourceControlCloneRepositoryResult } from "@t3tools/contracts/sourceControl";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

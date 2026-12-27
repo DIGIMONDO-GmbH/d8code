@@ -3,7 +3,7 @@ import {
   LINEAR_AGENT_RETURN_INSTALLED,
   LINEAR_AGENT_RETURN_PARAM,
 } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { lazy, Suspense, useEffect } from "react";
 
 import { localEnvironmentIdAtom } from "../../state/primaryEnvironment";

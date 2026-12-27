@@ -1,5 +1,6 @@
 import { stepName } from "@t3tools/client-runtime/pipeline-run-presentation";
-import type { EnvironmentId, PipelineRun } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 

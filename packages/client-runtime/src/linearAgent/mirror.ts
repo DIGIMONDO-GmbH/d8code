@@ -1,4 +1,6 @@
-import type { LinearAgentStatus, ThreadId, ThreadIssueLink } from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadIssueLink } from "@t3tools/contracts/issue";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 
 import { liveThreadIssueKey, type LinearAgentSessionIndex } from "./atoms.ts";
 

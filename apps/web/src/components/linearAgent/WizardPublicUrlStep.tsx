@@ -4,11 +4,8 @@ import {
   publicAccessTunnelIsEphemeral,
   publicAccessTunnelStatusText,
 } from "@t3tools/client-runtime/state/public-access";
-import {
-  type EnvironmentId,
-  type LinearAgentPublicUrlCheckResult,
-  type LinearAgentStatus,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentPublicUrlCheckResult, LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

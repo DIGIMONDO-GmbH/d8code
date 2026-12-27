@@ -1,4 +1,4 @@
-import { MAX_MAX_RUNNING_TURNS, MIN_MAX_RUNNING_TURNS } from "@t3tools/contracts";
+import { MAX_MAX_RUNNING_TURNS, MIN_MAX_RUNNING_TURNS } from "@t3tools/contracts/settings";
 import { part, plural, useGT } from "gt-react-native";
 import type { ComponentProps } from "react";
 import { NumberField } from "../../../components/ui/NumberField";

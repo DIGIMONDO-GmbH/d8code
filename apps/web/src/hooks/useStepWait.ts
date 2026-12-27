@@ -4,7 +4,7 @@ import {
   threadBackgroundWait,
 } from "@t3tools/client-runtime/state/pipeline-nesting";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { useServerConfigs } from "../state/entities";
 import { useNowMinute } from "./useNowMinute";

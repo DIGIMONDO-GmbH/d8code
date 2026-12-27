@@ -1,10 +1,5 @@
-import {
-  type LinearAgentOverallState,
-  type LinearAgentSessionState,
-  type LinearAgentStatus,
-  type LinearAgentWizardStep,
-  type ServerPublicAccess,
-} from "@t3tools/contracts";
+import type { LinearAgentOverallState, LinearAgentSessionState, LinearAgentStatus, LinearAgentWizardStep } from "@t3tools/contracts/linearAgent";
+import type { ServerPublicAccess } from "@t3tools/contracts/publicAccess";
 import { mSource, msg, type M } from "gt-i18n";
 
 import { publicAccessTunnelStatusText } from "../state/publicAccess.ts";

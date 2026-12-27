@@ -1,4 +1,6 @@
-import { type LinearAgentError, OrchestratorMcpFailure, ThreadId } from "@t3tools/contracts";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentError } from "@t3tools/contracts/linearAgent";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import * as LinearAgentAttach from "../../../linearAgent/LinearAgentAttach.ts";

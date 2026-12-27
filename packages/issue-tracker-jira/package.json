@@ -3,10 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./server/driver": {
-      "types": "./src/server/driver.ts",
-      "import": "./src/server/driver.ts"
-    },
+    "./server/driver": "./src/server/driver.ts",
     "./server/adf": {
       "types": "./src/server/adf.ts",
       "import": "./src/server/adf.ts"
@@ -19,9 +16,6 @@
       "types": "./src/server/JiraApi.ts",
       "import": "./src/server/JiraApi.ts"
     }
-  },
-  "scripts": {
-    "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
     "@t3tools/contracts": "workspace:*",

@@ -1,4 +1,4 @@
-import type { IssueContextRecord } from "@t3tools/contracts";
+import type { IssueContextRecord } from "@t3tools/contracts/composerContext";
 
 export type IssueSnapshot = Omit<IssueContextRecord, "version" | "kind" | "contextId" | "label">;
 

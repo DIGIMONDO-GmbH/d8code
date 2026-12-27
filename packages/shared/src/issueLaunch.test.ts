@@ -1,8 +1,6 @@
-import {
-  ComposerContextRecord,
-  PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-  type IssueDetail,
-} from "@t3tools/contracts";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
+import { ComposerContextRecord } from "@t3tools/contracts/composerContext";
+import type { IssueDetail } from "@t3tools/contracts/issue";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 

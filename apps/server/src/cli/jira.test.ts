@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type { JiraAgentStatus } from "@t3tools/contracts";
+import type { JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
 
 import { blockedMessage, formatStatus, newTestTicks, resolveAccount } from "./jira.ts";
 

@@ -6,10 +6,11 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { HttpClient, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 
-import type { PublicAccessStatus, ServerPublicAccess } from "@t3tools/contracts";
+import type { PublicAccessStatus, ServerPublicAccess } from "@t3tools/contracts/publicAccess";
 import { LinearAgentApi } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";

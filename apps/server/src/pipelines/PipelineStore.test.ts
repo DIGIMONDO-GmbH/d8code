@@ -1,17 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import {
-  CheckpointRef,
-  PIPELINE_OUTPUT_PREVIEW_CHARS,
-  PipelineDefinition,
-  PipelineError,
-  PipelineId,
-  PipelineRun,
-  PipelineRunId,
-  PipelineStepId,
-  ProjectId,
-  ThreadId,
-  ComposerContextId,
-} from "@t3tools/contracts";
+import { CheckpointRef, PipelineId, PipelineRunId, PipelineStepId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ComposerContextId } from "@t3tools/contracts/composerContext";
+import { PIPELINE_OUTPUT_PREVIEW_CHARS, PipelineDefinition, PipelineError, PipelineRun } from "@t3tools/contracts/pipeline";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Logger from "effect/Logger";

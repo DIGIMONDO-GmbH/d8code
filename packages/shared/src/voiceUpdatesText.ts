@@ -1,4 +1,4 @@
-import type { VoiceCannotPlayReason } from "@t3tools/contracts";
+import type { VoiceCannotPlayReason } from "@t3tools/contracts/voiceUpdates";
 
 /**
  * Why a `speak_to_user` call played nothing. The server writes it for the agent in English, and

@@ -1,5 +1,7 @@
 /** Fakes for the Jira agent's session handler and outbox: a recording outbox, JiraApi and host over a real in-memory store. */
-import type { IssueTrackerAccountId, JiraAgentProjectRoute, PipelineRun } from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
+import type { JiraAgentProjectRoute } from "@t3tools/contracts/jiraAgent";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import {
   fail,
   JiraApi,

@@ -1,25 +1,9 @@
-import {
-  ChatAttachment,
-  OrchestrationMessageContext,
-  CheckpointRef,
-  OrchestrationV2ThreadLaunchWorkspaceStrategy,
-  PIPELINE_OUTPUT_PREVIEW_CHARS,
-  PipelineDefinition,
-  PipelineError,
-  PipelineRevision,
-  PipelineRun,
-  PipelineRunContextChip,
-  PipelineRunStep,
-  PipelineSnapshot,
-  type PipelineId,
-  type PipelinePauseReason,
-  type PipelineRunId,
-  type PipelineRunStatus,
-  type PipelineRunStepStatus,
-  type ProjectId,
-  type ProviderInstanceId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { CheckpointRef, type PipelineId, type PipelineRunId, type ProjectId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ChatAttachment } from "@t3tools/contracts/chatAttachment";
+import { OrchestrationMessageContext } from "@t3tools/contracts/composerContext";
+import { OrchestrationV2ThreadLaunchWorkspaceStrategy } from "@t3tools/contracts/orchestrationV2";
+import { PIPELINE_OUTPUT_PREVIEW_CHARS, PipelineDefinition, PipelineError, PipelineRevision, PipelineRun, PipelineRunContextChip, PipelineRunStep, PipelineSnapshot, type PipelinePauseReason, type PipelineRunStatus, type PipelineRunStepStatus } from "@t3tools/contracts/pipeline";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Arr from "effect/Array";
 import * as Context from "effect/Context";

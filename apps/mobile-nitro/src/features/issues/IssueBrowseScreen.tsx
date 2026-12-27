@@ -8,14 +8,8 @@ import {
   splitIssueContainers,
 } from "@t3tools/client-runtime/issue-browse";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type {
-  IssueBrowseEntry,
-  IssueBrowseInput,
-  IssueBrowseResult,
-  IssueContainer,
-  IssueListState,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { IssueBrowseEntry, IssueBrowseInput, IssueBrowseResult, IssueContainer, IssueListState } from "@t3tools/contracts/issue";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, type Msg } from "gt-i18n";
 import { type ReactNode, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

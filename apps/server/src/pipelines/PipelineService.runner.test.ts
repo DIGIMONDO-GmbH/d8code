@@ -2,22 +2,10 @@ import * as NodeOS from "node:os";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import {
-  CheckpointRef,
-  PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-  PipelineDefinition,
-  PipelineError,
-  PipelineRun,
-  PipelineRunStartInput,
-  ThreadId,
-  type OrchestrationV2DomainEvent,
-  type OrchestrationV2Run,
-  type OrchestrationV2Subagent,
-  type OrchestrationV2ServerCommand,
-  type OrchestrationV2ThreadShell,
-  type PipelineRunId,
-  type PipelineRunSummary,
-} from "@t3tools/contracts";
+import { CheckpointRef, ThreadId, type PipelineRunId } from "@t3tools/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
+import type { OrchestrationV2DomainEvent, OrchestrationV2Run, OrchestrationV2Subagent, OrchestrationV2ServerCommand, OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
+import { PipelineDefinition, PipelineError, PipelineRun, PipelineRunStartInput, type PipelineRunSummary } from "@t3tools/contracts/pipeline";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

@@ -6,9 +6,11 @@ import {
   type PipelineDraft,
   type PipelineStepDefaults,
 } from "@t3tools/client-runtime/pipeline-editor";
-import { DEFAULT_SERVER_SETTINGS, type EnvironmentId, type ServerConfig } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import type { PipelineStarter } from "@t3tools/shared/pipelineStarters";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { useCallback, useMemo, type Dispatch, type SetStateAction } from "react";
 
 import { uuidv4 } from "../../lib/uuid";

@@ -1,10 +1,8 @@
-import {
-  PipelineStepId,
-  ProviderInstanceId,
-  type ModelSelection,
-  type PipelineStep,
-  type RuntimeMode,
-} from "@t3tools/contracts";
+import { PipelineStepId } from "@t3tools/contracts/baseSchemas";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { PipelineStep } from "@t3tools/contracts/pipeline";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 
 /** A starter step has no runtime mode: each server seeds the one its owner configured. */
 type PipelineStarterStep = Omit<PipelineStep, "runtimeMode">;

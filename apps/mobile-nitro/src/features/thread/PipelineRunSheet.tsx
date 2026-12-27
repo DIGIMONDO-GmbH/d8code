@@ -15,11 +15,12 @@ import {
 } from "@t3tools/client-runtime/state/pipeline-nesting";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
 import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
-import { type EnvironmentId, type PipelineRun, PipelineRunId, ThreadId } from "@t3tools/contracts";
+import { type EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import { composerContextProse } from "@t3tools/shared/composerContextReferences";
 import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
 import { formatModelSlugName } from "@t3tools/shared/model";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type ReactNode, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";

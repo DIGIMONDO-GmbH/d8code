@@ -1,5 +1,5 @@
 import type { EnvironmentPauseControl } from "@t3tools/client-runtime/environment-pause";
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { Text, View } from "nitro-ui-renderer";

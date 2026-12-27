@@ -1,4 +1,5 @@
-import type { LinearAgentSessionLink, ThreadId } from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentSessionLink } from "@t3tools/contracts/linearAgent";
 import { describe, expect, it } from "vite-plus/test";
 
 import { indexLinearAgentSessions } from "./atoms.ts";
