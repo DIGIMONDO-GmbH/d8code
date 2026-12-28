@@ -6,6 +6,7 @@ import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import { ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -63,6 +64,13 @@ const jsonFlag = Flag.Boolean("json").pipe(
 );
 const ttlFlag = Flag.String("ttl").pipe(
   Flag.withSchema(DurationFromString),
+  // Checked before `member add` writes: an expired code is useless, and a huge one is no date.
+  Flag.filter(
+    (ttl) =>
+      Duration.isGreaterThan(ttl, Duration.zero) &&
+      Duration.isLessThanOrEqualTo(ttl, Duration.days(365)),
+    () => "A code's --ttl must be more than zero and at most 365 days.",
+  ),
   Flag.withDescription("How long the code works, for example `30m` or `1h`. Default 5 minutes."),
   Flag.optional,
 );
@@ -97,7 +105,7 @@ const setMode = (flags: CliAuthLocationFlags, enabled: boolean) =>
             : "Restart the server to apply it.";
       yield* Console.log(
         enabled
-          ? `Hub mode is on. ${applies}\nA hub starts no agent or provider and links to no other environment.`
+          ? `Hub mode is on. ${applies}\nA hub starts no agent session and links to no other environment.`
           : `Hub mode is off. ${applies}\nMembers' links read nothing while it is off.`,
       );
     }),
