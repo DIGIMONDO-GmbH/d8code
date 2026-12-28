@@ -311,13 +311,16 @@ conflict. They are all access control, and dropping one opens a hub silently.
   the session to the member.
 - `mcp/McpHttpServer.ts` and `peer/http.ts`: answer 403 for the refusal.
 - `peer/linkThreadHttp.ts`: the only `authenticateThreadRead` caller, also while streaming. It
-  strips the thread's `opens` (the owner's search queries); strip any new such field upstream adds.
+  strips the thread's `opens` (the owner's search queries) and `guestShare` (a guest's messages);
+  strip any new such field upstream adds.
 - `peer/PeerMcpClient.ts` and `peer/PeerThreadRelay.ts`: tell the linking side it was a hub's
   refusal. `PeerMcpClient` also keeps it from marking the link as failing.
 - `packages/client-runtime/src/linkedThread.ts`: "thread not found" offers Try again, since a hub
   answers that way until the member is given the thread.
 - `orchestration-v2/ProviderAdapterRegistry.ts`, `ThreadManagementService.ts` and
   `textGeneration/TextGeneration.ts`: no agent session or text generation on a hub.
+- `pipelines/pipelineRunner.ts` (Pipelines, also fork-only): refuses a run before it leaves a
+  coordinator thread behind.
 - `peer/PeerLinks.ts` and `cli/environment.ts`: no outgoing links from a hub.
 - `server.ts`, `serverRuntimeState.ts`, `binCli.ts`, `persistence/Migrations.ts`: provide the mode,
   report it, add the `hub` command, create the tables.
@@ -325,7 +328,8 @@ conflict. They are all access control, and dropping one opens a hub silently.
   `server.ts`. After a merge that moves layers there, start a server with hub mode on and check that
   `t3 hub status` reports it and a message is refused.
 - `peer/PeerLinks.testkit.ts`: `servePeer` takes a shared database for `hub/HubAccess.test.ts`.
-- One hub case each in `ProviderAdapterRegistry.test.ts` and `TextGeneration.test.ts`, and the hub
+- One hub case each in `ProviderAdapterRegistry.test.ts`, `TextGeneration.test.ts`,
+  `PeerMcpClient.test.ts` and `PipelineService.runner.test.ts`, and the hub
   sections of `docs/internals/04_environment-auth.md`, `05_remote.md` and `docs/user/cli.md`.
 
 ### Schema rule

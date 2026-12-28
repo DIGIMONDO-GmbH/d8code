@@ -66,8 +66,7 @@ your everyday machine.
 A member links their machine with the code and read-only access: under **Settings → Environments →
 Linked environments**, choosing **Read only**, or with
 `t3 environment link <hub address> --pairing-code <code> --access read-only`. A hub refuses any other
-access without using up the code. The link only opens threads in the app; agents on the member's
-machine cannot use it.
+access without using up the code. Agents on the member's machine cannot use the link.
 
 A new code for the same person links another machine, or links again, with the same access. It does
 not cancel earlier unused codes. `t3 hub member remove <name>` cancels their codes and ends their
@@ -76,7 +75,8 @@ with the ID from `t3 hub member list --json`.
 
 Only a member's code links a machine to a hub. Don't give members a code or pairing URL from
 `t3 pair`, `t3 auth pairing create`, the server's startup output or **Sharing & access**: it signs
-them in as a full client that reads every thread.
+them in as a full client that reads every thread. **Connect to interact** under a hub's thread asks for
+such a code, so it isn't for members.
 
 `t3 thread list --project <path>` shows thread IDs. Access covers one thread, not its forks or
 subagent threads, but a fork includes the messages from before it was forked.
