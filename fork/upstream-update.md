@@ -310,8 +310,12 @@ conflict. They are all access control, and dropping one opens a hub silently.
 - `auth/McpOAuth.ts`: redeems member codes, accepts no other approval for a link on a hub, and binds
   the session to the member.
 - `mcp/McpHttpServer.ts` and `peer/http.ts`: answer 403 for the refusal.
-- `peer/linkThreadHttp.ts`: the only `authenticateThreadRead` caller, also while streaming.
-- `peer/PeerMcpClient.ts` and `peer/PeerThreadRelay.ts`: tell the linking side it was a hub's refusal.
+- `peer/linkThreadHttp.ts`: the only `authenticateThreadRead` caller, also while streaming. It
+  strips the thread's `opens` (the owner's search queries); strip any new such field upstream adds.
+- `peer/PeerMcpClient.ts` and `peer/PeerThreadRelay.ts`: tell the linking side it was a hub's
+  refusal. `PeerMcpClient` also keeps it from marking the link as failing.
+- `packages/client-runtime/src/linkedThread.ts`: "thread not found" offers Try again, since a hub
+  answers that way until the member is given the thread.
 - `orchestration-v2/ProviderAdapterRegistry.ts`, `ThreadManagementService.ts` and
   `textGeneration/TextGeneration.ts`: no agent session or text generation on a hub.
 - `peer/PeerLinks.ts` and `cli/environment.ts`: no outgoing links from a hub.
