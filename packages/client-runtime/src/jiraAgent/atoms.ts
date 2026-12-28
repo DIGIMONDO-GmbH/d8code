@@ -1,12 +1,8 @@
-import {
-  WS_METHODS,
-  type JiraAgentSessionLink,
-  type JiraAgentStatus,
-  type PipelineRunId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentSessionLink, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Stream from "effect/Stream";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import {

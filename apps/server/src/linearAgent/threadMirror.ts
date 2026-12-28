@@ -1,11 +1,12 @@
 /** Pure: what a thread's state still owes Linear, given the keys already mirrored. */
+import type { LinearAgentSessionState } from "@t3tools/contracts/linearAgent";
 import type {
-  LinearAgentSessionState,
   OrchestrationV2Run,
   OrchestrationV2RuntimeRequest,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
 import type { AgentPlanItem } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
+import * as DateTime from "effect/DateTime";
 
 import {
   actionFromItem,
@@ -31,6 +32,8 @@ export interface ThreadSnapshot {
   readonly requests: ReadonlyArray<OrchestrationV2RuntimeRequest>;
   /** What the session already waits on, to notice an answer given in J4. */
   readonly pending: ReadonlyArray<PendingElicitation>;
+  /** The thread's environment holds new turns until Resume; undefined when it is another machine's. */
+  readonly environmentPaused?: boolean | undefined;
 }
 
 export interface MirrorOp {
@@ -105,9 +108,9 @@ const typedInJ4 = (item: Extract<OrchestrationV2TurnItem, { type: "user_message"
   item.workflowScript !== true &&
   item.idleCompaction === undefined;
 
-/** A message typed in J4, shown in Linear with its source; `thought` clips a long one with a note. */
+/** A message typed in D8 Code, shown in Linear with its source; `thought` clips a long one with a note. */
 const userMessageActivity = (text: string): MappedActivity =>
-  thought(`**From J4 Code:**\n\n${text.trim()}`);
+  thought(`**From D8 Code:**\n\n${text.trim()}`);
 
 function questionBody(item: Extract<OrchestrationV2TurnItem, { type: "user_input_request" }>) {
   return item.questions
@@ -133,16 +136,32 @@ export function computeThreadMirror(
   const runs = [...snapshot.runs].toSorted((a, b) => a.ordinal - b.ordinal);
   const activeRun = runs.some((run) => ACTIVE.has(run.status));
 
-  // Answered in J4 first: its state change must not land after a later ending.
+  // Answered in D8 Code first: its state change must not land after a later ending.
   const answered = new Set<string>();
   for (const pending of snapshot.pending) {
     if (pending.requestId === undefined || pending.threadId !== snapshot.threadId) continue;
     const request = runRequests.get(pending.requestId);
     if (request !== undefined && request.status !== "pending" && !answered.has(pending.requestId)) {
       answered.add(pending.requestId);
+      // Pausing the environment closes open questions just before it ends the run; nobody
+      // answered them.
+      const resolvedAt = request.resolvedAt;
+      const closedByPause =
+        request.status === "cancelled" &&
+        request.responseCapability.type === "not_resumable" &&
+        resolvedAt !== null &&
+        runs.some(
+          (run) =>
+            run.pausedByEnvironment === true &&
+            run.completedAt !== null &&
+            DateTime.isLessThanOrEqualTo(run.requestedAt, resolvedAt) &&
+            DateTime.isLessThanOrEqualTo(resolvedAt, run.completedAt),
+        );
       emit({
         key: `answered:${pending.requestId}`,
-        activity: thought("Answered in J4 Code"),
+        activity: thought(
+          closedByPause ? "Question closed: environment paused" : "Answered in D8 Code",
+        ),
         clearPending: pending.requestId,
         state: "working",
       });
@@ -170,15 +189,18 @@ export function computeThreadMirror(
   // still ends it, and the ending never depends on whether a response was newly written.
   const newest = runs.at(-1);
   const latest = runs.findLast((run) => counted.has(run));
-  const ending = activeRun
-    ? undefined
-    : latest === undefined || latest.status === "completed"
-      ? ("done" as const)
-      : latest.status === "failed"
-        ? ("error" as const)
-        : latest.status === "interrupted" || latest.status === "cancelled"
-          ? ("stopped" as const)
-          : undefined;
+  // A run the environment pause cut is continued on Resume, so it ends nothing until then. Once
+  // the environment runs again, no newer run means the user ended the chat during the pause.
+  const ending =
+    activeRun || (latest?.pausedByEnvironment === true && snapshot.environmentPaused !== false)
+      ? undefined
+      : latest === undefined || latest.status === "completed"
+        ? ("done" as const)
+        : latest.status === "failed"
+          ? ("error" as const)
+          : latest.status === "interrupted" || latest.status === "cancelled"
+            ? ("stopped" as const)
+            : undefined;
 
   /** What a run that is no longer active owes: its ending, then the key that marks it read. */
   const endRun = (run: OrchestrationV2Run) => {
@@ -191,12 +213,16 @@ export function computeThreadMirror(
       } else if (run.status === "failed") {
         emit({
           key: `runfail:${run.id}`,
-          activity: errorActivity("The run failed. See the thread in J4 Code for details."),
+          activity: errorActivity("The run failed. See the thread in D8 Code for details."),
         });
+      } else if (run.pausedByEnvironment === true) {
+        emit({ key: `paused:${run.id}`, activity: thought("Paused: environment paused") });
       } else if (run.status === "interrupted" || run.status === "cancelled") {
-        emit({ key: `stopped:${run.id}`, activity: response("Stopped from J4 Code") });
+        emit({ key: `stopped:${run.id}`, activity: response("Stopped from D8 Code") });
       }
       if (run === newest && ending !== undefined) emit({ key: `end:${run.id}`, state: ending });
+    } else if (run.pausedByEnvironment === true) {
+      emit({ key: `paused:${run.id}`, activity: thought("Paused: environment paused") });
     }
     emit({ key: runMirroredKey(run.id) });
   };
@@ -335,7 +361,11 @@ export function computeThreadMirror(
 
   for (const run of runs) {
     if (run.status === "queued" && run.admissionWait !== undefined) {
-      emit({ key: `queued:${run.id}`, activity: thought("Queued: host is busy") });
+      emit(
+        snapshot.environmentPaused === true
+          ? { key: `queued-paused:${run.id}`, activity: thought("Queued: environment paused") }
+          : { key: `queued:${run.id}`, activity: thought("Queued: host is busy") },
+      );
     }
   }
   return { ops, activeRun, currentWork };

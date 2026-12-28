@@ -5,18 +5,16 @@ import {
   linearAgentStateLabel,
 } from "@t3tools/client-runtime/linear-agent/presentation";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   LinearAgentInstall,
   LinearAgentProjectOption,
   LinearAgentStatus,
   LinearAgentTeamOption,
   LinearAgentTeamRoute,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@t3tools/contracts/linearAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useEffect, useState } from "react";
 
@@ -84,7 +82,7 @@ function LinearAgentBlock(props: {
       title: m(msg`Disconnect ${{ workspace: organizationName }}?`),
       message: m(
         msg(
-          "This revokes J4's access to the workspace, ends its active Linear sessions and deletes its team routes.",
+          "This revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes.",
         ),
       ),
       confirmTitle: m(msg("Disconnect workspace")),
@@ -116,7 +114,7 @@ function LinearAgentBlock(props: {
       ? linearAgentBlockedText(status, m)
       : m(
           msg(
-            "Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the issue.",
+            "Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in the issue.",
           ),
         ),
     status.state === "setup-needed"
@@ -239,7 +237,7 @@ function WorkspaceRoutes(props: {
         ? teams.message || m(msg("Could not load the teams from Linear."))
         : m(
             msg(
-              "Choose which Linear teams may start work, and which J4 project it runs in. Without a pipeline, a mention starts a chat.",
+              "Choose which Linear teams may start work, and which D8 Code project it runs in. Without a pipeline, a mention starts a chat.",
             ),
           );
   return (
@@ -468,7 +466,7 @@ function TeamRoute(props: {
   ];
   const pickProject = () =>
     void chooseOption(
-      m(msg("J4 project")),
+      m(msg("D8 Code project")),
       projectOptions.map((option) => ({
         title: option.title,
         selected: option.id === current.projectId,
@@ -540,7 +538,7 @@ function TeamRoute(props: {
       {current.enabled ? (
         <>
           <GroupedRow
-            title={m(msg("J4 project"))}
+            title={m(msg("D8 Code project"))}
             detail={
               current.projectId === null
                 ? m(msg("From issue tracker binding"))

@@ -6,6 +6,12 @@ Drive T3 Code from your phone, browser (`app.t3.codes`), or another desktop app 
 
 This build does not include T3 Connect. Reach your machines over the local network, Tailscale, or a public URL you set up yourself: see [Pair over a LAN or private network](#pair-over-a-lan-or-private-network), [Tailscale HTTPS](#tailscale-https) and [Public access](#public-access). [Expose this host](./expose-host.md) has copy-paste setups for each.
 
+Closing the desktop app's last window stops its local server unless you turn on **Settings → Labs → Keep running in tray** on Windows or Linux; then T3 Code keeps running in the system tray until you choose **Quit** from the tray icon. Use the [background service](./background-service.md) for unattended access.
+
+On Linux, **Keep running in tray** needs a desktop with a system tray. Without one, closing the window quits T3 Code.
+
+While T3 Code is hidden in the tray, it can still notify you when a thread finishes or needs you. If notifications are off, choose **Turn on notifications** next to the setting.
+
 ### Name your environments
 
 Environments use their machine's name. To rename one on every device, choose **Rename…** from its menu in **Settings → Environments**, run `t3 environment name "Big Box"` on the host, or set `"environmentName"` in its `userdata/settings.json`. Connected devices show the new name right away.
@@ -19,7 +25,7 @@ Environments use their machine's name. To rename one on every device, choose **R
 
 ### Reach one machine several ways
 
-A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH). T3 Code automatically learns LAN and Tailscale routes when network access is enabled, connects over the fastest working route, and switches back to higher-priority routes when you return home. On Android, connections follow the saved order. Reorder or add routes in **Settings → Environments** (**Add route**).
+A host can have multiple routes (LAN, Tailscale, VPN, public URL, SSH). T3 Code learns LAN and Tailscale routes from any host that has network access on. It reconnects over the route that worked last, then moves to a higher-priority route once that one is connected, so switching never interrupts your session. Reorder or add routes in **Settings → Environments** (**Add route**).
 
 ### Tailscale HTTPS
 
@@ -79,6 +85,7 @@ Link two T3 Code machines so agents on one can launch, message, delegate to, and
 
 - **Access boundary**: Agents never get more permissions on the target than the link's access level or their own thread mode. Below Full access, linked agents can only modify threads they started and skip project setup scripts. They can check on the target's pipeline runs but not start or change them.
 - **Delegation**: Agents can target a linked machine with `delegate_task`, or ask you to link an unlinked machine via an in-thread approval card.
+- **Plain HTTP on a LAN**: A link can use a machine's plain `http://` IP address in a private range (`10.x`, `172.16–31.x`, `192.168.x`) when it is the only kind of address offered. If you also offer an HTTPS or Tailscale address, as picking a machine from the list does when it has one, the link uses only that and never falls back to plain HTTP. Forget an existing encrypted link before switching to plain HTTP. Plain HTTP to any other address or hostname is refused, except loopback and Tailscale addresses. If the server sends its requests through a proxy, add the exact LAN address to `NO_PROXY` (ranges like `192.168.0.0/16` don't work). Otherwise the link's credentials pass through the proxy unencrypted.
 
 ### Read a linked machine's threads
 
@@ -115,6 +122,12 @@ Over a link with less than full access, the thread arrives limited the way that 
 ## Manage or revoke access
 
 Manage pairing links and active client sessions in **Settings → Sharing & access** or via `t3 auth --help`.
+
+The page covers every environment at once. It lists each client once, with when it last connected to each environment, followed by the pairing links still open. Pick one environment at the top on web and desktop, or in the filter on mobile, to see only that one; on web and desktop this also shows what belongs to that computer, such as network access and its MCP address.
+
+The switches below, such as **Require approval**, change every environment shown that allows it. A switch is off and says "Mixed" while environments differ; turning it on turns it on everywhere.
+
+Open a device to revoke it on every environment shown that lists it and that you can manage. **Sign out all other clients** signs out every client except this one, ends unused pairing links, and breaks the links other machines have to these environments. The app names any environment where a client may still have access, so you can try again there. Clients that only look alike stay separate sessions, because T3 Code can't tell whether they are the same device. If a device you revoke is also listed as a separate client, revoke that one too.
 
 - **Scoped tokens**: Pass `--scope <scope>` (repeatable) to `t3 pair`, `t3 auth pairing create`, or `t3 auth session issue` to restrict permissions (e.g. `orchestration:read`, `source-control:write`, `filesystem:read`, `filesystem:write`, `terminal:operate`). Re-pair with a fresh link to change an existing client's scopes.
 - Treat pairing URLs and codes as passwords—never paste them into logs or screenshots.

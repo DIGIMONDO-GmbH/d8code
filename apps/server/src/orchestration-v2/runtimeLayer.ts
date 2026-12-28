@@ -47,6 +47,8 @@ import * as ThreadTitleRegenerationService from "./ThreadTitleRegenerationServic
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
 import * as HostAdmission from "./HostAdmission.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
+import * as EnvironmentPause from "../environmentPause/EnvironmentPause.ts";
+import * as EnvironmentPauseState from "../environmentPause/EnvironmentPauseState.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
 import * as ProviderRuntimeRecoveryService from "./ProviderRuntimeRecoveryService.ts";
@@ -58,6 +60,7 @@ import * as RunExecutionService from "./RunExecutionService.ts";
 import * as RunFinalizationService from "./RunFinalizationService.ts";
 import * as ResourceCleanupService from "./ResourceCleanupService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
+import * as AgentPullRequestEnds from "./AgentPullRequestEnds.ts";
 import * as RuntimeRequestService from "./RuntimeRequestService.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 import * as PeerLinks from "../peer/PeerLinks.ts";
@@ -151,9 +154,11 @@ const layerContextHandoffServiceProvided = ContextHandoffService.layer.pipe(
   Layer.provide(IdAllocator.layer),
 );
 
+// The server provides this same layer to PullRequestWatchReactor; memoized, they share one map.
 const layerProviderSessionManagerProvided = ProviderSessionManager.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
+      AgentPullRequestEnds.layer,
       layerEventSink,
       IdAllocator.layer,
       layerProviderEventIngestorProvided,
@@ -237,13 +242,16 @@ const layerRunFinalizationServiceProvided = RunFinalizationService.layer.pipe(
 );
 
 // One instance for the orchestrator, the MCP server and the config stream: layers memoize by reference.
-export const layerHostAdmission = HostAdmission.layer.pipe(Layer.provide(ProjectionStore.layer));
+export const layerHostAdmission = HostAdmission.layer.pipe(
+  Layer.provide(Layer.merge(ProjectionStore.layer, EnvironmentPauseState.layer)),
+);
 
 const layerOrchestratorProvided = Orchestrator.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
       BackgroundCompactionService.layer,
       layerHostAdmission,
+      EnvironmentPauseState.layer,
       layerCheckpointServiceProvided,
       CommandPolicy.layer,
       layerStores,
@@ -317,6 +325,7 @@ const layerThreadImportProvided = ThreadImportService.layer.pipe(
 const layerWorkflowsProvided = WorkflowRuntime.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
+      EnvironmentPauseState.layer,
       layerThreadLaunchProvided,
       layerThreadManagementProvided,
       ThreadIssueService.layer.pipe(Layer.provide(layerOrchestratorProvided)),
@@ -339,6 +348,7 @@ const layerVoiceUpdatesProvided = VoiceUpdates.layer.pipe(
 const layerScheduledTaskProvided = ScheduledTaskService.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
+      EnvironmentPauseState.layer,
       layerThreadLaunchProvided,
       layerThreadManagementProvided,
       layerManagedProjectFoldersProvided,
@@ -369,7 +379,9 @@ const layerPipelineProvided = PipelineService.layer.pipe(
   ),
 );
 const layerProviderContinuationWorkerProvided = ProviderContinuationService.layer.pipe(
-  Layer.provide(Layer.merge(layerThreadManagementProvided, IdAllocator.layer)),
+  Layer.provide(
+    Layer.mergeAll(layerThreadManagementProvided, IdAllocator.layer, EffectOutbox.layer),
+  ),
 );
 const layerThreadTitleRegenerationProvided = ThreadTitleRegenerationService.layer.pipe(
   Layer.provide(Layer.merge(layerThreadManagementProvided, ProjectStore.layer)),
@@ -390,16 +402,32 @@ const layerEffectExecutorProvided = EffectWorker.layerExecutor.pipe(
   ),
 );
 const layerEffectWorkerProvided = EffectWorker.layer.pipe(
-  Layer.provide(Layer.merge(layerStores, layerEffectExecutorProvided)),
+  Layer.provide(
+    Layer.mergeAll(layerStores, layerEffectExecutorProvided, EnvironmentPauseState.layer),
+  ),
 );
 const layerProviderRuntimeRecoveryProvided = ProviderRuntimeRecoveryService.layer.pipe(
   Layer.provide(
     Layer.mergeAll(
       DelegateLaunches.layer,
+      EnvironmentPauseState.layer,
       layerEffectWorkerProvided,
       layerStores,
       layerEventSink,
       IdAllocator.layer,
+    ),
+  ),
+);
+const layerEnvironmentPauseProvided = EnvironmentPause.layer.pipe(
+  Layer.provide(
+    Layer.mergeAll(
+      EnvironmentPauseState.layer,
+      layerHostAdmission,
+      layerStores,
+      layerOrchestratorProvided,
+      layerProviderRuntimeRecoveryProvided,
+      layerProviderSessionManagerProvided,
+      ThreadCommandExecutor.layer,
     ),
   ),
 );
@@ -446,6 +474,8 @@ export const layerCore = Layer.mergeAll(
   layerLegacyV1ThreadImporterProvided,
   layerProviderContinuationWorkerProvided,
   layerThreadTitleRegenerationProvided,
+  EnvironmentPauseState.layer,
+  layerEnvironmentPauseProvided,
 );
 
 const layerLeaves = Layer.mergeAll(

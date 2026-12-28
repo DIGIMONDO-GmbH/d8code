@@ -1,4 +1,5 @@
-import type { IssueDetail, IssueRef, ProjectId } from "@t3tools/contracts";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { IssueDetail, IssueRef } from "@t3tools/contracts/issue";
 import * as Effect from "effect/Effect";
 
 import * as IssueService from "../../../issue/IssueService.ts";
@@ -57,13 +58,16 @@ export const resolveIssueTarget = Effect.fn("IssuesToolkit.resolveTarget")(funct
     return { ...resolved, url: input.url } satisfies ResolvedIssueTarget;
   }
   if (input.key === undefined) return yield* new IssueTargetIncompleteError();
-  const scope = yield* requireIssueProjectScope(input.projectId, callerProjectId, {
-    key: input.key,
-  });
+  // Every tracker's keys are numbers, shown as #7, or case-insensitive like ENG-7; links store them
+  // canonical.
+  const key = input.key
+    .trim()
+    .replace(/^#(?=\d+$)/, "")
+    .toUpperCase();
+  const scope = yield* requireIssueProjectScope(input.projectId, callerProjectId, { key });
   return {
     ...scope,
-    // Every tracker's keys are numbers or case-insensitive like ENG-7; links store them canonical.
-    key: input.key.trim().toUpperCase(),
+    key,
     url: null,
     writable: true,
   } satisfies ResolvedIssueTarget;

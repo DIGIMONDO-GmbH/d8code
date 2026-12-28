@@ -1,0 +1,52 @@
+name: Sync with D8 Code
+
+# Runs only in the personal J4 Code fork: merges DIGIMONDO-GmbH/d8code's main into this
+# repository's main and starts a release. D8 Code already merges upstream every week, so upstream
+# arrives through it. On a conflict main stays as it is and the run fails: merge by hand.
+#
+# Secret: SYNC_DEPLOY_KEY, the private half of a deploy key with write access. Merges carry workflow
+# changes, which GITHUB_TOKEN may not push, and its pushes would not start the release.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fork-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Merge D8 Code into main
+    if: github.repository == 'jappyjan/j4code'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+
+      - name: Merge
+        run: |
+          set -euo pipefail
+          git fetch --quiet https://github.com/DIGIMONDO-GmbH/d8code.git main
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            echo "Already up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # This fork has its own README.
+          git config merge.ours.driver true
+          echo "README.md merge=ours" >> .git/info/attributes
+          git merge --no-edit -m "Merge D8 Code main" FETCH_HEAD
+          # The second branch only triggers fork-release.yml.
+          git push origin HEAD:main +HEAD:release-request
+          echo "Merged $(git rev-parse --short FETCH_HEAD) and requested a release." >> "$GITHUB_STEP_SUMMARY"

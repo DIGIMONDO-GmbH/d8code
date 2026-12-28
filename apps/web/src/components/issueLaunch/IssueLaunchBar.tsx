@@ -13,12 +13,9 @@ import {
   type IssueLaunchContextRecord,
   type IssueLaunchWorkspace,
 } from "@t3tools/client-runtime/issue-launch";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type IssueDetail,
-  type ProjectId,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { IssueDetail } from "@t3tools/contracts/issue";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { ChevronDownIcon, MessageSquarePlusIcon, WorkflowIcon } from "lucide-react";
 import { useRef, useState } from "react";

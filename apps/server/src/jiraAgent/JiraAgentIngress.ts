@@ -4,7 +4,7 @@
  * Whether an event starts, steers or stops work is the session's call; this module only decides
  * what happened and who did it.
  */
-import type { JiraAgentSessionState, JiraAgentStartedBy } from "@t3tools/contracts";
+import type { JiraAgentSessionState, JiraAgentStartedBy } from "@t3tools/contracts/jiraAgent";
 import {
   mentionsAccount,
   userId,

@@ -11,12 +11,13 @@ import * as Exit from "effect/Exit";
 import * as Hash from "effect/Hash";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   IssueOperationError,
   IssueTrackerKind,
   IssueUnavailableError,
+  issueTrackerBindingScopes,
   type IssueTrackerAccountId,
-  SourceControlProviderKind,
   type IssueBrowseInput,
   type IssueBrowseResult,
   type IssueCandidates,
@@ -42,11 +43,10 @@ import {
   type IssueTemplateList,
   type IssueTrackerSummary,
   type IssueTrackerProjectBinding,
-  issueTrackerBindingScopes,
   type IssueUpdateInput,
-  type OrchestrationProjectShell,
-  type ProjectId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/issue";
+import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerError,
@@ -61,6 +61,11 @@ import { asIssueTrackerAccount } from "@t3tools/source-control-core/server/Issue
 import { parseUrl } from "@t3tools/shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
+import {
+  type ListSlice,
+  mergeListSlices,
+  parseResumePoint,
+} from "../sourceControl/mergedListPage.ts";
 import * as ProjectService from "../project/ProjectService.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as ServerSettings from "../serverSettings.ts";
@@ -90,9 +95,10 @@ class DetailRead implements Equal.Equal {
 }
 
 /** One issue as one tracker account sees it; the host's credential is the server's own. */
-function detailCacheKey(project: ProjectTrackerBinding, key: string): string {
+function detailCacheKey(project: ProjectTrackerBinding, key: string, brief: boolean): string {
   return [project.tracker, project.host, project.accountId ?? "", project.scope, key]
     .map((part) => part.toLowerCase())
+    .concat(brief ? "brief" : [])
     .join(" ");
 }
 
@@ -205,18 +211,34 @@ const unsupported = (operation: string, what: string) =>
 export class IssueService extends Context.Service<
   IssueService,
   {
-    /**
-     * Git hosts are left out while `gitHostIssuesEnabled` is off, unless `allTrackers` asks for
-     * them: agents still read a repository's issues when the Issues page hides them.
-     */
     readonly list: (
-      input: IssueListInput,
-      options?: { readonly allTrackers?: boolean },
-    ) => Effect.Effect<IssueListResult, IssueError>;
+      input: IssueListInput & {
+        /** Holds the merged list to `limit`, which otherwise bounds each scope. */
+        readonly cutToLimit?: boolean;
+        /**
+         * Lists git hosts even while `gitHostIssuesEnabled` is off: agents still read a
+         * repository's issues when the Issues page hides them.
+         */
+        readonly allTrackers?: boolean;
+      },
+    ) => Effect.Effect<
+      IssueListResult & {
+        /** Scopes with more rows that `nextCursors` cannot reach. */
+        readonly ended?: ReadonlyArray<{
+          readonly projectId: ProjectId;
+          readonly host: string;
+          readonly scope: string;
+        }>;
+      },
+      IssueError
+    >;
     readonly summaries: (
       input: IssueSummariesInput,
     ) => Effect.Effect<ReadonlyArray<IssueSummary>, IssueError>;
-    readonly detail: (input: IssueDetailInput) => Effect.Effect<IssueDetail, IssueError>;
+    /** A `brief` detail may lack reactions, events and permissions, for a faster answer. */
+    readonly detail: (
+      input: IssueDetailInput & { readonly brief?: boolean },
+    ) => Effect.Effect<IssueDetail, IssueError>;
     readonly linkMetadata: (input: IssueRef) => Effect.Effect<TrackerIssueLink, IssueError>;
     readonly browse: (input: IssueBrowseInput) => Effect.Effect<IssueBrowseResult, IssueError>;
     readonly comments: (
@@ -271,7 +293,15 @@ const make = Effect.gen(function* () {
   });
   /** After a write, the next read must see it. */
   const invalidateDetail = (project: ProjectTrackerBinding, key: string) =>
-    Cache.invalidate(details, new DetailRead(detailCacheKey(project, key), Effect.never));
+    Effect.forEach(
+      [false, true],
+      (brief) =>
+        Cache.invalidate(
+          details,
+          new DetailRead(detailCacheKey(project, key, brief), Effect.never),
+        ),
+      { discard: true },
+    );
 
   const resolveStandaloneBindings = Effect.fn("IssueService.resolveStandaloneBindings")(function* (
     binding: IssueTrackerProjectBinding | undefined,
@@ -519,196 +549,215 @@ const make = Effect.gen(function* () {
       ),
     );
 
-  const list: IssueService["Service"]["list"] = Effect.fn("IssueService.list")(
-    function* (input, options) {
-      const gitHosts =
-        options?.allTrackers === true ||
-        (yield* serverSettings.getSettings.pipe(
-          Effect.map((settings) => settings.gitHostIssuesEnabled),
-          // Unreadable settings fall back to the default rather than failing the listing.
-          Effect.orElseSucceed(() => true),
-        ));
-      // Trackers name every host so a client narrowed to one can switch to another; only the
-      // narrowed host's scopes are read.
-      const { supported, unimplemented } = yield* listProjects({
-        projectId: input.projectId,
-        excludeProjectIds: input.excludeProjectIds,
-        gitHosts,
+  const list: IssueService["Service"]["list"] = Effect.fn("IssueService.list")(function* (input) {
+    if (Object.values(input.cursors ?? {}).some((cursor) => parseResumePoint(cursor) === null)) {
+      return yield* new IssueOperationError({
+        operation: "list",
+        detail: "The list could not be carried on from where it left off.",
       });
-      const host = input.host?.trim().toLowerCase();
-      const limit = input.limit ?? DEFAULT_LIST_LIMIT;
-      // Worktrees of one repository are separate projects, and every repository of an Azure
-      // DevOps project shares its work items; read each scope once.
-      const scopes = new Map<string, SupportedProject>();
-      for (const project of supported) {
-        if (host !== undefined && project.host !== host) continue;
-        const key = listCursorKey(project);
-        if (!scopes.has(key)) scopes.set(key, project);
-      }
-      const continuing = input.cursors;
-      const viewers = new Map<string, string>();
-      const trackers = new Map<string, IssueTrackerSummary>();
-      const entries: IssueListEntry[] = [];
-      const errors: IssueListProjectError[] = [];
-      const nextCursors: Record<string, string> = {};
+    }
+    const gitHosts =
+      input.allTrackers === true ||
+      (yield* serverSettings.getSettings.pipe(
+        Effect.map((settings) => settings.gitHostIssuesEnabled),
+        // Unreadable settings fall back to the default rather than failing the listing.
+        Effect.orElseSucceed(() => true),
+      ));
+    // Trackers name every host so a client narrowed to one can switch to another; only the
+    // narrowed host's scopes are read.
+    const { supported, unimplemented } = yield* listProjects({
+      projectId: input.projectId,
+      excludeProjectIds: input.excludeProjectIds,
+      gitHosts,
+    });
+    const host = input.host?.trim().toLowerCase();
+    const limit = input.limit ?? DEFAULT_LIST_LIMIT;
+    // Worktrees of one repository are separate projects, and every repository of an Azure
+    // DevOps project shares its work items; read each scope once.
+    const scopes = new Map<string, SupportedProject>();
+    for (const project of supported) {
+      if (host !== undefined && project.host !== host) continue;
+      const key = listCursorKey(project);
+      if (!scopes.has(key)) scopes.set(key, project);
+    }
+    const continuing = input.cursors;
+    const viewers = new Map<string, string>();
+    const trackers = new Map<string, IssueTrackerSummary>();
+    const slices: ListSlice<IssueListEntry>[] = [];
+    const errors: IssueListProjectError[] = [];
+    const nextCursors: Record<string, string> = {};
 
-      const involvement = input.involvement ?? "all";
-      const sort = input.sort ?? "updated";
-      // Only a narrowed listing compares against the signed-in account; `all` never reads it.
-      const viewerRequests = new Map<string, Effect.Effect<string, IssueTrackerError>>();
-      for (const project of involvement === "all" ? [] : scopes.values()) {
-        const key = viewerKey(project);
-        if (viewerRequests.has(key)) continue;
-        const request = yield* Effect.cached(
-          project.api
-            .getViewer({ cwd: project.project.workspaceRoot, host: project.host })
-            .pipe(Effect.tap((viewer) => Effect.sync(() => viewers.set(key, viewer)))),
-        );
-        viewerRequests.set(key, request);
-      }
+    const involvement = input.involvement ?? "all";
+    const sort = input.sort ?? "updated";
+    // Only a narrowed listing compares against the signed-in account; `all` never reads it.
+    const viewerRequests = new Map<string, Effect.Effect<string, IssueTrackerError>>();
+    for (const project of involvement === "all" ? [] : scopes.values()) {
+      const key = viewerKey(project);
+      if (viewerRequests.has(key)) continue;
+      const request = yield* Effect.cached(
+        project.api
+          .getViewer({ cwd: project.project.workspaceRoot, host: project.host })
+          .pipe(Effect.tap((viewer) => Effect.sync(() => viewers.set(key, viewer)))),
+      );
+      viewerRequests.set(key, request);
+    }
 
-      // Every project counts once, including worktrees of a scope read once below and forks.
-      const counted = new Set<string>();
-      for (const project of supported) {
-        const countKey = `${project.host} ${project.project.id}`;
-        if (counted.has(countKey)) continue;
-        counted.add(countKey);
-        const existing = trackers.get(project.host);
-        trackers.set(
-          project.host,
-          existing === undefined
-            ? {
-                tracker: project.tracker,
-                host: project.host,
-                projectCount: 1,
-                capabilities: project.api.capabilities,
-                configured: true,
-                detail: null,
-              }
-            : { ...existing, projectCount: existing.projectCount + 1 },
-        );
-      }
-      // Accounts of one tracker share its host: the host is unusable only when every account read
-      // failed for want of a tool or credential. Otherwise a failure stays its projects' error.
-      const hostAccounts = new Map<string, Set<string>>();
-      for (const project of scopes.values()) {
-        const accounts = hostAccounts.get(project.host) ?? new Set();
-        hostAccounts.set(project.host, accounts.add(viewerKey(project)));
-      }
-      const unusable = new Map<string, string>();
-      const usable = new Set<string>();
-      const recordFailure = (project: SupportedProject, failure: IssueTrackerError) => {
-        if (isTrackerUnusable(failure)) unusable.set(viewerKey(project), trackerDetail(failure));
-        else usable.add(project.host);
-      };
-
-      yield* Effect.forEach(
-        scopes.values(),
-        (project) =>
-          Effect.gen(function* () {
-            const key = listCursorKey(project);
-            // A continuation names the scopes it wants; one not named has nothing to add.
-            if (continuing !== undefined && continuing[key] === undefined) return;
-            const cursor = continuing?.[key];
-            const filter: Effect.Effect<IssueInvolvementFilter, IssueTrackerError> =
-              involvement === "all"
-                ? Effect.succeed({ involvement })
-                : viewerRequests
-                    .get(viewerKey(project))!
-                    .pipe(Effect.map((viewer) => ({ involvement, viewer })));
-            const page = yield* filter.pipe(
-              Effect.flatMap((filter) =>
-                project.api.listIssues({
-                  ...filter,
-                  cwd: project.project.workspaceRoot,
-                  host: project.host,
-                  scope: project.scope,
-                  state: input.state,
-                  limit,
-                  query: input.query,
-                  labels: input.labels,
-                  assignee: input.assignee,
-                  sort,
-                  cursor,
-                  refresh: input.refresh,
-                }),
-              ),
-              Effect.result,
-            );
-            if (page._tag === "Failure") {
-              if (cursor !== undefined) nextCursors[key] = cursor;
-              recordFailure(project, page.failure);
-              // A fork or a multi-team binding reads several scopes; the failure names its own.
-              const forked = supported.some(
-                (other) => other.project.id === project.project.id && other.scope !== project.scope,
-              );
-              errors.push({
-                projectId: project.project.id,
-                projectTitle: forked
-                  ? `${project.project.title} (${project.scope})`
-                  : project.project.title,
-                message: trackerDetail(page.failure),
-              });
-              return;
+    // Every project counts once, including worktrees of a scope read once below and forks.
+    const counted = new Set<string>();
+    for (const project of supported) {
+      const countKey = `${project.host} ${project.project.id}`;
+      if (counted.has(countKey)) continue;
+      counted.add(countKey);
+      const existing = trackers.get(project.host);
+      trackers.set(
+        project.host,
+        existing === undefined
+          ? {
+              tracker: project.tracker,
+              host: project.host,
+              projectCount: 1,
+              capabilities: project.api.capabilities,
+              configured: true,
+              detail: null,
             }
-            usable.add(project.host);
-            for (const item of page.success.items) {
-              entries.push({
-                ...item,
-                tracker: project.tracker,
+          : { ...existing, projectCount: existing.projectCount + 1 },
+      );
+    }
+    // Accounts of one tracker share its host: the host is unusable only when every account read
+    // failed for want of a tool or credential. Otherwise a failure stays its projects' error.
+    const hostAccounts = new Map<string, Set<string>>();
+    for (const project of scopes.values()) {
+      const accounts = hostAccounts.get(project.host) ?? new Set();
+      hostAccounts.set(project.host, accounts.add(viewerKey(project)));
+    }
+    const unusable = new Map<string, string>();
+    const usable = new Set<string>();
+    const recordFailure = (project: SupportedProject, failure: IssueTrackerError) => {
+      if (isTrackerUnusable(failure)) unusable.set(viewerKey(project), trackerDetail(failure));
+      else usable.add(project.host);
+    };
+
+    yield* Effect.forEach(
+      scopes.values(),
+      (project) =>
+        Effect.gen(function* () {
+          const key = listCursorKey(project);
+          // A continuation names the scopes it wants; one not named has nothing to add.
+          if (continuing !== undefined && continuing[key] === undefined) return;
+          const from = parseResumePoint(continuing?.[key])!;
+          const filter: Effect.Effect<IssueInvolvementFilter, IssueTrackerError> =
+            involvement === "all"
+              ? Effect.succeed({ involvement })
+              : viewerRequests
+                  .get(viewerKey(project))!
+                  .pipe(Effect.map((viewer) => ({ involvement, viewer })));
+          const page = yield* filter.pipe(
+            Effect.flatMap((filter) =>
+              project.api.listIssues({
+                ...filter,
+                cwd: project.project.workspaceRoot,
                 host: project.host,
                 scope: project.scope,
-                projectId: project.project.id,
-                projectTitle: project.project.title,
-              });
-            }
-            if (page.success.nextCursor !== null) nextCursors[key] = page.success.nextCursor;
-          }),
-        { concurrency: SCOPE_CONCURRENCY, discard: true },
-      );
+                state: input.state,
+                limit,
+                query: input.query,
+                labels: input.labels,
+                assignee: input.assignee,
+                sort,
+                cursor: from.cursor,
+                refresh: input.refresh,
+              }),
+            ),
+            Effect.result,
+          );
+          if (page._tag === "Failure") {
+            if (continuing?.[key] !== undefined) nextCursors[key] = continuing[key];
+            recordFailure(project, page.failure);
+            // A fork or a multi-team binding reads several scopes; the failure names its own.
+            const forked = supported.some(
+              (other) => other.project.id === project.project.id && other.scope !== project.scope,
+            );
+            errors.push({
+              projectId: project.project.id,
+              projectTitle: forked
+                ? `${project.project.title} (${project.scope})`
+                : project.project.title,
+              message: trackerDetail(page.failure),
+            });
+            return;
+          }
+          usable.add(project.host);
+          slices.push({
+            key,
+            from,
+            rows: page.success.items.map((item) => ({
+              ...item,
+              tracker: project.tracker,
+              host: project.host,
+              scope: project.scope,
+              projectId: project.project.id,
+              projectTitle: project.project.title,
+            })),
+            nextCursor: page.success.nextCursor,
+          });
+        }),
+      { concurrency: SCOPE_CONCURRENCY, discard: true },
+    );
 
-      for (const [host, accounts] of hostAccounts) {
-        const details = [...accounts].map((account) => unusable.get(account));
-        const existing = trackers.get(host);
-        if (existing === undefined || usable.has(host) || details.includes(undefined)) continue;
-        trackers.set(host, { ...existing, configured: false, detail: details[0] ?? null });
-      }
-      for (const [host, { tracker, projectIds }] of unimplemented) {
-        trackers.set(host, {
-          tracker,
-          host,
-          projectCount: projectIds.size,
-          capabilities: null,
-          configured: false,
-          detail: "Issues cannot be browsed for this host yet.",
-        });
-      }
-      const sortField = sort === "created" ? "createdAt" : "updatedAt";
-      const parseSortTime = (iso: string) => {
-        const time = Date.parse(iso);
-        return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
-      };
-      entries.sort((a, b) => {
+    for (const [host, accounts] of hostAccounts) {
+      const details = [...accounts].map((account) => unusable.get(account));
+      const existing = trackers.get(host);
+      if (existing === undefined || usable.has(host) || details.includes(undefined)) continue;
+      trackers.set(host, { ...existing, configured: false, detail: details[0] ?? null });
+    }
+    for (const [host, { tracker, projectIds }] of unimplemented) {
+      trackers.set(host, {
+        tracker,
+        host,
+        projectCount: projectIds.size,
+        capabilities: null,
+        configured: false,
+        detail: "Issues cannot be browsed for this host yet.",
+      });
+    }
+    const sortField = sort === "created" ? "createdAt" : "updatedAt";
+    const parseSortTime = (iso: string) => {
+      const time = Date.parse(iso);
+      return Number.isNaN(time) ? Number.NEGATIVE_INFINITY : time;
+    };
+    const merged = mergeListSlices(slices, {
+      limit: input.cutToLimit === true ? limit : undefined,
+      idOf: (entry) => entry.key,
+      compare: (a, b) => {
         const aTime = parseSortTime(a[sortField]);
         const bTime = parseSortTime(b[sortField]);
         if (aTime !== bTime) return bTime > aTime ? 1 : -1;
         return b[sortField].localeCompare(a[sortField]);
-      });
-      return {
-        viewers: Object.fromEntries(viewers),
-        trackers: [...trackers.values()],
-        entries,
-        errors,
-        nextCursors,
-        scopes: [...scopes.values()].map((project) => ({
-          projectId: project.project.id,
-          tracker: project.tracker,
-          host: project.host,
-          scope: project.scope,
-        })),
-      };
-    },
-  );
+      },
+    });
+    Object.assign(nextCursors, merged.nextCursors);
+    return {
+      viewers: Object.fromEntries(viewers),
+      trackers: [...trackers.values()],
+      entries: merged.rows,
+      errors,
+      nextCursors,
+      scopes: [...scopes.values()].map((project) => ({
+        projectId: project.project.id,
+        tracker: project.tracker,
+        host: project.host,
+        scope: project.scope,
+      })),
+      ...(merged.ended.length === 0
+        ? {}
+        : {
+            ended: merged.ended.map((key) => {
+              const { project, host, scope } = scopes.get(key)!;
+              return { projectId: project.id, host, scope };
+            }),
+          }),
+    };
+  });
 
   const toDetail = (
     project: SupportedProject & { readonly writable: boolean },
@@ -743,22 +792,27 @@ const make = Effect.gen(function* () {
       Effect.tap((project) =>
         input.refresh === true ? invalidateDetail(project, input.key) : Effect.void,
       ),
-      Effect.flatMap((project) =>
-        Cache.get(
-          details,
+      Effect.flatMap((project) => {
+        const read = (brief: boolean) =>
           new DetailRead(
-            detailCacheKey(project, input.key),
+            detailCacheKey(project, input.key, brief),
             project.api
               .getIssue({
                 cwd: project.project.workspaceRoot,
                 host: project.host,
                 scope: project.scope,
                 key: input.key,
+                brief,
               })
               .pipe(Effect.mapError(toIssueError("detail"))),
-          ),
-        ).pipe(Effect.map((issue) => toDetail(project, issue))),
-      ),
+          );
+        const whole = read(false);
+        // A whole detail already here serves a brief one too.
+        return (input.brief === true ? Cache.has(details, whole) : Effect.succeed(true)).pipe(
+          Effect.flatMap((useWhole) => Cache.get(details, useWhole ? whole : read(true))),
+          Effect.map((issue) => toDetail(project, issue)),
+        );
+      }),
     );
 
   const linkMetadata: IssueService["Service"]["linkMetadata"] = (input) =>

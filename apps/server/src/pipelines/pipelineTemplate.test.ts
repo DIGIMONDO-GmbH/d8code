@@ -1,5 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { PipelineRunStepStatus, PipelineSnapshot, PipelineStep } from "@t3tools/contracts";
+import type {
+  PipelineRunStepStatus,
+  PipelineSnapshot,
+  PipelineStep,
+} from "@t3tools/contracts/pipeline";
 
 import {
   pipelineEscalationMessage,
@@ -141,6 +145,16 @@ describe("revision messages", () => {
     assert.isTrue(listing.indexOf("first note") < listing.indexOf("second note"));
     assert.include(text, "> old text");
     assert.isTrue(text.endsWith("HANDOFF"));
+  });
+});
+
+describe("leftovers", () => {
+  it("has only the last step ask which follow-up tickets to file", () => {
+    const text = (stepNumber: number) =>
+      pipelineHandoffInstructions({ stepNumber, stepCount: 3, stepName: "Review" });
+    for (const stepNumber of [1, 2, 3]) assert.include(text(stepNumber), "Follow-up tickets");
+    assert.notInclude(text(2), "which ones to file");
+    assert.include(text(3), "which ones to file");
   });
 });
 

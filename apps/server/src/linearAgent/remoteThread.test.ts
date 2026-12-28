@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts";
+import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
 
 import { MIRRORED_ITEM_TYPES } from "./threadMirror.ts";
 import { snapshotToHostThread } from "./remoteThread.ts";

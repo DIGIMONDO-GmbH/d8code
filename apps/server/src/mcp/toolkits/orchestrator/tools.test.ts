@@ -2,7 +2,7 @@ import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
-import { Tool } from "effect/ai";
+import * as Tool from "effect/ai/Tool";
 
 import { OrchestratorToolkit } from "./tools.ts";
 
@@ -63,7 +63,7 @@ it("decodes pipeline tool inputs and refuses empty or stale-shaped ones", () => 
   expect(Exit.isFailure(decodeContinue({ runId: "pipeline-run:one", stepIndex: -1 }))).toBe(true);
 });
 
-// The Claude read-only allowlist is derived from these annotations (ClaudeAdapterV2.test.ts checks it).
+// The Claude read-only allowlist is derived from these annotations (ClaudeAdapter.test.ts checks it).
 it("marks only the pipeline reads as read-only", () => {
   const readonly = (name: keyof typeof OrchestratorToolkit.tools) =>
     Context.get(OrchestratorToolkit.tools[name].annotations, Tool.Readonly);

@@ -3,7 +3,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, PipelineRun, PipelineRunReviseInput } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun, PipelineRunReviseInput } from "@t3tools/contracts/pipeline";
 import { msg, useMessages } from "gt-react";
 
 import { serverEnvironment } from "../../state/server";

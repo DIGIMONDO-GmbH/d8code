@@ -1,4 +1,4 @@
-import type { JiraAgentAccount, JiraAgentStatus } from "@t3tools/contracts";
+import type { JiraAgentAccount, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

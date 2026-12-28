@@ -9,7 +9,8 @@ import {
   linearAgentWizardStepDone,
   type LinearAgentChipTone,
 } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
@@ -164,8 +165,8 @@ function LinearAgentBlock({
       ) : (
         <p className="text-xs text-muted-foreground">
           <T>
-            Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the
-            issue.
+            Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in
+            the issue.
           </T>
         </p>
       )}

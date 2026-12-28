@@ -1,4 +1,5 @@
-import type { OrchestrationV2RunStatus, RunId } from "@t3tools/contracts";
+import type { RunId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestrationV2";
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
@@ -44,19 +45,24 @@ export function resolveBackgroundThreadRequest(
   return { request: null, requestId: null };
 }
 
-/** Suppresses Done announcements for stopped or quiet runs, awaited background work, and monitor wakes. */
-export function resolveBackgroundThreadRunStatus(thread: {
-  readonly latestRun: { readonly status: OrchestrationV2RunStatus } | null;
-  readonly pendingBackgroundTasks: SidebarThreadSummary["pendingBackgroundTasks"];
-  readonly source: Pick<
-    SidebarThreadSummary["source"],
-    | "latestRunBackgroundWake"
-    | "latestRunQuiet"
-    | "latestRunStopRequested"
-    | "pendingBackgroundTasks"
-  >;
-}): OrchestrationV2RunStatus | null {
+/** Suppresses Stopped for runs an environment pause cuts, and Done for stopped or quiet runs, awaited background work, and monitor wakes. */
+export function resolveBackgroundThreadRunStatus(
+  thread: {
+    readonly latestRun: { readonly status: OrchestrationV2RunStatus } | null;
+    readonly pendingBackgroundTasks: SidebarThreadSummary["pendingBackgroundTasks"];
+    readonly source: Pick<
+      SidebarThreadSummary["source"],
+      | "latestRunBackgroundWake"
+      | "latestRunQuiet"
+      | "latestRunStopRequested"
+      | "pendingBackgroundTasks"
+    >;
+  },
+  environmentPaused = false,
+): OrchestrationV2RunStatus | null {
   const status = thread.latestRun?.status ?? null;
+  // "rolled_back" is silent but settles the run, so Resume doesn't announce it late.
+  if (environmentPaused && status === "cancelled") return "rolled_back";
   if (
     status === "completed" &&
     (thread.source.latestRunStopRequested === true ||

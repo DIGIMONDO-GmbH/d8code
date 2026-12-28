@@ -1,4 +1,8 @@
-import type { OrchestrationV2Run, OrchestrationV2RunStatus, RunId } from "@t3tools/contracts";
+import type { RunId } from "@t3tools/contracts/baseSchemas";
+import type {
+  OrchestrationV2Run,
+  OrchestrationV2RunStatus,
+} from "@t3tools/contracts/orchestrationV2";
 import { latestExecutedRun } from "@t3tools/shared/orchestrationV2ThreadError";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
@@ -92,7 +96,12 @@ export function announcedRun(
   activityRun: (RunState & { readonly startedAt: string | null }) | null,
   runs: ReadonlyArray<OrchestrationV2Run>,
 ): RunState | null {
-  if (activityRun?.status !== "cancelled" || activityRun.startedAt !== null) return activityRun;
+  if (activityRun?.status !== "cancelled") return activityRun;
+  // A turn the environment pause cut goes on after Resume, so it is not announced as stopped.
+  if (runs.find((run) => run.id === activityRun.runId)?.pausedByEnvironment === true) {
+    return { runId: activityRun.runId, status: "rolled_back" };
+  }
+  if (activityRun.startedAt !== null) return activityRun;
   const run = latestExecutedRun(runs);
   return run === null ? null : { runId: run.id, status: run.status };
 }

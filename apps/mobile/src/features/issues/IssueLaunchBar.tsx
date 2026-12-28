@@ -9,13 +9,10 @@ import {
   resolveIssueLaunchProject,
   type IssueLaunchWorkspace,
 } from "@t3tools/client-runtime/issue-launch";
-import {
-  AuthOrchestrationOperateScope,
-  ProjectId,
-  type EnvironmentId,
-  type IssueDetail,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { ProjectId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { IssueDetail } from "@t3tools/contracts/issue";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";

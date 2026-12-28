@@ -1,5 +1,6 @@
 import { linearAgentWizardStepDone } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { T, useGT } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";

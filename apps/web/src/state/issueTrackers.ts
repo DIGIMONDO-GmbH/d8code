@@ -4,7 +4,7 @@ import {
   createIssueTrackerEnvironmentAtoms,
   createMergedIssueTrackerConnectionsAtoms,
 } from "@t3tools/client-runtime/state/issue-trackers";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "../rpc/atomRegistry";

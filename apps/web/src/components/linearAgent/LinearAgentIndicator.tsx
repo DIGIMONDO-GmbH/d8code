@@ -4,12 +4,8 @@ import {
   linearAgentIndicatorState,
   type LinearAgentIndicatorState,
 } from "@t3tools/client-runtime/linear-agent/presentation";
-import type {
-  EnvironmentId,
-  LinearAgentSessionLink,
-  PipelineRunId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentSessionLink } from "@t3tools/contracts/linearAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

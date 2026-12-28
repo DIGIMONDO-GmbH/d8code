@@ -1,10 +1,6 @@
 import { relatedIssueScope } from "@t3tools/client-runtime/issue-launch";
-import {
-  EnvironmentId,
-  IssueTrackerKind,
-  type IssueDetail,
-  type IssueRelatedRef,
-} from "@t3tools/contracts";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { IssueTrackerKind, type IssueDetail, type IssueRelatedRef } from "@t3tools/contracts/issue";
 import { sortBlockers } from "@t3tools/shared/issueLaunch";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

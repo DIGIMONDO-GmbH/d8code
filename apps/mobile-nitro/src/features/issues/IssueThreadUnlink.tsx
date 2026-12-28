@@ -1,10 +1,7 @@
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type IssueTrackerKind,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { IssueTrackerKind } from "@t3tools/contracts/issue";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 

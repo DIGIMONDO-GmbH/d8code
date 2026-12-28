@@ -1,10 +1,6 @@
-import type {
-  ComposerContextRecord,
-  IssueDetail,
-  IssueTrackerConnectionList,
-  ProjectId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ComposerContextRecord } from "@t3tools/contracts/composerContext";
+import type { IssueDetail, IssueTrackerConnectionList } from "@t3tools/contracts/issue";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

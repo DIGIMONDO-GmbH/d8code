@@ -1,4 +1,4 @@
-import { type VoiceAckInput, VoiceCannotPlayReason } from "@t3tools/contracts";
+import { type VoiceAckInput, VoiceCannotPlayReason } from "@t3tools/contracts/voiceUpdates";
 import * as Schema from "effect/Schema";
 
 /** Thrown by a platform's `start` when it could not begin playing. */

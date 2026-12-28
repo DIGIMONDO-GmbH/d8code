@@ -4,7 +4,7 @@
  * and comments past a stored cursor, and hands the resulting events to the session code through
  * `JiraAgentPollerHooks`. A webhook calls `wake`, which runs the same `processIssue` path.
  */
-import type { IssueTrackerAccountId } from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
 import { isUnauthorized, type JiraAgentIssue } from "@t3tools/issue-tracker-jira/server/JiraApi";
 import { JiraApi } from "@t3tools/issue-tracker-jira/server/JiraApi";
 import * as KeyedLock from "@t3tools/shared/KeyedLock";
@@ -73,7 +73,7 @@ function pipelineLabelVariants(names: ReadonlyArray<string>): ReadonlyArray<stri
 
 /**
  * The search for issues that may hold new work for the agent. Changed since `sinceMs`, and either
- * (in a routed project: assigned to the agent when it is a bot, or labelled for J4) or one of the
+ * (in a routed project: assigned to the agent when it is a bot, or labelled for D8 Code) or one of the
  * issues with active sessions (which can be stopped or answered with a plain comment). `sinceMs` is
  * epoch milliseconds, which JQL reads without a time zone. Null when there is nothing to look for.
  */

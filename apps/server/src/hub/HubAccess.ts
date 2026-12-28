@@ -6,11 +6,10 @@
  */
 import {
   type AuthMcpClientAccess,
-  type AuthSessionId,
   PAIRING_CODE_ALPHABET,
   PAIRING_CODE_LENGTH,
-  type ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/auth";
+import { type AuthSessionId, type ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";

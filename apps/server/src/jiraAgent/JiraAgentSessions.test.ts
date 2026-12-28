@@ -443,7 +443,7 @@ it.effect("stopSession cancels a pipeline run and says so on the issue", () => {
       assert.strictEqual((yield* store.getSession(SESSION))?.state, "stopped");
       assert.deepStrictEqual(
         state.sent.filter((row) => row.spec.kind === "stopped").map((row) => row.spec.markdown),
-        ['**J4 Code**\n\nStopped. The pipeline run was cancelled at "Build".'],
+        ['**D8 Code**\n\nStopped. The pipeline run was cancelled at "Build".'],
       );
     }),
   );

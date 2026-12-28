@@ -33,6 +33,7 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   // Restarts the server, as an update does.
   [WS_METHODS.serverReclaimDatabaseSpace]: AuthEnvironmentMaintainScope,
   [WS_METHODS.serverCheckOtlpEndpoint]: AuthSettingsWriteScope,
+  [WS_METHODS.serverSetTelemetryTier]: AuthSettingsWriteScope,
   [WS_METHODS.serverCheckSecretSource]: AuthSettingsWriteScope,
   // The agent's commands can read the stored key, as they can read what a sent message names.
   [WS_METHODS.secretsStorePasted]: AuthOrchestrationOperateScope,
@@ -135,6 +136,7 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.pipelineRunsCancel]: AuthOrchestrationOperateScope,
   [WS_METHODS.pipelineRunsSetPauseBefore]: AuthOrchestrationOperateScope,
   [WS_METHODS.pipelineRunsPause]: AuthOrchestrationOperateScope,
+  [WS_METHODS.serverSetEnvironmentPaused]: AuthOrchestrationOperateScope,
   [ORCHESTRATION_V2_WS_METHODS.stopWorkflow]: AuthOrchestrationOperateScope,
   // An answer, a resume and a cancel each decide what a run's agents do next.
   [WS_METHODS.workflowsAnswer]: AuthOrchestrationOperateScope,

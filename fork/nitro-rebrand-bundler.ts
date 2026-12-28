@@ -2,8 +2,9 @@
 // in bundled modules and fails the build if a T3 mark or T3 Connect config would ship. gt-i18n
 // hashes `msg("…")` text at runtime, so a message naming the product falls back to English.
 
-const PRODUCT_NAME = /(?<!Written by )T3 Code/g;
-const NEW_NAME = "J4 Code";
+const PRODUCT_NAME = /(?<!Written by )(?:T3|D8) Code/g;
+// rebrand.ts writes the brand's name here.
+const NEW_NAME = "Unbranded";
 const FORBIDDEN = [
   // The T3 mark's path.
   "M33.4509",
@@ -15,7 +16,7 @@ const FORBIDDEN = [
 
 export default function rebrandNitro() {
   return {
-    name: "j4-rebrand-nitro",
+    name: "fork-rebrand-nitro",
     transform(code: string, id: string) {
       for (const needle of FORBIDDEN) {
         if (code.includes(needle)) {
@@ -24,7 +25,7 @@ export default function rebrandNitro() {
           );
         }
       }
-      if (!code.includes("T3 Code")) return null;
+      if (code.search(PRODUCT_NAME) === -1) return null;
       // Same length, so the module's source positions stay valid.
       return { code: code.replace(PRODUCT_NAME, NEW_NAME), map: null };
     },

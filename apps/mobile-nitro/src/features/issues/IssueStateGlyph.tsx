@@ -1,5 +1,5 @@
 import { issueStateGlyph } from "@t3tools/client-runtime/issue-state-glyph";
-import type { IssueState } from "@t3tools/contracts";
+import type { IssueState } from "@t3tools/contracts/issue";
 import { memo } from "react";
 import { Image } from "nitro-ui-renderer";
 import { ImageLoader } from "nitro-ui-renderer/hybrids";

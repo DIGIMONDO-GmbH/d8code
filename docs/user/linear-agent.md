@@ -1,10 +1,10 @@
 # Linear agent
 
-Assign a Linear issue to J4 Code, or @mention it in a comment, and J4 starts a chat or a
+Assign a Linear issue to D8 Code, or @mention it in a comment, and D8 Code starts a chat or a
 [pipeline](pipelines.md) run on your always-on host. Its transcript streams into Linear's agent
 session on the issue, so your team follows the work without leaving Linear.
 
-One Linear app belongs to one J4 Code host. It can be installed into many Linear workspaces. The
+One Linear app belongs to one D8 Code host. It can be installed into many Linear workspaces. The
 agent is off until you set it up and switch it on.
 
 Set it up on web or desktop in **Settings → Source control & issues → Issue trackers → Linear**
@@ -19,7 +19,7 @@ project. The first setup and reconnecting a workspace happen on web, desktop or 
 ## 1. Make the host reachable
 
 Linear sends events to your host, so it needs a public `https://` address that reaches this
-server. J4 Code uses the host's one public address, the same one pairing links and other webhooks
+server. D8 Code uses the host's one public address, the same one pairing links and other webhooks
 use. Set it, or start a tunnel, in **Settings → Sharing & access → Public access** or with
 `t3 environment public-url` and `t3 environment tunnel`; see [Expose this host](./expose-host.md)
 for the options. The setup shows the current public URL and a button that opens those settings. **Check**
@@ -42,7 +42,7 @@ not installed, or no public URL is set, the notice says so and links to Public a
 
 ## 2. Create the Linear app
 
-Open <https://linear.app/settings/api/applications/new> as a workspace admin. J4 Code shows the
+Open <https://linear.app/settings/api/applications/new> as a workspace admin. D8 Code shows the
 exact values to paste into the form:
 
 - **Application name**. Developer name, Developer URL and Description can be anything.
@@ -55,16 +55,16 @@ exact values to paste into the form:
   **Authorization events**: OAuth authorization events.
 - Leave **Public** and **Client credentials** off.
 
-The form has no field for scopes. J4 Code requests `read write app:assignable app:mentionable
+The form has no field for scopes. D8 Code requests `read write app:assignable app:mentionable
 comments:create issues:create` when you install.
 
 Linear shows the **Webhook signing secret** on the form. Click **Create**, then copy the client ID and
-client secret from the application page. Paste all three into J4 Code. Secrets are saved and never
+client secret from the application page. Paste all three into D8 Code. Secrets are saved and never
 shown again, only their last characters.
 
 ## 3. Install it
 
-A Linear workspace admin approves the app. J4 Code installs it as an agent (authorization code with
+A Linear workspace admin approves the app. D8 Code installs it as an agent (authorization code with
 `actor=app`). Client credentials are deliberately not offered, because they cannot act as an agent.
 
 You can install the same app into several workspaces. Run the step again to add one, or after
@@ -74,14 +74,14 @@ A workspace whose tokens stopped working shows **Needs reconnect**, and one wher
 app shows **Revoked: reconnect**. Click **Reconnect** next to it, in the setup or in Settings, and
 approve the app again.
 
-**Disconnect workspace** revokes J4 Code's tokens for that workspace, ends its active Linear
+**Disconnect workspace** revokes D8 Code's tokens for that workspace, ends its active Linear
 sessions and deletes its team routes. Install it again to bring it back.
 
 ## 4. Route teams
 
 Choose which teams the agent may work for. For each allowed team:
 
-- **J4 project**: the project the work runs in. **From issue tracker binding**, the default, uses
+- **D8 Code project**: the project the work runs in. **From issue tracker binding**, the default, uses
   the project bound to the team in your issue tracker settings, then Linear's repository
   suggestions, and otherwise asks in the session.
 - **Default pipeline**: what a session runs when nothing else says so. **None, start a chat** means
@@ -92,19 +92,19 @@ Choose which teams the agent may work for. For each allowed team:
   people who may start work, separated by commas. To find someone's ID, open their profile in
   Linear, press <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> and run **Copy model UUID**.
 - **Mirror linked threads**: on by default. A thread you link to an issue of this team shows up as
-  a session on that issue in Linear. See [Threads started in J4 Code](#threads-started-in-j4-code).
+  a session on that issue in Linear. See [Threads started in D8 Code](#threads-started-in-d8-code).
 
 Below the teams, **Linear project defaults** gives a Linear project its own pipeline. **Add**
 searches the workspace's projects and asks for a pipeline. A default whose pipeline you deleted
 shows **Pipeline missing**: sessions on that project's issues fail to start until you pick another
 pipeline or remove the default.
 
-### Threads started in J4 Code
+### Threads started in D8 Code
 
 A thread that was not started from Linear can still appear in Linear. When you link such a thread
-to an issue in an allowed team, J4 creates an agent session on the issue, posts the whole
+to an issue in an allowed team, D8 Code creates an agent session on the issue, posts the whole
 conversation so far, and keeps posting as the thread goes on. The session looks the same as one
-that started in Linear. Messages you type in J4 Code appear as **From J4 Code**.
+that started in Linear. Messages you type in D8 Code appear as **From D8 Code**.
 
 - Only links made after your host updated to a version with this feature are mirrored on their
   own. Mirror older threads with **Mirror to Linear** in the thread menu, the command palette or
@@ -120,7 +120,7 @@ that started in Linear. Messages you type in J4 Code appear as **From J4 Code**.
 
 ### Spreading chats across machines
 
-If you have linked other J4 Code machines, this host can hand them new Linear chats. The setting
+If you have linked other D8 Code machines, this host can hand them new Linear chats. The setting
 appears in the Linear agent settings once a machine is linked. Under **Machines that take Linear
 work** tick the machines that may run them; **This machine** is always
 on. Only this host holds the Linear tokens and receives the webhook, so the other machines need no
@@ -130,21 +130,21 @@ setup beyond the link.
   host. Only machines that are reachable and linked with full access are considered; a link without
   full access is shown but cannot be ticked.
 - The chat runs in a worktree of the same repository on that machine. If the machine does not have
-  it yet, J4 clones it first (into the same folder under the home directory, else `~/<repo name>`).
-- Follow-ups, answers, stop and **Open in J4 Code** all go to the machine the chat runs on. If it is
+  it yet, D8 Code clones it first (into the same folder under the home directory, else `~/<repo name>`).
+- Follow-ups, answers, stop and **Open in D8 Code** all go to the machine the chat runs on. If it is
   offline, Linear says so and the chat stays there until it is back. Stop always works once you
   unlink that machine, though the chat may then keep running there.
-- A chat that finished on another machine does not reopen when you continue it in J4 Code on that
+- A chat that finished on another machine does not reopen when you continue it in D8 Code on that
   machine; continue it from Linear instead. Unlinking the issue there does not end it either.
 - A second chat for the same issue on the same machine runs on this host, because the issue's
   branch is already taken there.
 - Pipelines and the setup test always run on this host.
-- Approvals on a chat running elsewhere must be answered in J4 Code on that machine; questions can
+- Approvals on a chat running elsewhere must be answered in D8 Code on that machine; questions can
   be answered from Linear.
 
 ## 5. Chat or pipeline
 
-For each session J4 decides, in this order:
+For each session D8 Code decides, in this order:
 
 1. The issue label `j4:chat` forces a chat.
 2. The label `j4:pipeline/<name>` starts that pipeline.
@@ -155,22 +155,22 @@ For each session J4 decides, in this order:
 
 After `run pipeline`, the name is the longest pipeline name the rest of that line starts with,
 ignoring case, so `run pipeline Review on this issue` runs **Review**. If the label or
-`run pipeline <name>` names a pipeline that doesn't exist, J4 asks in the session which pipeline you
+`run pipeline <name>` names a pipeline that doesn't exist, D8 Code asks in the session which pipeline you
 meant. Plain `run <text>` that matches no pipeline is just part of the request.
 
 ## 6. Follow-ups, answers and stop
 
-- **Follow-ups.** A message you send in the Linear session behaves exactly like sending from the J4
+- **Follow-ups.** A message you send in the Linear session behaves exactly like sending from the D8 Code
   Code composer to a running thread. While a run is active it steers it when the provider supports
   that, and otherwise queues after it.
 - **Questions and approvals.** Answering a choice in Linear resolves the pending approval, question
   or pipeline gate.
 - **Stop.** Stop in Linear interrupts the chat or cancels the pipeline and posts a final message.
-  Stopping in J4 Code also posts "Stopped from J4 Code".
-- **Links.** The Linear session shows **Open in J4 Code** (it opens for people signed in or paired
+  Stopping in D8 Code also posts "Stopped from D8 Code".
+- **Links.** The Linear session shows **Open in D8 Code** (it opens for people signed in or paired
   on that browser) and **Pull request** links.
-- **Issue state.** When work starts, the issue moves to the team's first "started" state and J4
-  becomes the delegate if nobody is. J4 never changes the state when it finishes.
+- **Issue state.** When work starts, the issue moves to the team's first "started" state and D8 Code
+  becomes the delegate if nobody is. D8 Code never changes the state when it finishes.
 
 If the host is busy, a session waits and says so in Linear until capacity frees up. See
 [Host capacity](host-capacity.md).
@@ -193,7 +193,7 @@ work has started, open the thread or the pipeline run from there.
 
 - Off by default. A master switch turns it on and off without losing the setup.
 - Only allowed teams, and, where you set them, allowed users can start work.
-- Issue and comment text is untrusted. J4 passes it to the agent as quoted data, and neutralizes
+- Issue and comment text is untrusted. D8 Code passes it to the agent as quoted data, and neutralizes
   `$`, `@` and `/` so it cannot trigger commands, mentions or file references.
 - Organizations can disable it with `limits.linearAgent: false` in a
   [managed policy](managed-policy.md). It is also unavailable when a managed policy turns off public
@@ -219,7 +219,7 @@ work has started, open the thread or the pipeline run from there.
 
 ## Command line
 
-Run these on the host while J4 Code is running:
+Run these on the host while D8 Code is running:
 
 - `t3 linear setup`: the same steps as above, with hidden input for secrets.
 - `t3 linear status`: state, public URL and its check, the tunnel, workspaces and routes.

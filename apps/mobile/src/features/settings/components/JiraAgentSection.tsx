@@ -9,15 +9,13 @@ import {
   jiraAgentWebhookModeLabel,
 } from "@t3tools/client-runtime/jira-agent/presentation";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   JiraAgentAccount,
   JiraAgentProjectRoute,
   JiraAgentStatus,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/jiraAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
@@ -34,7 +32,7 @@ import { useEnvironmentQuery } from "../../../state/query";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import { RUNTIME_MODE_CHOICES } from "../../threads/thread-settings-options";
 import type { SettingsTarget } from "../settings-environment-filter";
-import { SelectRow } from "../SettingsScheduledTasksRouteScreen";
+import { SettingsSelectRow } from "./SettingsSelectRow";
 import { SettingsRow } from "./SettingsRow";
 import { SettingsSection } from "./SettingsSection";
 import { SettingsSwitchRow } from "./SettingsSwitchRow";
@@ -113,7 +111,7 @@ function JiraAgentBlock(props: {
   const confirmRemove = (account: JiraAgentAccount) =>
     Dialog.confirm({
       title: gt`Remove ${{ account: account.displayName }}?`,
-      message: gt`This ends its active Jira sessions, deletes its project routes and removes a webhook J4 created. The saved account under Issue trackers stays.`,
+      message: gt`This ends its active Jira sessions, deletes its project routes and removes a webhook D8 Code created. The saved account under Issue trackers stays.`,
       confirmText: gt`Remove agent account`,
       destructive: true,
       onConfirm: () => {
@@ -141,7 +139,7 @@ function JiraAgentBlock(props: {
   const footer = [
     blocked
       ? jiraAgentBlockedText(status, messages)
-      : gt`Assign J4 in Jira, add the j4 label or comment /j4 to start a chat or pipeline here and follow it in the issue.`,
+      : gt`Assign D8 Code in Jira, add the j4 label or comment /j4 to start a chat or pipeline here and follow it in the issue.`,
     status.state === "setup-needed" ? gt`Finish setup on desktop or with t3 jira setup.` : null,
     status.state === "needs-reconnect"
       ? gt`Jira rejected an account's token. Save a fresh token under Issue trackers, then reconnect on web, desktop or with t3 jira setup.`
@@ -229,7 +227,7 @@ function AccountRoutes(props: {
     <>
       <SettingsSection
         title={gt`Projects · ${{ account: jiraAgentAccountSummary(account) }}`}
-        footer={gt`Choose which J4 project each Jira project runs in. Without a pipeline, a start comment or label starts a chat. Add projects on web, desktop or with t3 jira setup.`}
+        footer={gt`Choose which D8 Code project each Jira project runs in. Without a pipeline, a start comment or label starts a chat. Add projects on web, desktop or with t3 jira setup.`}
       >
         {null}
       </SettingsSection>
@@ -353,9 +351,9 @@ function ProjectRoute(props: {
       />
       {current.enabled ? (
         <>
-          <SelectRow
+          <SettingsSelectRow
             borderTop
-            label={gt`J4 project`}
+            label={gt`D8 Code project`}
             value={
               current.projectId === null
                 ? gt`From issue tracker binding`
@@ -366,7 +364,7 @@ function ProjectRoute(props: {
               void save({ projectId: id === FROM_BINDING ? null : (id as ProjectId) })
             }
           />
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Default pipeline`}
             value={pipelineName ?? gt`None, start a chat`}
@@ -375,7 +373,7 @@ function ProjectRoute(props: {
               void save({ defaultPipelineId: id === NO_PIPELINE ? null : (id as PipelineId) })
             }
           />
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Permissions`}
             value={runtimeLabel === undefined ? gt`Server default` : messages(runtimeLabel)}

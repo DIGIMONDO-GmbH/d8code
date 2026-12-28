@@ -1,5 +1,5 @@
 /**
- * Mirrors J4 thread and pipeline state to the Linear sessions that started them. Domain events
+ * Mirrors D8 Code thread and pipeline state to the Linear sessions that started them. Domain events
  * and pipeline run changes mark a session dirty, a one-second tick reconciles the dirty ones, and
  * a 30 second sweep (and a pass at startup) catches whatever an event missed. Every write carries
  * a mirror key, so a restart that replays old state writes nothing twice.
@@ -13,7 +13,7 @@ import * as Layer from "effect/Layer";
 import * as Schedule from "effect/Schedule";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import type { PipelineRun } from "@t3tools/contracts";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 
 import {
   ESCALATION_OPTIONS,
@@ -36,6 +36,7 @@ import {
   runNeedsItems,
   type MirrorOp,
 } from "./threadMirror.ts";
+import { environmentPauseReader } from "../environmentPause/EnvironmentPauseState.ts";
 
 /** Silence on an active run longer than this earns a "still working" note. */
 const STALE_AFTER_MS = 20 * 60_000;
@@ -84,6 +85,7 @@ const make = Effect.gen(function* () {
   const host = yield* LinearAgentHost.LinearAgentHost;
   const remote = yield* LinearAgentRemoteHost.LinearAgentRemoteHost;
   const sessions = yield* LinearAgentSessions.LinearAgentSessions;
+  const currentPause = yield* environmentPauseReader;
   /** One subscription per active pipeline session, keyed by session id. */
   const runWatchers = yield* FiberMap.make<string>();
   /** One relay subscription per active chat on another machine, keyed by session id. */
@@ -217,18 +219,22 @@ const make = Effect.gen(function* () {
   const staleNote = Effect.fn("LinearAgentMirror.staleNote")(function* (
     session: SessionRow,
     work: string | null,
+    paused: boolean,
   ) {
     if (session.state !== "working") return;
     const now = yield* Clock.currentTimeMillis;
     if (now - Date.parse(session.lastActivityAt) < STALE_AFTER_MS) return;
     yield* outbox.activity(
       session.sessionId,
-      thought(`Still working: ${work ?? "waiting for the agent"}`, true),
+      thought(
+        paused ? "Paused: environment paused" : `Still working: ${work ?? "waiting for the agent"}`,
+        true,
+      ),
       `stale:${session.lastActivityAt}`,
     );
   });
 
-  /** Unlinking the issue in J4 ends the session: one final response, then no more mirroring. */
+  /** Unlinking the issue in D8 Code ends the session: one final response, then no more mirroring. */
   const endIfUnlinked = Effect.fn("LinearAgentMirror.endIfUnlinked")(function* (
     session: SessionRow,
     issueLinked: boolean,
@@ -240,7 +246,7 @@ const make = Effect.gen(function* () {
       (session.origin === "attached" &&
         !(yield* store.isMirrored(session.sessionId, LinearAgentSessions.OPENING_KEY)));
     if (!wasLinked) return false;
-    yield* outbox.activity(session.sessionId, response("Unlinked in J4 Code"), "unlinked");
+    yield* outbox.activity(session.sessionId, response("Unlinked in D8 Code"), "unlinked");
     yield* patch(session.sessionId, { state: "ended", pending: [] });
     return true;
   });
@@ -269,6 +275,7 @@ const make = Effect.gen(function* () {
     const snapshot = read.success;
     if (snapshot === null) return;
     if (yield* endIfUnlinked(session, snapshot.issueLinked)) return;
+    const paused = session.environmentId === null ? (yield* currentPause) !== null : undefined;
     const mirror = computeThreadMirror(
       {
         threadId: session.threadId,
@@ -277,13 +284,15 @@ const make = Effect.gen(function* () {
         items: snapshot.items,
         requests: snapshot.requests,
         pending: session.pending,
+        environmentPaused: paused,
       },
       (key) => keys.has(key),
     );
     yield* apply(session.sessionId, mirror.ops);
     yield* syncPullRequests(session.sessionId, snapshot.pullRequestUrls);
     const fresh = yield* store.getSession(session.sessionId);
-    if (fresh !== null && mirror.activeRun) yield* staleNote(fresh, mirror.currentWork);
+    if (fresh !== null && (mirror.activeRun || paused === true))
+      yield* staleNote(fresh, mirror.currentWork, paused === true);
   });
 
   const mirrorPipeline = Effect.fn("LinearAgentMirror.mirrorPipeline")(function* (
@@ -299,6 +308,7 @@ const make = Effect.gen(function* () {
         : yield* host.readThread(session.threadId, session.issueIdentifier, () => false);
     if (parent !== null && (yield* endIfUnlinked(session, parent.issueLinked))) return;
     const keys = yield* keysOf(sessionId);
+    const paused = (yield* currentPause) !== null;
     const total = run.steps.length;
     const fingerprint = run.steps.map((step) => step.status).join(",");
     const ops: MirrorOp[] = [
@@ -336,6 +346,7 @@ const make = Effect.gen(function* () {
           items: snapshot.items,
           requests: snapshot.requests,
           pending: session.pending,
+          environmentPaused: paused,
         },
         (key) => keys.has(key),
       );
@@ -344,7 +355,7 @@ const make = Effect.gen(function* () {
       if (mirror.currentWork !== null) currentWork = mirror.currentWork;
     }
 
-    // A pause the user set in J4 Code is theirs to lift, so it asks nothing here.
+    // A pause the user set in D8 Code is theirs to lift, so it asks nothing here.
     if (run.status === "paused" && run.pauseReason !== null && !run.pausedByUser) {
       const index = run.currentStepIndex;
       const attempt = run.steps[index]?.attempt ?? 0;
@@ -366,7 +377,7 @@ const make = Effect.gen(function* () {
         state: "awaiting-input",
       });
     }
-    // Answered in J4 first: the run moved on while Linear still waits on the old question.
+    // Answered in D8 Code first: the run moved on while Linear still waits on the old question.
     const stillWaiting = (waiting: PendingElicitation) =>
       run.status === "paused" &&
       !run.pausedByUser &&
@@ -379,7 +390,7 @@ const make = Effect.gen(function* () {
       const attempt = run.steps[waiting.stepIndex ?? 0]?.attempt ?? 0;
       ops.push({
         key: `answered:${waiting.kind}:${run.id}:${waiting.stepIndex}:${attempt}`,
-        activity: thought("Answered in J4 Code"),
+        activity: thought("Answered in D8 Code"),
       });
     }
 
@@ -414,7 +425,7 @@ const make = Effect.gen(function* () {
       if (written) yield* patch(sessionId, { state: "done", pending: [] });
     } else if (run.status === "cancelled") {
       const key = `stopped:run:${run.id}`;
-      const written = yield* outbox.activity(sessionId, response("Stopped from J4 Code"), key);
+      const written = yield* outbox.activity(sessionId, response("Stopped from D8 Code"), key);
       keys.add(key);
       if (written) yield* patch(sessionId, { state: "stopped", pending: [] });
     } else {
@@ -443,13 +454,13 @@ const make = Effect.gen(function* () {
       }
       const fresh = yield* store.getSession(sessionId);
       if (fresh !== null && (run.status === "running" || activeThread)) {
-        yield* staleNote(fresh, currentWork);
+        yield* staleNote(fresh, currentWork, paused);
       }
     }
   });
 
   /**
-   * Points "Open in J4 Code" at the current address. Set at launch it can be missing (no address
+   * Points "Open in D8 Code" at the current address. Set at launch it can be missing (no address
    * yet) or dead (the address changed), so each address is sent once while the session is active.
    */
   const syncOpenUrl = Effect.fn("LinearAgentMirror.syncOpenUrl")(function* (session: SessionRow) {
@@ -470,7 +481,7 @@ const make = Effect.gen(function* () {
     const key = `open:${latest.seq + 1}:${url}`;
     // `set` replaces the whole list, so the pull requests already added go with it.
     const set = [
-      { label: "Open in J4 Code", url },
+      { label: "Open in D8 Code", url },
       ...session.prUrls.map((pr) => ({ label: "Pull request", url: pr })),
     ];
     yield* outbox.externalUrls(session.sessionId, { set }, key);

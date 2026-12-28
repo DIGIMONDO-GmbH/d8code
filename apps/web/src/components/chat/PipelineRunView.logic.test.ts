@@ -1,4 +1,5 @@
-import type { ModelSelection, PipelineRun } from "@t3tools/contracts";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ProviderInstanceEntry } from "../../providerInstances";

@@ -2,6 +2,7 @@ import { scopedThreadKey, scopeThreadRef } from "../environment/scoped.ts";
 import {
   isPipelineGroupActive,
   isPipelineRunPausedByUser,
+  isPipelineRunStepHeld,
   livePipelineRunOf,
   nestPipelineSteps,
   pipelineHasStuckStep,
@@ -37,7 +38,7 @@ type PipelineListThread = PartitionableThread &
 export interface PipelineThreadListPartition<T> extends ThreadListPartition<T> {
   /** Threads and runs whose background work outlived the environment's threshold. */
   readonly stuckThreads: readonly T[];
-  /** Runs the user paused, with their steps; Pinned, Snoozed and Settled keep theirs. */
+  /** Runs the user or an environment pause paused, with their steps; Pinned, Snoozed and Settled keep theirs. */
   readonly pausedThreads: readonly T[];
   /** Steps by their parent's key; the section lists hold only the parent. */
   readonly stepsByParentKey: ReadonlyMap<string, readonly T[]>;
@@ -119,12 +120,16 @@ export function partitionPipelineThreadList<T extends PipelineListThread>(
     );
   const paused: T[] = [];
   const stuck: T[] = [];
+  const isSetAside = (thread: T) => {
+    const run = livePipelineRunOf(input.liveRuns, thread);
+    return (
+      isPipelineRunPausedByUser(run) ||
+      isPipelineRunStepHeld(run, stepsOfParent.get(keyOf(thread)) ?? [])
+    );
+  };
   const unstuck = (threads: readonly T[]) =>
     threads.filter((thread) => {
-      if (
-        isPipelineRunPausedByUser(livePipelineRunOf(input.liveRuns, thread)) &&
-        !asksUser(thread)
-      ) {
+      if (isSetAside(thread) && !asksUser(thread)) {
         paused.push(thread);
         return false;
       }

@@ -94,7 +94,7 @@ it.effect("answers a team that is not allowed with one response and starts nothi
       const responses = activities(state).filter((a) => a.content["type"] === "response");
       assert.deepStrictEqual(
         responses.map((a) => a.content["body"]),
-        ["J4 Code isn't enabled for this team. Ask a J4 Code admin to allow it."],
+        ["D8 Code isn't enabled for this team. Ask a D8 Code admin to allow it."],
       );
       assert.strictEqual(calls(state, "host.launchChat").length, 0);
       assert.strictEqual((yield* store.getSession("session-1"))?.state, "ended");
@@ -385,7 +385,7 @@ it.effect("holds every prompt to the team's rules, not only the first mention", 
         activities(state)
           .filter((a) => a.sessionId === "session-2")
           .at(-1)?.content["body"],
-        "J4 Code isn't enabled for this team. Ask a J4 Code admin to allow it.",
+        "D8 Code isn't enabled for this team. Ask a D8 Code admin to allow it.",
       );
       yield* sink.handle(promptedEvent("session-2", "approve"));
       assert.strictEqual(calls(state, "host.respondApproval").length, 1);
@@ -490,7 +490,7 @@ it.effect("runs the chat here when the machine ran nothing, and says so", () => 
       assert.strictEqual(session?.threadId, "thread-s-remote");
       assert.include(
         texts(state).join("\n"),
-        "Running on the main J4 Code machine because Workshop Mac",
+        "Running on the main D8 Code machine because Workshop Mac",
       );
     }),
   );

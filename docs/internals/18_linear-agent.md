@@ -58,7 +58,7 @@ ended, so a reply in Linear can never start work that was refused.
 ## Deadlines
 
 Linear expects the webhook to be acknowledged in under 5 seconds and a first activity in under 10.
-A session goes stale after 30 minutes without one. After 20 minutes of silence J4 posts an
+A session goes stale after 30 minutes without one. After 20 minutes of silence D8 Code posts an
 ephemeral "Still working" so it does not go stale during a long step.
 
 The webhook route persists the delivery, acknowledges, and processes asynchronously. Never do work

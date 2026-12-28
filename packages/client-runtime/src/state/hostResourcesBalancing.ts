@@ -1,6 +1,7 @@
 // oxlint-disable effecttsgo/global-timers, effecttsgo/global-date -- Freshness clock for React hooks, outside an Effect runtime.
-import type { EnvironmentId, HostResourcesSnapshot } from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { HostResourcesSnapshot } from "@t3tools/contracts/resourceTelemetry";
+import * as Atom from "effect/reactivity/Atom";
 
 import { chooseLoadBalancedEnvironment, HOST_RESOURCES_FRESH_MS } from "../load-balancing.ts";
 import type { createServerEnvironmentAtoms } from "./server.ts";

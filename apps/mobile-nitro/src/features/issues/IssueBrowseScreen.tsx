@@ -14,8 +14,8 @@ import type {
   IssueBrowseResult,
   IssueContainer,
   IssueListState,
-} from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+} from "@t3tools/contracts/issue";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg, type Msg } from "gt-i18n";
 import { type ReactNode, useState } from "react";
 import { type StackNavigationProp, useNavigation, useRoute } from "nitro-ui-navigation";
@@ -38,7 +38,6 @@ import { ScrollPage } from "../../ui/ScrollPage.tsx";
 import { useTheme } from "../../ui/theme.ts";
 import { ListMessage, TextButton } from "../forge/ForgeUI.tsx";
 import { IssueListRow } from "./IssueListRow.tsx";
-import { useNowMinuteMs } from "../usage/UsageLimits.tsx";
 
 type Crumb = NonNullable<DetailRoutes["IssueBrowse"]["project"]>;
 type Navigation = StackNavigationProp<DetailRoutes>;
@@ -315,7 +314,6 @@ function IssueBrowseLevel(props: {
         ? teamName
         : m(msg("Projects"));
   const states = STATES.map((option) => ({ value: option.value, label: m(option.label) }));
-  const nowMs = useNowMinuteMs();
 
   const body: ReactNode = !first ? (
     loadError !== null && !result.waiting ? (
@@ -373,7 +371,6 @@ function IssueBrowseLevel(props: {
             <IssueListRow
               key={entry.key}
               entry={{ ...entry, environmentId: team.environmentId }}
-              nowMs={nowMs}
               selected={false}
               depth={depth}
               subIssueCount={entry.subIssueCount}

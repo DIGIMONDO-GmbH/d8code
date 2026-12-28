@@ -2,7 +2,8 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { HttpClient, HttpClientResponse } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as TestClock from "effect/testing/TestClock";
 import type { IssueTrackerCredential } from "@t3tools/source-control-core/server/IssueTracker";
 import * as IssueTrackerHost from "@t3tools/source-control-core/server/IssueTrackerHost";
@@ -140,13 +141,13 @@ describe("JiraApi agent calls", () => {
         DC,
       );
       const jira = yield* api;
-      const created = yield* jira.addComment("ENG-1", "h1. J4 Code", undefined, {
+      const created = yield* jira.addComment("ENG-1", "h1. D8 Code", undefined, {
         properties: [{ key: "j4.outboxId", value: "out_1" }],
       });
       expect(created.id).toBe("7");
       const post = requests.find((r) => r.method === "POST");
       expect(post?.authorization).toBe("Bearer pat_dc");
-      expect(post?.body).toEqual({ body: "h1. J4 Code" });
+      expect(post?.body).toEqual({ body: "h1. D8 Code" });
     }),
   );
 
@@ -390,7 +391,7 @@ describe("JiraApi agent calls", () => {
   it.effect("webhooks register, update and delete outside /rest/api/", () =>
     Effect.gen(function* () {
       const input = {
-        name: "J4 Code agent (host)",
+        name: "D8 Code agent (host)",
         url: "https://j4.example/api/hooks/jira-agent/tok",
         events: ["jira:issue_created", "comment_created"],
         jql: "project in (ENG)",

@@ -1,6 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { pipelineAwaitingHandoffThreadId } from "@t3tools/client-runtime/pipeline-run-presentation";
 import {
+  pipelineRunDuringPause,
   possiblyStuckClock,
   threadBackgroundWait,
 } from "@t3tools/client-runtime/state/pipeline-nesting";
@@ -9,13 +10,10 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  PipelineRun,
-  PipelineRunId,
-  PipelineRunResult,
-} from "@t3tools/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { EnvironmentId, PipelineRunId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun, PipelineRunResult } from "@t3tools/contracts/pipeline";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { useRef, useState } from "react";
 
 import { useMessages } from "../i18n/messages.ts";
@@ -58,6 +56,19 @@ export function usePipelineStepWait(environmentId: EnvironmentId, run: PipelineR
     waitOf: (step: Parameters<typeof threadBackgroundWait>[0]) => threadBackgroundWait(step, clock),
     afterHours: clock?.afterHours,
   };
+}
+
+/** The run as its views show it. Actions and commands keep the raw run. */
+export function usePipelineRunDuringPause(environmentId: EnvironmentId, run: PipelineRun | null) {
+  const environmentPaused = useAtomValue(serverEnvironment.environmentPausedAtom(environmentId));
+  const stepThreadId = run?.steps[run.currentStepIndex]?.childThreadId ?? null;
+  const stepHeld = useAtomValue(
+    stepThreadId === null
+      ? NO_SHELL_ATOM
+      : environmentThreadShells.threadShellAtom({ environmentId, threadId: stepThreadId }),
+    (shell) => shell?.pausedByEnvironment === true,
+  );
+  return run === null ? null : pipelineRunDuringPause(run, environmentPaused, stepHeld);
 }
 
 function reportFailure(title: string, result: AtomCommandResult<unknown, unknown>) {

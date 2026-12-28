@@ -1,8 +1,6 @@
-import {
-  AuthAccessWriteScope,
-  type EnvironmentId,
-  type PublicAccessTunnelProvider,
-} from "@t3tools/contracts";
+import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { PublicAccessTunnelProvider } from "@t3tools/contracts/publicAccess";
 import {
   PUBLIC_ACCESS_FUNNEL_PORTS,
   PUBLIC_ACCESS_PROVIDERS,

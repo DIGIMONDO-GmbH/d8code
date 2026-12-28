@@ -11,9 +11,20 @@ import type {
 } from "@t3tools/client-runtime/state/shell";
 import {
   resolveOlderSettledScopes,
+  threadListInboxReturns,
+  threadListLayoutTime,
+  threadListMinute,
+  type ThreadListMessageMatches,
   type ThreadListProjectFolders,
 } from "@t3tools/client-runtime/state/thread-list";
-import type { EnvironmentId } from "@t3tools/contracts";
+import {
+  buildPipelineThreadListItems,
+  buildPipelineThreadListListItems,
+  getPipelineOrderedSection,
+  possiblyStuckThreadKeys,
+  type PipelineThreadListItem,
+} from "@t3tools/client-runtime/state/pipeline-thread-list-layout";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 import { useLocale, useMessages } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";
@@ -25,16 +36,7 @@ import { scopedProjectKey, scopedThreadKey } from "../../lib/scopedEntities";
 import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../../state/olderSettledShelf";
 import { serverEnvironment } from "../../state/server";
 import type { PendingNewTask } from "../../state/use-pending-new-tasks";
-import {
-  buildThreadListItems,
-  buildThreadListRowItems,
-  getThreadListOrderedSection,
-  resolveThreadListSnoozePresetsByEnvironment,
-  possiblyStuckThreadKeys,
-  threadListInboxReturns,
-  threadListLayoutTime,
-  type ThreadListItem,
-} from "./threadList";
+import { resolveThreadListSnoozePresetsByEnvironment } from "./threadList";
 import { computeThreadMoveAvailability } from "./threadOrder";
 
 /**
@@ -60,14 +62,10 @@ export function useThreadListSnoozePresets(
     () => resolveThreadListSnoozePresetsByEnvironment(settings, minute, resolve, locale),
     [settings, minute, resolve, locale],
   );
-  return { locale, presetsByEnvironment };
+  return { locale, minute, presetsByEnvironment };
 }
 
-function threadListMinute(now: string) {
-  return `${now.slice(0, 16)}:00.000Z`;
-}
-
-type LayoutInput = Parameters<typeof buildThreadListItems>[0];
+type LayoutInput = Parameters<typeof buildPipelineThreadListItems>[0];
 
 const EMPTY_ENVIRONMENT_IDS: ReadonlySet<EnvironmentId> = new Set();
 
@@ -105,7 +103,7 @@ function reorderableEnvironmentIdsForMask(
 }
 
 function visibleReorderSupportMask(
-  items: ReadonlyArray<ThreadListItem>,
+  items: ReadonlyArray<PipelineThreadListItem>,
   pinReorderEnvironmentIds: ReadonlySet<EnvironmentId>,
   activeReorderEnvironmentIds: ReadonlySet<EnvironmentId>,
   workingShelfEnabled: boolean,
@@ -129,7 +127,7 @@ function visibleReorderSupportMask(
 }
 
 function visibleReorderEnvironmentIdsForMask(
-  items: ReadonlyArray<ThreadListItem>,
+  items: ReadonlyArray<PipelineThreadListItem>,
   mask: string,
 ): {
   readonly pinReorderEnvironmentIds: ReadonlySet<EnvironmentId>;
@@ -177,13 +175,12 @@ export function useThreadList(input: {
   readonly projectRefs: LayoutInput["projectRefs"];
   readonly searchQuery: string;
   /** Threads that match the search by content, keyed like `threadSearchMatchKey`. */
-  readonly searchMatches: ReadonlyMap<string, unknown>;
+  readonly searchMatches: ThreadListMessageMatches;
   readonly projectTitleByKey?: LayoutInput["projectTitleByKey"];
   readonly environmentLabelById?: LayoutInput["environmentLabelById"];
   readonly settlementEnvironmentIds: ReadonlySet<EnvironmentId>;
   /** Environments that offer pipelines; one live-run stream each feeds the paused-run status. */
   readonly pipelineEnvironmentIds: ReadonlySet<EnvironmentId>;
-  readonly snoozeEnvironmentIds: ReadonlySet<EnvironmentId>;
   readonly pinReorderEnvironmentIds: ReadonlySet<EnvironmentId>;
   readonly activeReorderEnvironmentIds: ReadonlySet<EnvironmentId>;
   readonly queuedThreadKeys: ReadonlySet<string>;
@@ -232,7 +229,7 @@ export function useThreadList(input: {
   // Section order does not depend on reorder permissions, so host readiness updates skip re-sorting.
   const orderedReorderSections = useMemo(
     () => ({
-      pinned: getThreadListOrderedSection({
+      pinned: getPipelineOrderedSection({
         threads,
         section: "pinned",
         pendingOrder: input.pendingOrder,
@@ -241,7 +238,7 @@ export function useThreadList(input: {
       }),
       active: activeReorderDisabled
         ? []
-        : getThreadListOrderedSection({
+        : getPipelineOrderedSection({
             threads,
             section: "active",
             pendingOrder: input.pendingOrder,
@@ -310,13 +307,13 @@ export function useThreadList(input: {
   const { isListed, unloadedCount } = olderSettledShelf;
   const layout = useMemo(
     () =>
-      buildThreadListItems({
+      buildPipelineThreadListItems({
         pendingOrder: input.pendingOrder,
         threads: threads.filter((thread) => thread.archivedAt === null),
         environmentId: input.environmentId,
         projectRefs: input.projectRefs,
         searchQuery: input.searchQuery,
-        matchedThreadKeys: new Set(input.searchMatches.keys()),
+        messageMatches: input.searchMatches,
         ...(input.projectTitleByKey === undefined
           ? {}
           : { projectTitleByKey: input.projectTitleByKey }),
@@ -418,7 +415,7 @@ export function useThreadList(input: {
       layout.items,
       visibleReorderMask,
     );
-    return buildThreadListRowItems({
+    return buildPipelineThreadListListItems({
       items: layout.items,
       pendingTasks,
       projectFolders: layout.projectFolders,
@@ -438,7 +435,6 @@ export function useThreadList(input: {
       settledShelfExpanded: input.settledShelfExpanded,
       settledShelfHeaderIndex: layout.settledShelfHeaderIndex,
       snoozeLabelNow: threadListMinute(input.now),
-      snoozeEnvironmentIds: input.snoozeEnvironmentIds,
       pinReorderEnvironmentIds: visibleReorderEnvironmentIds.pinReorderEnvironmentIds,
       activeReorderEnvironmentIds: visibleReorderEnvironmentIds.activeReorderEnvironmentIds,
       workingShelfEnabled: activeReorderDisabled,
@@ -457,7 +453,6 @@ export function useThreadList(input: {
     input.snoozedShelfExpanded,
     input.settledShelfExpanded,
     input.now,
-    input.snoozeEnvironmentIds,
     visibleReorderMask,
     activeReorderDisabled,
     input.queuedThreadKeys,

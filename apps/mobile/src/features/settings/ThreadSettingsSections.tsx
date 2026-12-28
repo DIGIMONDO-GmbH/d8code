@@ -1,30 +1,31 @@
 import { backgroundCompactionDescription } from "@t3tools/client-runtime/contract-labels";
 import { T, useGT, useMessages } from "gt-react-native";
 import { Button } from "../../components/ui/Button";
-import { SymbolView } from "../../components/ui/AppSymbol";
-import {
-  AuthSettingsWriteScope,
-  isManagedSettingPath,
-  type ServerSettingsPatch,
-} from "@t3tools/contracts";
+import { Notice } from "../../components/ui/Notice";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+import { type ServerSettingsPatch, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { useEnvironmentsWithScope } from "../../state/session";
 import { AutoSettleDaysField } from "./components/AutoSettleDaysField";
 import { PossiblyStuckHoursField } from "./components/PossiblyStuckHoursField";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useAtomValue } from "@effect/atom-react";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { ComponentProps } from "react";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
-  DEFAULT_POSSIBLY_STUCK_AFTER_HOURS,
   DEFAULT_MAX_RUNNING_TURNS,
-  DEFAULT_SERVER_SETTINGS,
-} from "@t3tools/contracts";
+  DEFAULT_POSSIBLY_STUCK_AFTER_HOURS,
+} from "@t3tools/contracts/settings";
 import { hostAdmissionCounts } from "@t3tools/client-runtime/host-admission-presentation";
 import { useServerConfigs } from "../../state/entities";
 import { HostCapacityTurnsField } from "./components/HostCapacityTurnsField";
+import {
+  useEnvironmentPauseControls,
+  useSetEnvironmentPaused,
+} from "../environment-pause/useEnvironmentPause";
 import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
 import { AppText as Text } from "../../components/ui/AppText";
 import { useEnvironments } from "../../state/environments";
@@ -54,51 +55,6 @@ export function SettingsLabsRouteScreen() {
   // Preference load errors resolve to empty preferences, so this only waits out the first read.
   if (!AsyncResult.isSuccess(preferences))
     return <SettingsScreen title={gt`Labs`}>{null}</SettingsScreen>;
-  if (preferences.value.labsWarningAccepted !== true) {
-    return (
-      <SettingsScreen title={gt`Labs`}>
-        <ScrollView
-          contentInsetAdjustmentBehavior="automatic"
-          className="flex-1"
-          contentContainerClassName="gap-9 px-8 pt-8 pb-6"
-        >
-          <View className="items-center gap-5">
-            <SymbolView name="flask" size={44} tintColorClassName="accent-warning-foreground" />
-            <Text className="text-center text-2xl font-t3-bold text-foreground">
-              {gt`Labs features are not stable`}
-            </Text>
-          </View>
-          <View className="gap-6">
-            <LabsWarningPoint
-              icon="hammer"
-              title={gt`Still being built`}
-              body={gt`Features here can change or go away in any update.`}
-            />
-            <LabsWarningPoint
-              icon="exclamationmark.triangle"
-              title={gt`Things can break`}
-              body={gt`Some act on your threads and machines, so expect rough edges.`}
-            />
-            <LabsWarningPoint
-              icon="slider.horizontal.3"
-              title={gt`You stay in control`}
-              body={gt`Turn on only what you want to try. You can turn any of them off here later.`}
-            />
-          </View>
-        </ScrollView>
-        <View className="px-6 pt-3" style={{ paddingBottom: Math.max(insets.bottom, 18) + 6 }}>
-          <Button
-            tone="primary"
-            fullWidth
-            label={gt`I understand`}
-            onPress={() => {
-              void savePreferences({ labsWarningAccepted: true });
-            }}
-          />
-        </View>
-      </SettingsScreen>
-    );
-  }
 
   return (
     <SettingsScreen title={gt`Labs`}>
@@ -109,6 +65,16 @@ export function SettingsLabsRouteScreen() {
         contentContainerClassName="gap-6 px-5 pt-4"
         contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 18) + 18 }}
       >
+        {preferences.value.labsWarningAccepted ? null : (
+          <Notice
+            tone="warning"
+            icon="exclamationmark.triangle"
+            title={gt`These are EXPERIMENTAL features.`}
+            message={gt`Things here can break, change and disappear at any point`}
+            dismissLabel={gt`Dismiss`}
+            onDismiss={() => void savePreferences({ labsWarningAccepted: true })}
+          />
+        )}
         <View className="gap-3">
           <SettingsSection title={gt`Sidebar`}>
             <SettingsSwitchRow
@@ -130,6 +96,19 @@ export function SettingsLabsRouteScreen() {
             {gt`Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.`}
           </Text>
         </View>
+        <View className="gap-3">
+          <SettingsSection title={gt`Chat`}>
+            <SettingsSwitchRow
+              icon="text.bubble"
+              label={gt`Fold background updates`}
+              value={preferences.value.foldBackgroundUpdates === true}
+              onValueChange={(value) => void savePreferences({ foldBackgroundUpdates: value })}
+            />
+          </SettingsSection>
+          <Text className="px-2 text-sm text-foreground-muted">
+            {gt`Fold short subagent and pull request updates once a newer reply replaces them. Expand the work duration to see them again.`}
+          </Text>
+        </View>
         <MachineBetaSection
           title={gt`Thread groups`}
           icon="square.grid.2x2"
@@ -146,7 +125,14 @@ export function SettingsLabsRouteScreen() {
           icon="bolt.circle"
           capability="fastWorktreeCheckout"
           setting="fastWorktreeCheckout"
-          description={gt`On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.`}
+          description={gt`On Windows and Linux, prepares a new thread’s worktree while you type. If you don’t send, it’s deleted after five minutes. On a Mac, clones new worktrees from a cached checkout, which is deleted when you turn this off.`}
+        />
+        <MachineBetaSection
+          title={gt`Delete old tool calls`}
+          icon="trash"
+          capability="deleteOldToolCalls"
+          setting="deleteOldToolCalls"
+          description={gt`Permanently delete tool calls and reasoning after a subagent is idle for 2 days or another thread for 30 days, and long tool input and output from before a compaction after 2 days. Messages and answers stay. Runs only when the database is over 1 GiB.`}
         />
         <MachineBetaSection
           title={gt`Background compaction`}
@@ -154,30 +140,8 @@ export function SettingsLabsRouteScreen() {
           setting="backgroundCompactionEnabled"
           description={m(backgroundCompactionDescription)}
         />
-        <MachineBetaSection
-          title={gt`MCP gateway`}
-          icon="server.rack"
-          setting="mcpGatewayEnabled"
-          description={gt`Agents reach HTTP MCP servers through T3 Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.`}
-        />
       </ScrollView>
     </SettingsScreen>
-  );
-}
-
-function LabsWarningPoint(props: {
-  readonly icon: ComponentProps<typeof SymbolView>["name"];
-  readonly title: string;
-  readonly body: string;
-}) {
-  return (
-    <View className="flex-row gap-4">
-      <SymbolView name={props.icon} size={26} tintColorClassName="accent-primary-text" />
-      <View className="flex-1 gap-0.5">
-        <Text className="text-base font-t3-medium text-foreground">{props.title}</Text>
-        <Text className="text-base text-foreground-muted">{props.body}</Text>
-      </View>
-    </View>
   );
 }
 
@@ -345,6 +309,43 @@ export function AutoSettleSettingsRows(props: {
   );
 }
 
+/** Pause or resume all agent work on each selected environment that can. */
+export function EnvironmentPauseSettingsRows() {
+  const gt = useGT();
+  const { selectedTargets } = useSettingsEnvironmentFilter();
+  const selected = new Set(selectedTargets.map((target) => target.environmentId));
+  const controls = useEnvironmentPauseControls().filter((control) =>
+    selected.has(control.environmentId),
+  );
+  const setPaused = useSetEnvironmentPaused();
+  if (controls.length === 0) return null;
+  return (
+    <SettingsSection title={gt`Agent work`}>
+      {controls.map((control) => (
+        <SettingsSwitchRow
+          key={control.environmentId}
+          icon="pause.fill"
+          label={
+            controls.length > 1
+              ? gt`Pause all agents on ${{ environment: control.label }}`
+              : gt`Pause all agents`
+          }
+          subtitle={
+            !control.connected
+              ? gt`Unavailable`
+              : control.paused
+                ? gt`Paused. No agent turn starts until you resume.`
+                : gt`Stops every chat and pipeline here until you resume.`
+          }
+          value={control.paused}
+          disabled={!control.connected || !control.canOperate || control.busy}
+          onValueChange={(value) => setPaused(control, value)}
+        />
+      ))}
+    </SettingsSection>
+  );
+}
+
 /**
  * The cap and pacing belong to one host, so they show only while exactly one environment that
  * supports them is selected.
@@ -395,7 +396,7 @@ export function HostCapacitySettingsRows(props: {
         subtitle={
           showCounts
             ? hostAdmissionCounts(admission, messages)
-            : gt`Further turns wait until a running one finishes. Running turns are never paused.`
+            : gt`Further turns wait until a running one finishes. This limit never stops a running turn.`
         }
         value={maxRunningTurns !== null}
         disabled={disabledFor("maxRunningTurns")}
@@ -474,9 +475,9 @@ export function NewThreadSettingsSection() {
 
 type MachineBetaSetting =
   | "fastWorktreeCheckout"
+  | "deleteOldToolCalls"
   | "threadGroupsEnabled"
-  | "backgroundCompactionEnabled"
-  | "mcpGatewayEnabled";
+  | "backgroundCompactionEnabled";
 
 /** One switch per connected machine that offers the beta, since each machine's own setting decides. */
 function MachineBetaSection({
@@ -488,7 +489,7 @@ function MachineBetaSection({
 }: {
   readonly title: string;
   readonly icon: ComponentProps<typeof SettingsSwitchRow>["icon"];
-  readonly capability?: "fastWorktreeCheckout" | "threadGroups";
+  readonly capability?: "fastWorktreeCheckout" | "deleteOldToolCalls" | "threadGroups";
   readonly setting: MachineBetaSetting;
   readonly description: string;
 }) {

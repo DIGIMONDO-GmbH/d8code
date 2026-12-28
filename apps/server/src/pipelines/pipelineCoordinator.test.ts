@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { PipelineRunId, PipelineStepId } from "@t3tools/contracts";
+import { PipelineRunId, PipelineStepId } from "@t3tools/contracts/baseSchemas";
 
 import { pipelineCoordinatorNote } from "./pipelineCoordinator.ts";
 

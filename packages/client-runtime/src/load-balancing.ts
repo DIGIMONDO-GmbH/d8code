@@ -1,10 +1,7 @@
-import {
-  resolveReportedProviderEnabled,
-  type HostResourcesSnapshot,
-  type ProjectId,
-  type ServerProvider,
-  type ServerSettings,
-} from "@t3tools/contracts";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { HostResourcesSnapshot } from "@t3tools/contracts/resourceTelemetry";
+import type { ServerProvider } from "@t3tools/contracts/server";
+import { resolveReportedProviderEnabled, type ServerSettings } from "@t3tools/contracts/settings";
 
 /** How long a host-resources sample counts for a pick. */
 export const HOST_RESOURCES_FRESH_MS = 15_000;

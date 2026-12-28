@@ -3,7 +3,7 @@ import { vi } from "vite-plus/test";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
-import { Command } from "effect/cli";
+import * as Command from "effect/cli/Command";
 
 import { makeCli } from "../binCli.ts";
 import { allowsConnect } from "../policy/managedLimits.ts";
@@ -31,7 +31,7 @@ it("reports no Connect configuration with the relay variables set", async () => 
   }
 });
 
-it.effect("J4 Code never turns T3 Connect on, whatever the environment holds", () =>
+it.effect("D8 Code never turns T3 Connect on, whatever the environment holds", () =>
   Effect.gen(function* () {
     const provider = ConfigProvider.fromUnknown(connectEnvironment);
     const relay = yield* relayUrlConfig.pipe(

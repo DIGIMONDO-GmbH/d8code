@@ -7,12 +7,9 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentId,
-  IssueTrackerAccountId,
-  JiraAgentAccount,
-  JiraAgentStatus,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
+import type { JiraAgentAccount, JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

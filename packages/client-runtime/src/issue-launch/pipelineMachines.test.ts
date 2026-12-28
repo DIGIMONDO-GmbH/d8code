@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  PipelineDefinition,
-  ProjectId,
-  ServerProvider,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineDefinition } from "@t3tools/contracts/pipeline";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { EnvironmentProject } from "../state/models.ts";

@@ -8,16 +8,19 @@ import {
   AuthOrchestrationReadScope,
   AuthSettingsWriteScope,
   AuthStandardClientScopes,
-  LinearAgentError,
+} from "@t3tools/contracts/auth";
+import {
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   ORCHESTRATION_PROTOCOL_VERSION_TEXT,
-  RuntimeMode,
-  WS_METHODS,
-  WsRpcGroup,
+} from "@t3tools/contracts/environment";
+import {
+  LinearAgentError,
   type LinearAgentPublicUrlCheckResult,
   type LinearAgentStatus,
   type LinearAgentTeamRoute,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/linearAgent";
+import { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import { WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
@@ -31,7 +34,10 @@ import * as Runtime from "effect/Runtime";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { Argument, Command, GlobalFlag, Prompt } from "effect/cli";
+import * as Argument from "effect/cli/Argument";
+import * as Command from "effect/cli/Command";
+import * as GlobalFlag from "effect/cli/GlobalFlag";
+import * as Prompt from "effect/cli/Prompt";
 import * as RpcClient from "effect/rpc/RpcClient";
 import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as Socket from "effect/socket/Socket";
@@ -670,12 +676,12 @@ const routeStep = Effect.fn("cli.linear.routeStep")(function* (
       (route) => route.organizationId === install.organizationId && route.teamId === team.id,
     );
     const enabled = yield* askYesNo(
-      `Let J4 work on ${team.key} (${team.name})?`,
+      `Let D8 Code work on ${team.key} (${team.name})?`,
       existing?.enabled ?? false,
     );
     if (!enabled && existing === undefined) continue;
     const projectId = enabled
-      ? yield* askChoice("J4 project", [
+      ? yield* askChoice("D8 Code project", [
           { title: "From issue tracker binding", value: null },
           ...projects.map((p) => ({ title: p.title, value: p.id })),
         ])

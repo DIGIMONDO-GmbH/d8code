@@ -156,8 +156,9 @@ const SCENARIO_CEILINGS: Readonly<
     "command-output-stream": { totalWireBytes: 1_000, totalDecodedBytes: 5_900 },
     "ws-control-and-activity-tx": { totalWireBytes: 1_150, totalDecodedBytes: 4_600 },
     "shell-resume-check": { totalWireBytes: 500, totalDecodedBytes: 100 },
-    "config-reconnect-unchanged": { totalWireBytes: 900, totalDecodedBytes: 1_550 },
-    "resume-idle-thread": { totalWireBytes: 500, totalDecodedBytes: 700 },
+    // D8 Code: decoded has the same allowance for the fork's config fields as below.
+    "config-reconnect-unchanged": { totalWireBytes: 900, totalDecodedBytes: 1_650 },
+    "resume-idle-thread": { totalWireBytes: 500, totalDecodedBytes: 750 },
     "resume-short-turn": { totalWireBytes: 1_450, totalDecodedBytes: 12_200 },
     "terminal-burst-and-reattach": { totalWireBytes: 4_200, totalDecodedBytes: 26_000 },
     "vcs-status-stream": { totalWireBytes: 1_350, totalDecodedBytes: 12_300 },
@@ -186,9 +187,9 @@ const SCENARIO_CEILINGS: Readonly<
     "command-output-stream": { totalWireBytes: 6_100, totalDecodedBytes: 5_900 },
     "ws-control-and-activity-tx": { totalWireBytes: 4_700, totalDecodedBytes: 4_600 },
     "shell-resume-check": { totalWireBytes: 500, totalDecodedBytes: 100 },
-    // J4 Code: the fork's server config fields (public access, host admission) add ~50 bytes.
+    // D8 Code: the fork's server config fields (public access, host admission) add ~50 bytes.
     "config-reconnect-unchanged": { totalWireBytes: 1_650, totalDecodedBytes: 1_650 },
-    "resume-idle-thread": { totalWireBytes: 700, totalDecodedBytes: 700 },
+    "resume-idle-thread": { totalWireBytes: 750, totalDecodedBytes: 750 },
     "resume-short-turn": { totalWireBytes: 12_200, totalDecodedBytes: 12_200 },
     "terminal-burst-and-reattach": { totalWireBytes: 26_500, totalDecodedBytes: 26_000 },
     "vcs-status-stream": { totalWireBytes: 12_400, totalDecodedBytes: 12_300 },

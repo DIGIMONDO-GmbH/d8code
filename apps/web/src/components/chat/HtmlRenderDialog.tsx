@@ -1,7 +1,9 @@
-import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import type { AssetResource } from "@t3tools/contracts/assets";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import {
   HTML_RENDER_COLUMN_WIDTH,
-  htmlRenderFrameHeight,
+  htmlRenderFitHeight,
   type HtmlRenderReference,
 } from "@t3tools/shared/htmlRender";
 import { T, useGT, Var } from "gt-react";
@@ -90,10 +92,13 @@ function HtmlDialogShell(props: {
  * dialog, since only html_render pages report their height.
  */
 export function HtmlRenderDialog(props: {
+  readonly onAskInSideChat?: ((text: string) => boolean) | undefined;
+  readonly onCite?: ((text: string) => boolean) | undefined;
   readonly src: string;
   readonly htmlRender?: HtmlRenderReference | undefined;
   readonly title?: string | undefined;
   readonly threadRef?: ScopedThreadRef | undefined;
+  readonly onComplete?: () => void;
   readonly onClose: () => void;
 }) {
   const gt = useGT();
@@ -117,13 +122,13 @@ export function HtmlRenderDialog(props: {
   };
   const [contentHeight, setContentHeight] = useState<number>();
   // Zoom divides the page's layout width, so the page reflows to fill the card
-  // at every level, and the frame is as tall as the page so only the card scrolls.
+  // at every level. A render's frame is as tall as its page, up to the dialog's height.
   const height =
     htmlRender === undefined
       ? boxHeight === undefined
         ? undefined
         : boxHeight / zoom
-      : htmlRenderFrameHeight(htmlRender, width / zoom, contentHeight);
+      : htmlRenderFitHeight(htmlRender, width / zoom, contentHeight);
   return (
     <HtmlDialogShell
       title={title}
@@ -144,17 +149,26 @@ export function HtmlRenderDialog(props: {
           </div>
         </div>
       ) : (
-        // Keep the measured width fixed when a page reflows just enough to toggle the scrollbar.
-        <div className="max-h-[min(86vh,calc(100vh-160px))] scrollbar-gutter-stable overflow-y-auto overscroll-contain rounded-lg bg-background p-4 shadow-2xl ring-1 ring-border/70">
+        // The page scrolls inside its frame and brings its own gutter, as a linked HTML file does.
+        <div className="overflow-hidden rounded-lg bg-background shadow-2xl ring-1 ring-border/70">
           <div ref={measureBox}>
-            <div style={{ zoom, height }}>
+            <div
+              className="relative"
+              style={{ zoom, height, maxHeight: `calc(min(86vh, 100vh - 160px) / ${zoom})` }}
+            >
               <HtmlRenderDocument
+                key={props.src}
                 frameRef={previewRef}
                 src={props.src}
                 title={title}
                 threadRef={props.threadRef}
                 className="block size-full outline-none"
-                onContentHeight={setContentHeight}
+                awaitingHeight={contentHeight === undefined}
+                onContentHeight={(height) => setContentHeight(height)}
+                {...(props.onComplete ? { onComplete: props.onComplete } : {})}
+                onCite={props.onCite}
+                onAskInSideChat={props.onAskInSideChat}
+                onSelectionHandled={props.onClose}
                 onUnhandledEscape={props.onClose}
               />
             </div>

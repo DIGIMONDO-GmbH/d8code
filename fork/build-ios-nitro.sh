@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds the rebranded J4 Code Nitro iOS app (apps/mobile-nitro) unsigned and packs it as an .ipa
-# for SideStore, like build-ios.sh does for J4 Code.
+# Builds the rebranded Nitro iOS app (apps/mobile-nitro) unsigned and packs it as an .ipa
+# for SideStore, like build-ios.sh does for the main app.
 #
 # Personal Team build: the widget and share extensions are left out, and the app carries no
 # entitlements (rebrand.ts already drops push, Sign in with Apple and associated domains with
@@ -11,6 +11,7 @@
 # or later (the project is Xcode 27's), and Bun.
 #
 # Usage: fork/build-ios-nitro.sh <version> <build-number> <out-dir>
+# Env:   GITHUB_REPOSITORY (picks the brand)
 set -euo pipefail
 
 version="$1"
@@ -25,6 +26,7 @@ if [[ "$(uname -m)" != "arm64" ]]; then
 fi
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+slug="$(node "$root/fork/brand.ts" slug)"
 cd "$root"
 vp run --filter @t3tools/mobile-nitro prepare:native
 cd apps/mobile-nitro
@@ -82,7 +84,7 @@ stage="$(mktemp -d "${RUNNER_TEMP:-/tmp}/j4-nitro-ipa.XXXXXX")"
 mkdir "$stage/Payload"
 ditto "$app" "$stage/Payload/ReactNitro.app"
 # An .ipa is a zip with the app in Payload/.
-ditto -c -k --norsrc --keepParent "$stage/Payload" "$out/J4-Code-Nitro-$version-ios.ipa"
+ditto -c -k --norsrc --keepParent "$stage/Payload" "$out/$slug-Nitro-$version-ios.ipa"
 # The release job builds the SideStore source from this, on Linux.
 plutil -convert json -o "$out/nitro-ios-info.json" "$app/Info.plist"
 ls -la "$out"

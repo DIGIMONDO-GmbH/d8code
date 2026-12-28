@@ -1,4 +1,5 @@
 import { hostAdmissionCounts } from "@t3tools/client-runtime/host-admission-presentation";
+import { useEnvironmentSymbol } from "../../state/environmentSymbol.ts";
 import {
   T3_TOOLS_TITLE,
   alwaysAllowedCount,
@@ -7,10 +8,17 @@ import {
   supportsSharedSettingsSync,
 } from "@t3tools/client-runtime/state/shared-settings";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadEnvMode, WorktreeSubmodules } from "@t3tools/contracts/environment";
+import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import {
   type AgentFeedbackMode,
-  AuthSettingsWriteScope,
-  isManagedSettingPath,
+  type ProjectScopedServerSettingKey,
+  type ResponseStreamingMode,
+  type ServerSettings,
+  type ServerSettingsPatch,
   codexMcpToolApprovalKey,
   BranchNamingMode,
   DEFAULT_MAX_RUNNING_TURNS,
@@ -22,15 +30,7 @@ import {
   MIN_MAX_RUNNING_TURNS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
-  type EnvironmentId,
-  type ProjectScopedServerSettingKey,
-  type ResponseStreamingMode,
-  type RuntimeMode,
-  type ServerSettings,
-  type ServerSettingsPatch,
-  type ThreadEnvMode,
-  type WorktreeSubmodules,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/settings";
 import { msg, part, plural, type Msg } from "gt-i18n";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
@@ -48,14 +48,14 @@ import {
 import { Button } from "../../ui/Button.tsx";
 import { GroupedRow, GroupedSection } from "../../ui/Grouped.tsx";
 import { Icon } from "../../ui/Icon.tsx";
-import { NavigationBar } from "../../ui/NavigationBar.tsx";
 import { Pressable } from "../../ui/Pressable.tsx";
 import { useTheme } from "../../ui/theme.ts";
+import { setEnvironmentPaused, useEnvironmentPauseControls } from "../../state/environmentPause.ts";
 import { prompt } from "../../ui/uikit.ts";
-import { ChoiceRow, Note, SettingsPage, ToggleRow } from "./controls.tsx";
+import { ChoiceRow, Note, SETTINGS_SECTION_GAP, SettingsPage, ToggleRow } from "./controls.tsx";
 import {
   type SettingsTarget,
-  useSettingsEnvironmentMenu,
+  SettingsFilterBar,
   useSettingsScopeFilter,
 } from "./EnvironmentPicker.tsx";
 import {
@@ -68,6 +68,7 @@ import {
   type ScopedMobileSettingsTarget,
   uniformMobileSetting,
 } from "./scopedServerSettings.ts";
+import { DatabaseStorageNotice } from "./DatabaseStorageNotice.tsx";
 import { SourceControlSections } from "./SourceControlScreens.tsx";
 import { StepperField, StepperRow } from "./StepperField.tsx";
 
@@ -451,7 +452,6 @@ export function ServerSettingsScreen() {
   const navigation = useNavigation<StackNavigationProp<SettingsRoutes>>();
   const theme = useTheme();
   const m = useMessages();
-  const environmentMenu = useSettingsEnvironmentMenu();
   const { selectedTargets, scopeConfigPending, projectGroups, selectedProjectKey } =
     useSettingsScopeFilter();
   const selectedProject = projectGroups.find((group) => group.key === selectedProjectKey);
@@ -459,6 +459,9 @@ export function ServerSettingsScreen() {
   const projectMembers = projectSelected
     ? (selectedProject?.members.map((member) => member.project) ?? [])
     : null;
+  const pauseControls = useEnvironmentPauseControls().filter((control) =>
+    selectedTargets.some((target) => target.environmentId === control.environmentId),
+  );
   const targets = resolveMobileSettingsTargets(selectedTargets, projectMembers);
   const targetsKey = targets
     .map((target) => `${target.environment.environmentId}:${target.projectId ?? ""}`)
@@ -555,13 +558,7 @@ export function ServerSettingsScreen() {
     });
   };
 
-  const navBar = (
-    <NavigationBar
-      itemStyle="standard"
-      title={{ text: m(SERVER_SETTINGS_TITLES[page]) }}
-      {...(environmentMenu.filters === null ? {} : { filters: environmentMenu.filters })}
-    />
-  );
+  const navBar = <SettingsFilterBar title={m(SERVER_SETTINGS_TITLES[page])} />;
 
   if (reference === null) {
     return (
@@ -893,6 +890,30 @@ export function ServerSettingsScreen() {
                 </View>
               </GroupedSection>
             ) : null}
+            {pauseControls.length > 0 ? (
+              <GroupedSection title={m(msg("Agent work"))}>
+                {pauseControls.map((control) => (
+                  <ToggleRow
+                    key={control.environmentId}
+                    title={
+                      pauseControls.length > 1
+                        ? m(msg`Pause all agents on ${{ environment: control.label }}`)
+                        : m(msg("Pause all agents"))
+                    }
+                    description={
+                      !control.connected
+                        ? m(msg("Unavailable"))
+                        : control.paused
+                          ? m(msg("Paused. No agent turn starts until you resume."))
+                          : m(msg("Stops every chat and pipeline here until you resume."))
+                    }
+                    value={control.paused}
+                    disabled={!control.connected || !control.canOperate || control.busy}
+                    onChange={(value) => void setEnvironmentPaused(control, value)}
+                  />
+                ))}
+              </GroupedSection>
+            ) : null}
             {hostCapacity !== null ? (
               <GroupedSection title={m(msg("Host capacity"))}>
                 <ToggleRow
@@ -916,7 +937,7 @@ export function ServerSettingsScreen() {
                     hostCapacity.counts ??
                     m(
                       msg(
-                        "Further turns wait until a running one finishes. Running turns are never paused.",
+                        "Further turns wait until a running one finishes. This limit never stops a running turn.",
                       ),
                     )
                   }
@@ -1119,19 +1140,27 @@ function MaintenanceSections(props: {
   readonly onOpenEnvironment: (environmentId: SettingsTarget["environmentId"]) => void;
 }) {
   const m = useMessages();
+  const symbolOf = useEnvironmentSymbol();
   const feedback = props.projectSelected
     ? []
     : props.targets.filter(
         (entry) => entry.serverConfig.environment.capabilities.agentFeedback === true,
       );
   return (
-    <>
+    <View layout={{ gap: SETTINGS_SECTION_GAP }}>
+      {props.projectSelected ? null : (
+        <DatabaseStorageNotice
+          targets={props.targets.filter(
+            (target) => target.serverConfig.environment.capabilities.databaseStorage === true,
+          )}
+        />
+      )}
       {props.projectSelected ? null : (
         <GroupedSection title={m(msg("Manage environments"))}>
           {props.targets.map((target) => (
             <GroupedRow
               key={target.environmentId}
-              icon="server.rack"
+              icon={symbolOf(target.environmentId)}
               title={target.label}
               detail={m(msg("Server and provider updates"))}
               chevron
@@ -1181,7 +1210,7 @@ function MaintenanceSections(props: {
           )}
         </Note>
       )}
-    </>
+    </View>
   );
 }
 

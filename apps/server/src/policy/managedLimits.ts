@@ -4,11 +4,8 @@
  *
  * @module managedLimits
  */
-import type {
-  ManagedPolicyClient,
-  ManagedPolicyDocument,
-  ServerAuthPolicy,
-} from "@t3tools/contracts";
+import type { ServerAuthPolicy } from "@t3tools/contracts/auth";
+import type { ManagedPolicyClient, ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import {
   disableTailscaleServe,
   disableTailscaleServeTcp,
@@ -74,7 +71,7 @@ export const allowsRemoteClients = (policy: PolicyDocument) =>
   allowsAuthPolicy(policy, "remote-reachable");
 
 /**
- * J4 Code ships without T3 Connect, so this is false in every build. It is the chokepoint that
+ * D8 Code ships without T3 Connect, so this is false in every build. It is the chokepoint that
  * keeps CloudLink, the managed endpoint runtime and the relay client switched off at every layer.
  */
 export const allowsConnect = (policy: PolicyDocument) =>

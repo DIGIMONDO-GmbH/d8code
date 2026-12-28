@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type { LinearAgentStatus } from "@t3tools/contracts";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import * as Effect from "effect/Effect";
 
 import {
@@ -36,7 +36,7 @@ const base = {
   appUrl: "https://j4.example.com",
   publicUrlChanged: false,
   publicUrlCheck: null,
-  appName: "J4 Code",
+  appName: "D8 Code",
   clientId: "client-id",
   clientSecretHint: "••••1234",
   webhookSecretHint: "••••abcd",

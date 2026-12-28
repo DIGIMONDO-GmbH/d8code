@@ -1,8 +1,10 @@
 /** The one plain route the Jira agent needs: the public-URL self-test. */
-import { JIRA_AGENT_PING_PATH } from "@t3tools/contracts";
+import { JIRA_AGENT_PING_PATH } from "@t3tools/contracts/jiraAgent";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
+import * as HttpRouter from "effect/http/HttpRouter";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import * as JiraAgentService from "./JiraAgentService.ts";
 

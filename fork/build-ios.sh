@@ -1,21 +1,24 @@
 #!/usr/bin/env bash
-# Builds the rebranded J4 Code iOS app unsigned and packs it as an .ipa for SideStore, which signs
+# Builds the rebranded iOS app unsigned and packs it as an .ipa for SideStore, which signs
 # it on each device with that user's free Apple ID and renews the 7-day signature there.
 #
 # It is the repo's Personal Team build (apps/mobile/README.md): no widget or share extensions, push,
 # or native Sign in with Apple, which free Apple IDs cannot sign.
 #
 # Usage: fork/build-ios.sh <version> <build-number> <out-dir>
+# Env:   GITHUB_REPOSITORY (picks the brand)
 set -euo pipefail
 
 version="$1"
 build="$2"
+slug="$(node "$(dirname "$0")/brand.ts" slug)"
+app_id="$(node "$(dirname "$0")/brand.ts" appId)"
 mkdir -p "$3"
 out="$(cd "$3" && pwd)"
 
 export APP_VARIANT=production
 export T3CODE_IOS_PERSONAL_TEAM=1
-export T3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID=de.digimondo.j4code
+export T3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID="$app_id"
 # OTA updates would come from upstream's EAS project, not from this fork.
 export T3CODE_MOBILE_UPDATES_ENABLED=0
 export MOBILE_VERSION_POLICY=appVersion
@@ -69,7 +72,7 @@ stage="$(mktemp -d "${RUNNER_TEMP:-/tmp}/j4-ipa.XXXXXX")"
 mkdir "$stage/Payload"
 ditto "$app" "$stage/Payload/$scheme.app"
 # An .ipa is a zip with the app in Payload/.
-ditto -c -k --norsrc --keepParent "$stage/Payload" "$out/J4-Code-$version-ios.ipa"
+ditto -c -k --norsrc --keepParent "$stage/Payload" "$out/$slug-$version-ios.ipa"
 # The release job builds the SideStore source from this, on Linux.
 plutil -convert json -o "$out/ios-info.json" "$app/Info.plist"
 ls -la "$out"

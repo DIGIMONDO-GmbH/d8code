@@ -35,7 +35,6 @@ function Count(props: { readonly icon: string; readonly count: number }) {
  */
 export const IssueListRow = memo(function IssueListRow(props: {
   readonly entry: EnvironmentIssueEntry;
-  readonly nowMs: number;
   readonly selected: boolean;
   readonly depth?: number;
   readonly subIssueCount?: number;
@@ -62,7 +61,6 @@ export const IssueListRow = memo(function IssueListRow(props: {
       scope={keyNamesScope ? entry.displayKey : entry.scope}
       {...(keyNamesScope ? {} : { number: entry.displayKey })}
       updatedAt={entry.updatedAt}
-      nowMs={props.nowMs}
       title={entry.title}
       labels={entry.labels}
       selected={props.selected}

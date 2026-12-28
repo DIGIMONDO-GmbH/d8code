@@ -1,12 +1,8 @@
-import {
-  WS_METHODS,
-  type LinearAgentSessionLink,
-  type LinearAgentStatus,
-  type PipelineRunId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import type { PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentSessionLink, LinearAgentStatus } from "@t3tools/contracts/linearAgent";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Stream from "effect/Stream";
-import type { Atom } from "effect/reactivity";
+import type * as Atom from "effect/reactivity/Atom";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import {

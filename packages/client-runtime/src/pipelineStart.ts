@@ -1,4 +1,4 @@
-import { CommandId, type PipelineId, type ProjectId } from "@t3tools/contracts";
+import { CommandId, type PipelineId, type ProjectId } from "@t3tools/contracts/baseSchemas";
 
 /** One start request's idempotency key, tied to what the request carries. */
 export interface PipelineStartAttempt {

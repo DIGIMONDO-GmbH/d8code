@@ -19,6 +19,14 @@ describe("hostAdmissionPresentation", () => {
     expect(hostAdmissionWaitReason(undefined, admission)).toBeNull();
   });
 
+  it("gives every queued message the pause as its reason", () => {
+    const paused = {
+      ...admission,
+      environmentPause: { pausedAt: "2026-01-01T00:00:00.000Z", interruptedThreadIds: [] },
+    };
+    expect(hostAdmissionWaitReason(undefined, paused)).toBe("Environment paused");
+  });
+
   it("tells a severe hold from pacing", () => {
     expect(hostAdmissionWaitReason("host_load", severe)).not.toBe(
       hostAdmissionWaitReason("host_load", paced),

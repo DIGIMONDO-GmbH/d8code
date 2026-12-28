@@ -1,4 +1,5 @@
-import type { PipelineRun, PipelineRunStep, ThreadId } from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { PipelineRun, PipelineRunStep } from "@t3tools/contracts/pipeline";
 import {
   pipelineAttentionTargets,
   type PipelineNestable,
@@ -212,10 +213,10 @@ export function pipelineRunStateLabel(
 export function pipelineStepStatusLabel(
   step: Pick<PipelineRunStep, "status">,
   resolve: M = mSource,
-  /** The user paused the run at this step: it was stopped, or it waits to start. */
-  pausedByUser = false,
+  /** A pause holds this step: the user paused the run at it, or its environment is paused. */
+  paused = false,
 ): string {
-  if (pausedByUser && (step.status === "stopped" || step.status === "pending")) {
+  if (paused && ["pending", "running", "stopped"].includes(step.status)) {
     return resolve(msg({ context: "pipeline step status" })`Paused`);
   }
   switch (step.status) {

@@ -1,15 +1,15 @@
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
-  AuthOrchestrationOperateScope,
   PIPELINE_MAX_STEPS,
   PIPELINE_STEP_SKILLS_MAX,
-  resolveEnvironmentMachineKind,
-  type EnvironmentId,
   normalizeSkillName,
   type PipelineDefinition,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/pipeline";
+import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -67,7 +67,8 @@ import {
   pipelineTargetSupportsPipelines,
   usePipelineEditor,
 } from "./pipeline-editor";
-import { FormField, PickerRow, SelectRow } from "./SettingsScheduledTasksRouteScreen";
+import { SettingsSelectRow } from "./components/SettingsSelectRow";
+import { FormField, PickerRow } from "./SettingsScheduledTasksRouteScreen";
 import { useSettingsEnvironmentFilter, type SettingsTarget } from "./settings-environment-filter";
 
 type PipelineRoutes = {
@@ -403,7 +404,7 @@ function PipelineForm({
           </Text>
         ) : null}
         <SettingsSection>
-          <SelectRow
+          <SettingsSelectRow
             label={gt`Saved on`}
             value={environmentLabel}
             valueIcon={
@@ -658,7 +659,7 @@ function StepSection(props: {
         disabled={props.disabled}
         onPress={props.onPickModel}
       />
-      <SelectRow
+      <SettingsSelectRow
         label={gt({ context: "agent runtime access level" })`Permissions`}
         borderTop
         value={runtimeLabel}

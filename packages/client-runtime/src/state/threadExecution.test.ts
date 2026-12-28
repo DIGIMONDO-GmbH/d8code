@@ -4,16 +4,17 @@ import {
   MessageId,
   ProviderThreadId,
   ProviderSessionId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   RuntimeRequestId,
+} from "@t3tools/contracts/baseSchemas";
+import {
   WORKSPACE_MISSING_ERROR_CODE,
   type OrchestrationV2RunStatus,
   type OrchestrationV2RuntimeRequest,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import * as DateTime from "effect/DateTime";
 import {
   usageLimitBlockedRun,
@@ -332,6 +333,9 @@ describe("thread execution presentation", () => {
       activeRunId: null,
     });
     expect(deriveResumableRunId(projection, deriveThreadRuntime(projection))).toBe(interrupted.id);
+
+    const asked = { ...run("run-asked", 3, "queued"), manualContinuationOfRunId: interrupted.id };
+    expect(deriveResumableRunId({ ...projection, runs: [interrupted, asked] }, null)).toBeNull();
 
     const resumed = { ...projection, runs: [interrupted, { ...held, queueHeld: false }] };
     expect(deriveThreadRuntime(resumed)).toMatchObject({ status: "queued" });

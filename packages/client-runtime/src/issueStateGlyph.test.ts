@@ -1,4 +1,4 @@
-import type { IssueState, IssueStateType } from "@t3tools/contracts";
+import type { IssueState, IssueStateType } from "@t3tools/contracts/issue";
 import { describe, expect, it } from "vite-plus/test";
 
 import { issueStateGlyph } from "./issueStateGlyph.ts";

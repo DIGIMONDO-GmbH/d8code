@@ -6,7 +6,9 @@ import * as Exit from "effect/Exit";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Tracer from "effect/Tracer";
-import type { HttpClient, HttpClientResponse } from "effect/http";
+import type * as HttpClient from "effect/http/HttpClient";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import { scrubErrorTag } from "./telemetryScrub.ts";
 
 export interface RelayClientTracingConfig {
   readonly tracesUrl: string;
@@ -69,10 +71,9 @@ export const withLocalTracing = <A, E, R>(effect: Effect.Effect<A, E, R>): Effec
 
 // Relay exports keep error types. Messages and stacks can contain customer data.
 function traceSafeError(value: unknown, seen = new WeakSet<object>()): Error {
-  const name =
-    typeof value === "object" && value !== null && "name" in value && typeof value.name === "string"
-      ? value.name
-      : "Error";
+  const name = scrubErrorTag(
+    typeof value === "object" && value !== null && "name" in value ? value.name : undefined,
+  );
 
   let cause: Error | undefined;
   if (typeof value === "object" && value !== null && !seen.has(value)) {
@@ -212,11 +213,33 @@ function relayClock(clock: Clock.Clock) {
   };
 }
 
+/**
+ * Whether relay traces may leave, as numbered intervals. An interval ends for good when consent
+ * is withdrawn, so nothing recorded in it can be sent after consent returns.
+ */
+export interface RelayTracingConsent {
+  /** The current interval, or null while tracing is not allowed. */
+  readonly current: () => number | null;
+  /** Call right after an input of `isAllowed` changes, so a short opt-out is not missed. */
+  readonly update: () => void;
+}
+
+export function makeConsent(isAllowed: () => boolean): RelayTracingConsent {
+  let interval = 0;
+  // Every denied read ends the interval, so an input changed without `update` still counts.
+  const current = () => {
+    if (isAllowed()) return interval;
+    interval += 1;
+    return null;
+  };
+  return { current, update: current };
+}
+
 /** This fork exports no relay traces; spans stay in the local trace. */
 export function layer(
   _config: RelayClientTracingConfig | null,
   _resource: RelayClientTracingResource,
-  _options?: { readonly isEnabled?: () => boolean },
+  _options?: { readonly consent?: RelayTracingConsent },
 ): Layer.Layer<never, never, HttpClient.HttpClient> {
   return Layer.succeed(RelayClientTracer, Option.none());
 }

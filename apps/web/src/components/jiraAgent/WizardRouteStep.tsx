@@ -1,13 +1,11 @@
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   JiraAgentPerson,
   JiraAgentProjectOption,
   JiraAgentProjectRoute,
   JiraAgentStatus,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/jiraAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import { T, useGT, useMessages } from "gt-react";
 import { XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -110,7 +108,7 @@ export function WizardRouteStep({
     <div className="space-y-4 text-sm">
       <p className="text-muted-foreground">
         <T>
-          Choose which Jira projects may start work, and which J4 project it runs in. Without a
+          Choose which Jira projects may start work, and which D8 Code project it runs in. Without a
           pipeline, a trigger starts a chat. A Jira project can be routed by one agent account only.
         </T>
       </p>
@@ -299,7 +297,7 @@ function ProjectRouteRow({
       </div>
       {route ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={gt`J4 project`} htmlFor={`${idPrefix}-project`}>
+          <Field label={gt`D8 Code project`} htmlFor={`${idPrefix}-project`}>
             <Select
               value={current.projectId ?? FROM_BINDING}
               disabled={saving}

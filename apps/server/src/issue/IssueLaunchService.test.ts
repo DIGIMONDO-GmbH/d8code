@@ -1,10 +1,10 @@
 import { assert, it } from "vite-plus/test";
+import { ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   IssueTrackerAccountId,
   IssueTrackerKind,
-  ProjectId,
   type IssueTrackerProjectBinding,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/issue";
 
 import { issueLaunchProjectId } from "./IssueLaunchService.ts";
 

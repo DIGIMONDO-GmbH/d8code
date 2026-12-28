@@ -11,7 +11,7 @@ import {
   PublicAccessTunnelSettings,
   type PublicAccessStatus,
   ServerPublicAccess,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/publicAccess";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -28,7 +28,8 @@ import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { readTailscaleStatus } from "@t3tools/tailscale";
 

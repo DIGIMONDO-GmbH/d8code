@@ -1,8 +1,13 @@
 /** The two plain routes the Linear agent needs: the OAuth install callback and the URL self-test. */
-import { LINEAR_AGENT_OAUTH_CALLBACK_PATH, LINEAR_AGENT_PING_PATH } from "@t3tools/contracts";
+import {
+  LINEAR_AGENT_OAUTH_CALLBACK_PATH,
+  LINEAR_AGENT_PING_PATH,
+} from "@t3tools/contracts/linearAgent";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
+import * as HttpRouter from "effect/http/HttpRouter";
+import * as HttpServerRequest from "effect/http/HttpServerRequest";
+import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import * as LinearAgentOAuth from "./LinearAgentOAuth.ts";
 import * as LinearAgentService from "./LinearAgentService.ts";
@@ -30,7 +35,7 @@ const errorPage = (status: number, message: string) =>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{font:16px system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#222}</style></head>
 <body><h1>The install did not finish</h1><p>${escapeHtml(message)}</p>
-<p>Close this page and start the install again from J4 Code.</p></body></html>`,
+<p>Close this page and start the install again from D8 Code.</p></body></html>`,
     { status, contentType: "text/html; charset=utf-8", headers: PAGE_HEADERS },
   );
 

@@ -1,10 +1,10 @@
-import {
-  ThreadId,
-  type PipelinePauseReason,
-  type PipelineRun,
-  type PipelineRunStatus,
-  type PipelineRunStepStatus,
-} from "@t3tools/contracts";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type {
+  PipelinePauseReason,
+  PipelineRun,
+  PipelineRunStatus,
+  PipelineRunStepStatus,
+} from "@t3tools/contracts/pipeline";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

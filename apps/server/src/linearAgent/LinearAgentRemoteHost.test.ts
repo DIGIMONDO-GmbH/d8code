@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type { OrchestratorMcpFailure } from "@t3tools/contracts";
+import type { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -12,7 +12,8 @@ import * as PublicAccess from "../publicAccess/PublicAccess.ts";
 import * as LinearAgentRemoteHost from "./LinearAgentRemoteHost.ts";
 import { LinearAgentStore } from "./LinearAgentStore.ts";
 
-const { replyLost, sessionNotStarted } = PeerMcpClient.transportFailure;
+const replyLost = PeerMcpClient.PeerTransportFailure.from({ kind: "replyLost" });
+const sessionNotStarted = PeerMcpClient.PeerTransportFailure.from({ kind: "sessionNotStarted" });
 
 /**
  * Launches one chat on a machine whose `t3_thread_launch` answers with `replies` in turn. The

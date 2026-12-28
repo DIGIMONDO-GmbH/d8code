@@ -1,4 +1,4 @@
-import type { JiraAgentTestProgress } from "@t3tools/contracts";
+import type { JiraAgentTestProgress } from "@t3tools/contracts/jiraAgent";
 import * as Effect from "effect/Effect";
 
 import { parseJson, stringify, type JiraAgentStore } from "./JiraAgentStore.ts";

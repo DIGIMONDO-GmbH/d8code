@@ -3,12 +3,8 @@ import {
   jiraAgentIndicatorState,
   type JiraAgentIndicatorState,
 } from "@t3tools/client-runtime/jira-agent/presentation";
-import type {
-  EnvironmentId,
-  JiraAgentSessionLink,
-  PipelineRunId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentSessionLink } from "@t3tools/contracts/jiraAgent";
 import { msg } from "gt-i18n";
 import { Image, Text, View } from "nitro-ui-renderer";
 

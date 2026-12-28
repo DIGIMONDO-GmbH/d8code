@@ -9,8 +9,10 @@ import {
 } from "@t3tools/client-runtime/linear-agent/machines";
 import { linearAgentIndicatorShortLabel } from "@t3tools/client-runtime/linear-agent/presentation";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
-import { AsyncResult, Atom } from "effect/reactivity";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";
 import { useState } from "react";

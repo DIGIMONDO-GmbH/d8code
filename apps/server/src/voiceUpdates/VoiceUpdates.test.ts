@@ -1,7 +1,8 @@
 // oxlint-disable t3code/no-mock-soup-in-tests -- ThreadManagementService is the whole orchestration store; this service only reads runs and cards from it and dispatches one command.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { assert, it } from "@effect/vitest";
-import { ThreadId, type VoiceEvent } from "@t3tools/contracts";
+import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { VoiceEvent } from "@t3tools/contracts/voiceUpdates";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

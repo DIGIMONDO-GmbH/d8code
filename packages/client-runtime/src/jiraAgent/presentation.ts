@@ -1,14 +1,14 @@
-import {
-  type JiraAgentAccount,
-  type JiraAgentOverallState,
-  type JiraAgentProjectRoute,
-  type JiraAgentSessionLink,
-  type JiraAgentSessionState,
-  type JiraAgentStatus,
-  type JiraAgentTestProgress,
-  type JiraAgentWizardStep,
-  type ServerPublicAccess,
-} from "@t3tools/contracts";
+import type {
+  JiraAgentAccount,
+  JiraAgentOverallState,
+  JiraAgentProjectRoute,
+  JiraAgentSessionLink,
+  JiraAgentSessionState,
+  JiraAgentStatus,
+  JiraAgentTestProgress,
+  JiraAgentWizardStep,
+} from "@t3tools/contracts/jiraAgent";
+import type { ServerPublicAccess } from "@t3tools/contracts/publicAccess";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 import { publicAccessTunnelStatusText } from "../state/publicAccess.ts";
@@ -249,7 +249,7 @@ export function jiraAgentAccountSummary(
 }
 
 /**
- * One line for a route row: Jira project, J4 project, mode, permissions and who may start work.
+ * One line for a route row: Jira project, D8 Code project, mode, permissions and who may start work.
  * The caller resolves the names it holds; a null runtime is the server default and stays out.
  */
 export function jiraAgentRouteSummary(
@@ -378,7 +378,7 @@ export function jiraAgentPublicUrlWarning(
     case "changed":
       return resolve(
         msg(
-          "The public URL changed. Update the webhook URL in Jira; J4 Code on desktop or web shows the new one.",
+          "The public URL changed. Update the webhook URL in Jira; D8 Code on desktop or web shows the new one.",
         ),
       );
   }

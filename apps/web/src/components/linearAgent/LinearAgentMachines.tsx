@@ -8,7 +8,8 @@ import {
   linearAgentToggleMachine,
 } from "@t3tools/client-runtime/linear-agent/machines";
 import { linearAgentIndicatorShortLabel } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

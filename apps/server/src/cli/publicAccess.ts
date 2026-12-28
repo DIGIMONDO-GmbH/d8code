@@ -8,7 +8,7 @@ import {
   PublicAccessTunnelProvider,
   type PublicAccessTunnelSettings,
   ServerPublicAccess,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/publicAccess";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";
 import * as Console from "effect/Console";
@@ -21,7 +21,8 @@ import * as Schema from "effect/Schema";
 import * as Argument from "effect/cli/Argument";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as ManagedLimits from "../policy/managedLimits.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";

@@ -5,16 +5,14 @@ import {
   linearAgentStateLabel,
 } from "@t3tools/client-runtime/linear-agent/presentation";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId, PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   LinearAgentStatus,
   LinearAgentTeamOption,
   LinearAgentInstall,
   LinearAgentTeamRoute,
-  PipelineId,
-  ProjectId,
-  RuntimeMode,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/linearAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT, useMessages } from "gt-react-native";
 import { useEffect, useState } from "react";
@@ -31,7 +29,7 @@ import { useEnvironmentQuery } from "../../../state/query";
 import { useAtomCommand } from "../../../state/use-atom-command";
 import { RUNTIME_MODE_CHOICES } from "../../threads/thread-settings-options";
 import type { SettingsTarget } from "../settings-environment-filter";
-import { SelectRow } from "../SettingsScheduledTasksRouteScreen";
+import { SettingsSelectRow } from "./SettingsSelectRow";
 import { LinearAgentMachines } from "./LinearAgentMachines";
 import { LinearProjectDefaults } from "./LinearProjectDefaults";
 import { SettingsRow } from "./SettingsRow";
@@ -112,7 +110,7 @@ function LinearAgentBlock(props: {
   const confirmDisconnect = (organizationId: string, organizationName: string) =>
     Dialog.confirm({
       title: gt`Disconnect ${{ workspace: organizationName }}?`,
-      message: gt`This revokes J4's access to the workspace, ends its active Linear sessions and deletes its team routes.`,
+      message: gt`This revokes D8 Code's access to the workspace, ends its active Linear sessions and deletes its team routes.`,
       confirmText: gt`Disconnect workspace`,
       destructive: true,
       onConfirm: () => {
@@ -138,7 +136,7 @@ function LinearAgentBlock(props: {
   const footer = [
     blocked
       ? linearAgentBlockedText(status, messages)
-      : gt`Mention or assign J4 in Linear to start a chat or pipeline here and follow it in the issue.`,
+      : gt`Mention or assign D8 Code in Linear to start a chat or pipeline here and follow it in the issue.`,
     status.state === "setup-needed" ? gt`Finish setup on desktop or with t3 linear setup.` : null,
     blocked ? null : linearAgentPublicUrlWarning(status, publicAccess, messages),
     failure,
@@ -258,7 +256,7 @@ function WorkspaceRoutes(props: {
       ? gt`Loading teams…`
       : teams.kind === "failed"
         ? teams.message || gt`Could not load the teams from Linear.`
-        : gt`Choose which Linear teams may start work, and which J4 project it runs in. Without a pipeline, a mention starts a chat.`;
+        : gt`Choose which Linear teams may start work, and which D8 Code project it runs in. Without a pipeline, a mention starts a chat.`;
   return (
     <>
       <SettingsSection
@@ -412,9 +410,9 @@ function TeamRoute(props: {
       />
       {current.enabled ? (
         <>
-          <SelectRow
+          <SettingsSelectRow
             borderTop
-            label={gt`J4 project`}
+            label={gt`D8 Code project`}
             value={
               current.projectId === null
                 ? gt`From issue tracker binding`
@@ -425,7 +423,7 @@ function TeamRoute(props: {
               void save({ projectId: id === FROM_BINDING ? null : (id as ProjectId) })
             }
           />
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Default pipeline`}
             value={pipelineName ?? gt`None, start a chat`}
@@ -434,7 +432,7 @@ function TeamRoute(props: {
               void save({ defaultPipelineId: id === NO_PIPELINE ? null : (id as PipelineId) })
             }
           />
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Permissions`}
             value={runtimeLabel === undefined ? gt`Server default` : messages(runtimeLabel)}

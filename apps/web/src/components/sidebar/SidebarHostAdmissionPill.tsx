@@ -4,7 +4,8 @@ import {
   hostAdmissionSummary,
   hostAdmissionWaitingLabel,
 } from "@t3tools/client-runtime/host-admission-presentation";
-import type { EnvironmentId, HostAdmissionState, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { HostAdmissionState } from "@t3tools/contracts/server";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import { ClockIcon } from "lucide-react";
@@ -19,7 +20,9 @@ import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../ui/popov
 export const SidebarHostAdmissionPill = memo(function SidebarHostAdmissionPill() {
   const configs = useServerConfigs();
   const waiting = [...configs].flatMap(([environmentId, config]) =>
-    config.hostAdmission !== undefined && config.hostAdmission.waitingTurns > 0
+    config.hostAdmission !== undefined &&
+    config.hostAdmission.environmentPause === undefined &&
+    config.hostAdmission.waitingTurns > 0
       ? [{ environmentId, label: config.environment.label, admission: config.hostAdmission }]
       : [],
   );

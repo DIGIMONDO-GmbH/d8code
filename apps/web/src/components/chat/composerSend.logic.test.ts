@@ -1,4 +1,4 @@
-import { EnvironmentId, PipelineId, ThreadId } from "@t3tools/contracts";
+import { PipelineId, EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";

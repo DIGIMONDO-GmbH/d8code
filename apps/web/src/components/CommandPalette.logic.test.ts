@@ -1,12 +1,12 @@
-import { describe, expect, it, vi } from "vite-plus/test";
 import {
-  EnvironmentId,
   PipelineId,
+  EnvironmentId,
   ProjectId,
-  ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import { describe, expect, it, vi } from "vite-plus/test";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { Thread } from "../types";
 import { makeThreadFixture } from "../test-fixtures";
 import {

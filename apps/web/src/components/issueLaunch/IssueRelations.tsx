@@ -1,4 +1,4 @@
-import type { IssueDetail, IssueRelatedRef } from "@t3tools/contracts";
+import type { IssueDetail, IssueRelatedRef } from "@t3tools/contracts/issue";
 import { sortBlockers } from "@t3tools/shared/issueLaunch";
 import { useGT } from "gt-react";
 import {

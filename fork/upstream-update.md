@@ -37,13 +37,16 @@ only commits. `main` stays as it was.
 ## What the fork changes
 
 - **Pipelines.** Proposed upstream in discussion `pingdotgg/t3code#26694`. It also carries a fix for
-  Claude's background-task roster in `ClaudeAdapterV2.ts` (`fix(claude): a finished background task no
+  Claude's background-task roster in `ClaudeAdapter.ts` (`fix(claude): a finished background task no
   longer blocks the wake turn`); without it a pipeline step cannot hand off while its wake turn runs.
   On a conflict, keep upstream's code and re-apply that commit's two small edits. If upstream reworked
   the code, keep the commit's tests (`claude_background_task_wake/output.ts` and the "release a
   finished background task" adapter test) and make them pass. When upstream adds a newer Claude model,
   the test "starters use the newest model of each Claude family" fails: move the steps in
   `packages/shared/src/pipelineStarters.ts` to it. Saved pipelines move on their own.
+  Both mobile apps list threads through upstream's `threadListLayout.ts`; the fork's steps, Possibly
+  stuck and paused rows wrap it in client-runtime `state/pipelineThreadListLayout.ts`, which the apps
+  use for building and comparing rows.
 - **Linear and issue launch.** Adds Linear's project and milestone drill-down (`issues.browse`) and
   Start chat / Run pipeline from any tracker's issue to upstream's Issues (`issue-launch` in
   client-runtime, `issueLaunch.ts` in shared, `IssueLaunchService`, the Issues page and panel, the
@@ -55,11 +58,10 @@ only commits. `main` stays as it was.
   detail, and the optional `issue` on `start_pipeline` and `t3_thread_launch`.
 - **Host capacity.** Admits new turns only while the machine has headroom and shows waiting turns as
   Queued. Upstream ships the memory and load warnings itself.
-- **Multi-repo projects.** Cherry-picks of upstream's open series #35921, #35923, #35924 and #35925,
-  plus Pipelines glue and a desktop SSH-agent fix. Once upstream merges one of them, prefer upstream's
-  version and keep only what the fork adds on top. If it brings numbered migrations, drop the fork's
-  copy of that DDL from `MultiRepoSchema.ts` in the same run, so nothing creates the schema twice.
-  Don't port new commits from the open pull requests.
+- **Multi-repo projects.** Upstream merged #35925 (a project covers several repositories, migrations
+  104 and 105), so its version leads. The fork keeps only the Pipelines glue, a desktop SSH-agent fix
+  and `MultiRepoSchema.ts`, which repairs what earlier fork builds left in the database. The fork also
+  carried #35921, #35923 and #35924 of that series: if upstream merges one, prefer its version.
 - **No telemetry.** No product analytics, relay tracing or mobile crash reports, and builds without T3
   Connect. It is switched off at a few chokepoints: `AnalyticsService.ts` is a no-op with upstream's
   interface, `layer()` in `packages/shared/src/relayTracing.ts` never exports, `crashReportingAvailable`
@@ -112,14 +114,14 @@ only commits. `main` stays as it was.
     `package.json`; mobile `SettingsNotificationsRouteScreen.tsx` (says push is unavailable),
     `SettingsScheduledTasksRouteScreen.tsx` (field removed), `useCanShareWithGuest.ts` and
     `state/thread-row-permissions-atom.ts` (guest links hidden), and
-    `widgets/agentActivityWidgetTimeline.ts` (no sign-in prompt). `apps/mobile-nitro` gets the same at release time (see J4 Code Nitro).
+    `widgets/agentActivityWidgetTimeline.ts` (no sign-in prompt). `apps/mobile-nitro` gets the same at release time (see D8 Code Nitro).
   - New fork code (keep): `apps/server/src/publicAccess/` (service, tunnel helpers),
     `cli/publicAccess.ts` (`t3 environment public-url` and `tunnel`, `t3 pair --local`),
     `packages/contracts/src/publicAccess.ts`, `packages/shared/src/publicUrl.ts`,
     `PublicAccessSection.tsx`, `packages/client-runtime/src/state/publicAccess.ts`, and
     `docs/user/expose-host.md`. The additive contract fields are `publicAccess` in the server
     settings (and its patch, which needs the access scope) and in the server config snapshot, which
-    `ws.ts` resends when it changes (`packages/contracts/src/{settings,server,index,publicAccess}.ts`).
+    `ws.ts` resends when it changes (`packages/contracts/src/{settings,server,publicAccess}.ts`).
     `apps/desktop` still bundles `@clerk/electron` and `DesktopClerk`; it stays inert because the
     build bakes no key, so leave it. `ScheduledTaskWebhookOrigin.relayHookBaseUrl` keeps its name but
     now holds `<public URL>/api/hooks`.
@@ -153,15 +155,15 @@ only commits. `main` stays as it was.
   - `RpcAuthorization.ts` and `RpcInstrumentation.ts`: the `linearAgent.*` entries.
   - `Migrations.ts`: `ensureForkSchema`, which includes `LinearAgentSchema.ts`; see "Schema rule".
   - `peer/PeerMcpClient.ts`: the exported `outcomeUnknown`, which the remote-chat launch uses to tell
-    "nothing ran" from "unknown". Mobile `state/peerLinks.ts`: the exported
+    "nothing ran" from "unknown" (it matches upstream's `MAY_HAVE_RUN` text). Mobile `state/peerLinks.ts`: the exported
     `offersLinkedEnvironmentsAtom`.
   - Test layers (`ws.test.ts`, `AgentContextBudget.test.ts`, the wire benchmark): the Linear agent
     service mocks.
   - contracts `issue.ts`: the `linear-agent` `ThreadIssueLinkSource` literal.
   - `managedPolicy.ts`, `ManagedPolicy.ts`, `policyTemplates.ts`, shared `managedPolicyFile.ts` and
     `managed-policy.md`: the `linearAgent` limit.
-  - `rpc.ts` and `clientRpcPermissions.ts`: the `linearAgent.*` methods and scopes; `index.ts`: the
-    export.
+  - `rpc.ts` and `clientRpcPermissions.ts`: the `linearAgent.*` methods and scopes; contracts
+    `package.json`: the export.
   - client-runtime `contractLabels.ts` and `rpc/client.ts`: the `linearAgent` labels and
     subscription tags; `package.json` exports for `./linear-agent*`. `issue-tracker-linear`
     `package.json`: the `./server/LinearAgentApi` export.
@@ -169,7 +171,7 @@ only commits. `main` stays as it was.
     the `CommandPalette.tsx` entry, `settingsSearch.ts`, the wizard host in `routes/__root.tsx`, and
     the indicators in `ChatHeader.tsx`, `PipelineRunView.tsx` and `SidebarThreadRow.tsx`.
   - Mobile: the section in `SettingsServerControlsRouteScreen.tsx` (and its test) and the indicators
-    in `ThreadDetailScreen.tsx`, `thread-list-v2-items.tsx` and `PipelineRunSheet.tsx`. Nitro: the
+    in `ThreadDetailScreen.tsx`, `thread-list-items.tsx` and `PipelineRunSheet.tsx`. Nitro: the
     section in `SourceControlScreens.tsx` and the indicators in `ThreadListRow.tsx`,
     `ThreadScreen.tsx` and `PipelineRunSheet.tsx`.
   - i18n catalogs: the new keys are appended at the end of each file, in upstream's key order. On a
@@ -212,7 +214,7 @@ only commits. `main` stays as it was.
   - contracts `issue.ts` (`jira-agent` link source), `managedPolicy.ts`, `ManagedPolicy.ts`,
     `policyTemplates.ts`, shared `managedPolicyFile.ts` and `managed-policy.md` (the `jiraAgent`
     limit), `rpc.ts`, `clientRpcPermissions.ts` (`ISSUE_AGENT_RUNS_CODE` holds both agents' methods)
-    and `index.ts`.
+    and the `package.json` export.
   - client-runtime `contractLabels.ts`, `rpc/client.ts` and `package.json` (`./jira-agent*`).
   - `issue-tracker-jira`: `package.json` exports `./server/JiraApi`, `./server/adf` and
     `./server/wiki`. `JiraApi.ts` carries the agent calls (comments with ids and properties, change
@@ -222,17 +224,24 @@ only commits. `main` stays as it was.
     search target, wizard host, indicators), each with the Jira component next to the Linear one.
   - i18n catalogs: as for the Linear agent.
 
-- **J4 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
-- **J4 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
-  at release time only, with patterns that fail when upstream moves what they match. After the
+- **D8 Code releases.** `fork/` and `.github/workflows/fork-*.yml`. See [README.md](README.md).
+- **D8 Code Nitro.** `rebrand.ts source` rebrands `apps/mobile-nitro` and strips T3 Connect from it
+  for builds by hand (releases don't build it), with patterns that fail when upstream moves what they match. After the
   merge, run `node fork/rebrand.ts source` in a throwaway worktree (never in the checkout you
   commit) and update every pattern that fails. If upstream adds a new T3 Connect entry point
   (sign-in, account, relay, notifications through the relay, guest links, a relay-only task
   setting) or a new place that names the
   `t3nitro` scheme, `com.t3tools.nitrotrial` or the app group, strip or rename it there and say so in
-  the report. A fork feature added to `apps/mobile` must also exist in `apps/mobile-nitro`.
+  the report. The T3 mark must not reach a build: `rebrand.ts dist` fails the release on it. When
+  upstream adds a file with the path (`git grep "M33.4509 93V47"`), swap it in `rebrandSource`. The
+  mobile Wrapped story is a prebuilt page, so its product name is swapped at runtime by a line the
+  script puts in front of it. Fork features don't need to land in `apps/mobile-nitro`: keep the ones already there, but
+  don't port new ones. `AGENTS.md` and `docs/internals/18_client-parity.md` each say so in one
+  fork-only passage; keep both.
 - **HTML full screen.** A chat link to an `.html` file opens in the HTML render's full screen dialog,
-  and the render's "Open full screen" button stays visible on long pages. Web and mobile.
+  and the render's "Open full screen" button stays visible on long pages. Web and mobile. A render
+  that paints its own background fills the full screen viewer like its file does
+  (`packages/shared/src/htmlRender/fullscreenLayout.js`), so the viewers add no padding of their own.
 - **README.** The root `README.md` is the fork's own, because upstream's
   [TRADEMARK.md](../TRADEMARK.md) forbids presenting a fork under the T3 Code name, logo or download
   links. On a conflict keep the fork's file whole. Take nothing from upstream's version, except to
@@ -243,7 +252,7 @@ only commits. `main` stays as it was.
   in `packages/contracts/src/voiceUpdates.ts`, failure texts in `packages/shared/src/voiceUpdatesText.ts`
   (the server writes them, clients parse them back), the client side in
   `packages/client-runtime/src/voiceUpdates/`, and `apps/{web,mobile}/src/voice/`. The feature skips
-  `apps/mobile-nitro` on purpose, so the rule above has this one exception. Claude's own Agent-tool
+  `apps/mobile-nitro`. Claude's own Agent-tool
   subagents reach MCP under the parent thread and can speak; only `delegate_task` children are refused.
   On a conflict keep both sides; the fork lines are small and self-contained:
   - **Turn item `voice_consent_request`:** `orchestrationV2.ts` (item, status, record command),
@@ -254,15 +263,15 @@ only commits. `main` stays as it was.
     `threadFeed.ts`, web `TimelineV2EventRow.tsx`, mobile `ThreadFeed.tsx`, and
     `SecretRequestRecord.test.ts`.
   - **Tool and rows:** message toolkit `tools.ts`/`handlers.ts`, `OrchestratorMcpService.ts`,
-    `ClaudeAdapterV2.ts` (read-only tool list), `orchestrationInstructions.ts`,
+    `ClaudeAdapter.ts` (read-only tool list), `orchestrationInstructions.ts`,
     `agentContextBudget.json` with `AgentContextBudget.test.ts` (one more always-loaded tool),
     `toolOutput.ts` (`spokenFromToolItem`), `t3McpToolPresentation.ts`, `t3ToolSummary.ts`, web
     `session-logic.ts`, `MessagesTimeline.logic.ts`, `TimelineAssistantRows.tsx`, and OpenCode v2
     Code Mode (`toolItems.ts` `openCodeCodeModeSpokenMessages`, a loop in `v2/adapter.ts`, and its
-    case in `OpenCode2AdapterV2.test.ts`) so a nested call still shows its spoken row.
+    case in `OpenCode2Adapter.test.ts`) so a nested call still shows its spoken row.
   - **RPC:** `rpc.ts`, `ws.ts`, `RpcAuthorization.ts`, `RpcInstrumentation.ts`,
     `clientRpcPermissions.ts`, client-runtime `rpc/client.ts` and `package.json` exports, shared
-    `package.json` exports, contracts `index.ts`, `runtimeLayer.ts`, `Migrations.ts` (schema hook),
+    `package.json` exports, contracts `package.json` exports, `runtimeLayer.ts`, `Migrations.ts` (schema hook),
     and the layer mocks in `ws.test.ts`, `core.test.ts` and the wire benchmark.
   - **Clients:** web and mobile `connection/runtime.ts` (mount the voice layer), mobile `App.tsx`
     (touch presence), `ThreadHeader.tsx` (menu toggle), `AppSymbol.android.tsx`, web
@@ -274,6 +283,22 @@ only commits. `main` stays as it was.
     on the controller (web plays through it), and mobile `features/read-aloud/playback.ts` wraps its
     playback in `readAloudPlayback(owner)` so a voice line never drives the read-aloud controller.
   - **i18n:** new keys are appended at the end of each catalog; keep both sides' keys.
+
+- **Environment pause.** Pause and resume all agent work on one server. Own files: server
+  `environmentPause/` and `persistence/EnvironmentPauseSchema.ts`, client-runtime
+  `environmentPause.ts`, web `components/environmentPause/` and `SidebarEnvironmentPause.tsx`, the
+  mobile apps' `useEnvironmentPause` / `environmentPause.ts` and `EnvironmentPauseCard.tsx`. Keep in
+  upstream files: the turn hold in `EffectWorker.ts` and `EffectOutbox.ts` (also
+  `interruptRunning`), the denial in `HostAdmission.ts`, the pause cases in `RestartContinuation.ts`
+  and `QueuedRunOrder.ts`, the age and quiet rules in `ProjectionStore.ts`, `pauseThread` in `ProviderRuntimeRecoveryService.ts`, `queued-run.continue` in
+  `Orchestrator.ts`, `pausedByEnvironment` wherever a cancelled run is read, the gates in
+  `ScheduledTaskService.ts`, `IdleCompactionService.ts` and `WorkflowRuntime.ts`, the paused overlay
+  in client-runtime `threadShell.ts`, and the "Start now" hiding in the queue views.
+
+### Contracts imports
+
+`@t3tools/contracts` has no root export any more. Import a subpath, and give a new fork contracts
+file its own entry in `packages/contracts/package.json`.
 
 ### Hub mode
 

@@ -3,7 +3,7 @@ import {
   issueLaunchSupport,
   issueTrackerName,
 } from "@t3tools/client-runtime/issue-launch";
-import type { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   DEFAULT_ISSUE_BRANCH_TEMPLATE,
   ISSUE_BRANCH_TEMPLATE_VARIABLES,

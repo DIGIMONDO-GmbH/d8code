@@ -1,10 +1,10 @@
-import {
-  type LinearAgentOverallState,
-  type LinearAgentSessionState,
-  type LinearAgentStatus,
-  type LinearAgentWizardStep,
-  type ServerPublicAccess,
-} from "@t3tools/contracts";
+import type {
+  LinearAgentOverallState,
+  LinearAgentSessionState,
+  LinearAgentStatus,
+  LinearAgentWizardStep,
+} from "@t3tools/contracts/linearAgent";
+import type { ServerPublicAccess } from "@t3tools/contracts/publicAccess";
 import { mSource, msg, type M } from "gt-i18n";
 
 import { publicAccessTunnelStatusText } from "../state/publicAccess.ts";
@@ -261,7 +261,7 @@ export function linearAgentPublicUrlWarning(
     case "changed":
       return resolve(
         msg(
-          "The public URL changed. Update the webhook URL and redirect URIs in your Linear OAuth app; J4 Code on desktop or web shows the new ones.",
+          "The public URL changed. Update the webhook URL and redirect URIs in your Linear OAuth app; D8 Code on desktop or web shows the new ones.",
         ),
       );
   }

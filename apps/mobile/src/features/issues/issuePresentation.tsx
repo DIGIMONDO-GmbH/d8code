@@ -5,8 +5,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type { IssueDetail, IssueLabel, IssueState } from "@t3tools/contracts";
-import { AsyncResult } from "effect/reactivity";
+import type { IssueDetail, IssueLabel, IssueState } from "@t3tools/contracts/issue";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { mSource, msg, useMessages } from "gt-react-native";
 import { useColorScheme, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";

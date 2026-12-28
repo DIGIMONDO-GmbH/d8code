@@ -146,7 +146,7 @@ export const ensureLinearAgentSchema = Effect.gen(function* () {
     yield* sql`ALTER TABLE linear_agent_sessions ADD COLUMN environment_id TEXT`;
   }
 
-  // One row per issue while J4 creates a session there for a thread: the `created` webhook of that
+  // One row per issue while D8 Code creates a session there for a thread: the `created` webhook of that
   // session adopts the thread instead of launching work.
   yield* sql`
     CREATE TABLE IF NOT EXISTS linear_agent_attach_intents (
@@ -170,7 +170,7 @@ export const ensureLinearAgentSchema = Effect.gen(function* () {
       PRIMARY KEY (thread_id, issue_identifier, linked_at)
     )
   `;
-  // The Linear project an issue belongs to, not a J4 project.
+  // The Linear project an issue belongs to, not a D8 Code project.
   yield* sql`
     CREATE TABLE IF NOT EXISTS linear_agent_project_defaults (
       organization_id TEXT NOT NULL,

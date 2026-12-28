@@ -1,10 +1,10 @@
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
 import {
   COMPOSER_CONTEXT_KINDS,
-  type ChatAttachment,
-  type EnvironmentId,
   type KnownComposerContextKind,
-  type PipelineRunContextChip,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/composerContext";
+import type { PipelineRunContextChip } from "@t3tools/contracts/pipeline";
 
 import { useAssetUrls } from "../../assets/assetUrls";
 import { selectMessageImageResources } from "../../session-logic";

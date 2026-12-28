@@ -10,7 +10,8 @@ import {
 } from "@t3tools/client-runtime/linear-agent/machines";
 import { linearAgentIndicatorShortLabel } from "@t3tools/client-runtime/linear-agent/presentation";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, LinearAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentStatus } from "@t3tools/contracts/linearAgent";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 

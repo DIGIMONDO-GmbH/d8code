@@ -1,4 +1,4 @@
-import { PIPELINE_STEP_ID_MAX_LENGTH } from "@t3tools/contracts";
+import { PIPELINE_STEP_ID_MAX_LENGTH } from "@t3tools/contracts/baseSchemas";
 
 export function slugifyStepName(name: string): string {
   const slug = name

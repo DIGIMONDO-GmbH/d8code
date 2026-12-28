@@ -1,6 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { LinearAgentError, type ManagedPolicyDocument } from "@t3tools/contracts";
+import { LinearAgentError } from "@t3tools/contracts/linearAgent";
+import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -181,7 +182,7 @@ describe("LinearAgentService routes and project defaults", () => {
     organizationName: "Acme",
     urlKey: "acme",
     appUserId: "app-1",
-    appUserName: "J4 Code",
+    appUserName: "D8 Code",
     scopes: [],
     status: "connected",
     installedAt: "1970-01-01T00:00:00.000Z",

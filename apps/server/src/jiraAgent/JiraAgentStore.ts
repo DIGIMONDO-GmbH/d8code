@@ -1,14 +1,14 @@
 /** The Jira agent fork tables from `persistence/JiraAgentSchema.ts`. */
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
 import type {
-  IssueTrackerAccountId,
   JiraAgentAccountStatus,
   JiraAgentPerson,
   JiraAgentProjectRoute,
   JiraAgentSessionState,
   JiraAgentStartedBy,
   JiraAgentWebhookMode,
-  RuntimeMode,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/jiraAgent";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Outbox markers must be unguessable.
 import * as NodeCrypto from "node:crypto";
 import * as Clock from "effect/Clock";
@@ -42,7 +42,7 @@ export interface AgentAccountRow {
   readonly hookToken: string | null;
   /** HMAC secret; null means deliveries are not signed. */
   readonly webhookSecret: string | null;
-  /** Jira's id of the webhook J4 registered. */
+  /** Jira's id of the webhook D8 Code registered. */
   readonly webhookId: string | null;
   readonly webhookRegistered: boolean;
   /** The public URL the webhook was last set up with, to notice a change. */
@@ -57,7 +57,7 @@ export interface AgentAccountRow {
 
 export interface PendingQuestion {
   readonly kind: "approval" | "input" | "gate" | "escalation" | "project" | "pipeline" | "disabled";
-  /** The J4 runtime request, for approvals and agent questions. */
+  /** The D8 Code runtime request, for approvals and agent questions. */
   readonly requestId?: string | undefined;
   readonly threadId?: string | undefined;
   readonly runId?: string | undefined;

@@ -1,5 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { IssueTrackerAccountId, JiraAgentProjectRoute } from "@t3tools/contracts";
+import type { IssueTrackerAccountId } from "@t3tools/contracts/issue";
+import type { JiraAgentProjectRoute } from "@t3tools/contracts/jiraAgent";
 import * as Effect from "effect/Effect";
 
 import * as JiraAgentStore from "./JiraAgentStore.ts";

@@ -6,7 +6,9 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 const PING_TIMEOUT = "10 seconds";
 /** A ping answer is a few dozen bytes; whatever sends more is not this server. */
@@ -15,7 +17,7 @@ const PING_MAX_BYTES = 4_096;
 const PingBody = Schema.Struct({ proof: Schema.String });
 const decodePing = Schema.decodeUnknownOption(Schema.fromJsonString(PingBody));
 
-// Per process: another J4 server behind the same tunnel cannot answer for this one.
+// Per process: another D8 Code server behind the same tunnel cannot answer for this one.
 const PING_KEY = NodeCrypto.randomBytes(32);
 
 /** What this server answers to a self-test nonce. */

@@ -1,9 +1,7 @@
 import type { PipelineDraft, PipelineStepDefaults } from "@t3tools/client-runtime/pipeline-editor";
-import {
-  DEFAULT_SERVER_SETTINGS,
-  type ModelSelection,
-  type ServerConfig,
-} from "@t3tools/contracts";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
 
 import { buildModelOptions } from "../modelPicker/modelOptions.ts";

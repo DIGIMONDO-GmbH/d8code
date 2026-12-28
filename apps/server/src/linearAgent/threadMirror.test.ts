@@ -1,5 +1,9 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { OrchestrationV2Run, OrchestrationV2TurnItem } from "@t3tools/contracts";
+import type {
+  OrchestrationV2Run,
+  OrchestrationV2TurnItem,
+} from "@t3tools/contracts/orchestrationV2";
+import * as DateTime from "effect/DateTime";
 
 import { computeThreadMirror, type ThreadSnapshot } from "./threadMirror.ts";
 
@@ -75,14 +79,14 @@ describe("which run outcome ends the session", () => {
       name: "a failed run reports an error",
       runs: [run("r1", 1, "failed")],
       items: [],
-      activities: [["error", "The run failed. See the thread in J4 Code for details."]],
+      activities: [["error", "The run failed. See the thread in D8 Code for details."]],
       states: ["error"],
     },
     {
       name: "an interrupted run was stopped from J4",
       runs: [run("r1", 1, "interrupted")],
       items: [],
-      activities: [["response", "Stopped from J4 Code"]],
+      activities: [["response", "Stopped from D8 Code"]],
       states: ["stopped"],
     },
     {
@@ -177,7 +181,7 @@ describe("what a J4 user message adds", () => {
     );
     assert.deepStrictEqual(
       ops.map((op) => [op.key, op.activity?.content["body"]]),
-      [["item:m-typed", "**From J4 Code:**\n\nAlso check the tests"]],
+      [["item:m-typed", "**From D8 Code:**\n\nAlso check the tests"]],
     );
   });
 
@@ -236,5 +240,50 @@ it("an answered request clears before the ending that follows it", () => {
   assert.deepStrictEqual(
     ops.map((op) => op.key),
     ["answered:req-1", "settle:r1", "end:r1", "items:r1"],
+  );
+});
+
+it.each([
+  ["another machine's, so unknown", undefined, []],
+  ["paused", true, []],
+  ["running again with no continuation", false, ["stopped"]],
+] as const)("a run a pause cut, its environment %s", (_, environmentPaused, states) => {
+  const cut = { ...run("r1", 1, "cancelled"), pausedByEnvironment: true };
+  const { ops } = computeThreadMirror(
+    { ...snapshot("chat", { runs: [cut] }), environmentPaused },
+    () => false,
+  );
+  assert.deepStrictEqual(
+    ops.flatMap((op) => (op.state === undefined ? [] : [op.state])),
+    [...states],
+  );
+});
+
+it("an approval the pause closed is not reported as answered", () => {
+  const at = (iso: string) => DateTime.makeUnsafe(iso);
+  // The session closes first, so the request resolves a moment before its run ends.
+  const cut = {
+    ...run("r1", 1, "cancelled"),
+    pausedByEnvironment: true,
+    requestedAt: at("2026-01-01T00:00:00.000Z"),
+    completedAt: at("2026-01-01T00:01:00.040Z"),
+  };
+  const request = {
+    id: "req-1",
+    status: "cancelled",
+    responseCapability: { type: "not_resumable", reason: "closed" },
+    resolvedAt: at("2026-01-01T00:01:00.000Z"),
+  } as never;
+  const { ops } = computeThreadMirror(
+    snapshot("chat", {
+      runs: [cut],
+      requests: [request],
+      pending: [{ kind: "approval", requestId: "req-1", threadId: "thread-1", options: [] }],
+    }),
+    () => false,
+  );
+  assert.strictEqual(
+    ops.find((op) => op.key === "answered:req-1")?.activity?.content["body"],
+    "Question closed: environment paused",
   );
 });

@@ -3,7 +3,7 @@ import {
   issueTrackerName,
   type IssueLaunchContextRecord,
 } from "@t3tools/client-runtime/issue-launch";
-import { IssueStateType, type IssueState, type IssueTrackerKind } from "@t3tools/contracts";
+import { IssueStateType, type IssueState, type IssueTrackerKind } from "@t3tools/contracts/issue";
 import { issueExtrasSummary } from "@t3tools/shared/issueLaunch";
 import * as Schema from "effect/Schema";
 import { T, useGT, useMessages, Var } from "gt-react";

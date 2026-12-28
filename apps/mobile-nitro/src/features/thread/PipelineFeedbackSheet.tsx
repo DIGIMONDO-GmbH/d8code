@@ -9,14 +9,9 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import {
-  AuthOrchestrationOperateScope,
-  MessageId,
-  PipelineRunId,
-  PipelineStepId,
-  PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-  ThreadId,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import { MessageId, PipelineRunId, PipelineStepId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
 import { formatThreadLink } from "@t3tools/shared/threadLinks";
 import { msg, part, plural } from "gt-i18n";
 import { useRef, useState } from "react";

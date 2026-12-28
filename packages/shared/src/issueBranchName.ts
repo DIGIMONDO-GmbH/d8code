@@ -1,4 +1,4 @@
-import type { IssueDetail } from "@t3tools/contracts";
+import type { IssueDetail } from "@t3tools/contracts/issue";
 
 /** The variables a branch template may name, each as `{name}`. */
 export const ISSUE_BRANCH_TEMPLATE_VARIABLES = ["key", "title", "user", "scope", "type"] as const;

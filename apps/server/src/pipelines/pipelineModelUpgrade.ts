@@ -1,4 +1,6 @@
-import type { PipelineStep, ProviderInstanceId, ServerProvider } from "@t3tools/contracts";
+import type { PipelineStep } from "@t3tools/contracts/pipeline";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { normalizeSelectionOptions } from "@t3tools/shared/model";
 import { parseClaudeModel } from "@t3tools/shared/pipelineStarters";
 

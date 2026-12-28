@@ -4,12 +4,8 @@ import {
   jiraAgentIndicatorState,
   type JiraAgentIndicatorState,
 } from "@t3tools/client-runtime/jira-agent/presentation";
-import type {
-  EnvironmentId,
-  JiraAgentSessionLink,
-  PipelineRunId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, PipelineRunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentSessionLink } from "@t3tools/contracts/jiraAgent";
 import { useGT, useMessages } from "gt-react-native";
 import { Pressable, View } from "react-native";
 

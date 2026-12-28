@@ -12,12 +12,12 @@ import {
   jiraAgentWebhookModeLabel,
   type JiraAgentChipTone,
 } from "@t3tools/client-runtime/jira-agent/presentation";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   JiraAgentAccount,
   JiraAgentProjectRoute,
   JiraAgentStatus,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/jiraAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
@@ -121,7 +121,7 @@ function JiraAgentBlock({
   };
 
   const confirmRemove = async (account: JiraAgentAccount) => {
-    const message = gt`Remove ${{ account: account.displayName }} as a Jira agent?\nThis ends its active Jira sessions with a stop comment, deletes its project routes and unregisters a webhook J4 created. The saved account under Issue trackers stays.`;
+    const message = gt`Remove ${{ account: account.displayName }} as a Jira agent?\nThis ends its active Jira sessions with a stop comment, deletes its project routes and unregisters a webhook D8 Code created. The saved account under Issue trackers stays.`;
     if (!(await confirmJiraAgentDestructive(message))) return;
     await run(
       () => removeAccount({ environmentId, input: { accountId: account.accountId } }),

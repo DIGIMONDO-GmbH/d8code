@@ -5,17 +5,18 @@
  */
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A comment's body is compared by hash.
 import * as NodeCrypto from "node:crypto";
-import type { JiraAgentSessionState, PipelineRun } from "@t3tools/contracts";
+import type { JiraAgentSessionState } from "@t3tools/contracts/jiraAgent";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 
 import { pipelineSummary } from "../linearAgent/activityMapping.ts";
 import type { MirrorOp } from "../linearAgent/threadMirror.ts";
 
-const HEADER = "**J4 Code**";
+const HEADER = "**D8 Code**";
 /** The longest final answer or summary a comment carries. */
 export const FINAL_LIMIT = 8_000;
 /** One status comment is edited at most this often. */
 export const STATUS_MIN_GAP_MS = 30_000;
-const TRUNCATION_NOTE = "… (truncated, full text in J4 Code)";
+const TRUNCATION_NOTE = "… (truncated, full text in D8 Code)";
 
 export type PlanStatus = "pending" | "inProgress" | "completed" | "canceled";
 export interface PlanItem {
@@ -40,7 +41,7 @@ const truncate = (text: string, max: number) =>
     : `${text.slice(0, Math.max(0, max - TRUNCATION_NOTE.length)).trimEnd()}${TRUNCATION_NOTE}`;
 
 const openLink = (openUrl: string | null) =>
-  openUrl === null ? null : `[Open in J4 Code](${openUrl})`;
+  openUrl === null ? null : `[Open in D8 Code](${openUrl})`;
 
 const compose = (parts: ReadonlyArray<string | null>) =>
   parts.filter((part): part is string => part !== null && part !== "").join("\n\n");

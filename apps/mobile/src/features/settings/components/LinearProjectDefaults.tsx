@@ -1,11 +1,10 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId, PipelineId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   LinearAgentInstall,
   LinearAgentProjectOption,
   LinearAgentStatus,
-  PipelineId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/linearAgent";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useGT } from "gt-react-native";
 import { useEffect, useRef, useState } from "react";
@@ -17,7 +16,7 @@ import { linearAgentEnvironment } from "../../../state/linearAgent";
 import { useEnvironmentQuery } from "../../../state/query";
 import { serverEnvironment } from "../../../state/server";
 import { useAtomCommand } from "../../../state/use-atom-command";
-import { SelectRow } from "../SettingsScheduledTasksRouteScreen";
+import { SettingsSelectRow } from "./SettingsSelectRow";
 import { SettingsRow } from "./SettingsRow";
 import { SettingsSection } from "./SettingsSection";
 
@@ -164,7 +163,7 @@ export function LinearProjectDefaults(props: {
       {entries.map((entry, index) => {
         const name = pipelineName(entry.defaultPipelineId);
         return (
-          <SelectRow
+          <SettingsSelectRow
             key={entry.linearProjectId}
             borderTop={index > 0}
             label={entry.linearProjectName}
@@ -229,7 +228,7 @@ export function LinearProjectDefaults(props: {
       ) : null}
       {adding ? (
         <>
-          <SelectRow
+          <SettingsSelectRow
             borderTop
             label={gt`Pipeline`}
             value={

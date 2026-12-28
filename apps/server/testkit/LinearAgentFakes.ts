@@ -3,7 +3,8 @@ import {
   LinearAgentApi,
   type LinearAgentIssue,
 } from "@t3tools/issue-tracker-linear/server/LinearAgentApi";
-import type { LinearAgentTeamRoute, PipelineRun } from "@t3tools/contracts";
+import type { LinearAgentTeamRoute } from "@t3tools/contracts/linearAgent";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
@@ -36,7 +37,7 @@ export interface FakeState {
   runs: Map<string, PipelineRun>;
   threads: Map<string, LinearAgentHost.HostThreadSnapshot>;
   launchError: string | null;
-  /** The public address "Open in J4 Code" links use; null when there is none. */
+  /** The public address "Open in D8 Code" links use; null when there is none. */
   publicUrl: string | null;
   /** Runs while `createSessionOnIssue` is answering, such as the webhook that beats the answer. */
   duringCreateSession: ((sessionId: string) => Effect.Effect<void>) | null;
@@ -327,7 +328,7 @@ export const seedOrganization = Effect.fn("LinearAgentFakes.seedOrganization")(f
     organizationName: `Org ${organizationId}`,
     urlKey: organizationId,
     appUserId: `app-${organizationId}`,
-    appUserName: "J4 Code",
+    appUserName: "D8 Code",
     scopes: [],
     status: "connected",
     installedAt: "1970-01-01T00:00:00.000Z",

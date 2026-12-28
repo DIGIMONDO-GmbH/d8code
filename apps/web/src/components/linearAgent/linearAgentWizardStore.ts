@@ -1,4 +1,5 @@
-import type { EnvironmentId, LinearAgentWizardStep } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentWizardStep } from "@t3tools/contracts/linearAgent";
 import { create } from "zustand";
 
 /** Remembers which host the install was started for, because the page reloads on the way back. */

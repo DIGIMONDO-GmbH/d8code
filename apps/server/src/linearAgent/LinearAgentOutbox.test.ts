@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { LinearAgentInstall } from "@t3tools/contracts";
+import type { LinearAgentInstall } from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApiError,
   type AgentActivityInput,
@@ -7,7 +7,7 @@ import {
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { TestClock } from "effect/testing";
+import * as TestClock from "effect/testing/TestClock";
 
 import { thought } from "./activityMapping.ts";
 import * as LinearAgentOutbox from "./LinearAgentOutbox.ts";

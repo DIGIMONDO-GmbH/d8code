@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { hostAdmissionSummary } from "@t3tools/client-runtime/host-admission-presentation";
-import type { ServerConfig } from "@t3tools/contracts";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { ServerConfig } from "@t3tools/contracts/server";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { msg, part, plural } from "gt-i18n";
 import { Text, View } from "nitro-ui-renderer";
 
@@ -18,7 +18,9 @@ const MAX_LISTED_THREADS = 5;
 
 function waitingAdmissions(configs: ReadonlyMap<EnvironmentId, ServerConfig>) {
   return [...configs].flatMap(([environmentId, config]) =>
-    config.hostAdmission !== undefined && config.hostAdmission.waitingTurns > 0
+    config.hostAdmission !== undefined &&
+    config.hostAdmission.environmentPause === undefined &&
+    config.hostAdmission.waitingTurns > 0
       ? [{ environmentId, config, admission: config.hostAdmission }]
       : [],
   );

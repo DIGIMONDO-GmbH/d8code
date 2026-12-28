@@ -10,15 +10,12 @@ import {
   resolveIssueLaunchProject,
 } from "@t3tools/client-runtime/issue-launch";
 import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import {
-  AuthOrchestrationOperateScope,
-  type EnvironmentId,
-  type IssueDetail,
-  type ProjectId,
-  type ServerConfig,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { IssueDetail } from "@t3tools/contracts/issue";
+import type { ServerConfig } from "@t3tools/contracts/server";
 import { formatComposerContextReference } from "@t3tools/shared/composerContextReferences";
-import { AsyncResult } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { msg } from "gt-i18n";
 import { useState } from "react";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

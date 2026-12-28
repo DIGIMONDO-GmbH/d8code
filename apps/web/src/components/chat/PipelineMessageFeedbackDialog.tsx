@@ -5,7 +5,9 @@ import {
   pipelineStepPosition,
   stepName,
 } from "@t3tools/client-runtime/pipeline-run-presentation";
-import type { EnvironmentId, PipelineRun, ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
+import type { PipelineRun } from "@t3tools/contracts/pipeline";
 import { formatThreadLink } from "@t3tools/shared/threadLinks";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";

@@ -15,13 +15,13 @@ import { issueBrowseTeams } from "@t3tools/client-runtime/issue-browse";
 import type { MergedIssueList } from "@t3tools/client-runtime/state/issues";
 import { issueTrackerDetailText } from "@t3tools/client-runtime/state/issue-trackers";
 import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   IssueInvolvement,
   IssueListInput,
   IssueListSort,
   IssueListState,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/issue";
 import { msg, type Msg } from "gt-i18n";
 import {
   createContext,
@@ -74,7 +74,6 @@ type Rows = {
   filters: { readonly node: ReactNode };
   issue: {
     readonly entry: EnvironmentIssueEntry;
-    readonly nowMs: number;
     readonly selected: boolean;
   };
   skeleton: { readonly index: number };
@@ -111,7 +110,6 @@ function IssueRow(props: Rows["issue"]) {
   return (
     <IssueListRow
       entry={entry}
-      nowMs={props.nowMs}
       selected={props.selected}
       onPress={() =>
         selectSplitDetail<DetailRoutes, "Issue">(navigation, splitRole, "Issue", {
@@ -145,9 +143,7 @@ function MoreRow(props: Rows["more"]) {
 
 const renderers: ListRenderers<Rows> = {
   filters: ({ item }) => item.data.node,
-  issue: ({ item }) => (
-    <IssueRow entry={item.data.entry} nowMs={item.data.nowMs} selected={item.data.selected} />
-  ),
+  issue: ({ item }) => <IssueRow entry={item.data.entry} selected={item.data.selected} />,
   skeleton: ({ item }) => <ForgeListRowSkeleton index={item.data.index} />,
   notice: ({ item }) => <ForgeListNotice message={item.data.message} />,
   message: ({ item }) => (
@@ -239,7 +235,7 @@ function issueListModel(input: {
     entries,
     notices,
     emptyMessage,
-    loadingFirst: list.isPending && list.answers.length === 0,
+    loadingFirst: list.awaitingFirstAnswer && list.answers.length === 0,
     moreFailure,
     continuable: [...held.values()].some((page) => Object.keys(page.nextCursors).length > 0),
   };
@@ -599,8 +595,7 @@ export function IssuesScreen() {
             left.data.entry.state.name === right.data.entry.state.name &&
             left.data.entry.title === right.data.entry.title &&
             left.data.entry.commentCount === right.data.entry.commentCount &&
-            left.data.entry.labels.length === right.data.entry.labels.length &&
-            Math.floor(left.data.nowMs / 60_000) === Math.floor(right.data.nowMs / 60_000),
+            left.data.entry.labels.length === right.data.entry.labels.length,
         },
       }),
   );
@@ -621,7 +616,6 @@ export function IssuesScreen() {
 
   // The native List owns its rows outside React.
   useEffect(() => {
-    const nowMs = Date.now();
     rows.replaceData([
       { type: "filters" as const, key: "filters", data: { node: filtersNode } },
       ...model.notices.map((message) => ({
@@ -635,7 +629,6 @@ export function IssuesScreen() {
             key: rowKey(entry),
             data: {
               entry,
-              nowMs,
               selected: selectedIssueKey === `${entry.environmentId}:${entry.scope}:${entry.key}`,
             },
           }))

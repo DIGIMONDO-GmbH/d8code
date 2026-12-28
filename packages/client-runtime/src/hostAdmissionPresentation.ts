@@ -1,4 +1,5 @@
-import type { HostAdmissionState, OrchestrationV2AdmissionWait } from "@t3tools/contracts";
+import type { OrchestrationV2AdmissionWait } from "@t3tools/contracts/orchestrationV2";
+import type { HostAdmissionState } from "@t3tools/contracts/server";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
 
 /** Why a queued run waits for the host; counts are omitted when the host's state is unknown. */
@@ -7,6 +8,10 @@ export function hostAdmissionWaitReason(
   admission: HostAdmissionState | undefined,
   resolve: M = mSource,
 ): string | null {
+  // The server records a wait on the head of the queue only; a pause holds every message.
+  if (admission?.environmentPause !== undefined) {
+    return resolve(msg("Environment paused"));
+  }
   if (wait === "capacity") {
     return admission?.maxRunningTurns
       ? resolve(
@@ -27,6 +32,7 @@ export function hostAdmissionHoldReason(
   admission: HostAdmissionState,
   resolve: M = mSource,
 ): string | null {
+  if (admission.environmentPause !== undefined) return resolve(msg("Environment paused"));
   const atCap =
     admission.maxRunningTurns !== null && admission.runningTurns >= admission.maxRunningTurns;
   return hostAdmissionWaitReason(

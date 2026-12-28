@@ -96,7 +96,7 @@ const startReactors = Effect.gen(function* () {
     Effect.forkIn(scope),
   );
 
-  // A changed public address updates the webhook J4 registered; a pasted one only shows a notice.
+  // A changed public address updates the webhook D8 Code registered; a pasted one only shows a notice.
   yield* publicAccess.changes.pipe(
     Stream.runForEach(() => service.syncWebhooks),
     Effect.catchCause((cause) => Effect.logWarning("Jira webhook sync stopped", { cause })),

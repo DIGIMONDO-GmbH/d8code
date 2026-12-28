@@ -4,7 +4,8 @@ import {
   linearAgentWizardStepDone,
   linearAgentWizardStepLabel,
 } from "@t3tools/client-runtime/linear-agent/presentation";
-import type { EnvironmentId, LinearAgentWizardStep } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentWizardStep } from "@t3tools/contracts/linearAgent";
 import { T, useGT, useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
@@ -65,7 +66,7 @@ export function LinearAgentWizard({
       <WizardPopup size="wide">
         <WizardHeader
           title={gt`Set up the Linear agent`}
-          description={gt`Let people mention or assign J4 in Linear and watch it work there.`}
+          description={gt`Let people mention or assign D8 Code in Linear and watch it work there.`}
         >
           <WizardSteps
             steps={LINEAR_AGENT_WIZARD_STEPS.map((id) => linearAgentWizardStepLabel(id, m))}

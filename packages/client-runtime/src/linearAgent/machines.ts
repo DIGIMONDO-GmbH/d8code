@@ -1,9 +1,6 @@
-import type {
-  EnvironmentId,
-  LinearAgentSessionLink,
-  PeerLinkSummary,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { LinearAgentSessionLink } from "@t3tools/contracts/linearAgent";
+import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
 import { mSource, msg, type M } from "gt-i18n";
 
 /** A linked environment, as the "Machines that take Linear work" setting lists it. */

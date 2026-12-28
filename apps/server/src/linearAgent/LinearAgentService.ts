@@ -27,7 +27,7 @@ import {
   type LinearAgentStartTestInput,
   type LinearAgentTeamRoute,
   type LinearAgentWizardStep,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/linearAgent";
 import {
   LinearAgentApi,
   type LinearAgentApiError,
@@ -44,7 +44,7 @@ import * as PubSub from "effect/PubSub";
 import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import { HttpClient } from "effect/http";
+import * as HttpClient from "effect/http/HttpClient";
 
 import * as PublicUrlCheck from "../issueAgent/publicUrlCheck.ts";
 import * as IssueAgentPolicy from "../issueAgent/policyBlock.ts";
@@ -57,7 +57,7 @@ import { encodeWorkerIds, parseWorkerIds, WORKERS_CONFIG } from "./LinearAgentPl
 import * as LinearAgentStore from "./LinearAgentStore.ts";
 import { armTestProgress, patchTestProgress, readTestProgress } from "./testProgress.ts";
 
-const DEFAULT_APP_NAME = "J4 Code";
+const DEFAULT_APP_NAME = "D8 Code";
 /** A connected workspace that never delivered a webhook this long after install is suspicious. */
 const FIRST_DELIVERY_GRACE_MS = 10 * 60_000;
 const TEST_GRACE_MS = 2 * 60_000;

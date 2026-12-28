@@ -1,9 +1,5 @@
-import {
-  CheckpointRef,
-  PipelineError,
-  type PipelineRunId,
-  type ThreadId,
-} from "@t3tools/contracts";
+import { CheckpointRef, type PipelineRunId, type ThreadId } from "@t3tools/contracts/baseSchemas";
+import { PipelineError } from "@t3tools/contracts/pipeline";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

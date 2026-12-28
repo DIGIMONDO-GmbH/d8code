@@ -3,7 +3,8 @@ import {
   jiraAgentTestStageLabel,
   jiraAgentTestStages,
 } from "@t3tools/client-runtime/jira-agent/presentation";
-import type { EnvironmentId, JiraAgentStatus } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentStatus } from "@t3tools/contracts/jiraAgent";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 import { CheckIcon, CircleDashedIcon, XIcon } from "lucide-react";

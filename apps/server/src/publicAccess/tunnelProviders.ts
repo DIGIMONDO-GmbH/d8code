@@ -7,7 +7,7 @@ import type {
   PublicAccessSettings,
   PublicAccessTunnelProvider,
   PublicAccessTunnelSettings,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/publicAccess";
 import { normalizePublicUrl } from "@t3tools/shared/publicUrl";
 
 const DEFAULT_FUNNEL_PORT = 8443;

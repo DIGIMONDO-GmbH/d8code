@@ -1,10 +1,9 @@
+import type { EnvironmentId, PipelineId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   LinearAgentInstall,
   LinearAgentProjectOption,
   LinearAgentStatus,
-  PipelineId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/linearAgent";
 import { T, useGT } from "gt-react";
 import { PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";

@@ -1,4 +1,4 @@
-import { PipelineId, ProjectId } from "@t3tools/contracts";
+import { PipelineId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { nextPipelineStartAttempt } from "./pipelineStart.ts";

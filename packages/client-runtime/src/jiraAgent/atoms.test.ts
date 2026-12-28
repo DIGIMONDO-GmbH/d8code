@@ -1,4 +1,5 @@
-import type { JiraAgentSessionLink, ThreadId } from "@t3tools/contracts";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { JiraAgentSessionLink } from "@t3tools/contracts/jiraAgent";
 import { describe, expect, it } from "vite-plus/test";
 
 import { indexJiraAgentSessions } from "./atoms.ts";

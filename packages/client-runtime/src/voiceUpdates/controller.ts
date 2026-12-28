@@ -1,9 +1,6 @@
-import {
-  type EnvironmentId,
-  type VoiceClientKind,
-  type VoiceEvent,
-  WS_METHODS,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
+import type { VoiceClientKind, VoiceEvent } from "@t3tools/contracts/voiceUpdates";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";

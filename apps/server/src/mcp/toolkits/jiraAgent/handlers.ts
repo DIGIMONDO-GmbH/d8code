@@ -1,4 +1,5 @@
-import { type JiraAgentError, OrchestratorMcpFailure } from "@t3tools/contracts";
+import type { JiraAgentError } from "@t3tools/contracts/jiraAgent";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
 import * as Effect from "effect/Effect";
 
 import * as JiraAgentService from "../../../jiraAgent/JiraAgentService.ts";
