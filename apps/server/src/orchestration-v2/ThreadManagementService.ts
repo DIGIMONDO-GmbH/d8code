@@ -105,7 +105,7 @@ import {
 import { contextBoundaryOrdinal } from "./contextBoundary.ts";
 import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import { HUB_NO_PROVIDER_MESSAGE, HubMode } from "../hub/HubMode.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem, wasCutOwingOutput } from "./runOutput.ts";
 import { limitResumeExpected } from "./usageLimitRecovery.ts";
@@ -451,7 +451,7 @@ export class ThreadManagementProviderInstanceDisabledError extends Schema.Tagged
   },
 ) {
   override get message(): string {
-    if (this.hub === true) return HUB_NO_PROVIDER_MESSAGE;
+    if (this.hub === true) return HubMode.HUB_NO_PROVIDER_MESSAGE;
     return `Provider instance "${this.instanceId}" is disabled for project ${this.projectId}.`;
   }
 }
@@ -810,7 +810,7 @@ const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const receipts = yield* CommandReceiptStore.CommandReceiptStoreV2;
   const worktreeRestore = yield* ThreadWorktreeRestore;
-  const hubMode = yield* HubMode;
+  const hubMode = yield* HubMode.HubMode;
 
   const assertProviderInstanceEnabled: ThreadManagementServiceShape["assertProviderInstanceEnabled"] =
     (input) =>

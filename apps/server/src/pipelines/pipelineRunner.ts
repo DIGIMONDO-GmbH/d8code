@@ -74,7 +74,7 @@ import { isPullRequestWatchWake } from "../orchestration-v2/pullRequestWatch.ts"
 import { userFacingDispatchErrorMessage } from "../orchestration-v2/UserFacingErrors.ts";
 import * as DocumentText from "../provider/DocumentText.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
-import { HUB_NO_PROVIDER_MESSAGE, HubMode } from "../hub/HubMode.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import * as ServerConfig from "../config.ts";
 import { forkParked } from "../serverActivation.ts";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
@@ -209,7 +209,7 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
   >();
   const resourceCleanup = yield* ResourceCleanupService.ResourceCleanupService;
   const threadIssues = yield* ThreadIssueService.ThreadIssueService;
-  const hubMode = yield* HubMode;
+  const hubMode = yield* HubMode.HubMode;
 
   /** Only a step that reads `{{input}}` carries the run's attachments and context. */
   const stepInputMessage = Effect.fn("PipelineRunner.stepInputMessage")(function* (
@@ -1364,7 +1364,9 @@ export const makePipelineRunner = Effect.fn("PipelineRunner.make")(function* (
     }
     // Refused here so no coordinator thread or failed run is left on the hub.
     if (hubMode) {
-      return yield* pipelineError(HUB_NO_PROVIDER_MESSAGE, { pipelineId: input.pipelineId });
+      return yield* pipelineError(HubMode.HUB_NO_PROVIDER_MESSAGE, {
+        pipelineId: input.pipelineId,
+      });
     }
 
     const definition = yield* store.getDefinition(input.pipelineId);

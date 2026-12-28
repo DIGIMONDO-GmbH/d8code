@@ -187,7 +187,7 @@ const linkedEnvironmentsOffThere = new OrchestratorMcpFailure({
 const linkIsAHubs = new OrchestratorMcpFailure({
   code: "capability_denied",
   message:
-    "This link to a team hub only opens shared threads in T3 Code's linked-thread view, so agents cannot use it. Do not retry.",
+    "This link to a team hub only opens shared threads in D8 Code's linked-thread view, so agents cannot use it. Do not retry.",
 });
 const decodeHubRefusal = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Struct({ error: Schema.Literal("hub_link_refused") })),

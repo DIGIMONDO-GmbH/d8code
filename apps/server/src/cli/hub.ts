@@ -64,7 +64,7 @@ const jsonFlag = Flag.Boolean("json").pipe(
 );
 const ttlFlag = Flag.String("ttl").pipe(
   Flag.withSchema(DurationFromString),
-  // Checked before `member add` writes: an expired code is useless, and a huge one is no date.
+  // Checked before `member add` writes: a zero code is useless, and a huge one has no valid expiry date.
   Flag.filter(
     (ttl) =>
       Duration.isGreaterThan(ttl, Duration.zero) &&

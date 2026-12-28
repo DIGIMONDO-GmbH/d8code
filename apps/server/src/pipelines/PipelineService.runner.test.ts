@@ -48,7 +48,7 @@ import * as ThreadIssueService from "../orchestration-v2/ThreadIssueService.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as DocumentText from "../provider/DocumentText.ts";
-import { HUB_NO_PROVIDER_MESSAGE, HubMode } from "../hub/HubMode.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as TaskFolderStore from "../workspace/TaskFolderStore.ts";
@@ -1350,10 +1350,10 @@ it.effect("a hub refuses to start a run and leaves no thread behind", () =>
   withService(
     Effect.fn(function* (harness, service) {
       const refused = yield* Effect.flip(service.start(startInput("cmd-hub")));
-      assert.strictEqual(refused.message, HUB_NO_PROVIDER_MESSAGE);
+      assert.strictEqual(refused.message, HubMode.HUB_NO_PROVIDER_MESSAGE);
       assert.deepStrictEqual(harness.commands, []);
     }),
-  ).pipe(Effect.provideService(HubMode, true)),
+  ).pipe(Effect.provideService(HubMode.HubMode, true)),
 );
 
 it.effect("an empty start needs an optional prompt, and {{input}} becomes the default prompt", () =>

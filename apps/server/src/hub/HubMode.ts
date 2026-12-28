@@ -20,7 +20,7 @@ export const readSavedHubMode = Effect.gen(function* () {
 export const layerFromDatabase = Layer.effect(HubMode, readSavedHubMode);
 
 export const HUB_NO_PROVIDER_MESSAGE =
-  "This server is a hub, so it never runs an agent or a provider. Do this on your own machine.";
+  "This server is a hub, so it runs no agents. Do this on your own machine.";
 
 export const HUB_NO_OUTGOING_LINKS_MESSAGE =
   "This server is a hub, so it makes no links to other environments.";
