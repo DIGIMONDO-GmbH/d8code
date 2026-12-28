@@ -1,5 +1,6 @@
 import { ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
 import {
+  type OrchestrationV2AppThread,
   OrchestrationV2GetTurnItemResult,
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadStreamItem,
@@ -39,14 +40,24 @@ const encodeStreamItem = Schema.encodeEffect(
 const encodeHistoryPage = Schema.encodeEffect(Schema.toCodecJson(OrchestrationV2ThreadHistoryPage));
 const encodeItem = Schema.encodeEffect(Schema.toCodecJson(OrchestrationV2GetTurnItemResult));
 
-/** A thread's `opens` holds what its owner typed to find it: a linked machine never gets that. */
-const withoutOpens = (item: OrchestrationV2ThreadStreamItem) => {
+/**
+ * What a linked machine never gets: `opens` holds what the owner typed to find the thread, and
+ * `guestShare` a guest's messages, also those the owner has not sent or dismissed.
+ */
+const withoutPrivateFields = (item: OrchestrationV2ThreadStreamItem) => {
   if (item.kind === "snapshot") {
-    const { opens: _, ...thread } = item.projection.thread;
+    const { opens: _, guestShare: __, ...thread } = item.projection.thread;
     return { ...item, projection: { ...item.projection, thread } };
   }
-  if (item.kind === "event" && "opens" in item.event.payload) {
-    const { opens: _, ...payload } = item.event.payload;
+  if (
+    item.kind === "event" &&
+    ("opens" in item.event.payload || "guestShare" in item.event.payload)
+  ) {
+    const {
+      opens: _,
+      guestShare: __,
+      ...payload
+    } = item.event.payload as Partial<OrchestrationV2AppThread>;
     return { ...item, event: { ...item.event, payload } as typeof item.event };
   }
   return item;
@@ -149,7 +160,7 @@ const streamRoute = HttpRouter.add(
     return withLinkExpiry(
       eventStreamResponse(
         items.value.pipe(
-          Stream.map(withoutOpens),
+          Stream.map(withoutPrivateFields),
           // A failed read closes the response; the linking environment reports it and reconnects.
           Stream.catchCause(() => Stream.empty),
           Stream.interruptWhen(admitted.revoked),

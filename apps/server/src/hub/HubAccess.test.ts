@@ -6,7 +6,14 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { type AuthMcpClientAccess, AuthStandardClientScopes } from "@t3tools/contracts/auth";
-import { CommandId, MessageId, EventId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import {
+  CommandId,
+  EventId,
+  GuestMessageId,
+  GuestShareId,
+  MessageId,
+  ThreadId,
+} from "@t3tools/contracts/baseSchemas";
 import { type OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
 import {
   PEER_LINK_THREAD_HISTORY_ROUTE,
@@ -59,7 +66,24 @@ const created = (threadId: ThreadId): OrchestrationV2DomainEvent => ({
   type: "thread.created",
   threadId,
   occurredAt: DateTime.makeUnsafe(0),
-  payload: idleThreadProjection(liveThreadShell(threadId, { activeRunId: null })).thread,
+  payload: {
+    ...idleThreadProjection(liveThreadShell(threadId, { activeRunId: null })).thread,
+    guestShare: {
+      id: GuestShareId.make("share"),
+      host: "box.example",
+      createdAt: "1970-01-01T00:00:00.000Z",
+      expiresAt: "1970-01-02T00:00:00.000Z",
+      guestName: "Guest",
+      messages: [
+        {
+          id: GuestMessageId.make("message"),
+          text: "dismissed proposal",
+          status: "dismissed",
+          submittedAt: "1970-01-01T00:00:00.000Z",
+        },
+      ],
+    },
+  },
 });
 
 /** A server holding two threads, its link sessions and hub tables in the same database. */
@@ -134,19 +158,29 @@ const threadRoutes = (threadId: ThreadId) => [
   `${PEER_LINK_THREAD_ITEM_ROUTE}?thread=${threadId}&item=item:none`,
 ];
 
+/** A stream's items, without the heartbeats between them. */
+const streamItems = (response: HttpClientResponse.HttpClientResponse) =>
+  response.stream.pipe(
+    Stream.decodeText,
+    Stream.splitLines,
+    Stream.filter((line) => line.startsWith("data: ")),
+  );
+
+const request = (peer: Box, token: string, path: string) =>
+  HttpClient.execute(
+    HttpClientRequest.get(`${peer.url}${path}`).pipe(HttpClientRequest.bearerToken(token)),
+  ).pipe(Effect.provide(FetchHttpClient.layer));
+
 const get = (peer: Box, token: string, path: string) =>
   Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
-    const response = yield* client.execute(
-      HttpClientRequest.get(`${peer.url}${path}`).pipe(HttpClientRequest.bearerToken(token)),
-    );
-    // A stream stays open: take its first bytes and hang up, or the server waits for it.
+    const response = yield* request(peer, token, path);
+    // A stream stays open: take its first item and hang up, or the server waits for it.
     const body =
-      response.status === 200
-        ? yield* response.stream.pipe(Stream.take(1), Stream.decodeText, Stream.mkString)
+      response.status === 200 && path.startsWith(PEER_LINK_THREAD_STREAM_ROUTE)
+        ? yield* streamItems(response).pipe(Stream.take(1), Stream.mkString)
         : yield* response.text;
     return { status: response.status, body };
-  }).pipe(Effect.scoped, Effect.provide(FetchHttpClient.layer));
+  });
 
 const statuses = (peer: Box, token: string, threadId: ThreadId) =>
   Effect.forEach(threadRoutes(threadId), (path) => get(peer, token, path));
@@ -287,18 +321,38 @@ it.effect("gives a linked machine only the threads its member was given", () =>
         yield* expectNothingElse(hub, ada.token);
       }
 
-      // What the operator typed to find a thread stays on the hub.
-      yield* hub.threads.dispatch({
-        type: "thread.visit",
-        commandId: CommandId.make("command:visit"),
-        threadId: shared,
-        visitedAt: "1970-01-01T00:05:00.000Z",
-        opened: true,
-        searchQuery: "pay review",
-      });
+      // What the operator typed to find a thread, and what a guest wrote, stay on the hub: in the
+      // snapshot, a visit, and the whole thread that any later change sends.
+      const live = yield* request(hub, ada.token, threadRoutes(shared)[0]!);
+      const change = Effect.all([
+        hub.threads.dispatch({
+          type: "thread.visit",
+          commandId: CommandId.make("command:visit"),
+          threadId: shared,
+          visitedAt: "1970-01-01T00:05:00.000Z",
+          opened: true,
+          searchQuery: "pay review",
+        }),
+        hub.threads.dispatch({
+          type: "thread.metadata.update",
+          commandId: CommandId.make("command:rename"),
+          threadId: shared,
+          title: "Renamed",
+        }),
+      ]);
+      const items = yield* streamItems(live).pipe(
+        Stream.tap((item) => (item.includes('"kind":"snapshot"') ? change : Effect.void)),
+        Stream.takeUntil((item) => item.includes("Renamed")),
+        Stream.mkString,
+      );
       const [snapshot] = yield* statuses(hub, ada.token, shared);
       expect(snapshot!.body).toContain('"kind":"snapshot"');
-      expect(snapshot!.body).not.toContain("pay review");
+      for (const sent of [items, snapshot!.body]) {
+        expect(sent).toContain("lastVisitedAt");
+        expect(sent).not.toContain("pay review");
+        expect(sent).not.toContain("dismissed proposal");
+      }
+      expect(items).toContain("thread.visit-recorded");
 
       // A second machine, and a new code for the same member, reach the same threads.
       const second = yield* linkWith(hub, yield* memberCode(hub, "Ada"));
