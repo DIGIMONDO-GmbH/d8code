@@ -78,6 +78,7 @@ function LinkedThreadEntry(props: { readonly entry: ThreadFeedEntry }) {
 function FailureCard(props: {
   readonly failure: LinkedThreadFailure;
   readonly stale: boolean;
+  readonly retrying: boolean;
   readonly onRetry: () => void;
 }) {
   const theme = useTheme();
@@ -101,7 +102,12 @@ function FailureCard(props: {
       </Text>
       {props.failure.retryable ? (
         <View layout={{ marginTop: 8 }}>
-          <Button label={m(msg("Try again"))} compact onPress={props.onRetry} />
+          <Button
+            label={m(msg("Try again"))}
+            compact
+            disabled={props.retrying}
+            onPress={props.onRetry}
+          />
         </View>
       ) : null}
     </View>
@@ -145,6 +151,7 @@ export function LinkedThreadScreen(props?: { readonly inspector?: LinkedThreadIn
   // The stream runs while this screen is mounted; what it last showed stays for a return visit.
   const live = useAtomValue(peerLinkEnvironment.threadView(viewTarget));
   const retry = useAtomRefresh(peerLinkEnvironment.threadView(viewTarget));
+  const retrying = live._tag === "Failure" && live.waiting;
   const view = useAtomValue(peerLinkEnvironment.lastThreadView(viewTarget));
   const error = (live._tag === "Failure" ? Cause.squash(live.cause) : null) ?? view?.error ?? null;
   const failure =
@@ -210,7 +217,13 @@ export function LinkedThreadScreen(props?: { readonly inspector?: LinkedThreadIn
               </Text>
             </View>
           ) : (
-            <FailureCard key="failure" failure={failure} stale={false} onRetry={retry} />
+            <FailureCard
+              key="failure"
+              failure={failure}
+              stale={false}
+              retrying={retrying}
+              onRetry={retry}
+            />
           )
         ) : (
           <>
@@ -241,7 +254,13 @@ export function LinkedThreadScreen(props?: { readonly inspector?: LinkedThreadIn
               <LinkedThreadEntry key={entry.id} entry={entry} />
             ))}
             {failure === null ? null : (
-              <FailureCard key="failure" failure={failure} stale onRetry={retry} />
+              <FailureCard
+                key="failure"
+                failure={failure}
+                stale
+                retrying={retrying}
+                onRetry={retry}
+              />
             )}
           </>
         )}

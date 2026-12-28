@@ -95,7 +95,7 @@ export function LinkedThread(props: {
   const gt = useGT();
   const m = useMessages();
   const via = useEnvironmentLabel(surface.viaEnvironmentId) ?? gt`this environment`;
-  const { view, error, retry } = useLinkedThreadView(panelRef, surface, props.visible);
+  const { view, error, retry, retrying } = useLinkedThreadView(panelRef, surface, props.visible);
   const [turnItemSource] = useState(() => linkedThreadItemSource(surface));
   const label = surface.label;
   const projection = view?.thread.projection ?? null;
@@ -164,7 +164,8 @@ export function LinkedThread(props: {
   const failure = error === null ? null : linkedThreadFailure(error, { via, label }, m);
   const retryAction = failure?.retryable ? (
     <AlertAction>
-      <Button size="sm" variant="outline" onClick={retry}>
+      <Button size="sm" variant="outline" disabled={retrying} onClick={retry}>
+        {retrying ? <Spinner /> : null}
         <T>Try again</T>
       </Button>
     </AlertAction>

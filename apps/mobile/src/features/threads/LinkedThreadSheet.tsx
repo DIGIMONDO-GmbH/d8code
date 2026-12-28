@@ -192,6 +192,7 @@ function LinkedThreadEntry(props: {
 function FailureCard(props: {
   readonly failure: LinkedThreadFailure;
   readonly stale: boolean;
+  readonly retrying: boolean;
   readonly onRetry: () => void;
 }) {
   const gt = useGT();
@@ -207,7 +208,13 @@ function FailureCard(props: {
       </Text>
       {props.failure.retryable ? (
         <View className="mt-2 self-start">
-          <Button size="compact" tone="secondary" label={gt`Try again`} onPress={props.onRetry} />
+          <Button
+            size="compact"
+            tone="secondary"
+            label={gt`Try again`}
+            loading={props.retrying}
+            onPress={props.onRetry}
+          />
         </View>
       ) : null}
     </View>
@@ -281,7 +288,7 @@ export function LinkedThreadView(props: {
   // The stream runs only while this screen is the one being looked at.
   const focused = useIsFocused();
   const appActive = useSyncExternalStore(subscribeAppState, appIsActive);
-  const { view, error, retry } = useLinkedThreadView(target, focused && appActive);
+  const { view, error, retry, retrying } = useLinkedThreadView(target, focused && appActive);
   const projection = view?.thread.projection ?? null;
   const label = target.label;
   const failure = error === null ? null : linkedThreadFailure(error, { via, label }, m);
@@ -554,7 +561,7 @@ export function LinkedThreadView(props: {
                 </Text>
               </View>
             ) : (
-              <FailureCard failure={failure} stale={false} onRetry={retry} />
+              <FailureCard failure={failure} stale={false} retrying={retrying} onRetry={retry} />
             )
           ) : (
             <>
@@ -590,7 +597,9 @@ export function LinkedThreadView(props: {
               {feed.map((entry) => (
                 <LinkedThreadEntry key={entry.id} entry={entry} target={target} />
               ))}
-              {failure === null ? null : <FailureCard failure={failure} stale onRetry={retry} />}
+              {failure === null ? null : (
+                <FailureCard failure={failure} stale retrying={retrying} onRetry={retry} />
+              )}
             </>
           )}
         </ScrollView>

@@ -3176,7 +3176,7 @@
   "35cbc86f31fe3919": ["Associez-le à nouveau dans Paramètres → Connexions de ", ["via"], " avec un nouveau code d’appairage."],
   "f77fafdba4d1a4d0": [["label"], " a refusé la lecture"],
   "0d6574bb41b3c877": ["Ce fil n’est plus sur ", ["label"]],
-  "c60676440f8e2566": "Il a peut-être été supprimé là-bas.",
+  "aa4e9638c33dd204": "Il a peut-être été supprimé là-bas ou n’est pas partagé avec vous.",
   "0127d42a4267b052": [["label"], " a besoin d’une mise à jour"],
   "f1db5aba0c2017ff": [["label"], " ne répond pas à ", ["via"]],
   "961568ec31c542e9": [["first"], " et ", ["second"]],

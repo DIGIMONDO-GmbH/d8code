@@ -3170,7 +3170,7 @@
   "35cbc86f31fe3919": ["Link it again in ", ["via"], "'s Settings → Connections with a new pairing code."],
   "f77fafdba4d1a4d0": [["label"], " refused the read"],
   "0d6574bb41b3c877": ["This thread is no longer on ", ["label"]],
-  "c60676440f8e2566": "It may have been deleted there.",
+  "aa4e9638c33dd204": "It may have been deleted there, or is not shared with you.",
   "0127d42a4267b052": [["label"], " needs an update"],
   "f1db5aba0c2017ff": [["label"], " is not answering ", ["via"]],
   "961568ec31c542e9": [["first"], " and ", ["second"]],
