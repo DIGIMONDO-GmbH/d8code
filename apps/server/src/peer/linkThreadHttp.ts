@@ -39,6 +39,19 @@ const encodeStreamItem = Schema.encodeEffect(
 const encodeHistoryPage = Schema.encodeEffect(Schema.toCodecJson(OrchestrationV2ThreadHistoryPage));
 const encodeItem = Schema.encodeEffect(Schema.toCodecJson(OrchestrationV2GetTurnItemResult));
 
+/** A thread's `opens` holds what its owner typed to find it: a linked machine never gets that. */
+const withoutOpens = (item: OrchestrationV2ThreadStreamItem) => {
+  if (item.kind === "snapshot") {
+    const { opens: _, ...thread } = item.projection.thread;
+    return { ...item, projection: { ...item.projection, thread } };
+  }
+  if (item.kind === "event" && "opens" in item.event.payload) {
+    const { opens: _, ...payload } = item.event.payload;
+    return { ...item, event: { ...item.event, payload } as typeof item.event };
+  }
+  return item;
+};
+
 const refusal = (status: number, error: string) =>
   HttpServerResponse.jsonUnsafe({ error }, { status, headers: NO_STORE });
 
@@ -136,6 +149,7 @@ const streamRoute = HttpRouter.add(
     return withLinkExpiry(
       eventStreamResponse(
         items.value.pipe(
+          Stream.map(withoutOpens),
           // A failed read closes the response; the linking environment reports it and reconnects.
           Stream.catchCause(() => Stream.empty),
           Stream.interruptWhen(admitted.revoked),

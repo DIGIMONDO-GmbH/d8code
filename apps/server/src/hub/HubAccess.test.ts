@@ -143,7 +143,7 @@ const get = (peer: Box, token: string, path: string) =>
     // A stream stays open: take its first bytes and hang up, or the server waits for it.
     const body =
       response.status === 200
-        ? yield* response.stream.pipe(Stream.take(1), Stream.runDrain, Effect.as(""))
+        ? yield* response.stream.pipe(Stream.take(1), Stream.decodeText, Stream.mkString)
         : yield* response.text;
     return { status: response.status, body };
   }).pipe(Effect.scoped, Effect.provide(FetchHttpClient.layer));
@@ -286,6 +286,19 @@ it.effect("gives a linked machine only the threads its member was given", () =>
         expect(yield* statuses(hub, ada.token, secret)).toEqual(unknown);
         yield* expectNothingElse(hub, ada.token);
       }
+
+      // What the operator typed to find a thread stays on the hub.
+      yield* hub.threads.dispatch({
+        type: "thread.visit",
+        commandId: CommandId.make("command:visit"),
+        threadId: shared,
+        visitedAt: "1970-01-01T00:05:00.000Z",
+        opened: true,
+        searchQuery: "pay review",
+      });
+      const [snapshot] = yield* statuses(hub, ada.token, shared);
+      expect(snapshot!.body).toContain('"kind":"snapshot"');
+      expect(snapshot!.body).not.toContain("pay review");
 
       // A second machine, and a new code for the same member, reach the same threads.
       const second = yield* linkWith(hub, yield* memberCode(hub, "Ada"));
