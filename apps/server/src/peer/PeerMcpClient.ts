@@ -184,6 +184,11 @@ const linkedEnvironmentsOffThere = new OrchestratorMcpFailure({
     "The linked environment has linked environments turned off, by its organization's policy or, on an older version, in its Settings → Labs.",
 });
 
+const linkIsAHubs = new OrchestratorMcpFailure({
+  code: "capability_denied",
+  message:
+    "This link to a team hub only opens shared threads in T3 Code's linked-thread view, so agents cannot use it. Do not retry.",
+});
 const decodeHubRefusal = Schema.decodeUnknownOption(
   Schema.fromJsonString(Schema.Struct({ error: Schema.Literal("hub_link_refused") })),
 );
@@ -192,15 +197,7 @@ const forbiddenThere = (response: HttpClientResponse.HttpClientResponse) =>
   response.text.pipe(
     Effect.orElseSucceed(() => ""),
     Effect.flatMap((body) =>
-      Effect.fail(
-        Option.isSome(decodeHubRefusal(body))
-          ? new OrchestratorMcpFailure({
-              code: "capability_denied",
-              message:
-                "This link to a team hub only opens shared threads in T3 Code's linked-thread view, so agents cannot use it. Do not retry.",
-            })
-          : linkedEnvironmentsOffThere,
-      ),
+      Effect.fail(Option.isSome(decodeHubRefusal(body)) ? linkIsAHubs : linkedEnvironmentsOffThere),
     ),
   );
 
@@ -451,7 +448,10 @@ const make = Effect.gen(function* () {
           error._tag === "PeerGatewayError" ||
           (error._tag === "PeerLinkError" && error.reason === "unreachable")
             ? Effect.void
-            : links.recordOutcome(input.environmentId, { error: error.message }),
+            : // A hub refusing agents is a healthy link: the Environments map must not show it failing.
+              links.recordOutcome(input.environmentId, {
+                error: error === linkIsAHubs ? null : error.message,
+              }),
         ),
         // A refusal is still an answer: the link works, so only this call fails.
         Effect.tap(() => links.recordOutcome(input.environmentId, { error: null })),
