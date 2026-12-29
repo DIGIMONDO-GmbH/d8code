@@ -84,6 +84,24 @@ describe("wiki", () => {
     expect(wikiToMarkdown(String.raw`one \\ two`)).toBe("one\\\ntwo");
   });
 
+  it("keeps a pipe in text, code and link names through repeated edits", () => {
+    for (const [wiki, markdown] of [
+      [String.raw`Run it when a \|\| b`, "Run it when a || b"],
+      [String.raw`[on\|off|https://a.test]`, "[on|off](https://a.test)"],
+      [
+        String.raw`||Setting||Values||Default||` + "\n" + String.raw`|mode|on \| off|on|`,
+        "| Setting | Values | Default |\n| --- | --- | --- |\n| mode | on \\| off | on |",
+      ],
+      [
+        "||Command||Does||\n|{{ps aux | grep node}}|finds it|",
+        "| Command | Does |\n| --- | --- |\n| `ps aux \\| grep node` | finds it |",
+      ],
+    ] as const) {
+      expect(wikiToMarkdown(wiki)).toBe(markdown);
+      expect(markdownToWiki(markdown)).toBe(wiki);
+    }
+  });
+
   it("refuses to rewrite text markdown cannot keep", () => {
     expect(hasUnwritableWiki(WIKI)).toBe(false);
     expect(hasUnwritableWiki("{{a{b}c}} and {code}\n{panel}\n{code}")).toBe(false);
