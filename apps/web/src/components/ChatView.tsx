@@ -1005,7 +1005,7 @@ export default function ChatView(props: ChatViewProps) {
   // Focusing the composer without a tap raises the on-screen keyboard on touch devices.
   const isCoarsePointer = useMediaQuery({ pointer: "coarse" });
   const [workspaceLayoutElement, setWorkspaceLayoutElement] = useState<HTMLDivElement | null>(null);
-  const threadPanelPopoverAnchorRef = useRef<HTMLElement | null>(null);
+  const threadPanelPopoverAnchorRef = useRef<HTMLDivElement | null>(null);
   const [terminalUiLaunchContext, setTerminalUiLaunchContext] =
     useState<TerminalLaunchContext | null>(null);
   // Overrides chosen before a server thread's first turn; they belong to that thread only.
@@ -4361,7 +4361,6 @@ export default function ChatView(props: ChatViewProps) {
       >
         {embedded ? null : (
           <header
-            ref={threadPanelPopoverAnchorRef}
             data-chat-header
             className={cn(
               "relative bg-background [[data-panel-animations=true]_&]:motion-safe:transition-[padding-left] [[data-panel-animations=true]_&]:motion-safe:duration-(--panel-animation-duration) [[data-panel-animations=true]_&]:motion-safe:ease-out",
@@ -4412,6 +4411,16 @@ export default function ChatView(props: ChatViewProps) {
             />
           </header>
         )}
+
+        {/* Above the canvas, so the details card and find bar never cover the run's actions. */}
+        {isPipelineParent && !embedded && threadPipeline !== null && activeThreadRef !== null ? (
+          <PipelineRunView
+            environmentId={activeThread.environmentId}
+            threadRef={activeThreadRef}
+            runId={threadPipeline.runId}
+          />
+        ) : null}
+        <div ref={threadPanelPopoverAnchorRef} aria-hidden className="shrink-0" />
 
         <div className="relative flex min-h-0 min-w-0 flex-1">
           <ThreadFindCanvas
@@ -4465,16 +4474,6 @@ export default function ChatView(props: ChatViewProps) {
               className="relative flex min-h-0 flex-1 flex-col bg-background"
             >
               <ThreadWorkspaceMutationIdProvider workspace={threadWorkspace}>
-                {isPipelineParent &&
-                !embedded &&
-                threadPipeline !== null &&
-                activeThreadRef !== null ? (
-                  <PipelineRunView
-                    environmentId={activeThread.environmentId}
-                    threadRef={activeThreadRef}
-                    runId={threadPipeline.runId}
-                  />
-                ) : null}
                 <ThreadTimeline
                   turnNavigationRef={turnNavigationRef}
                   pendingApprovals={pendingApprovals}
