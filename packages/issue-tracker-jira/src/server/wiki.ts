@@ -34,7 +34,7 @@ const INLINE = new RegExp(
   [
     String.raw`(?<!\\)\{\{(?<code>.+?)\}\}`,
     String.raw`(?<!\\)\[~(?<mention>[^\]\n]+)\]`,
-    String.raw`(?<!\\)\[(?:(?<label>[^\]|\n]+)\|)?(?<href>(?:https?:\/\/|mailto:)[^\]|\s]+)(?:\|[^\]\n]*)?\]`,
+    String.raw`(?<!\\)\[(?:(?<label>(?:\\\||[^\]|\n])+)\|)?(?<href>(?:https?:\/\/|mailto:)[^\]|\s]+)(?:\|[^\]\n]*)?\]`,
     String.raw`(?<!\\)!(?<image>[^\s!|][^!|\n]*)(?:\|[^!\n]*)?!`,
     String.raw`(?<!\\)\{color(?::[^}\n]*)?\}`,
     // A forced line break, with the spaces people put around it.
@@ -52,7 +52,7 @@ const INLINE = new RegExp(
 );
 
 /** Text Jira shows as written: its own escapes come off, and markdown's go on. */
-const literal = (text: string) => escapeMarkdown(text.replace(/\\([^\p{L}\p{N}\s\\|])/gu, "$1"));
+const literal = (text: string) => escapeMarkdown(text.replace(/\\([^\p{L}\p{N}\s\\])/gu, "$1"));
 
 function inline(text: string): string {
   let out = "";
@@ -83,6 +83,17 @@ function inline(text: string): string {
 
 /** For a heading or table cell, which markdown ends at the line. */
 const inlineOneLine = (text: string) => inline(text).replaceAll("\\\n", " ");
+
+/** Code, a link or an escaped pipe: a `|` in one is the cell's text, not the next cell. */
+const IN_CELL = /(?<!\\)\{\{.+?\}\}|(?<!\\)\[[^\]\n]+\]|\\\|/gu;
+
+/** A table row's cells as markdown, where a `|` in the text needs its escape. */
+const tableCells = (line: string, bar: "|" | "||") =>
+  line
+    .replace(IN_CELL, (text) => text.replaceAll("|", "\0"))
+    .replace(bar === "||" ? /^\|\||\|\|$/g : /^\||\|$/g, "")
+    .split(bar)
+    .map((cell) => inlineOneLine(cell.replaceAll("\0", "|")).replaceAll("|", "\\|"));
 
 const row = (cells: ReadonlyArray<string>) => `| ${cells.map((cell) => cell.trim()).join(" | ")} |`;
 
@@ -126,10 +137,7 @@ function prose(text: string): string {
       emit(`${depth}${marker.endsWith("#") ? "1." : "-"} ${inline(item[2]!)}`, "other");
     } else if (line.startsWith("|")) {
       const header = line.startsWith("||");
-      // Inline first: a link's `[text|url]` would otherwise split as two cells.
-      const cells = inlineOneLine(line)
-        .replace(header ? /^\|\||\|\|$/g : /^\||\|$/g, "")
-        .split(header ? "||" : "|");
+      const cells = tableCells(line, header ? "||" : "|");
       if (previous !== "table") {
         // Markdown has no table without a header row.
         if (!header) emit(row(cells.map(() => "")), "table");
