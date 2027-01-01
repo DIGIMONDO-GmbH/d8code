@@ -58,6 +58,8 @@ export const layer = HttpApiBuilder.group(
             ),
           ),
           Effect.catchTags({
+            HubLinkRefusedError: (error) =>
+              Effect.fail(new EnvironmentHttpForbiddenError({ message: error.message })),
             PeerClientPairingRefused: (error) =>
               Effect.fail(new EnvironmentHttpForbiddenError({ message: error.message })),
           }),

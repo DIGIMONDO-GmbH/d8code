@@ -3176,7 +3176,7 @@
   "35cbc86f31fe3919": ["Vincule novamente em Configurações → Conexões de ", ["via"], " com um novo código de pareamento."],
   "f77fafdba4d1a4d0": [["label"], " recusou a leitura"],
   "0d6574bb41b3c877": ["Esta thread não está mais em ", ["label"]],
-  "c60676440f8e2566": "Talvez tenha sido excluída lá.",
+  "aa4e9638c33dd204": "Talvez tenha sido excluída lá ou não esteja compartilhada com você.",
   "0127d42a4267b052": [["label"], " precisa de uma atualização"],
   "f1db5aba0c2017ff": [["label"], " não está respondendo a ", ["via"]],
   "961568ec31c542e9": [["first"], " e ", ["second"]],

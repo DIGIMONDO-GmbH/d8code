@@ -105,6 +105,7 @@ import {
 import { contextBoundaryOrdinal } from "./contextBoundary.ts";
 import * as LegacyV1ThreadImporter from "./legacy/LegacyV1ThreadImporter.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import { ThreadWorktreeRestore } from "../workspace/restoreMissingWorktree.ts";
 import { checkOutput, outputRequestProblem, wasCutOwingOutput } from "./runOutput.ts";
 import { limitResumeExpected } from "./usageLimitRecovery.ts";
@@ -445,9 +446,12 @@ export class ThreadManagementProviderInstanceDisabledError extends Schema.Tagged
   {
     projectId: ProjectId,
     instanceId: ProviderInstanceId,
+    /** A hub refuses every provider, whatever the settings say. */
+    hub: Schema.optional(Schema.Boolean),
   },
 ) {
   override get message(): string {
+    if (this.hub === true) return HubMode.HUB_NO_PROVIDER_MESSAGE;
     return `Provider instance "${this.instanceId}" is disabled for project ${this.projectId}.`;
   }
 }
@@ -806,6 +810,7 @@ const make = Effect.gen(function* () {
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const receipts = yield* CommandReceiptStore.CommandReceiptStoreV2;
   const worktreeRestore = yield* ThreadWorktreeRestore;
+  const hubMode = yield* HubMode.HubMode;
 
   const assertProviderInstanceEnabled: ThreadManagementServiceShape["assertProviderInstanceEnabled"] =
     (input) =>
@@ -817,11 +822,13 @@ const make = Effect.gen(function* () {
             : serverSettings.getSettings.pipe(
                 Effect.orDie,
                 Effect.flatMap((current) =>
+                  !hubMode &&
                   resolveProjectProviderInstanceEnabled(current, input.projectId, input.instanceId)
                     ? Effect.void
                     : new ThreadManagementProviderInstanceDisabledError({
                         projectId: input.projectId,
                         instanceId: input.instanceId,
+                        ...(hubMode ? { hub: true } : {}),
                       }),
                 ),
               ),

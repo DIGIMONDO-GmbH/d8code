@@ -27,6 +27,7 @@ import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
@@ -103,6 +104,41 @@ const PREFLIGHT_PRIMARY_STATES = [
   "disabled, thread default model cannot generate text",
   "disabled, fallback disabled for project",
 ] as const;
+
+it.effect("generates no text on a hub", () =>
+  Effect.gen(function* () {
+    const service = yield* TextGeneration.make.pipe(
+      Effect.provide(
+        Layer.mergeAll(
+          layerProviderInstanceRegistry([]),
+          TextGenerators.layer.pipe(
+            Layer.provide(
+              Layer.succeed(
+                HttpClient.HttpClient,
+                HttpClient.make(() => Effect.die("unexpected http request")),
+              ),
+            ),
+            Layer.provide(NodeServices.layer),
+            Layer.provide(NodeCrypto.layer),
+          ),
+          layerEmptySourceControlRegistry,
+          ProviderInstallationGate.layer,
+        ).pipe(Layer.provideMerge(ServerSettings.layerTest())),
+      ),
+      Effect.provideService(HubMode.HubMode, true),
+    );
+    const refused = yield* service
+      .generateThreadTitle({
+        cwd: "/tmp",
+        message: "hello",
+        linkedContext: "",
+        modelSelection: { instanceId: ProviderInstanceId.make("codex"), model: "chat-model" },
+        projectId: ProjectId.make("project-a"),
+      })
+      .pipe(Effect.flip);
+    expect(refused.detail).toBe(HubMode.HUB_NO_PROVIDER_MESSAGE);
+  }),
+);
 
 it.effect.each(PREFLIGHT_PRIMARY_STATES)("text generation preflight: %s", (primaryState) =>
   Effect.gen(function* () {

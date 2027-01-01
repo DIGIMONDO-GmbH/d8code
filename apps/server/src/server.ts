@@ -230,6 +230,7 @@ import * as EnvironmentAuthPolicy from "./auth/EnvironmentAuthPolicy.ts";
 import * as CloudHttp from "./cloud/http.ts";
 import * as GuestHttp from "./guest/http.ts";
 import * as LinkThreadHttp from "./peer/linkThreadHttp.ts";
+import * as HubMode from "./hub/HubMode.ts";
 import * as CloudLink from "./cloud/CloudLink.ts";
 import * as HostEnrollment from "./cloud/HostEnrollment.ts";
 import * as ConnectReachability from "./cloud/ConnectReachability.ts";
@@ -1236,6 +1237,7 @@ export const layerApplication = Layer.unwrap(
           port: address.port,
           serviceManaged: launcher.managed,
           managedPolicy: yield* ManagedPolicy.loadedPolicy(yield* ManagedPolicy.ManagedPolicy),
+          hubMode: yield* HubMode.HubMode,
         });
         // A failed write must stay eligible for the next identical reachability check.
         let published: typeof state | undefined;
@@ -1574,6 +1576,8 @@ export const layerApplication = Layer.unwrap(
       Layer.provideMerge(McpServerIcons.layer),
       Layer.provideMerge(McpSessionRegistry.layer.pipe(Layer.provide(layerServerEnvironment))),
       Layer.provide(layerActivation),
+      // Every service above reads it once, so turning hub mode on or off takes a restart.
+      Layer.provide(HubMode.layerFromDatabase.pipe(Layer.provide(layerPersistence))),
       Layer.provideMerge(
         RelayTracing.layerServerRelayBroker.pipe(
           Layer.provide(ManagedPolicy.layer),

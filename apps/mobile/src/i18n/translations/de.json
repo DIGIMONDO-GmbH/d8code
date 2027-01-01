@@ -3204,7 +3204,7 @@
   "35cbc86f31fe3919": ["Verknüpfe es erneut in den Einstellungen → Verbindungen von ", ["via"], " mit einem neuen Kopplungscode."],
   "f77fafdba4d1a4d0": [["label"], " hat das Lesen abgelehnt"],
   "0d6574bb41b3c877": ["Dieser Thread ist nicht mehr auf ", ["label"]],
-  "c60676440f8e2566": "Möglicherweise wurde er dort gelöscht.",
+  "aa4e9638c33dd204": "Möglicherweise wurde er dort gelöscht oder ist nicht für dich freigegeben.",
   "0127d42a4267b052": [["label"], " braucht ein Update"],
   "f1db5aba0c2017ff": [["label"], " antwortet ", ["via"], " nicht"],
   "961568ec31c542e9": [["first"], " und ", ["second"]],

@@ -8,6 +8,7 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 
+import * as HubMode from "../hub/HubMode.ts";
 import * as ModelManifest from "../provider/ModelManifest.ts";
 import { brokenRuntimeError } from "../provider/providerCompatibility.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
@@ -72,6 +73,7 @@ export const layerFromProviderInstanceRegistry: Layer.Layer<
   Effect.gen(function* () {
     const instances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
     const manifest = yield* ModelManifest.ModelManifest;
+    const hubMode = yield* HubMode.HubMode;
     return ProviderAdapterRegistryV2.of({
       get: Effect.fn("ProviderAdapterRegistryV2.get")(function (instanceId) {
         return instances.getInstance(instanceId).pipe(
@@ -98,6 +100,13 @@ export const layerFromProviderInstanceRegistry: Layer.Layer<
               ...adapter,
               openSession: (input) => {
                 const open = Effect.gen(function* () {
+                  if (hubMode) {
+                    return yield* new ProviderSetupError({
+                      instanceId,
+                      operation: "session",
+                      detail: HubMode.HUB_NO_PROVIDER_MESSAGE,
+                    });
+                  }
                   if (!adapter.checksVersionAtHandshake) {
                     let refused = yield* refuseBroken(yield* instance.snapshot.getSnapshot);
                     // The last probe may predate an update, so look again before refusing.

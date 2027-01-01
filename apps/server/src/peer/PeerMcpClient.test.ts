@@ -411,3 +411,25 @@ it.effect.each([
     expect(outcomes).toEqual([]);
   }),
 );
+
+it.effect("keeps a team hub's link healthy when it refuses an agent", () =>
+  Effect.gen(function* () {
+    const outcomes: Array<string | null> = [];
+    const probe = yield* probeThrough(
+      HttpClient.make((request) =>
+        Effect.succeed(
+          HttpClientResponse.fromWeb(
+            request,
+            Response.json({ error: "hub_link_refused" }, { status: 403 }),
+          ),
+        ),
+      ),
+      {
+        recordOutcome: (_environmentId, outcome) => Effect.sync(() => outcomes.push(outcome.error)),
+      },
+    );
+    const failed = yield* Effect.flip(probe);
+    expect(failed.code).toBe("capability_denied");
+    expect(outcomes).toEqual([null]);
+  }),
+);

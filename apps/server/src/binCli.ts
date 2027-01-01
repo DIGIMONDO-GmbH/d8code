@@ -22,6 +22,7 @@ import type { claudeHistoryCommand } from "./cli/claudeHistory.ts";
 import type { mcpCommand } from "./cli/connect.ts";
 import type { doctorCommand } from "./cli/doctor.ts";
 import type { environmentCommand } from "./cli/environment.ts";
+import type { hubCommand } from "./cli/hub.ts";
 import type { feedbackCommand } from "./cli/feedback.ts";
 import type { jiraCommand } from "./cli/jira.ts";
 import type { linearCommand } from "./cli/linear.ts";
@@ -105,6 +106,7 @@ type LoadedCliSubcommand =
   | typeof pairCommand
   | typeof authCommand
   | typeof environmentCommand
+  | typeof hubCommand
   | typeof mcpCommand
   | typeof browserCommand
   | typeof projectCommand
@@ -192,6 +194,11 @@ function makeSubcommandEntries(
       description:
         "Name this environment, set how outside services reach it, or link other T3 Code environments so agents here can work there.",
       load: () => import("./cli/environment.ts").then((m) => m.environmentCommand),
+    },
+    {
+      name: "hub",
+      description: "Run this server as a team's hub: members read only the threads they are given.",
+      load: () => import("./cli/hub.ts").then((m) => m.hubCommand),
     },
     {
       name: "mcp",

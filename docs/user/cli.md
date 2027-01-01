@@ -42,6 +42,49 @@ See [Install T3 Code](./install.md#command-line) for installation (`curl -fsSL h
 | `t3 theme`       | Manage server-published themes (`set <id>`, `clear`, `show`). See [Appearance](./appearance.md#environment-themes).                                                                                                                                                                                                                                                                                                                                                             |
 | `t3 policy`      | Validate, inspect, sign, and generate MDM/GPO templates for [managed policies](./managed-policy.md) (`check`, `show`, `settings`, `templates`, `sign`).                                                                                                                                                                                                                                                                                                                         |
 
+## Team hub
+
+A hub is a D8 Code server on a machine your team owns, where each person can read only the threads
+they were given. It never runs an agent and links to no other environment. Members reach it over `https`,
+a [Tailscale](./remote-access.md) address, or plain `http` on the same machine or a private LAN
+address, where others on that network can read the traffic. Whoever runs the hub machine can read
+everything on it.
+
+This version controls who may read what. The app does not list a hub's shared threads yet, and a
+thread link you paste yourself does not open them.
+
+Run these on the hub machine. `t3 hub on` stops that server from running agents, so don't use it on
+your everyday machine.
+
+| Command         | Description                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `t3 hub on`     | Turn hub mode on (`off` to turn it off). Restart the server to apply it. A policy that turns linked environments off refuses it.                                   |
+| `t3 hub status` | Show the saved setting and whether the running server is a hub.                                                                                                    |
+| `t3 hub member` | `add <name>` and `code <name>` print a one-time pairing code (needs hub mode on; lasts 5 minutes, or `--ttl 1h`); `list` shows members and links; `remove <name>`. |
+| `t3 hub access` | `set <thread> <name> --role owner\|member\|follower`, `remove <thread> <name>`, `list <thread>`. All roles can read; a thread has at most one owner.               |
+
+A member links their machine with the code and read-only access: under **Settings → Environments →
+Linked environments**, choosing **Read only**, or with
+`t3 environment link <hub address> --pairing-code <code> --access read-only`. A hub refuses any other
+access without using up the code. Agents on the member's machine cannot use the link.
+
+A new code for the same person links another machine, or links again, with the same access. It does
+not cancel earlier unused codes. `t3 hub member remove <name>` cancels their codes and ends their
+links and access for good. To end one machine's link only, run `t3 auth session revoke <session-id>`,
+with the ID from `t3 hub member list --json`.
+
+Only a member's code links a machine to a hub. Don't give members a code or pairing URL from
+`t3 pair`, `t3 auth pairing create`, the server's startup output or **Sharing & access**: it signs
+them in as a full client that reads every thread. **Connect to interact** under a hub's thread asks for
+such a code, so it isn't for members.
+
+`t3 thread list --project <path>` shows thread IDs. Access covers one thread, not its forks or
+subagent threads, but a fork includes the messages from before it was forked.
+
+Before downgrading a hub to an older version, revoke its links: older versions let them read every
+thread. On a server that has been used before, check `t3 auth session list` for clients you don't
+want there.
+
 ## Diagnostics and maintenance
 
 | Command            | Description                                                                                                |

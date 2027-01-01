@@ -127,5 +127,7 @@ export function useLinkedThreadView(target: LinkedThreadTarget, active: boolean)
     error: live.failure ?? view?.error ?? null,
     /** Asks again now. */
     retry: live.refresh,
+    /** The failed read is being asked again. */
+    retrying: live.failure !== null && live.isPending,
   };
 }

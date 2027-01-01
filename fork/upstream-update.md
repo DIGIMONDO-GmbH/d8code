@@ -300,6 +300,38 @@ only commits. `main` stays as it was.
 `@t3tools/contracts` has no root export any more. Import a subpath, and give a new fork contracts
 file its own entry in `packages/contracts/package.json`.
 
+### Hub mode
+
+Fork-only: `hub/`, `cli/hub.ts`, `persistence/HubSchema.ts`. Keep these edits to upstream files on a
+conflict. They are all access control, and dropping one opens a hub silently.
+
+- `auth/EnvironmentAuth.ts`: `authenticateMcpClient` refuses a hub's link sessions. Any new upstream
+  route accepting a link session must go through it. `authenticateThreadRead` is for thread reads.
+- `auth/McpOAuth.ts`: redeems member codes, accepts no other approval for a link on a hub, and binds
+  the session to the member.
+- `mcp/McpHttpServer.ts` and `peer/http.ts`: answer 403 for the refusal.
+- `peer/linkThreadHttp.ts`: the only `authenticateThreadRead` caller, also while streaming. It
+  strips the thread's `opens` (the owner's search queries) and `guestShare` (a guest's messages);
+  strip any new such field upstream adds.
+- `peer/PeerMcpClient.ts` and `peer/PeerThreadRelay.ts`: tell the linking side it was a hub's
+  refusal. `PeerMcpClient` also keeps it from marking the link as failing.
+- `packages/client-runtime/src/linkedThread.ts`: "thread not found" offers Try again, since a hub
+  answers that way until the member is given the thread.
+- `orchestration-v2/ProviderAdapterRegistry.ts`, `ThreadManagementService.ts` and
+  `textGeneration/TextGeneration.ts`: no agent session or text generation on a hub.
+- `pipelines/pipelineRunner.ts` (Pipelines, also fork-only): refuses a run before it leaves a
+  coordinator thread behind.
+- `peer/PeerLinks.ts` and `cli/environment.ts`: no outgoing links from a hub.
+- `server.ts`, `serverRuntimeState.ts`, `binCli.ts`, `persistence/Migrations.ts`: provide the mode,
+  report it, add the `hub` command, create the tables.
+  `HubMode` defaults to off, so every layer that reads it must stay above that provide in
+  `server.ts`. After a merge that moves layers there, start a server with hub mode on and check that
+  `t3 hub status` reports it and a message is refused.
+- `peer/PeerLinks.testkit.ts`: `servePeer` takes a shared database for `hub/HubAccess.test.ts`.
+- One hub case each in `ProviderAdapterRegistry.test.ts`, `TextGeneration.test.ts`,
+  `PeerMcpClient.test.ts` and `PipelineService.runner.test.ts`, and the hub
+  sections of `docs/internals/04_environment-auth.md`, `05_remote.md` and `docs/user/cli.md`.
+
 ### Schema rule
 
 Fork tables and columns are never created by a numbered migration. The migrator would later treat an
@@ -307,7 +339,8 @@ upstream migration with the same id as already applied, and the app would refuse
 uses `apps/server/src/persistence/PipelineSchema.ts`. Multi-repo
 (`projection_projects.tracked_folders_json`, `task_folders`) uses `MultiRepoSchema.ts` next to it,
 which renames a `task_folders` table from an older port to `task_folders_fork_v1` and never drops it.
-The Linear agent uses `LinearAgentSchema.ts`, the Jira agent `JiraAgentSchema.ts`.
+The Linear agent uses `LinearAgentSchema.ts`, the Jira agent `JiraAgentSchema.ts`, hub mode
+`HubSchema.ts`.
 
 All of them run through `ensureForkSchema` in `Migrations.ts`, and `Sqlite.ts` calls it on every start,
 not only while a numbered migration is pending. A database already at the migration head gets a new

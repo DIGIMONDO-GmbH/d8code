@@ -199,8 +199,9 @@ export function linkedThreadFailure(
     case "thread_not_found":
       return {
         title: resolve(msg`This thread is no longer on ${{ label }}`),
-        detail: resolve(msg("It may have been deleted there.")),
-        retryable,
+        detail: resolve(msg("It may have been deleted there, or is not shared with you.")),
+        // A team hub answers this way too until the thread is given to its member.
+        retryable: true,
       };
     case "incompatible":
       return {

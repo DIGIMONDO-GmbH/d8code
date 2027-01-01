@@ -3176,7 +3176,7 @@
   "35cbc86f31fe3919": ["Vuelve a vincularlo en Ajustes → Conexiones de ", ["via"], " con un código de emparejamiento nuevo."],
   "f77fafdba4d1a4d0": [["label"], " rechazó la lectura"],
   "0d6574bb41b3c877": ["Este hilo ya no está en ", ["label"]],
-  "c60676440f8e2566": "Puede que se haya eliminado allí.",
+  "aa4e9638c33dd204": "Puede que se haya eliminado allí o que no esté compartido contigo.",
   "0127d42a4267b052": [["label"], " necesita una actualización"],
   "f1db5aba0c2017ff": [["label"], " no responde a ", ["via"]],
   "961568ec31c542e9": [["first"], " y ", ["second"]],

@@ -46,6 +46,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerSettings from "../serverSettings.ts";
+import * as HubMode from "../hub/HubMode.ts";
 import * as PeerNameLookup from "./PeerNameLookup.ts";
 
 const PeerHttpApi = HttpApi.make(EnvironmentHttpApi.identifier)
@@ -307,7 +308,11 @@ const make = Effect.gen(function* () {
   const environment = yield* ServerEnvironment.ServerEnvironment;
   const serverSettings = yield* ServerSettings.ServerSettingsService;
   const isOwnLoopback = yield* LoopbackHost;
-  const disabled = managedCapabilityDenial(serverSettings.managedPolicy, "linkedEnvironments");
+  const hubMode = yield* HubMode.HubMode;
+  // A hub never connects out; unlinking still works.
+  const disabled =
+    managedCapabilityDenial(serverSettings.managedPolicy, "linkedEnvironments") ??
+    (hubMode ? HubMode.HUB_NO_OUTGOING_LINKS_MESSAGE : undefined);
 
   /** A fresh name for one link's token; the row records it. */
   const newSecretName = random.randomBytes(16).pipe(
